@@ -1,0 +1,25 @@
+name: rluf
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pytorch=2.4
+  - torchvision=0.19
+  - torchaudio=2.4
+  - pytorch-cuda=12.1
+  - numpy=1.26
+  - pandas=2.2
+  - scikit-learn=1.5
+  - scipy
+  - pip:
+      - accelerate
+      - be-great==0.0.9
+      - datasets==3.2.0
+      - dython==0.7.9
+      - peft==0.14.0
+      - transformers>=4.46,<4.48
+      - trl==0.13.0
+      - xgboost==2.1.3
