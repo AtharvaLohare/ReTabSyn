@@ -5,8 +5,7 @@ import numpy as np
 from sklearn.model_selection import train_test_split
 from be_great import GReaT
 
-from transformers import AutoTokenizer, AutoModelForCausalLM
-from custom_begreat import CustomGReaT
+from transformers import AutoTokenizer
 from smote import generate_smote_synthetic
 
 from DPOUtils import calculate_max_seq_len, suggest_synthetic_count
@@ -108,6 +107,13 @@ def main():
         train = pd.concat([train, synthetic_train], ignore_index=True)
         print(f"Training set augmented from {len(train) - N_aug} to {len(train)} samples")
     
+    if args.shuffle_data:
+        train = train.sample(
+            frac=1,
+            random_state=42 + args.test_idx,
+        ).reset_index(drop=True)
+        print("Shuffled training data")
+
     print("data dimension:")
     print(data)
     print(data.columns)
@@ -123,17 +129,24 @@ def main():
     max_seq_len = calculate_max_seq_len(train, tokenizer)
     print("max_seq_len:", max_seq_len)
 
-    # Initialize GReaT model
-    custom_modules = ["q_proj", "v_proj"]
+    # Initialize the standard GReaT implementation.  The original repository
+    # referenced a missing CustomGReaT class; the local be_great version
+    # supports the required training, checkpointing, and sampling workflow.
+    great_kwargs = {
+        "llm": args.llm_name,
+        "efficient_finetuning": args.efficient_finetuning,
+        "batch_size": args.batch_size,
+        "epochs": args.duration,
+        "fp16": True,
+        "save_steps": args.save_steps,
+    }
+    if args.efficient_finetuning == "lora":
+        # Let be_great select the appropriate attention modules for the
+        # selected model architecture (GPT-2 does not use q_proj/v_proj).
+        great_kwargs["lora_config"] = {}
 
-    model_great = CustomGReaT(
-        llm=args.llm_name,
-        efficient_finetuning=args.efficient_finetuning,
-        batch_size=args.batch_size,
-        epochs=args.duration,
-        fp16=True,
-        custom_target_modules=custom_modules,
-        save_steps=args.save_steps
+    model_great = GReaT(
+        **great_kwargs
     )
 
     # Load checkpoint if exists and continuing training
@@ -142,15 +155,16 @@ def main():
     
     if os.path.exists(checkpoint_path) and args.continue_training:
         print(f"Loading checkpoint from {checkpoint_path}")
-        model_great.load_from_dir(checkpoint_path)
-        base_model = AutoModelForCausalLM.from_pretrained(base_model_path)
-        model_great._update_column_information(train)
-        model_great.model = base_model
+        model_great = GReaT.load_from_dir(checkpoint_path)
 
     # Train model
     if not os.path.exists(checkpoint_path) or args.continue_training:
         print("Fitting!")
-        model_great.fit(train,resume_from_checkpoint=args.resume_from_checkpoint,conditional_col=cond_col, shuffle_data=args.shuffle_data)
+        model_great.fit(
+            train,
+            resume_from_checkpoint=args.resume_from_checkpoint,
+            conditional_col=cond_col,
+        )
 
     # Save model and checkpoints
     if not os.path.exists(checkpoint_path):
@@ -170,4 +184,4 @@ def main():
     print(f"Saved synthetic data to {output_path}")
 
 if __name__ == "__main__":
-    main() 
+    main()
