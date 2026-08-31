@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+
+checkpoints/
+checkpoints_smoke/
+synth_data/
+synth_data_smoke/
+trainer_great/
+
+slurm/*.out
+slurm/*.err
+
+Markdowns/
