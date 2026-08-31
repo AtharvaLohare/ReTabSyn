@@ -164,7 +164,6 @@ def main():
             train,
             resume_from_checkpoint=args.resume_from_checkpoint,
             conditional_col=cond_col,
-            random_conditional_col=False,
         )
 
     # Save model and checkpoints
