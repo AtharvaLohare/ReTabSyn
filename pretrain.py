@@ -114,11 +114,7 @@ def main():
         ).reset_index(drop=True)
         print("Shuffled training data")
 
-    print("data dimension:")
-    print(data)
-    print(data.columns)
-    print(data.shape)
-    print(train.shape)
+    print("data dimension:", train.shape, test.shape)
     # Use first column as condition column, instead of target column
     # This aligns with the DPO training where target column correctness is used for reward
     cond_col = train.columns[0]
