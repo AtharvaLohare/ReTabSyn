@@ -47,3 +47,4 @@ eval:
   # be counted on the rows the model actually trained on: Preschool occurs 2x
   # in adult_2k but 59x in full Adult, two buckets apart.
   support_key: adult_2k.csv
+  fd_stats: csv/adult/adult_fd_stats.json

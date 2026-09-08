@@ -78,7 +78,7 @@ def load_model(args, train):
     return model, tokenizer, max_seq_len
 
 
-def evaluate_temperature(model, tokenizer, fdset, train, test, cfg, args, temperature):
+def evaluate_temperature(model, tokenizer, fdset, train, test, cfg, args, temperature, ipm_cache):
     ev = cfg["eval"]
     device = args.device
 
@@ -113,15 +113,22 @@ def evaluate_temperature(model, tokenizer, fdset, train, test, cfg, args, temper
         print(f"   violation_rate : {res['violation_rate']:.5f} "
               f"({res['n_violations']}/{res['n_evaluated']})")
 
-        contexts = test.sample(
-            n=min(ev.get("n_ipm_contexts", 500), len(test)),
-            random_state=42,
-        )
-        ipm = M.invalid_probability_mass(
-            model.model, tokenizer, fdset, fd, contexts, list(train.columns),
-            mode=ev.get("ipm_mode", "exact"), device=device,
-        )
-        print(f"   IPM_raw        : {ipm['IPM_raw']:.5f}")
+        # IPM teacher-forces the model on fixed prompts, so it does not depend
+        # on the sampling temperature -- computing it per temperature repeats
+        # identical work. Cost scales with |dom(A)| x n_contexts, which is
+        # negligible for a 16-value domain and very much not for a
+        # thousand-value one, so it is computed once and reused.
+        if fd.id not in ipm_cache:
+            contexts = test.sample(
+                n=min(ev.get("n_ipm_contexts", 500), len(test)),
+                random_state=42,
+            )
+            ipm_cache[fd.id] = M.invalid_probability_mass(
+                model.model, tokenizer, fdset, fd, contexts, list(train.columns),
+                mode=ev.get("ipm_mode", "exact"), device=device,
+            )
+        ipm = ipm_cache[fd.id]
+        print(f"   IPM_raw        : {ipm['IPM_raw']:.5f}  (temperature-independent)")
         print(f"   IPM_renorm     : {ipm['IPM_renorm']:.5f}")
 
         support = fdset.support[fd.id]
@@ -221,7 +228,9 @@ def main():
     p.add_argument("--base_model_path", type=str, required=True)
     p.add_argument("--data_path", type=str, required=True)
     p.add_argument("--fd_config", type=str, required=True)
-    p.add_argument("--fd_stats", type=str, default="csv/adult/adult_fd_stats.json")
+    p.add_argument("--fd_stats", type=str, default=None,
+                   help="stats JSON for the support cross-check; "
+                        "defaults to eval.fd_stats in the config")
     p.add_argument("--run_id", type=str, required=True)
     p.add_argument("--llm", type=str, default="gpt2")
     p.add_argument("--decode", type=str, default="legacy", choices=["legacy"],
@@ -248,6 +257,8 @@ def main():
         cfg["eval"]["n_eval_rows"] = args.n_eval_rows
     if args.n_ipm_contexts:
         cfg["eval"]["n_ipm_contexts"] = args.n_ipm_contexts
+    if args.fd_stats is None:
+        args.fd_stats = cfg["eval"].get("fd_stats")
 
     train, test = load_split(args.data_path)
     print(f"train {train.shape} / test {test.shape}")
@@ -277,9 +288,10 @@ def main():
         "by_temperature": {},
     }
 
+    ipm_cache = {}
     for T in cfg["eval"]["temperatures"]:
         results["by_temperature"][str(T)] = evaluate_temperature(
-            model, tokenizer, fdset, train, test, cfg, args, T
+            model, tokenizer, fdset, train, test, cfg, args, T, ipm_cache
         )
 
     os.makedirs(f"results/{args.run_id}", exist_ok=True)
