@@ -1,0 +1,65 @@
+{
+  "edu_to_edunum": {
+    "determinant": [
+      "education"
+    ],
+    "dependent": "education-num",
+    "mapping": {
+      "Preschool": 1,
+      "1st-4th": 2,
+      "5th-6th": 3,
+      "7th-8th": 4,
+      "9th": 5,
+      "10th": 6,
+      "11th": 7,
+      "12th": 8,
+      "HS-grad": 9,
+      "Some-college": 10,
+      "Assoc-voc": 11,
+      "Assoc-acdm": 12,
+      "Bachelors": 13,
+      "Masters": 14,
+      "Prof-school": 15,
+      "Doctorate": 16
+    },
+    "confidence": 1.0,
+    "train_support": {
+      "adult.csv": {
+        "Preschool": 59,
+        "1st-4th": 186,
+        "5th-6th": 366,
+        "7th-8th": 653,
+        "9th": 549,
+        "10th": 973,
+        "11th": 1302,
+        "12th": 450,
+        "HS-grad": 11836,
+        "Some-college": 7845,
+        "Assoc-voc": 1579,
+        "Assoc-acdm": 1213,
+        "Bachelors": 6069,
+        "Masters": 2032,
+        "Prof-school": 628,
+        "Doctorate": 437
+      },
+      "adult_2k.csv": {
+        "Preschool": 2,
+        "1st-4th": 8,
+        "5th-6th": 19,
+        "7th-8th": 23,
+        "9th": 27,
+        "10th": 42,
+        "11th": 57,
+        "12th": 20,
+        "HS-grad": 499,
+        "Some-college": 340,
+        "Assoc-voc": 75,
+        "Assoc-acdm": 55,
+        "Bachelors": 280,
+        "Masters": 104,
+        "Prof-school": 31,
+        "Doctorate": 18
+      }
+    }
+  }
+}

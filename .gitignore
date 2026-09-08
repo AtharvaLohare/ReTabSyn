@@ -3,11 +3,19 @@ __pycache__/
 
 checkpoints/
 checkpoints_smoke/
+checkpoints_adult/
 synth_data/
 synth_data_smoke/
+synth_data_adult/
 trainer_great/
 
 slurm/*.out
 slurm/*.err
 
 Markdowns/
+
+# symlinks to installed be_great / trl for browsing (see Markdowns/FD_Plan.md A.1.3)
+vendor/
+
+results/
+csv/adult/
