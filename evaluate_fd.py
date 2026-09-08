@@ -1,15 +1,11 @@
 """Phase 1 evaluation CLI: measure FD compliance of a trained GReaT model.
 
 Measurement only -- nothing in the training path is touched. Produces
-results/{run_id}/metrics.json and appends a flat row to results/all_runs.csv
-so every phase is directly comparable.
+<out_dir>/metrics.json and appends a flat row to runs/all_runs.csv so every
+phase and dataset is directly comparable.
 
-    python evaluate_fd.py \
-      --checkpoint      checkpoints_adult/greatgpt2_checkpoint_adult_2k_0 \
-      --base_model_path checkpoints_adult/trained_base_gpt2_adult_2k_0 \
-      --data_path       csv/adult/adult_2k.csv \
-      --fd_config       configs/adult_fd.yaml \
-      --run_id          phase1_baseline
+Normally invoked through scripts/evaluate_fd.sh <dataset>, which derives every
+path from datasets/<dataset>/dataset.yaml.
 """
 
 import argparse
@@ -104,8 +100,8 @@ def evaluate_temperature(model, tokenizer, fdset, train, test, cfg, args, temper
     }
 
     if args.save_samples:
-        os.makedirs(f"results/{args.run_id}", exist_ok=True)
-        df_gen.to_csv(f"results/{args.run_id}/samples_T{temperature}.csv", index=False)
+        os.makedirs(args.out_dir, exist_ok=True)
+        df_gen.to_csv(os.path.join(args.out_dir, f"samples_T{temperature}.csv"), index=False)
 
     for fd in fdset:
         print(f"\n-- FD {fd.id} @ T={temperature}")
@@ -211,7 +207,12 @@ def cross_check_support(fdset, fd, args, cfg):
     block = block.get(key, block) if isinstance(block, dict) else {}
     if not isinstance(block, dict) or not block:
         return None
-    committed = {(canonicalize(k),): v for k, v in block.items() if v > 0}
+    # dataset_utils writes multi-column determinant keys joined by " | ";
+    # FDSet keys them as tuples. Normalise before comparing.
+    committed = {
+        tuple(canonicalize(part) for part in str(k).split(" | ")): v
+        for k, v in block.items() if v > 0
+    }
     fitted = fdset.support[fd.id]
     if committed == fitted:
         print(f"support cross-check OK against {args.fd_stats} [{key}]")
@@ -232,6 +233,12 @@ def main():
                    help="stats JSON for the support cross-check; "
                         "defaults to eval.fd_stats in the config")
     p.add_argument("--run_id", type=str, required=True)
+    p.add_argument("--dataset", type=str, default=None,
+                   help="dataset name, recorded in the results so a row in "
+                        "all_runs.csv says which dataset it came from")
+    p.add_argument("--out_dir", type=str, default=None,
+                   help="where metrics.json and samples are written; "
+                        "defaults to runs/<dataset>/<run_id>")
     p.add_argument("--llm", type=str, default="gpt2")
     p.add_argument("--decode", type=str, default="legacy", choices=["legacy"],
                    help="Phase 2 adds 'constrained'")
@@ -259,6 +266,10 @@ def main():
         cfg["eval"]["n_ipm_contexts"] = args.n_ipm_contexts
     if args.fd_stats is None:
         args.fd_stats = cfg["eval"].get("fd_stats")
+    if args.dataset is None:
+        args.dataset = cfg.get("name", "unknown")
+    if args.out_dir is None:
+        args.out_dir = os.path.join("runs", args.dataset, args.run_id)
 
     train, test = load_split(args.data_path)
     print(f"train {train.shape} / test {test.shape}")
@@ -273,6 +284,7 @@ def main():
     model, tokenizer, max_seq_len = load_model(args, train)
 
     results = {
+        "dataset": args.dataset,
         "run_id": args.run_id,
         "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "checkpoint": args.checkpoint,
@@ -294,8 +306,8 @@ def main():
             model, tokenizer, fdset, train, test, cfg, args, T, ipm_cache
         )
 
-    os.makedirs(f"results/{args.run_id}", exist_ok=True)
-    out_path = f"results/{args.run_id}/metrics.json"
+    os.makedirs(args.out_dir, exist_ok=True)
+    out_path = os.path.join(args.out_dir, "metrics.json")
     with open(out_path, "w") as f:
         json.dump(results, f, indent=2, cls=NumpyEncoder)
     print(f"\nWrote {out_path}")
@@ -304,10 +316,13 @@ def main():
 
 
 def append_flat_rows(results, args):
-    """One row per (run, temperature, fd) in results/all_runs.csv."""
-    path = "results/all_runs.csv"
+    """One row per (run, temperature, fd) in runs/all_runs.csv.
+
+    One table across every dataset and phase, so rows are directly comparable.
+    """
+    path = "runs/all_runs.csv"
     fields = [
-        "run_id", "timestamp", "decode", "data_path", "temperature", "fd_id",
+        "dataset", "run_id", "timestamp", "decode", "data_path", "temperature", "fd_id",
         "violation_rate", "n_violations", "n_evaluated", "n_unseen_determinant",
         "IPM_raw", "IPM_renorm", "malformed_rate", "n_generated",
         "marginal_mean", "corr_delta_mean", "utility_f1", "utility_auroc",
@@ -317,6 +332,7 @@ def append_flat_rows(results, args):
         fid_util = block.get("utility_tstr", {}) or {}
         for fd_id, r in block["fds"].items():
             rows.append({
+                "dataset": results["dataset"],
                 "run_id": results["run_id"],
                 "timestamp": results["timestamp"],
                 "decode": results["decode"],
@@ -337,7 +353,7 @@ def append_flat_rows(results, args):
                 "utility_auroc": fid_util.get("auroc"),
             })
 
-    os.makedirs("results", exist_ok=True)
+    os.makedirs("runs", exist_ok=True)
     exists = os.path.exists(path)
     with open(path, "a", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields)

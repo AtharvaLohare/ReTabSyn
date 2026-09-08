@@ -34,6 +34,12 @@ def parse_args():
                         help='Whether to resume from checkpoint.')
     parser.add_argument('--checkpoint_dir', type=str, default='checkpoints',
                         help='Directory for saving checkpoints')
+    parser.add_argument('--experiment_dir', type=str, default='trainer_great',
+                        help='Where HF Trainer writes its intermediate checkpoints. '
+                             'Defaults to be_great\'s shared trainer_great/, which '
+                             'accumulates checkpoints from every run of every dataset '
+                             'into one unattributable directory; point it inside the '
+                             'run directory instead.')
     parser.add_argument('--synth_data_dir', type=str, default='synth_data',
                         help='Directory for saving synthetic data')
     parser.add_argument('--save_steps', type=int, default=30000,
@@ -139,6 +145,7 @@ def main():
         "epochs": args.duration,
         "fp16": True,
         "save_steps": args.save_steps,
+        "experiment_dir": args.experiment_dir,
     }
     if args.efficient_finetuning == "lora":
         # Let be_great select the appropriate attention modules for the

@@ -1,0 +1,80 @@
+# Single source of truth for the Adult dataset: where it comes from, how it is
+# split, how it is trained, which FDs it declares, and how it is evaluated.
+# Anything that varies per dataset belongs here, not in a shell script.
+
+name: adult
+
+source:
+  kind: url
+  url: https://archive.ics.uci.edu/static/public/2/adult.zip
+
+target: income
+conditional_col: null        # null => train.columns[0], matching pretrain.py
+
+split:
+  test_size: 0.2
+  stratify: true             # target is a class label
+  random_state: 42
+
+# Default set drops fnlwgt (a high-cardinality survey weight) and
+# capital-gain/capital-loss (~92% zeros). Shorter serialized rows mean shorter
+# GPT-2 sequences. education -> education-num is untouched.
+columns: [age, workclass, education, education-num, marital-status, occupation,
+          relationship, race, sex, hours-per-week, native-country, income]
+
+outputs:
+  primary: adult_2k.csv      # the file experiments use by default
+  subsample_size: 2000
+
+train:
+  llm: gpt2
+  epochs: 50
+  batch_size: 32
+  test_idx: 0
+  save_steps: 30000
+  # SMOTE MUST STAY OFF for FD work: smote.py interpolates numeric columns
+  # inside categorical buckets, and education-num is numeric, so it would emit
+  # education=Bachelors with education-num=11.4 -- manufacturing FD violations
+  # in the training data.
+  n_aug: 0
+
+fds:
+  - id: edu_to_edunum
+    determinant: [education]
+    dependent: education-num
+    weight: 1.0
+    confidence: 1.0
+    source: manual
+    mapping: null            # null => derived from the train split by FDSet.fit()
+
+# --- Phase 4 ---
+sampling:
+  type_proportions: {type1: 0.4, type2: 0.3, type3: 0.3}
+  n_negatives: 1
+  negative_source: marginal
+
+# --- Phase 5 ---
+ordering:
+  enabled: false
+  topo_prob: 0.0
+  apply_at_sampling: false
+
+# --- Phase 6 ---
+loss:
+  cell_scoped: false
+  length_normalize: false
+
+# --- Phase 3 ---
+sft:
+  fd_loss_weight: 1.0
+
+# --- Phase 1 ---
+eval:
+  temperatures: [0.7, 0.8, 1.0]
+  ipm_mode: exact
+  # 20000, not 2000: the first baseline produced 3 violations in 1600 rows,
+  # which is noise -- a reseeded run could give 1 or 8.
+  n_eval_rows: 20000
+  n_ipm_contexts: 500
+  frequency_buckets: [1, 10, 100, 1000]
+  support_key: adult_2k.csv

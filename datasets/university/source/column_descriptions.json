@@ -1,0 +1,21 @@
+{
+  "semester": "Academic semester (Fall or Spring) in which this course section was offered.",
+  "year": "Calendar year in which the semester occurred.",
+  "dept_name": "Name of the academic department offering the course section.",
+  "credits": "Credit hours awarded for completing this single course section (per-course, not cumulative).",
+  "dept_building": "Building where the offering department's main office is located.",
+  "budget": "Annual budget allocated to the offering department.",
+  "building": "Building where this specific course section physically meets (may differ from the department's home building).",
+  "room_number": "Room number, within `building`, where this section meets. Unrelated to `credits`, `capacity`, or any other numeric column.",
+  "capacity": "Maximum number of students the meeting room can hold.",
+  "days": "Days of the week the section meets (e.g. combinations of Monday/Wednesday/Friday or Tuesday/Thursday).",
+  "start_hr": "Hour component (24-hour clock) of the section's class start time.",
+  "start_min": "Minute component of the section's class start time.",
+  "end_hr": "Hour component (24-hour clock) of the section's class end time. Must be later than (start_hr, start_min), never equal to it.",
+  "end_min": "Minute component of the section's class end time.",
+  "instructor_dept": "Department that the instructor teaching this section belongs to (may differ from dept_name if the instructor is teaching outside their home department).",
+  "instructor_salary": "Annual salary of the instructor teaching this section.",
+  "student_dept": "Department that the enrolled student belongs to (may differ from dept_name if the student is taking a course outside their major).",
+  "tot_cred": "Cumulative total credit hours the student has completed across their entire academic career to date. This is a running student-level total, NOT related to `credits` (which is the credit-hour value of this one course section).",
+  "grade": "Letter grade the student received in this course section."
+}
