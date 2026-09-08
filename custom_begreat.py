@@ -26,9 +26,6 @@ from be_great.great_utils import (
     _convert_text_to_tabular_data,
 )
 
-CustomGReaT = None  # rebound to FDGReaT at the bottom, for pretrain.py's import
-
-
 class FDGReaT(GReaT):
     def _legacy_sample(
         self,

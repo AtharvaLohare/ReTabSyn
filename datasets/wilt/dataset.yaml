@@ -1,0 +1,57 @@
+# The example dataset that shipped with ReTabSyn. Kept so the original
+# generation pipeline stays runnable through the same scripts as everything
+# else.
+#
+# It declares NO functional dependencies, and cannot: its five features are
+# continuous satellite sensor readings, so there is no "X determines Y" rule
+# to enforce. It is a generation dataset, not an FD dataset. evaluate_fd.sh
+# will run against it and simply report no FDs.
+
+name: wilt
+
+source:
+  kind: local
+  path: ../../csv/example/wilt.csv
+
+target: class
+conditional_col: null
+
+split:
+  test_size: 0.2
+  stratify: true
+  random_state: 42
+
+columns: null
+
+outputs:
+  primary: wilt.csv
+
+train:
+  llm: gpt2
+  epochs: 50
+  batch_size: 64
+  test_idx: 0
+  save_steps: 30000
+  n_aug: 1000                     # the original ReTabSyn default for wilt
+
+fds: []
+
+dpo:
+  epochs: 3
+  beta: 0.1
+  lambda_reg: 0.1
+  dpo_data: 0
+  shuffle: 1
+  n_aug: 1000
+  perturb_target_prob: 0.5
+  split_ratio: 1
+  max_seq_len: 512
+  model_type: xgboost
+
+eval:
+  temperatures: [0.7]
+  ipm_mode: exact
+  n_eval_rows: 2000
+  n_ipm_contexts: 500
+  frequency_buckets: [1, 10, 100, 1000]
+  support_key: wilt.csv

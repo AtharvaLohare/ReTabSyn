@@ -26,6 +26,42 @@ def load_dataset_config(dataset: str, root: str = "datasets") -> dict:
     return cfg
 
 
+def load_split(data_path, split_label=True, random_state=42, num_sample=None):
+    """Read a prepared CSV and return (train, test) with SOURCE_LABEL removed.
+
+    Three copies of this logic existed -- pretrain.py, evaluate_fd.py and
+    DPOFeatureAndTarget.py -- and they did not agree:
+
+      * pretrain.py did not reset the index; the other two did. Phase 4 aligns
+        perturbed pairs against source rows by index, so an unreset index in
+        one stage and a reset one in another is a real hazard.
+      * the no-SOURCE_LABEL fallback used random_state=42 in pretrain.py but
+        42+test_idx in DPOFeatureAndTarget.py, so for any test_idx > 0 the DPO
+        stage trained on a DIFFERENT split than pretraining had used. This is
+        exactly the fragility that pre-baking SOURCE_LABEL avoids, and it only
+        bites when running multiple test indices -- which is what test_idx is
+        for.
+
+    The seed is a parameter so existing behavior is preserved rather than
+    silently changed; callers that want the divergent seed must ask for it.
+    """
+    data = pd.read_csv(data_path)
+    if num_sample is not None:
+        print(f"subsampling!: {num_sample}")
+        data = data.sample(num_sample, random_state=42)
+
+    if split_label and "SOURCE_LABEL" in data.columns:
+        print("Splitting based on source label!")
+        train = data[data["SOURCE_LABEL"] == "train"].drop(columns=["SOURCE_LABEL"])
+        test = data[data["SOURCE_LABEL"] == "test"].drop(columns=["SOURCE_LABEL"])
+    else:
+        print(f"No SOURCE_LABEL; falling back to a random split (random_state={random_state}). "
+              f"Both stages must pass the same seed or they will disagree.")
+        train, test = train_test_split(data, test_size=0.2, random_state=random_state)
+
+    return train.reset_index(drop=True), test.reset_index(drop=True)
+
+
 def move_target_last(df: pd.DataFrame, target: str) -> pd.DataFrame:
     """The pipeline reads train.columns[-1] as the target, so it must be last."""
     if target not in df.columns:

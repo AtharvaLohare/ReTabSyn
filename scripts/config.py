@@ -27,6 +27,7 @@ def main():
     cfg = load_dataset_config(args.dataset)
     d = cfg["_dir"]
     tr = cfg.get("train", {})
+    dpo = cfg.get("dpo", {})
     primary = cfg["outputs"]["primary"]
     run_id = args.run_id or "phase1_baseline"
     run_dir = os.path.join("runs", cfg["name"], run_id)
@@ -57,6 +58,19 @@ def main():
             run_dir, "checkpoints", f"great{llm}_checkpoint_{data_name}_{test_idx}"),
         "BASE_MODEL_PATH": os.path.join(
             run_dir, "checkpoints", f"trained_base_{llm}_{data_name}_{test_idx}"),
+        # --- DPO stage (Phase 4) ---
+        "DPO_OUTPUT_DIR": os.path.join(run_dir, "dpo_model"),
+        "DPO_SYNTH_DIR": os.path.join(run_dir, "dpo_synth_data"),
+        "DPO_EPOCHS": dpo.get("epochs", 3),
+        "DPO_BETA": dpo.get("beta", 0.1),
+        "DPO_LAMBDA_REG": dpo.get("lambda_reg", 0.1),
+        "DPO_DATA": dpo.get("dpo_data", 0),
+        "DPO_SHUFFLE": dpo.get("shuffle", 1),
+        "DPO_N_AUG": dpo.get("n_aug", 0),
+        "DPO_PERTURB_TARGET_PROB": dpo.get("perturb_target_prob", 0.5),
+        "DPO_SPLIT_RATIO": dpo.get("split_ratio", 1),
+        "DPO_MAX_SEQ_LEN": dpo.get("max_seq_len", 512),
+        "DPO_MODEL_TYPE": dpo.get("model_type", "xgboost"),
     }
     for k, v in out.items():
         print(f"{k}={shlex.quote(str(v))}")

@@ -47,6 +47,20 @@ fds:
     source: manual
     mapping: null            # null => derived from the train split by FDSet.fit()
 
+# --- DPO fine-tuning stage ---
+dpo:
+  epochs: 3
+  beta: 0.1
+  lambda_reg: 0.1
+  dpo_data: 0                     # 0 real, 1 synthetic corrected, 2 both
+  shuffle: 1
+  n_aug: 0
+  perturb_target_prob: 0.5
+  split_ratio: 1
+  max_seq_len: 512
+  model_type: xgboost
+  # Phase 4 will add fd-specific keys here (type_proportions, cell_scoped, ...)
+
 # --- Phase 4 ---
 sampling:
   type_proportions: {type1: 0.4, type2: 0.3, type3: 0.3}

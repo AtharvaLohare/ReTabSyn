@@ -3,6 +3,8 @@ import os
 import random
 import numpy as np
 import pandas as pd
+
+from dataset_utils import load_split
 from datasets import Dataset, DatasetDict, concatenate_datasets
 from sklearn.preprocessing import LabelEncoder
 from sklearn.model_selection import train_test_split, GridSearchCV
@@ -338,12 +340,12 @@ def main(args):
     data_name = args.data_path.split('/')[-1].split('.')[0]
     data = pd.read_csv(args.data_path)
     
-    if 'SOURCE_LABEL' in data.columns:
-        print("Splitting based on source label!")
-        train = data[data['SOURCE_LABEL'] == 'train'].drop(columns=['SOURCE_LABEL']).reset_index(drop=True)
-        test = data[data['SOURCE_LABEL'] == 'test'].drop(columns=['SOURCE_LABEL']).reset_index(drop=True)
-    else:
-        train, test = train_test_split(data, test_size=0.2, random_state=42+args.test_idx)
+    # NOTE: the fallback seed here is 42+test_idx while pretrain.py uses 42.
+    # For any test_idx > 0 on a dataset without SOURCE_LABEL, this stage sees a
+    # different split than pretraining did. Preserved rather than silently
+    # changed; every prepared dataset bakes SOURCE_LABEL in, so this path is
+    # only reachable for legacy CSVs.
+    train, test = load_split(args.data_path, random_state=42 + args.test_idx)
     target_column = train.columns[-1]
     cond_col = train.columns[0]
     original_N = len(train)

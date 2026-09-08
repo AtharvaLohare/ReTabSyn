@@ -23,6 +23,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 import fd_metrics as M
 from custom_begreat import FDGReaT
 from DPOUtils import calculate_max_seq_len
+from dataset_utils import load_split
 from fd_spec import FDSet, canonicalize
 
 
@@ -39,18 +40,6 @@ class NumpyEncoder(json.JSONEncoder):
         if isinstance(o, set):
             return sorted(o)
         return super().default(o)
-
-
-def load_split(data_path, split_label=True):
-    data = pd.read_csv(data_path)
-    if split_label and "SOURCE_LABEL" in data.columns:
-        train = data[data["SOURCE_LABEL"] == "train"].drop(columns=["SOURCE_LABEL"]).reset_index(drop=True)
-        test = data[data["SOURCE_LABEL"] == "test"].drop(columns=["SOURCE_LABEL"]).reset_index(drop=True)
-    else:
-        from sklearn.model_selection import train_test_split
-        train, test = train_test_split(data, test_size=0.2, random_state=42)
-        train, test = train.reset_index(drop=True), test.reset_index(drop=True)
-    return train, test
 
 
 def load_model(args, train):

@@ -1,6 +1,8 @@
 import argparse
 import os
 import pandas as pd
+
+from dataset_utils import load_split
 import numpy as np
 from sklearn.model_selection import train_test_split
 from be_great import GReaT
@@ -67,16 +69,8 @@ def main():
     output_path = f"{args.synth_data_dir}/{data_name}_GReaT{llm_name_for_saving}_default_{args.test_idx}.csv"
 
     # Load and prepare data
-    data = pd.read_csv(args.data_path)
-    if args.num_sample is not None:
-        print("subsampling!:", args.num_sample)
-        data = data.sample(args.num_sample, random_state=42)
-    if args.split_label and 'SOURCE_LABEL' in data.columns:
-        print("Splitting based on source label!")
-        train = data[data['SOURCE_LABEL'] == 'train'].drop(columns=['SOURCE_LABEL'])
-        test = data[data['SOURCE_LABEL'] == 'test'].drop(columns=['SOURCE_LABEL'])
-    else:
-        train, test = train_test_split(data, test_size=0.2, random_state=42)
+    train, test = load_split(args.data_path, split_label=args.split_label,
+                             num_sample=args.num_sample)
 
     num_sample = len(train) # Use train set size without augmentation
     
