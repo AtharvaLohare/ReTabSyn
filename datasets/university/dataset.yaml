@@ -1,0 +1,90 @@
+# Single source of truth for the university dataset (Silberschatz-style course
+# enrolment schema: sections, instructors, students, grades).
+#
+# Chosen for FD work because its dependents are multi-token: budget serializes
+# as 5 GPT-2 tokens (" 79","45","41",".","46"), all of which must be exactly
+# right, where Adult's education-num was a single token. The determinant is a
+# comparable size to Adult's (17 departments vs 16 education levels), so this
+# isolates dependent-length as the source of difficulty.
+
+name: university
+
+source:
+  kind: local
+  path: source/university.csv     # not re-downloadable, so it is tracked
+
+target: tot_cred                  # declared target; numeric, so a regression task
+conditional_col: null             # null => train.columns[0], matching pretrain.py
+
+split:
+  # The shipped metadata declares this split; reproduce its sizes exactly.
+  train_num: 13680
+  test_num: 1521
+  stratify: false                 # numeric target cannot be stratified
+  random_state: 42
+
+columns: null                     # keep all 19
+
+outputs:
+  primary: university.csv
+  subsample_size: 2000            # comparison point: ~118 rows/dept, close to
+                                  # Adult's ~100, versus 894 at full size
+
+train:
+  llm: gpt2
+  epochs: 30                      # 13680 rows / batch 32 = 428 steps/epoch
+  batch_size: 32
+  test_idx: 0
+  save_steps: 30000
+  n_aug: 0                        # SMOTE would interpolate budget and
+                                  # manufacture FD violations
+
+fds:
+  # Hard case: 5-token exact float.
+  - id: dept_to_budget
+    determinant: [dept_name]
+    dependent: budget
+    weight: 1.0
+    confidence: 1.0
+    source: declared              # shipped in university_info.json, verified exact
+    mapping: null
+
+  # Control: same determinant, same support, 1-token categorical dependent.
+  # If budget shows headroom and this does not, dependent length is the cause.
+  - id: dept_to_building
+    determinant: [dept_name]
+    dependent: dept_building
+    weight: 1.0
+    confidence: 1.0
+    source: declared
+    mapping: null
+
+# --- Phase 4 ---
+sampling:
+  type_proportions: {type1: 0.4, type2: 0.3, type3: 0.3}
+  n_negatives: 1
+  negative_source: marginal
+
+# --- Phase 5 ---
+ordering:
+  enabled: false
+  topo_prob: 0.0
+  apply_at_sampling: false
+
+# --- Phase 6 ---
+loss:
+  cell_scoped: false
+  length_normalize: false
+
+# --- Phase 3 ---
+sft:
+  fd_loss_weight: 1.0
+
+# --- Phase 1 ---
+eval:
+  temperatures: [0.7, 0.8, 1.0]
+  ipm_mode: exact
+  n_eval_rows: 20000
+  n_ipm_contexts: 500
+  frequency_buckets: [1, 10, 100, 1000]
+  support_key: university.csv

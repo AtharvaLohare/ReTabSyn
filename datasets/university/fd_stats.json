@@ -1,0 +1,136 @@
+{
+  "dept_to_budget": {
+    "determinant": [
+      "dept_name"
+    ],
+    "dependent": "budget",
+    "mapping": {
+      "Cybernetics": 794541.46,
+      "Psychology": 848175.04,
+      "History": 699140.86,
+      "Physics": 942162.76,
+      "Geology": 406557.93,
+      "Accounting": 441840.92,
+      "Elec. Eng.": 276527.61,
+      "Finance": 866831.75,
+      "Biology": 647610.55,
+      "Pol. Sci.": 573745.09,
+      "Marketing": 210627.58,
+      "Civil Eng.": 255041.46,
+      "Math": 777605.11,
+      "Astronomy": 617253.94,
+      "Athletics": 734550.7,
+      "Languages": 601283.6,
+      "Comp. Sci.": 106378.69
+    },
+    "confidence": 1.0,
+    "n_keys": 17,
+    "train_support": {
+      "university.csv": {
+        "Cybernetics": 1601,
+        "Psychology": 1317,
+        "History": 812,
+        "Physics": 547,
+        "Geology": 1306,
+        "Accounting": 1587,
+        "Elec. Eng.": 532,
+        "Finance": 1104,
+        "Biology": 237,
+        "Pol. Sci.": 537,
+        "Marketing": 1063,
+        "Civil Eng.": 247,
+        "Math": 279,
+        "Astronomy": 1078,
+        "Athletics": 781,
+        "Languages": 298,
+        "Comp. Sci.": 269
+      },
+      "university_2k.csv": {
+        "Cybernetics": 207,
+        "Psychology": 183,
+        "History": 80,
+        "Physics": 75,
+        "Geology": 191,
+        "Accounting": 185,
+        "Elec. Eng.": 76,
+        "Finance": 144,
+        "Biology": 31,
+        "Pol. Sci.": 84,
+        "Marketing": 157,
+        "Civil Eng.": 36,
+        "Math": 29,
+        "Astronomy": 151,
+        "Athletics": 94,
+        "Languages": 42,
+        "Comp. Sci.": 35
+      }
+    }
+  },
+  "dept_to_building": {
+    "determinant": [
+      "dept_name"
+    ],
+    "dependent": "dept_building",
+    "mapping": {
+      "Cybernetics": "Mercer",
+      "Psychology": "Thompson",
+      "History": "Taylor",
+      "Physics": "Wrigley",
+      "Geology": "Palmer",
+      "Accounting": "Saucon",
+      "Elec. Eng.": "Main",
+      "Finance": "Candlestick",
+      "Biology": "Candlestick",
+      "Pol. Sci.": "Whitman",
+      "Marketing": "Lambeau",
+      "Civil Eng.": "Chandler",
+      "Math": "Brodhead",
+      "Astronomy": "Taylor",
+      "Athletics": "Bronfman",
+      "Languages": "Linderman",
+      "Comp. Sci.": "Lamberton"
+    },
+    "confidence": 1.0,
+    "n_keys": 17,
+    "train_support": {
+      "university.csv": {
+        "Cybernetics": 1601,
+        "Psychology": 1317,
+        "History": 812,
+        "Physics": 547,
+        "Geology": 1306,
+        "Accounting": 1587,
+        "Elec. Eng.": 532,
+        "Finance": 1104,
+        "Biology": 237,
+        "Pol. Sci.": 537,
+        "Marketing": 1063,
+        "Civil Eng.": 247,
+        "Math": 279,
+        "Astronomy": 1078,
+        "Athletics": 781,
+        "Languages": 298,
+        "Comp. Sci.": 269
+      },
+      "university_2k.csv": {
+        "Cybernetics": 207,
+        "Psychology": 183,
+        "History": 80,
+        "Physics": 75,
+        "Geology": 191,
+        "Accounting": 185,
+        "Elec. Eng.": 76,
+        "Finance": 144,
+        "Biology": 31,
+        "Pol. Sci.": 84,
+        "Marketing": 157,
+        "Civil Eng.": 36,
+        "Math": 29,
+        "Astronomy": 151,
+        "Athletics": 94,
+        "Languages": 42,
+        "Comp. Sci.": 35
+      }
+    }
+  }
+}
