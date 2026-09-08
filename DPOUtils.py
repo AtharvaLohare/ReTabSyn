@@ -175,26 +175,69 @@ def find_optimal_threshold(model, X_train, y_train, task_type, cv=5):
         return 0.5
 
 
-def train_and_predict(input_df, target_column, categorical_columns=None, model_type='xgboost', custom_param_grid=None):
+def train_and_predict(input_df, target_column, categorical_columns=None, model_type='xgboost', custom_param_grid=None,
+                      test_df=None, return_metrics=False):
+    """Train a downstream model and report held-out performance.
+
+    test_df: when given, the model trains on all of input_df and is evaluated
+        on test_df instead of on an internal split. This is what train-on-
+        synthetic/test-on-real requires; without it the function both trains
+        and tests on input_df, which cannot measure synthetic data utility.
+    return_metrics: when True, return (best_model, label_encoders, predict,
+        metrics) with the scores that are otherwise only printed and appended
+        to model_performance_log.csv.
+
+    Both default to the previous behavior, so existing callers are unaffected.
+    """
     df = input_df.copy()
     if categorical_columns is None:
         categorical_columns = df.select_dtypes(include=['object']).columns.tolist()
+    metrics = {}
 
     label_encoders = {}
     for column in categorical_columns:
         le = CustomLabelEncoder()
-        df[column] = le.fit_transform(df[column])
+        # Fit on train and test together: a category present only in the real
+        # test split would otherwise be unseen at transform time.
+        fit_source = df[column]
+        if test_df is not None and column in test_df.columns:
+            fit_source = pd.concat([df[column], test_df[column]], ignore_index=True)
+        le.fit(fit_source)
+        df[column] = le.transform(df[column])
         label_encoders[column] = le
 
     X = df.drop(target_column, axis=1)
     y = df[target_column]
 
-    # Determine target type
-    is_classification = len(y.value_counts()) <= 2 or df[target_column].dtype == 'object'
+    X_ext = y_ext = None
+    if test_df is not None:
+        ext = test_df.copy()
+        for column in categorical_columns:
+            if column in ext.columns:
+                ext[column] = label_encoders[column].transform(ext[column])
+        X_ext = ext.drop(target_column, axis=1)[X.columns]
+        y_ext = ext[target_column]
+
+    # Determine target type from the ORIGINAL column, before label encoding.
+    # df[target_column] has already been encoded to ints above, so the
+    # `dtype == 'object'` half of this test could never fire, and any
+    # categorical target with more than two distinct values silently became a
+    # regression task. That is how a temperature-1.0 sample whose `income`
+    # column picked up 5 junk values ('high', '10K', 'in excess', ...) got
+    # scored with RMSE instead of F1, making it incomparable to the other runs.
+    original_target = input_df[target_column]
+    is_classification = (
+        original_target.dtype == 'object'
+        or str(original_target.dtype) == 'category'
+        or original_target.nunique() <= 2
+    )
     
     if is_classification:
         task_type = "multi_class" if len(y.value_counts()) > 2 else "binary"
-        X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+        if test_df is not None:
+            X_train, y_train, X_test, y_test = X, y, X_ext, y_ext
+        else:
+            X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
 
         if model_type == 'xgboost':
             model = xgb.XGBClassifier(eval_metric='mlogloss')
@@ -269,6 +312,9 @@ def train_and_predict(input_df, target_column, categorical_columns=None, model_t
         
         print(f"Test F1 (optimal threshold): {f1:.4f}")
         print(f"Test AUROC: {auroc:.4f}")
+        metrics = {"task": task_type, "f1": float(f1), "auroc": float(auroc),
+                   "threshold": float(optimal_threshold), "n_train": int(len(X_train)),
+                   "n_test": int(len(X_test))}
         
         # Log best parameters, F1 score, AUROC, and optimal threshold
         with open('model_performance_log.csv', 'a') as f:
@@ -280,7 +326,10 @@ def train_and_predict(input_df, target_column, categorical_columns=None, model_t
 
     else:
         # Regression logic
-        X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+        if test_df is not None:
+            X_train, y_train, X_test, y_test = X, y, X_ext, y_ext
+        else:
+            X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
         if model_type == 'xgboost':
             model = xgb.XGBRegressor(eval_metric='rmse')
@@ -334,6 +383,8 @@ def train_and_predict(input_df, target_column, categorical_columns=None, model_t
         mse = mean_squared_error(y_test, y_pred)
         rmse = np.sqrt(mse)
         print(f"Test RMSE: {rmse}")
+        metrics = {"task": "regression", "rmse": float(rmse), "mse": float(mse),
+                   "n_train": int(len(X_train)), "n_test": int(len(X_test))}
         
         # Set default threshold for regression (not used but needed for predict function)
         optimal_threshold = 0.5
@@ -372,4 +423,6 @@ def train_and_predict(input_df, target_column, categorical_columns=None, model_t
             return predictions, differences
         return predictions
 
+    if return_metrics:
+        return best_model, label_encoders, predict, metrics
     return best_model, label_encoders, predict
