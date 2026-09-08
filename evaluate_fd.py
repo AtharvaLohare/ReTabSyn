@@ -1,0 +1,339 @@
+"""Phase 1 evaluation CLI: measure FD compliance of a trained GReaT model.
+
+Measurement only -- nothing in the training path is touched. Produces
+results/{run_id}/metrics.json and appends a flat row to results/all_runs.csv
+so every phase is directly comparable.
+
+    python evaluate_fd.py \
+      --checkpoint      checkpoints_adult/greatgpt2_checkpoint_adult_2k_0 \
+      --base_model_path checkpoints_adult/trained_base_gpt2_adult_2k_0 \
+      --data_path       csv/adult/adult_2k.csv \
+      --fd_config       configs/adult_fd.yaml \
+      --run_id          phase1_baseline
+"""
+
+import argparse
+import csv
+import json
+import os
+import time
+
+import numpy as np
+import pandas as pd
+import torch
+import yaml
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+import fd_metrics as M
+from custom_begreat import FDGReaT
+from DPOUtils import calculate_max_seq_len
+from fd_spec import FDSet, canonicalize
+
+
+class NumpyEncoder(json.JSONEncoder):
+    """numpy scalars and tuple dict keys are not JSON-serializable by default."""
+
+    def default(self, o):
+        if isinstance(o, (np.integer,)):
+            return int(o)
+        if isinstance(o, (np.floating,)):
+            return float(o)
+        if isinstance(o, (np.ndarray,)):
+            return o.tolist()
+        if isinstance(o, set):
+            return sorted(o)
+        return super().default(o)
+
+
+def load_split(data_path, split_label=True):
+    data = pd.read_csv(data_path)
+    if split_label and "SOURCE_LABEL" in data.columns:
+        train = data[data["SOURCE_LABEL"] == "train"].drop(columns=["SOURCE_LABEL"]).reset_index(drop=True)
+        test = data[data["SOURCE_LABEL"] == "test"].drop(columns=["SOURCE_LABEL"]).reset_index(drop=True)
+    else:
+        from sklearn.model_selection import train_test_split
+        train, test = train_test_split(data, test_size=0.2, random_state=42)
+        train, test = train.reset_index(drop=True), test.reset_index(drop=True)
+    return train, test
+
+
+def load_model(args, train):
+    """Load a pretrained GReaT checkpoint into FDGReaT.
+
+    GReaT.load_from_dir is a classmethod; DPOFeatureAndTarget.py calls it on an
+    instance and discards the return value, so it does nothing there (blocker
+    C.7). The weights actually arrive via from_pretrained on the saved base
+    model, which is what this does explicitly.
+    """
+    tokenizer = AutoTokenizer.from_pretrained(args.llm)
+    max_seq_len = calculate_max_seq_len(train, tokenizer)
+    print(f"max_seq_len: {max_seq_len}")
+
+    model = FDGReaT(llm=args.llm, max_length=max_seq_len)
+    model.model = AutoModelForCausalLM.from_pretrained(args.base_model_path)
+    cond_col = args.conditional_col or train.columns[0]
+    model._update_column_information(train)
+    model._update_conditional_information(train, cond_col)
+    print(f"Loaded {args.base_model_path} (conditional_col={cond_col})")
+    return model, tokenizer, max_seq_len
+
+
+def evaluate_temperature(model, tokenizer, fdset, train, test, cfg, args, temperature):
+    ev = cfg["eval"]
+    device = args.device
+
+    print(f"\n=== T={temperature}: sampling {ev['n_eval_rows']} rows ===")
+    t0 = time.time()
+    df_gen, stats = model._legacy_sample(
+        n_samples=ev["n_eval_rows"],
+        temperature=temperature,
+        k=args.sample_k,
+        max_length=args.max_length,
+        device=device,
+        return_stats=True,
+    )
+    sample_seconds = time.time() - t0
+    print(f"sampled {len(df_gen)} rows in {sample_seconds:.0f}s")
+
+    out = {
+        "temperature": temperature,
+        "n_generated": int(len(df_gen)),
+        "sample_seconds": round(sample_seconds, 1),
+        "malformed": M.malformed_summary(stats),
+        "fds": {},
+    }
+
+    if args.save_samples:
+        os.makedirs(f"results/{args.run_id}", exist_ok=True)
+        df_gen.to_csv(f"results/{args.run_id}/samples_T{temperature}.csv", index=False)
+
+    for fd in fdset:
+        print(f"\n-- FD {fd.id} @ T={temperature}")
+        res = M.fd_violation_rate(df_gen, fdset, fd)
+        print(f"   violation_rate : {res['violation_rate']:.5f} "
+              f"({res['n_violations']}/{res['n_evaluated']})")
+
+        contexts = test.sample(
+            n=min(ev.get("n_ipm_contexts", 500), len(test)),
+            random_state=42,
+        )
+        ipm = M.invalid_probability_mass(
+            model.model, tokenizer, fdset, fd, contexts, list(train.columns),
+            mode=ev.get("ipm_mode", "exact"), device=device,
+        )
+        print(f"   IPM_raw        : {ipm['IPM_raw']:.5f}")
+        print(f"   IPM_renorm     : {ipm['IPM_renorm']:.5f}")
+
+        support = fdset.support[fd.id]
+        by_freq = M.violation_by_determinant_frequency(
+            df_gen, fdset, fd, support,
+            buckets=ev.get("frequency_buckets", [1, 10, 100, 1000]),
+            ipm_per_key=ipm.get("per_key"),
+        )
+        for b in sorted(by_freq, key=lambda x: str(x)):
+            d = by_freq[b]
+            extra = f"  IPM={d['IPM_raw']:.4f}" if "IPM_raw" in d else ""
+            print(f"   bucket {b:>9}: {d['violations']:5d}/{d['n']:<6d} "
+                  f"= {d['violation_rate']:.5f}{extra}")
+
+        out["fds"][fd.id] = {
+            "violation": res,
+            "ipm": ipm,
+            "by_frequency": by_freq,
+            "empirical_confidence_train": fdset.empirical_confidence[fd.id],
+        }
+
+    print(f"\n   malformed_rate : {out['malformed']['malformed_rate']:.5f} "
+          f"({out['malformed']['kept']}/{out['malformed']['generated_total']} kept)")
+
+    if not args.skip_fidelity:
+        print("   computing fidelity ...")
+        out["fidelity"] = {
+            "marginals": M.marginal_distance(train, df_gen),
+            "correlation": M.correlation_delta(train, df_gen),
+        }
+        print(f"   mean marginal distance : {out['fidelity']['marginals']['_mean']:.4f}")
+        print(f"   mean |corr delta|      : {out['fidelity']['correlation']['mean_abs_corr_delta']:.4f}")
+
+    if not args.skip_utility:
+        print("   computing downstream utility (train on synthetic, test on real) ...")
+        from DPOUtils import train_and_predict
+        target = train.columns[-1]
+        # Rows whose target is a value the real data never had are malformed,
+        # not a new class: at T=1.0 the model invents labels like 'high' and
+        # 'in excess', a handful of rows each. Training a classifier on them
+        # turns a 2-class problem into a 7-class one with singleton classes,
+        # which is both meaningless and unfit-able. Drop them and report the
+        # count -- never fold malformed rows into a quality number.
+        valid_labels = set(train[target].astype(str).unique())
+        keep = df_gen[target].astype(str).isin(valid_labels)
+        df_util = df_gen[keep]
+        n_dropped = int((~keep).sum())
+        if n_dropped:
+            bad = df_gen.loc[~keep, target].astype(str).value_counts().to_dict()
+            print(f"   dropped {n_dropped} row(s) with out-of-domain target: {bad}")
+        try:
+            _, _, _, util = train_and_predict(
+                df_util, target, model_type=args.utility_model,
+                test_df=test, return_metrics=True,
+            )
+            util["n_dropped_invalid_target"] = n_dropped
+            util["invalid_target_rate"] = n_dropped / len(df_gen) if len(df_gen) else float("nan")
+            out["utility_tstr"] = util
+        except Exception as e:
+            print(f"   utility failed: {e}")
+            out["utility_tstr"] = {"error": str(e), "n_dropped_invalid_target": n_dropped}
+
+    return out
+
+
+def cross_check_support(fdset, fd, args, cfg):
+    """Warn if fitted support disagrees with the committed stats file.
+
+    The JSON is the auditable record the frequency buckets were built from; if
+    the data is ever regenerated and drifts, cross-phase comparisons silently
+    stop being valid. Better to say so than to let it pass.
+    """
+    if not args.fd_stats or not os.path.exists(args.fd_stats):
+        return None
+    stats = json.load(open(args.fd_stats))
+    if fd.id not in stats:
+        return None
+    key = cfg["eval"].get("support_key", os.path.basename(args.data_path))
+    block = stats[fd.id].get("train_support", {})
+    block = block.get(key, block) if isinstance(block, dict) else {}
+    if not isinstance(block, dict) or not block:
+        return None
+    committed = {(canonicalize(k),): v for k, v in block.items() if v > 0}
+    fitted = fdset.support[fd.id]
+    if committed == fitted:
+        print(f"support cross-check OK against {args.fd_stats} [{key}]")
+        return True
+    print(f"WARNING: fitted support != {args.fd_stats} [{key}] -- "
+          f"data may have been regenerated; bucket comparisons across phases may not be valid")
+    return False
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--checkpoint", type=str, default=None,
+                   help="GReaT checkpoint dir (recorded for provenance)")
+    p.add_argument("--base_model_path", type=str, required=True)
+    p.add_argument("--data_path", type=str, required=True)
+    p.add_argument("--fd_config", type=str, required=True)
+    p.add_argument("--fd_stats", type=str, default="csv/adult/adult_fd_stats.json")
+    p.add_argument("--run_id", type=str, required=True)
+    p.add_argument("--llm", type=str, default="gpt2")
+    p.add_argument("--decode", type=str, default="legacy", choices=["legacy"],
+                   help="Phase 2 adds 'constrained'")
+    p.add_argument("--conditional_col", type=str, default=None)
+    p.add_argument("--device", type=str, default="cuda" if torch.cuda.is_available() else "cpu")
+    p.add_argument("--sample_k", type=int, default=100)
+    p.add_argument("--max_length", type=int, default=400)
+    p.add_argument("--temperatures", type=float, nargs="*", default=None,
+                   help="override eval.temperatures from the config")
+    p.add_argument("--n_eval_rows", type=int, default=None)
+    p.add_argument("--n_ipm_contexts", type=int, default=None)
+    p.add_argument("--utility_model", type=str, default="xgboost")
+    p.add_argument("--skip_fidelity", action="store_true")
+    p.add_argument("--skip_utility", action="store_true")
+    p.add_argument("--save_samples", action="store_true")
+    args = p.parse_args()
+
+    with open(args.fd_config) as f:
+        cfg = yaml.safe_load(f)
+    if args.temperatures:
+        cfg["eval"]["temperatures"] = args.temperatures
+    if args.n_eval_rows:
+        cfg["eval"]["n_eval_rows"] = args.n_eval_rows
+    if args.n_ipm_contexts:
+        cfg["eval"]["n_ipm_contexts"] = args.n_ipm_contexts
+
+    train, test = load_split(args.data_path)
+    print(f"train {train.shape} / test {test.shape}")
+
+    fdset = FDSet.from_yaml(args.fd_config).fit(train)
+    for fd in fdset:
+        print(f"FD {fd.id}: {fd.determinant} -> {fd.dependent}, "
+              f"{len(fdset.mappings[fd.id])} keys, "
+              f"empirical confidence {fdset.empirical_confidence[fd.id]:.4f}")
+        cross_check_support(fdset, fd, args, cfg)
+
+    model, tokenizer, max_seq_len = load_model(args, train)
+
+    results = {
+        "run_id": args.run_id,
+        "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        "checkpoint": args.checkpoint,
+        "base_model_path": args.base_model_path,
+        "data_path": args.data_path,
+        "fd_config": args.fd_config,
+        "decode": args.decode,
+        "llm": args.llm,
+        "max_seq_len": max_seq_len,
+        "n_train": int(len(train)),
+        "n_test": int(len(test)),
+        "config_eval": cfg["eval"],
+        "by_temperature": {},
+    }
+
+    for T in cfg["eval"]["temperatures"]:
+        results["by_temperature"][str(T)] = evaluate_temperature(
+            model, tokenizer, fdset, train, test, cfg, args, T
+        )
+
+    os.makedirs(f"results/{args.run_id}", exist_ok=True)
+    out_path = f"results/{args.run_id}/metrics.json"
+    with open(out_path, "w") as f:
+        json.dump(results, f, indent=2, cls=NumpyEncoder)
+    print(f"\nWrote {out_path}")
+
+    append_flat_rows(results, args)
+
+
+def append_flat_rows(results, args):
+    """One row per (run, temperature, fd) in results/all_runs.csv."""
+    path = "results/all_runs.csv"
+    fields = [
+        "run_id", "timestamp", "decode", "data_path", "temperature", "fd_id",
+        "violation_rate", "n_violations", "n_evaluated", "n_unseen_determinant",
+        "IPM_raw", "IPM_renorm", "malformed_rate", "n_generated",
+        "marginal_mean", "corr_delta_mean", "utility_f1", "utility_auroc",
+    ]
+    rows = []
+    for T, block in results["by_temperature"].items():
+        fid_util = block.get("utility_tstr", {}) or {}
+        for fd_id, r in block["fds"].items():
+            rows.append({
+                "run_id": results["run_id"],
+                "timestamp": results["timestamp"],
+                "decode": results["decode"],
+                "data_path": results["data_path"],
+                "temperature": T,
+                "fd_id": fd_id,
+                "violation_rate": r["violation"]["violation_rate"],
+                "n_violations": r["violation"]["n_violations"],
+                "n_evaluated": r["violation"]["n_evaluated"],
+                "n_unseen_determinant": r["violation"]["n_unseen_determinant"],
+                "IPM_raw": r["ipm"]["IPM_raw"],
+                "IPM_renorm": r["ipm"]["IPM_renorm"],
+                "malformed_rate": block["malformed"]["malformed_rate"],
+                "n_generated": block["n_generated"],
+                "marginal_mean": block.get("fidelity", {}).get("marginals", {}).get("_mean"),
+                "corr_delta_mean": block.get("fidelity", {}).get("correlation", {}).get("mean_abs_corr_delta"),
+                "utility_f1": fid_util.get("f1"),
+                "utility_auroc": fid_util.get("auroc"),
+            })
+
+    os.makedirs("results", exist_ok=True)
+    exists = os.path.exists(path)
+    with open(path, "a", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        if not exists:
+            w.writeheader()
+        w.writerows(rows)
+    print(f"Appended {len(rows)} row(s) to {path}")
+
+
+if __name__ == "__main__":
+    main()
