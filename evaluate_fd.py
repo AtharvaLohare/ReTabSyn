@@ -354,6 +354,22 @@ def append_flat_rows(results, args):
 
     os.makedirs("runs", exist_ok=True)
     exists = os.path.exists(path)
+
+    if exists:
+        # Appending rows of a different width than the header silently shifts
+        # every value: adding the dataset column mid-project left three 18-field
+        # rows under an 18-field header while later runs wrote 19, so every
+        # value in the newer rows read one column to the left. Refuse instead.
+        with open(path, newline="") as f:
+            header = next(csv.reader(f), [])
+        if header and header != fields:
+            raise RuntimeError(
+                f"{path} has a stale header with {len(header)} columns; this run "
+                f"writes {len(fields)}. Appending would misalign every row. "
+                f"Migrate the file (add the missing columns) or move it aside.\n"
+                f"  on disk : {header}\n  expected: {fields}"
+            )
+
     with open(path, "a", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         if not exists:
