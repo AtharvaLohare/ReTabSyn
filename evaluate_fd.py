@@ -111,6 +111,7 @@ def evaluate_temperature(model, tokenizer, fdset, train, test, cfg, args, temper
             ipm_cache[fd.id] = M.invalid_probability_mass(
                 model.model, tokenizer, fdset, fd, contexts, list(train.columns),
                 mode=ev.get("ipm_mode", "exact"), device=device,
+                max_domain=ev.get("max_ipm_domain"),
             )
         ipm = ipm_cache[fd.id]
         print(f"   IPM_raw        : {ipm['IPM_raw']:.5f}  (temperature-independent)")

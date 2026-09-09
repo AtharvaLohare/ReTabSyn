@@ -1,0 +1,118 @@
+# Business licenses. Third dataset, and the first whose FDs are approximate
+# rather than exact, and whose determinants are high-cardinality.
+#
+# All six FDs shipped in source/business_licenses_info.json are declared here
+# as requested. Notes on what to expect from each are on the entries below.
+
+name: business_licenses
+
+source:
+  kind: local
+  path: source/business_licenses.csv
+
+target: licensestatus
+conditional_col: null
+
+split:
+  test_size: 0.1
+  # Cannot stratify: licensestatus has 14 'Revoked' rows and a single 'Active'
+  # row, and a class with one member cannot be split across train and test.
+  stratify: false
+  random_state: 42
+
+columns: null                      # all 19 present in the CSV
+                                   # (the info file also names revenuecode,
+                                   #  which the CSV does not contain)
+
+outputs:
+  primary: business_licenses_20k.csv
+  subsample_size: 20000            # 146,435 rows would train far longer than
+                                   # university's 52 min; 20k keeps a cycle short
+
+train:
+  llm: gpt2
+  epochs: 20
+  batch_size: 32
+  test_idx: 0
+  save_steps: 30000
+  n_aug: 0
+
+fds:
+  # --- usable: small answer sets, genuine repetition ---
+  - id: zip_to_council_district
+    determinant: [zip]
+    dependent: council_district
+    confidence: 0.99               # measured 0.9996; not exact, some ZIPs span districts
+    source: declared
+    mapping: null
+
+  - id: zip_to_censustract
+    determinant: [zip]
+    dependent: censustract
+    confidence: 0.99               # measured 0.9978
+    source: declared
+    mapping: null
+
+  # Two-column determinant, and arithmetic rather than lookup:
+  # issue year + duration gives expiry year. No other dataset here has this shape.
+  - id: issue_duration_to_expiry
+    determinant: [initialissuedate_year, license_duration_days]
+    dependent: expirationdate_year
+    confidence: 0.99               # measured 0.9998
+    source: declared
+    mapping: null
+
+  - id: lat_to_addressed_license
+    determinant: [lat]
+    dependent: addressed_license
+    confidence: 0.99
+    source: declared
+    mapping: null
+
+  # --- expect these two to be dominated by unseen determinants ---
+  # lat takes 108,735 distinct values over 146,435 rows, and 76% of them appear
+  # exactly once, so each holds trivially: a near-unique key determines every
+  # other column. Most generated lat values will never have been seen in
+  # training, landing in n_unseen_determinant rather than in the violation rate.
+  # Their dependents are also too large to score IPM exactly -- see
+  # eval.max_ipm_domain below.
+  - id: lat_to_lng
+    determinant: [lat]
+    dependent: lng
+    confidence: 0.99
+    source: declared
+    mapping: null
+
+  - id: lng_to_lat
+    determinant: [lng]
+    dependent: lat
+    confidence: 0.99
+    source: declared
+    mapping: null
+
+dpo:
+  epochs: 3
+  beta: 0.1
+  lambda_reg: 0.1
+  dpo_data: 0
+  shuffle: 1
+  n_aug: 0
+  perturb_target_prob: 0.5
+  split_ratio: 1
+  max_seq_len: 512
+  model_type: xgboost
+
+eval:
+  temperatures: [0.7, 0.8, 1.0]
+  ipm_mode: exact
+  n_eval_rows: 20000
+  n_ipm_contexts: 500
+  frequency_buckets: [1, 10, 100, 1000]
+  support_key: business_licenses_20k.csv
+  fd_stats: datasets/business_licenses/fd_stats.json
+  # Exact IPM costs |dom(A)| x n_contexts forward passes. lat_to_lng and
+  # lng_to_lat have ~108,735-value domains, which is ~850,000 passes each per
+  # temperature against Adult's 400 for the whole run. Above this cap, IPM is
+  # scored against a random subset that always includes the mapped correct
+  # values, and the result is labelled approximate.
+  max_ipm_domain: 500

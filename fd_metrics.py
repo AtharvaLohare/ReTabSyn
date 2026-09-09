@@ -76,9 +76,36 @@ def build_ipm_prompt(row, fd, columns) -> str:
     return ", ".join(parts) + f", {fd.dependent} is"
 
 
+def _sample_domain(domain, mapping, max_domain, seed=42):
+    """Reduce dom(A) to a scoreable subset when it is too large to score whole.
+
+    Exact IPM teacher-forces every candidate value, so its cost is
+    |dom(A)| x n_contexts. That is 400 forward passes for a 16-value domain and
+    850,000 for a 108,735-value one -- days of GPU rather than seconds. When the
+    domain exceeds max_domain, score against a fixed random subset instead,
+    unioned with every value the FD's mapping actually points at (so each
+    context's own correct answer is always present).
+
+    The result is an approximation and is labelled as such: IPM_renorm over a
+    sampled domain is NOT comparable to one computed over a full domain, since
+    the denominator covers different values.
+    """
+    import random
+    needed = {canonicalize(v) for v in mapping.values()}
+    if len(needed) > max_domain:
+        # Even the correct answers alone exceed the budget; keep a subset and
+        # let per-context scoring skip contexts whose answer was dropped.
+        needed = set(random.Random(seed).sample(sorted(needed, key=str), max_domain))
+    rest = [v for v in domain if v not in needed]
+    room = max(0, max_domain - len(needed))
+    picked = random.Random(seed).sample(rest, min(room, len(rest))) if rest else []
+    return sorted(needed | set(picked), key=lambda v: (isinstance(v, str), v))
+
+
 @torch.no_grad()
 def invalid_probability_mass(model, tokenizer, fdset, fd, contexts, columns,
-                             mode="exact", device="cuda", batch_size=64) -> dict:
+                             mode="exact", device="cuda", batch_size=64,
+                             max_domain=None) -> dict:
     """How much probability the model puts on wrong dependent values.
 
     Reports two numbers per context, averaged:
@@ -92,8 +119,15 @@ def invalid_probability_mass(model, tokenizer, fdset, fd, contexts, columns,
     mode="first_token" is a cheap approximation and is ambiguous when two
     candidates share a first token -- collisions are reported, never hidden.
     """
-    domain = fdset.domain(fd)
     mapping = fdset.mappings[fd.id]
+    full_domain = fdset.domain(fd)
+    domain = full_domain
+    sampled = False
+    if max_domain and len(full_domain) > max_domain:
+        domain = _sample_domain(full_domain, mapping, max_domain)
+        sampled = True
+        print(f"      dom({fd.dependent}) = {len(full_domain):,} values; "
+              f"scoring IPM against a {len(domain):,}-value sample (approximate)")
     cand_strs = [f" {_format_value(v)}" for v in domain]
 
     model.eval()
@@ -158,7 +192,14 @@ def invalid_probability_mass(model, tokenizer, fdset, fd, contexts, columns,
         per_key[key].append((ipm_raw, ipm_renorm))
 
     return {
-        "mode": "exact",
+        "mode": "exact_sampled_domain" if sampled else "exact",
+        "domain_sampled": sampled,
+        "domain_size_full": len(full_domain),
+        "approximation_note": (
+            "dom(A) exceeded max_ipm_domain; IPM scored against a random subset "
+            "that always includes the mapped correct values. IPM_renorm is not "
+            "comparable to a full-domain figure."
+        ) if sampled else None,
         "IPM_raw": float(np.mean(raw)) if raw else float("nan"),
         "IPM_renorm": float(np.mean(renorm)) if renorm else float("nan"),
         "IPM_raw_std": float(np.std(raw)) if raw else float("nan"),
