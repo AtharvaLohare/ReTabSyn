@@ -60,6 +60,10 @@ def main():
             run_dir, "checkpoints", f"trained_base_{llm}_{data_name}_{test_idx}"),
         # --- DPO stage (Phase 4) ---
         "DPO_OUTPUT_DIR": os.path.join(run_dir, "dpo_model"),
+        # Evaluating the DPO'd model: same run tree, distinct run_id so the
+        # before and after rows sit side by side in runs/all_runs.csv.
+        "DPO_EVAL_RUN_ID": f"{run_id}_after_dpo",
+        "DPO_EVAL_DIR": os.path.join("runs", cfg["name"], f"{run_id}_after_dpo"),
         "DPO_SYNTH_DIR": os.path.join(run_dir, "dpo_synth_data"),
         "DPO_EPOCHS": dpo.get("epochs", 3),
         "DPO_BETA": dpo.get("beta", 0.1),
