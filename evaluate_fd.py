@@ -157,10 +157,19 @@ def evaluate_temperature(model, tokenizer, fdset, train, test, cfg, args, temper
         # turns a 2-class problem into a 7-class one with singleton classes,
         # which is both meaningless and unfit-able. Drop them and report the
         # count -- never fold malformed rows into a quality number.
-        valid_labels = set(train[target].astype(str).unique())
-        keep = df_gen[target].astype(str).isin(valid_labels)
-        df_util = df_gen[keep]
-        n_dropped = int((~keep).sum())
+        # Only a CATEGORICAL target can be out of domain. An invented label like
+        # 'high' is malformed; a numeric target taking a value the training split
+        # happens not to contain is perfectly legitimate, and dropping those rows
+        # discards the whole sample. Comparison also has to canonicalize: the
+        # generator casts numeric columns to float, so a target stored as 81 in
+        # training arrives as '81.0' and a raw string match rejects every row.
+        if pd.api.types.is_numeric_dtype(train[target]):
+            df_util, n_dropped = df_gen, 0
+        else:
+            valid = {canonicalize(v) for v in train[target].unique()}
+            keep = df_gen[target].map(lambda v: canonicalize(v) in valid)
+            df_util = df_gen[keep]
+            n_dropped = int((~keep).sum())
         if n_dropped:
             bad = df_gen.loc[~keep, target].astype(str).value_counts().to_dict()
             print(f"   dropped {n_dropped} row(s) with out-of-domain target: {bad}")
