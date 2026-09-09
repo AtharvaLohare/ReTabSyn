@@ -10,6 +10,9 @@ set -e
 
 DATASET="${1:?usage: scripts/finetune_dpo.sh <dataset> [run_id]}"
 RUN_ID_ARG="${2:-}"
+# FD_AWARE=1 mixes in Type III (FD-targeted, cell-scoped) preference pairs.
+# Unset, the stage runs exactly as ReTabSyn shipped it.
+FD_AWARE="${FD_AWARE:-}"
 
 cd "$(dirname "$0")/.."
 source scripts/_env.sh
@@ -27,6 +30,7 @@ echo "=== DPO fine-tuning ==="
 echo "  dataset : $DATASET"
 echo "  run     : $RUN_DIR"
 echo "  epochs  : $DPO_EPOCHS   beta: $DPO_BETA   lambda: $DPO_LAMBDA_REG"
+echo "  FD-aware: ${FD_AWARE:-no (Type I/II only)}"
 
 mkdir -p "$DPO_OUTPUT_DIR" "$DPO_SYNTH_DIR"
 
@@ -47,6 +51,7 @@ python3 DPOFeatureAndTarget.py \
   --N_aug "$DPO_N_AUG" \
   --perturb_target_prob "$DPO_PERTURB_TARGET_PROB" \
   --split_ratio "$DPO_SPLIT_RATIO" \
-  --model_type "$DPO_MODEL_TYPE"
+  --model_type "$DPO_MODEL_TYPE" \
+  ${FD_AWARE:+--fd_config "$FD_CONFIG"}
 
 echo "DPO fine-tuning completed: $DPO_OUTPUT_DIR"

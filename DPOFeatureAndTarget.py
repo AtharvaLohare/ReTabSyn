@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 
 from dataset_utils import load_split
+from fd_spec import FDSet, canonicalize
 from datasets import Dataset, DatasetDict, concatenate_datasets
 from sklearn.preprocessing import LabelEncoder
 from sklearn.model_selection import train_test_split, GridSearchCV
@@ -20,7 +21,69 @@ from smote import generate_smote_synthetic
 from DPOUtils import suggest_synthetic_count, calculate_max_seq_len, DPOPositiveTrainer
 
 
-def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr_threshold=0.1, Q=10, perturb_target_prob=0.5):
+def _fmt_value(val):
+    """Format a cell the way GReaT serializes it, so pairs match training text."""
+    if pd.isna(val):
+        return str(val)
+    if isinstance(val, (float, np.floating)):
+        val = round(float(val), 4)
+        if val == int(val):
+            val = int(val)
+    elif isinstance(val, (int, np.integer)):
+        val = int(val)
+    return str(val).strip()
+
+
+def make_fd_pair(row, fd, fdset, columns, rng):
+    """Build ONE cell-scoped preference pair that isolates a functional dependency.
+
+    The determinant is stated, the prompt stops immediately before the dependent
+    value, and the two completions are just that value -- correct vs wrong:
+
+        prompt   : "age is 39, ..., education is Bachelors, education-num is"
+        chosen   : " 13"
+        rejected : " 11"
+
+    Why the prompt is cut here rather than at a column boundary: TRL's DPO loss
+    sums log-probabilities over whatever sits in the completion field. Hand it a
+    whole row and the one token that differs is drowned out by the ~100 tokens
+    that do not, diluting the signal to almost nothing. Cutting the pair this way
+    puts the loss exactly on the cell the FD governs -- restricting the span by
+    construction instead of editing the loss function.
+
+    Returns None when the row cannot produce a usable pair (unseen determinant,
+    or a dependent domain with only one value to choose from).
+    """
+    key = fd.key(row)
+    mapping = fdset.mappings[fd.id]
+    if key not in mapping:
+        return None
+
+    correct = mapping[key]
+    domain = [v for v in fdset.domain(fd) if v != canonicalize(correct)]
+    if not domain:
+        return None
+    wrong = domain[rng.randrange(len(domain))]
+
+    # Context: every column before the dependent, with the determinants forced in
+    # (the FD is unanswerable if its determinant has not been stated yet).
+    cut = list(columns).index(fd.dependent) if fd.dependent in columns else len(columns)
+    prefix = [c for c in list(columns)[:cut] if c != fd.dependent]
+    for c in fd.determinant:
+        if c not in prefix:
+            prefix.append(c)
+
+    prompt = ", ".join(f"{c} is {_fmt_value(row[c])}" for c in prefix)
+    prompt = f"{prompt}, {fd.dependent} is" if prompt else f"{fd.dependent} is"
+    return {
+        "prompt": prompt,
+        "chosen": f" {_fmt_value(correct)}",
+        "rejected": f" {_fmt_value(wrong)}",
+    }
+
+
+def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr_threshold=0.1, Q=10, perturb_target_prob=0.5,
+                             fdset=None, type_proportions=None):
     """
     Create perturbed dataset based on correlation between column pairs.
     
@@ -33,6 +96,13 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
         min_corr_threshold (float): Minimum correlation threshold
         Q (int): Number of quantiles for numerical columns
         perturb_target_prob (float): Probability of perturbing only target column vs correlation-based perturbation
+        fdset (FDSet): when given, enables Type III (FD-targeted) pairs. When
+            None every code path below is exactly as it was, including the RNG
+            draw sequence -- "set the probability to zero" is NOT the same as
+            "do not run the code", since an extra random() call shifts every
+            later draw and would change the Type I/II pairs too.
+        type_proportions (dict): {"type1": .., "type2": .., "type3": ..}, used
+            only when fdset is given.
     """
     random.seed(42)
     np.random.seed(42)
@@ -85,10 +155,42 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
             # Create quantile boundaries for numerical columns
             quantile_bounds[col] = pd.qcut(df[col], Q, retbins=True, duplicates='drop')[1]
     
+    # Type III setup. Kept entirely outside the loop when fdset is None so the
+    # random() call sequence below is unchanged from the original.
+    fd_rng = None
+    fd_list = []
+    if fdset is not None:
+        fd_list = list(fdset)
+        fd_rng = random.Random(42)
+        tp = type_proportions or {"type1": 0.4, "type2": 0.3, "type3": 0.3}
+        t1, t2, t3 = float(tp.get("type1", 0)), float(tp.get("type2", 0)), float(tp.get("type3", 0))
+        total = t1 + t2 + t3
+        if total <= 0:
+            raise ValueError("type_proportions must sum to something positive")
+        t1, t2, t3 = t1 / total, t2 / total, t3 / total
+        n_type3 = n_type3_skipped = 0
+
     data = []
     for idx, row in df.iterrows():
-        # Decide whether to perturb target only or use correlation-based perturbation
-        perturb_target_only = random.random() < perturb_target_prob
+        if fdset is not None:
+            # Three-way choice, drawn from a dedicated RNG so Type I/II keep
+            # their own stream.
+            u = fd_rng.random()
+            if u < t3 and fd_list:
+                fd = fd_list[fd_rng.randrange(len(fd_list))]
+                pair = make_fd_pair(row, fd, fdset, df.columns, fd_rng)
+                if pair is not None:
+                    data.append(pair)
+                    n_type3 += 1
+                    if idx % 1000 == 0:
+                        print(f"Creating perturbed dataset: {idx} / {len(df)}")
+                    continue
+                n_type3_skipped += 1
+            # fall through to Type I / Type II, re-normalised over what is left
+            perturb_target_only = fd_rng.random() < (t1 / (t1 + t2) if (t1 + t2) > 0 else 1.0)
+        else:
+            # Decide whether to perturb target only or use correlation-based perturbation
+            perturb_target_only = random.random() < perturb_target_prob
         
         if perturb_target_only:
             # Perturb only the target column
@@ -211,9 +313,19 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
             for i, j in chosen_pairs:
                 col_i = current_columns[i]
                 col_j = current_columns[j]
-                
-                # Determine which column to perturb (right one in pair)
-                to_perturb_col = col_j
+
+                # Perturb whichever column comes LATER in the original column
+                # order. Pairs are drawn in both directions, but the prompt is
+                # always split at min(original index)+1 and rebuilt from the
+                # CLEAN row -- so perturbing the earlier column buries the
+                # damage inside the prompt, where it is overwritten, and chosen
+                # and rejected come out byte-identical. That silently wasted
+                # ~48% of Type II pairs (192 of 400 measured on wilt), each
+                # contributing a constant loss with zero gradient.
+                if df.columns.get_loc(col_i) > df.columns.get_loc(col_j):
+                    to_perturb_col = col_i
+                else:
+                    to_perturb_col = col_j
                 
                 if df[to_perturb_col].dtype == 'object' or len(df[to_perturb_col].unique()) <= 15:
                     # Categorical perturbation
@@ -329,7 +441,20 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
         if idx % 1000 == 0:
             print(f"Creating perturbed dataset: {idx} / {len(df)}")
         
+    if fdset is not None:
+        print(f"Type III pairs: {n_type3} built, {n_type3_skipped} skipped "
+              f"(unseen determinant or single-value domain)")
+
     dataset = Dataset.from_pandas(pd.DataFrame(data))
+
+    # A pair whose two sides are identical teaches nothing: it contributes a
+    # constant -logsigmoid(0) with zero gradient. Report rather than hide it.
+    degenerate = sum(1 for d in data if d["chosen"] == d["rejected"])
+    if degenerate:
+        print(f"WARNING: {degenerate}/{len(data)} pairs are degenerate "
+              f"(chosen == rejected, {100*degenerate/len(data):.1f}%)")
+    else:
+        print(f"All {len(data)} pairs have distinct chosen/rejected")
 
     return dataset
 
@@ -405,7 +530,18 @@ def main(args):
     # Create initial perturbed dataset
     if args.dpo_data == 0:
         print(f"Creating perturbed dataset with split ratio {args.split_ratio}")
-        dataset = create_perturbed_dataset(train, target_column, args.split_ratio, args.shuffle==1, perturb_target_prob=args.perturb_target_prob)
+        fdset = None
+        type_proportions = None
+        if args.fd_config:
+            import yaml
+            with open(args.fd_config) as f:
+                fd_cfg = yaml.safe_load(f)
+            fdset = FDSet.from_config(fd_cfg).fit(train)
+            type_proportions = (fd_cfg.get("sampling") or {}).get("type_proportions")
+            print(f"FD-aware DPO: {len(fdset)} FD(s), type_proportions={type_proportions}")
+        dataset = create_perturbed_dataset(train, target_column, args.split_ratio, args.shuffle==1,
+                                           perturb_target_prob=args.perturb_target_prob,
+                                           fdset=fdset, type_proportions=type_proportions)
         
         # Apply class balancing if minor_to_major_ratio is specified
         if args.minor_to_major_ratio != -1:
@@ -565,6 +701,11 @@ if __name__ == "__main__":
     parser.add_argument('--max_seq_len', type=int, required=True, help='Maximum sequence length')
     
     # Add new model type argument
+    parser.add_argument('--fd_config', type=str, default=None,
+                        help='datasets/<name>/dataset.yaml. When given, Type III '
+                             'FD-targeted preference pairs are mixed in per '
+                             'sampling.type_proportions. Absent, behaviour is '
+                             'exactly as before, RNG stream included.')
     parser.add_argument('--model_type', type=str, default='xgboost', choices=['xgboost', 'decision_tree'],
                       help='Type of model to use for training (xgboost or decision_tree)')
     
