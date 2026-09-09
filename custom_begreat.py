@@ -129,8 +129,16 @@ class FDGReaT(GReaT):
             out = df_gen.head(n_samples)
             stats["truncated_to_n_samples"] = int(len(df_gen) - len(out))
         else:
-            print(f"{bcolors.WARNING}No samples could be generated.{bcolors.ENDC}")
-            out = pd.DataFrame(columns=self.columns)
+            # GReaT's loop catches every exception and returns an empty frame, so
+            # a CUDA OOM looks identical to a model that simply generated nothing.
+            # Job 37146 sampled 0 rows that way and went on to compute violation
+            # rates of nan, which would have been appended to all_runs.csv as if
+            # they were results. Fail here instead.
+            raise RuntimeError(
+                "Sampling produced 0 usable rows. The generation loop swallows "
+                "its own exceptions -- check the log above for the real cause "
+                "(CUDA OOM is the common one)."
+            )
 
         stats["malformed_rate"] = (
             1 - stats["kept"] / stats["generated_total"]

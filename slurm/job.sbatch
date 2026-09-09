@@ -1,7 +1,10 @@
 #!/bin/bash
 #SBATCH --job-name=retabsyn
 #SBATCH --partition=cse-ai-gpu-all
-#SBATCH --nodelist=dgx-v100-01
+# No --nodelist pin: the partition has two nodes, and pinning to dgx-v100-01
+# means queueing behind whatever holds its single V100 -- job 37146 died with
+# CUDA OOM because a long-running session there had ~31GB of its 31.7GB.
+# dgx-p100-01 has 8 GPUs, so letting Slurm choose finds a free one.
 #SBATCH --gres=gpu:1
 #SBATCH --oversubscribe
 #SBATCH --time=04:00:00
