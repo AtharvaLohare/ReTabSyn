@@ -60,10 +60,24 @@ def make_fd_pair(row, fd, fdset, columns, rng):
         return None
 
     correct = mapping[key]
-    domain = [v for v in fdset.domain(fd) if v != canonicalize(correct)]
-    if not domain:
+    correct_c = canonicalize(correct)
+    domain = fdset.domain(fd)
+    if len(domain) < 2:
         return None
-    wrong = domain[rng.randrange(len(domain))]
+    # Draw by index rather than filtering the domain first: a high-cardinality
+    # FD has ~17,000 values, and rebuilding that filtered list once per row cost
+    # more than everything else in pair construction combined.
+    wrong = None
+    for _ in range(8):
+        candidate = domain[rng.randrange(len(domain))]
+        if candidate != correct_c:
+            wrong = candidate
+            break
+    if wrong is None:  # tiny domain, repeatedly drew the correct value
+        alt = [v for v in domain if v != correct_c]
+        if not alt:
+            return None
+        wrong = alt[rng.randrange(len(alt))]
 
     # Context: every column before the dependent, with the determinants forced in
     # (the FD is unanswerable if its determinant has not been stated yet).
