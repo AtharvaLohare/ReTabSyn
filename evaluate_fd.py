@@ -371,11 +371,34 @@ def append_flat_rows(results, args):
                 f"  on disk : {header}\n  expected: {fields}"
             )
 
-    with open(path, "a", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=fields)
-        if not exists:
+    # Re-running the same (dataset, run_id) must REPLACE its rows, not append
+    # beside them. Appending would leave two sets of results for one run in the
+    # table with nothing to say which is current, and any groupby would average
+    # a superseded run together with its replacement.
+    existing = []
+    replaced = 0
+    if exists:
+        with open(path, newline="") as f:
+            for row in csv.DictReader(f):
+                if (row.get("dataset"), row.get("run_id")) == (results["dataset"], results["run_id"]):
+                    replaced += 1
+                else:
+                    existing.append(row)
+
+    if replaced:
+        print(f"replacing {replaced} existing row(s) for "
+              f"{results['dataset']}/{results['run_id']} in {path}")
+        with open(path, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=fields)
             w.writeheader()
-        w.writerows(rows)
+            w.writerows(existing)
+            w.writerows(rows)
+    else:
+        with open(path, "a", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=fields)
+            if not exists:
+                w.writeheader()
+            w.writerows(rows)
     print(f"Appended {len(rows)} row(s) to {path}")
 
 

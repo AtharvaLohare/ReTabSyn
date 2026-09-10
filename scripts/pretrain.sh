@@ -25,6 +25,16 @@ echo "  data         : $DATA_PATH"
 echo "  run          : $RUN_DIR"
 echo "  epochs       : $DURATION   batch: $BATCH_SIZE   N_aug: $N_AUG"
 
+# Refuse to overwrite a finished run. config.py defaults run_id to
+# phase1_baseline, so omitting it would silently write over the Phase 1
+# results. Pass an explicit run_id, or set OVERWRITE=1 to reuse this one.
+if [ -n "$(ls -A "$CHECKPOINT_DIR" 2>/dev/null)" ] && [ -z "${OVERWRITE:-}" ]; then
+    echo "Error: $RUN_DIR already contains checkpoints for run_id '$RUN_ID'."
+    echo "       Give this run its own name:  $0 $DATASET <run_id>"
+    echo "       Or set OVERWRITE=1 to write over the existing run."
+    exit 1
+fi
+
 mkdir -p "$CHECKPOINT_DIR" "$SYNTH_DATA_DIR" "$TRAINER_DIR"
 
 python3 pretrain.py \

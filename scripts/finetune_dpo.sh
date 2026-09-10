@@ -32,6 +32,16 @@ echo "  run     : $RUN_DIR"
 echo "  epochs  : $DPO_EPOCHS   beta: $DPO_BETA   lambda: $DPO_LAMBDA_REG"
 echo "  FD-aware: ${FD_AWARE:-no (Type I/II only)}"
 
+# Refuse to overwrite a finished run. config.py defaults run_id to
+# phase1_baseline, so omitting it would silently write over the Phase 1
+# results. Pass an explicit run_id, or set OVERWRITE=1 to reuse this one.
+if [ -n "$(ls -A "$DPO_OUTPUT_DIR" 2>/dev/null)" ] && [ -z "${OVERWRITE:-}" ]; then
+    echo "Error: $RUN_DIR already contains a DPO model for run_id '$RUN_ID'."
+    echo "       Give this run its own name:  $0 $DATASET <run_id>"
+    echo "       Or set OVERWRITE=1 to write over the existing run."
+    exit 1
+fi
+
 mkdir -p "$DPO_OUTPUT_DIR" "$DPO_SYNTH_DIR"
 
 python3 DPOFeatureAndTarget.py \
