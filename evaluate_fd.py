@@ -125,8 +125,9 @@ def evaluate_temperature(model, tokenizer, fdset, train, test, cfg, args, temper
         )
         for b in sorted(by_freq, key=lambda x: str(x)):
             d = by_freq[b]
-            extra = f"  IPM={d['IPM_raw']:.4f}" if "IPM_raw" in d else ""
-            print(f"   bucket {b:>9}: {d['violations']:5d}/{d['n']:<6d} "
+            extra = (f"  IPM(test prompts)={d['IPM_test_prompts']:.4f}"
+                     if "IPM_test_prompts" in d else "")
+            print(f"   bucket {b:>9}: {d['violations']:5d}/{d['n']:<6d} generated "
                   f"= {d['violation_rate']:.5f}{extra}")
 
         out["fds"][fd.id] = {

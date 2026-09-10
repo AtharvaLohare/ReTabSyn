@@ -294,6 +294,14 @@ def violation_by_determinant_frequency(df_gen, fdset, fd, train_support,
     must be counted on the rows the model actually trained on; counts from a
     larger source shift every value into a higher bucket and empty the rare
     buckets this metric exists to measure.
+
+    NOTE ON SOURCES. The two figures per bucket do not come from the same
+    rows. `violations`/`n` count GENERATED rows, while `IPM_test_prompts`
+    averages held-out REAL rows -- IPM is measured by probing the model on
+    real inputs, never on its own output. The bucketing is identical, so the
+    grouping is comparable, but 3/2047 and an IPM figure beside it are not two
+    views of the same 2047 rows. The key is named accordingly so a reader of
+    metrics.json cannot mistake them.
     """
     buckets = list(buckets)
     mask, _ = fdset.violations(df_gen, fd)
@@ -314,7 +322,7 @@ def violation_by_determinant_frequency(df_gen, fdset, fd, train_support,
         for k_str, vals in ipm_per_key.items():
             for key, sup in train_support.items():
                 if str(key) == k_str:
-                    tmp[bucket_label(sup, buckets)].append(vals["IPM_raw"])
+                    tmp[bucket_label(sup, buckets)].append(vals["IPM_raw"])  # from test prompts
                     break
         ipm_by_bucket = {b: float(np.mean(v)) for b, v in tmp.items()}
 
@@ -327,7 +335,9 @@ def violation_by_determinant_frequency(df_gen, fdset, fd, train_support,
             "n_distinct_keys": len(d["keys"]),
         }
         if b in ipm_by_bucket:
-            out[b]["IPM_raw"] = ipm_by_bucket[b]
+            # Named to make the different source explicit: this averages
+            # held-out real prompts, not the generated rows counted above.
+            out[b]["IPM_test_prompts"] = ipm_by_bucket[b]
     return out
 
 
