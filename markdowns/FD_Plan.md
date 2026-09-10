@@ -4,9 +4,68 @@
 **Branch at time of writing:** `exp/adult_fds`
 **Repo root:** `/u/student/2023/es23btech11010/ReTabSyn`
 
-> **Note:** `Markdowns/` is listed in `.gitignore`, so this file is local-only.
-> If you want it version-controlled, either remove `Markdowns/` from `.gitignore`
-> or `git add -f Markdowns/FD_Plan.md`.
+> **Note:** this file lives in `markdowns/` (lowercase), which is gitignored, but
+> the file itself is tracked via `git add -f`. Edits to it need an explicit
+> `git add markdowns/FD_Plan.md`.
+
+---
+
+# ⚠️ PHASE NUMBERING WAS REVISED — 2026-09-10
+
+**The phase numbers in Part D below are the ORIGINAL plan. Work did not follow
+them, and the numbering has been redefined to match what was actually done.**
+
+The original plan treated DPO as Phase 4, reached only after constrained
+decoding (Phase 2) and an SFT ablation (Phase 3). In practice the assignment was
+to measure synthetic data quality *before and after DPO*, so DPO was built first
+and the two intermediate ablations were skipped. Phase numbering now reflects
+that.
+
+## Current numbering
+
+| Phase | What it is | Status |
+|---|---|---|
+| **Phase 1** | **DPO at its simplest.** Prepare datasets, measure the pretrained model, run DPO, measure again. Covers "before DPO" and "after DPO". | ✅ done on adult, university, business_licenses |
+| **Phase 2+** | Refinements on top of Phase 1 — each variation of the DPO recipe is its own phase. | not started |
+
+Phase 1 absorbed what the original plan called Phase 0 (enablement), Phase 1
+(measurement), and Phase 4 (Type III perturbation + cell-scoped DPO).
+
+The original Phase 2 (constrained decoding) and Phase 3 (SFT ablation) are
+**not abandoned** — they are ablations that justify *why* a better DPO is needed,
+and they remain worth running before write-up. They are simply not numbered
+steps on the main path any more. Their specifications in Part D are still valid.
+
+## What Phase 1 actually delivered
+
+Per dataset, two measured points using the same six metrics at three
+temperatures:
+
+- **Phase 1 before DPO** — the pretrained GReaT model
+- **Phase 1 after DPO** — the same model after DPO with Type I + Type II +
+  Type III preference pairs
+
+Run directories are named `phase1_baseline/` and `phase1_baseline_after_dpo/`;
+`phase1_baseline` predates this renumbering and means "before DPO".
+
+## Candidates for Phase 2 onward
+
+Ordered by what the Phase 1 results actually motivate:
+
+1. **Lower the Type III proportion.** At 30% the malformed rate rose from 0.44%
+   to 84% on university and 0.61% to 13% on business_licenses. Cell-scoped pairs
+   have completions two characters long, so the model stopped seeing whole rows.
+   Try 10% or less, and check whether the IPM gain survives.
+2. **Scale the Type III share to row width.** Damage rose with column count
+   (12 cols mild, 19 cols catastrophic), suggesting the proportion should not be
+   a constant across datasets.
+3. **Recover downstream utility.** Adult lost 25% of F1 (0.61 → 0.46) for no
+   violation-rate gain. Whether that is inherent to cell-scoped DPO or an
+   artifact of the mix is unresolved.
+4. **Constrained decoding** (original Phase 2) as the free baseline any trained
+   method must beat.
+5. **SFT ablation** (original Phase 3) to establish whether preference learning
+   is needed at all.
 
 ---
 
