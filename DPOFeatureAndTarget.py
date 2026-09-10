@@ -345,7 +345,14 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
                     # Categorical perturbation
                     current_value = row[to_perturb_col]
                     other_values = df[to_perturb_col][df[to_perturb_col] != current_value].unique()
-                    perturbed_row[to_perturb_col] = np.random.choice(other_values)
+                    # A constant column has nothing to swap to. Type I already
+                    # guards this; Type II did not, so business_licenses --
+                    # where addressed_license is always 'Yes' and licensetype
+                    # always 'Rental' -- crashed with "'a' cannot be empty".
+                    # Leave the column alone; a pair that ends up unperturbed is
+                    # caught by the degenerate-pair report below.
+                    if len(other_values) > 0:
+                        perturbed_row[to_perturb_col] = np.random.choice(other_values)
                 else:
                     # Numerical perturbation - randomly select different quantile
                     bounds = quantile_bounds[to_perturb_col]
