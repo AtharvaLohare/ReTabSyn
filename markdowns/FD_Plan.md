@@ -45,8 +45,35 @@ temperatures:
 - **Phase 1 after DPO** — the same model after DPO with Type I + Type II +
   Type III preference pairs
 
-Run directories are named `phase1_baseline/` and `phase1_baseline_after_dpo/`;
-`phase1_baseline` predates this renumbering and means "before DPO".
+## Naming — read this before starting Phase 2
+
+Run directories are `runs/<dataset>/<run_id>/`. Phase 1 used:
+
+| run_id on disk | what it actually is |
+|---|---|
+| `phase1_baseline` | Phase 1 **before** DPO — the pretrained model |
+| `phase1_baseline_after_dpo` | Phase 1 **after** DPO — Type I + II + III |
+
+`phase1_baseline` predates this renumbering and the word "baseline" is
+vestigial; it means "before DPO". These names are **kept as they are** so the
+existing `runs/` tree and the `run_id` column in `runs/all_runs.csv` stay
+consistent with each other. Renaming would require moving directories and
+rewriting that column together, and the results table has already been
+corrupted once by a schema change mid-project.
+
+**Convention for Phase 2 onward — do not repeat the Phase 1 naming.** A run_id
+must say what the run *is*, never which numbered step of a plan produced it,
+because step numbers get revised and directory names do not:
+
+```
+phase2_type3_10pct          not  phase2_baseline_after_dpo_v2
+phase2_type3_scaled         not  phase2_new
+phase3_constrained_decode   not  phase3_baseline
+```
+
+Pass it explicitly: `scripts/pretrain.sh <dataset> <run_id>`. The default in
+`scripts/config.py` is still `phase1_baseline`, so omitting it silently reuses
+the Phase 1 directory and overwrites results.
 
 ## Candidates for Phase 2 onward
 
@@ -1704,23 +1731,48 @@ layered on top of everything else, so it goes last.
 | `.gitignore` | 0 | Add `results/`, `csv/adult/` |
 | environment | 0 | `pip install dython` (C.1) |
 
-## E.2 Ablation table to fill in
+## E.2 Ablation table
 
-| Run id | Type III | Ordering | Cell-scoped | Len-norm | k negs | Violation ↓ | IPM_raw ↓ | Fidelity | Utility | Malformed |
+Figures at **T=0.7**. Violation rate is pooled across that dataset's FDs; IPM is
+their mean. Utility is F1 for a classification target, and is blank for
+university, whose target is numeric (RMSE 39.9 both before and after).
+
+### Phase 1 — measured
+
+| Dataset | run_id | Type III | Violation ↓ | IPM ↓ | Malformed | Fidelity | Utility F1 |
+|---|---|---|---|---|---|---|---|
+| adult | `phase1_baseline` | ✗ | 0.015% | 0.00008 | 0.42% | 0.0881 | 0.606 |
+| adult | `phase1_baseline_after_dpo` | ✓ | 0.015% | **0.00003** | **0.18%** | 0.1076 | **0.464** |
+| university | `phase1_baseline` | ✗ | 0.085% | 0.17517 | 0.44% | 0.0941 | — |
+| university | `phase1_baseline_after_dpo` | ✓ | 0.148% | 0.19178 | **84.38%** | 0.1574 | — |
+| business_licenses | `phase1_baseline` | ✗ | 34.13% | 0.53106 | 0.61% | 0.1186 | 0.957 |
+| business_licenses | `phase1_baseline_after_dpo` | ✓ | 35.64% | 0.55251 | **13.01%** | 0.1346 | 0.957 |
+
+Reading it: **no dataset improved on violation rate.** IPM improved only on
+adult, the dataset with no headroom, and got worse on the other two. Malformed
+rate rose everywhere except adult, catastrophically on university. Fidelity
+worsened on all three. Adult lost 25% of downstream F1.
+
+The malformed column tracks row width: 12 columns → improved, 19 columns → 84%.
+That is the strongest signal for what Phase 2 should change.
+
+### Later phases — to fill in
+
+| run_id | Type III | Ordering | Cell-scoped | Len-norm | k negs | Violation ↓ | IPM ↓ | Fidelity | Utility | Malformed |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `phase1_baseline` | ✗ | ✗ | ✗ | ✗ | 1 | | | | | |
-| `phase2_constrained` | — | — | — | — | — | **0.000** | — | | | |
-| `phase2_stepwise_free` | — | — | — | — | — | | | | | |
-| `phase3_sft_w1` (control) | ✗ | ✗ | — | — | — | | | | | |
-| `phase3_sft_w5` | ✗ | ✗ | — | — | — | | | | | |
-| `phase4_type3` | ✓ | ✗ | ✓ | ✗ | 1 | | | | | |
-| `phase4_fix_type2` | ✓ | ✗ | ✓ | ✗ | 1 | | | | | |
+| `phase2_type3_10pct` | ✓ 10% | ✗ | ✓ | ✗ | 1 | | | | | |
+| `phase2_type3_scaled` | ✓ scaled | ✗ | ✓ | ✗ | 1 | | | | | |
+| `phase3_constrained_decode` | — | — | — | — | — | **0.000** | — | | | |
+| `phase3_stepwise_free` | — | — | — | — | — | | | | | |
+| `phase4_sft_w1` (control) | ✗ | ✗ | — | — | — | | | | | |
+| `phase4_sft_w5` | ✗ | ✗ | — | — | — | | | | | |
 | `phase5_ordering_only` | ✗ | ✓ | ✗ | ✗ | 1 | | | | | |
-| `phase5_ordering_type3` | ✓ | ✓ | ✓ | ✗ | 1 | | | | | |
 | `phase6_lennorm` | ✓ | ✓ | ✓ | ✓ | 1 | | | | | |
 | `phase6_k4` | ✓ | ✓ | ✓ | ✓ | 4 | | | | | |
 
-## E.3 Two decisions to make before Phase 4
+## E.3 Two decisions to make before extending the DPO recipe
+
+*(written when Type III was still called Phase 4; both decisions remain open)*
 
 1. **Should `--fix_type2` default to ON for your own runs** once the Phase-1
    baseline is recorded? C.2 and C.3 mean Type II on Adult is close to noise. My
