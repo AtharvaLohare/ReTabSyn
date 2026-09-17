@@ -24,6 +24,7 @@ echo "  dataset      : $DATASET"
 echo "  data         : $DATA_PATH"
 echo "  run          : $PRETRAIN_DIR   (shared by every DPO variant)"
 echo "  epochs       : $DURATION   batch: $BATCH_SIZE   N_aug: $N_AUG"
+echo "  synth rows   : ${N_SYNTH:-train-split size}"
 
 # Refuse to overwrite a finished run. config.py defaults run_id to
 # phase1_baseline, so omitting it would silently write over the Phase 1
@@ -51,6 +52,7 @@ python3 pretrain.py \
   --save_steps "$SAVE_STEPS" \
   --split_label \
   --N_aug "$N_AUG" \
+  ${N_SYNTH:+--n_synth "$N_SYNTH"} \
   --shuffle_data
 
 echo "Pretraining completed: $PRETRAIN_DIR"

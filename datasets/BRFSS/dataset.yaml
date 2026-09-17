@@ -35,19 +35,22 @@ split:
 columns: null                     # all 26
 
 outputs:
-  primary: BRFSS_20k.csv
+  primary: BRFSS.csv
   subsample_size: 20000           # 349,341 rows at ~243 tokens would train for
                                   # many hours; 20k matches business_licenses
 
 train:
   llm: gpt2
-  epochs: 20
+  epochs: 5
   batch_size: 32
   test_idx: 0
   save_steps: 30000
   n_aug: 0                        # SMOTE interpolates numeric columns, which
                                   # would manufacture violations in every
                                   # derived-value rule below
+  # One synthetic row per REAL row. DAG and TabSyn both emit
+  # len(full dataset), so a smaller count is not comparable.
+  n_synth: 349341
 
 fds:
   # --- small determinant: expect these to be memorised outright ---
@@ -167,7 +170,7 @@ eval:
   n_eval_rows: 20000
   n_ipm_contexts: 500
   frequency_buckets: [1, 10, 100, 1000]
-  support_key: BRFSS_20k.csv
+  support_key: BRFSS.csv
   fd_stats: datasets/BRFSS/fd_stats.json
   # _BMI5 has 3,712 distinct values and WTKG3+HTM4 keys 6,766 -- exact IPM costs
   # |dom(A)| x n_contexts forward passes, so cap it.

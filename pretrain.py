@@ -36,6 +36,10 @@ def parse_args():
                         help='Whether to resume from checkpoint.')
     parser.add_argument('--checkpoint_dir', type=str, default='checkpoints',
                         help='Directory for saving checkpoints')
+    parser.add_argument('--n_synth', type=int, default=None,
+                        help='How many synthetic rows to generate. Defaults to the '
+                             'training-split size; set it to the full dataset row '
+                             'count to match other generators.')
     parser.add_argument('--experiment_dir', type=str, default='trainer_great',
                         help='Where HF Trainer writes its intermediate checkpoints. '
                              'Defaults to be_great\'s shared trainer_great/, which '
@@ -74,7 +78,13 @@ def main():
     train, test = load_split(args.data_path, split_label=args.split_label,
                              num_sample=args.num_sample)
 
-    num_sample = len(train) # Use train set size without augmentation
+    # Default is the training-split size, which is what ReTabSyn always did.
+    # Comparing against other generators needs one synthetic row per REAL row --
+    # DAG and TabSyn both emit len(full dataset), e.g. 101,766 for diabetes_UCI
+    # against a 91,589-row train split. --n_synth sets it explicitly.
+    num_sample = args.n_synth if args.n_synth else len(train)
+    print(f"Will generate {num_sample:,} synthetic rows "
+          f"(train split is {len(train):,})")
     
     # SMOTE data augmentation
     N_aug = args.N_aug

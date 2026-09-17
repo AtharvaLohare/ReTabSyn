@@ -56,6 +56,9 @@ def main():
         "TEST_IDX": test_idx,
         "SAVE_STEPS": tr.get("save_steps", 30000),
         "N_AUG": tr.get("n_aug", 0),
+        # Synthetic row count. Other generators emit one row per REAL row, so
+        # comparisons need the full dataset size rather than the train split.
+        "N_SYNTH": tr.get("n_synth", ""),
         "RUN_ID": run_id,
         "RUN_DIR": run_dir,
         "PRETRAIN_DIR": pretrain_dir,

@@ -7,7 +7,10 @@
 # dgx-p100-01 has 8 GPUs, so letting Slurm choose finds a free one.
 #SBATCH --gres=gpu:1
 #SBATCH --oversubscribe
-#SBATCH --time=04:00:00
+# Full-size runs need this. BRFSS is 314,406 training rows and then
+# generates 349,341 synthetic ones; 4 hours killed it mid-generation.
+# The partition's own MaxTime is infinite, so 24h costs nothing.
+#SBATCH --time=24:00:00
 #SBATCH --output=/u/student/2023/es23btech11010/ReTabSyn/slurm/%x_%j.out
 #SBATCH --error=/u/student/2023/es23btech11010/ReTabSyn/slurm/%x_%j.err
 

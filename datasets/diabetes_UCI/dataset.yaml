@@ -49,17 +49,20 @@ split:
 columns: null                     # all 34
 
 outputs:
-  primary: diabetes_UCI_20k.csv
+  primary: diabetes_UCI.csv
   subsample_size: 20000           # 101,766 rows at ~251 tokens is a long train;
                                   # 20k matches BRFSS and business_licenses
 
 train:
   llm: gpt2
-  epochs: 20
+  epochs: 10
   batch_size: 32
   test_idx: 0
   save_steps: 30000
   n_aug: 0
+  # One synthetic row per REAL row. DAG and TabSyn both emit
+  # len(full dataset), so a smaller count is not comparable.
+  n_synth: 101766
 
 fds: []                           # see the header -- none of the seven shipped
                                   # constraints is a functional dependency
@@ -105,6 +108,6 @@ eval:
   n_eval_rows: 20000
   n_ipm_contexts: 500
   frequency_buckets: [1, 10, 100, 1000]
-  support_key: diabetes_UCI_20k.csv
+  support_key: diabetes_UCI.csv
   fd_stats: datasets/diabetes_UCI/fd_stats.json
   max_ipm_domain: 500
