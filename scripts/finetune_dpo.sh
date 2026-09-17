@@ -13,6 +13,9 @@ RUN_ID_ARG="${2:-}"
 # FD_AWARE=1 mixes in Type III (FD-targeted, cell-scoped) preference pairs.
 # Unset, the stage runs exactly as ReTabSyn shipped it.
 FD_AWARE="${FD_AWARE:-}"
+# RESUME=True picks up the latest checkpoint in the run's dpo_model/ after a
+# crash; RESUME=<path> resumes from a specific one. Unset, training starts fresh.
+RESUME="${RESUME:-}"
 
 cd "$(dirname "$0")/.."
 source scripts/_env.sh
@@ -31,6 +34,7 @@ echo "  dataset : $DATASET"
 echo "  run     : $RUN_DIR"
 echo "  epochs  : $DPO_EPOCHS   beta: $DPO_BETA   lambda: $DPO_LAMBDA_REG"
 echo "  FD-aware: ${FD_AWARE:-no (Type I/II only)}"
+echo "  ckpts   : every $DPO_SAVE_STEPS steps, keeping $DPO_SAVE_TOTAL_LIMIT${RESUME:+   RESUMING from $RESUME}"
 
 # Refuse to overwrite a finished run. config.py defaults run_id to
 # phase1_baseline, so omitting it would silently write over the Phase 1
@@ -62,6 +66,9 @@ python3 DPOFeatureAndTarget.py \
   --perturb_target_prob "$DPO_PERTURB_TARGET_PROB" \
   --split_ratio "$DPO_SPLIT_RATIO" \
   --model_type "$DPO_MODEL_TYPE" \
+  --save_steps "$DPO_SAVE_STEPS" \
+  --save_total_limit "$DPO_SAVE_TOTAL_LIMIT" \
+  ${RESUME:+--resume_from_checkpoint "$RESUME"} \
   ${FD_AWARE:+--fd_config "$FD_CONFIG"}
 
 echo "DPO fine-tuning completed: $DPO_OUTPUT_DIR"

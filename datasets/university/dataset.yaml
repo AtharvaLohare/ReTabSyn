@@ -71,6 +71,10 @@ dpo:
   split_ratio: 1
   max_seq_len: 512
   model_type: xgboost
+  # Each checkpoint is a full ~1.4GB model copy. save_steps=100 with no limit
+  # wrote 54 of them on business_licenses (76GB) for a 475MB final model.
+  save_steps: 1000
+  save_total_limit: 1
   # Phase 4 will add fd-specific keys here (type_proportions, cell_scoped, ...)
 
 # --- Phase 4 ---

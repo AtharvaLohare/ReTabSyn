@@ -649,7 +649,19 @@ def main(args):
         output_dir=args.output_dir,
         num_train_epochs=args.epochs,
         logging_steps=10,  # More frequent logging
-        save_steps=100,    # Save more frequently in case of crash
+        # Checkpointing exists to survive a crash -- node failures have killed
+        # runs here after 1h41m. But every checkpoint is a full 1.4GB copy of
+        # the model, and save_steps=100 with no save_total_limit wrote 54 of
+        # them on business_licenses: 76GB, against 475MB for the final model
+        # anyone actually uses. Across three datasets that was 141GB, 85% of
+        # the disk allocation, and enough to block the next DPO run.
+        #
+        # Keep exactly one checkpoint, refreshed every 1000 steps. The limit is
+        # what makes this bounded: raising the interval alone still scales with
+        # run length, while save_total_limit caps disk no matter how long
+        # training goes.
+        save_steps=args.save_steps,
+        save_total_limit=args.save_total_limit,
         # learning_rate=5e-5,  # Add proper DPO learning rate (10-100x smaller than SFT)
         # lr_scheduler_type="cosine",  # Add learning rate scheduler
         # warmup_ratio=0.1,  # Add warmup for stable training
@@ -667,8 +679,14 @@ def main(args):
         lambda_reg=args.lambda_reg
     )
     
-    # Train and save model
-    dpo_trainer.train()
+    # Train and save model.
+    # resume_from_checkpoint makes the saved checkpoint worth its disk: without
+    # it the script had save_steps=100 "in case of crash" but no way to resume
+    # from what it saved, so a crashed run was always restarted from scratch.
+    resume = args.resume_from_checkpoint or None
+    if resume:
+        print(f"Resuming DPO from {resume}")
+    dpo_trainer.train(resume_from_checkpoint=resume)
     dpo_trainer.save_model()
     
     # Load fine tuned model in GReaT
@@ -722,6 +740,16 @@ if __name__ == "__main__":
     parser.add_argument('--max_seq_len', type=int, required=True, help='Maximum sequence length')
     
     # Add new model type argument
+    parser.add_argument('--save_steps', type=int, default=1000,
+                        help='Steps between checkpoint saves. Each checkpoint is a '
+                             'full model copy (~1.4GB for gpt2).')
+    parser.add_argument('--save_total_limit', type=int, default=1,
+                        help='How many checkpoints to keep. 1 means the newest '
+                             'replaces the previous, so disk stays bounded '
+                             'regardless of run length.')
+    parser.add_argument('--resume_from_checkpoint', type=str, default=None,
+                        help='Path to a checkpoint directory to resume from, or '
+                             '"True" to pick up the latest in output_dir.')
     parser.add_argument('--fd_config', type=str, default=None,
                         help='datasets/<name>/dataset.yaml. When given, Type III '
                              'FD-targeted preference pairs are mixed in per '

@@ -75,6 +75,10 @@ def main():
         "DPO_SPLIT_RATIO": dpo.get("split_ratio", 1),
         "DPO_MAX_SEQ_LEN": dpo.get("max_seq_len", 512),
         "DPO_MODEL_TYPE": dpo.get("model_type", "xgboost"),
+        # One checkpoint, refreshed every 1000 steps. save_total_limit is what
+        # keeps this bounded: the interval alone still scales with run length.
+        "DPO_SAVE_STEPS": dpo.get("save_steps", 1000),
+        "DPO_SAVE_TOTAL_LIMIT": dpo.get("save_total_limit", 1),
     }
     for k, v in out.items():
         print(f"{k}={shlex.quote(str(v))}")
