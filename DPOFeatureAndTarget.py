@@ -4,7 +4,7 @@ import random
 import numpy as np
 import pandas as pd
 
-from dataset_utils import load_split
+from dataset_utils import comma_columns, load_split
 from fd_spec import FDSet, canonicalize
 from datasets import Dataset, DatasetDict, concatenate_datasets
 from sklearn.preprocessing import LabelEncoder
@@ -14,7 +14,7 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 from trl import  DPOConfig
 from scipy.special import softmax
 
-from be_great import GReaT
+from custom_begreat import FDGReaT
 
 from smote import generate_smote_synthetic
 
@@ -538,7 +538,10 @@ def main(args):
     print("max_seq_len:", max_seq_len)
 
     # load a trained GReaT model
-    great_model_before_rl = GReaT(
+    # FDGReaT, not GReaT: the synthetic data written at the end of this script
+    # goes through its parser, which can read a value containing a comma.
+    # Plain GReaT truncates such a value at the first comma.
+    great_model_before_rl = FDGReaT(
         llm=args.llm,
         max_length=max_seq_len
     )
@@ -547,6 +550,10 @@ def main(args):
     great_model_before_rl.model = AutoModelForCausalLM.from_pretrained(args.base_model_path)
     great_model_before_rl._update_column_information(train)
     great_model_before_rl._update_conditional_information(train, cond_col)
+    great_model_before_rl.multi_value_columns = comma_columns(train)
+    if great_model_before_rl.multi_value_columns:
+        print(f"multi-value columns (contain ','): "
+              f"{sorted(great_model_before_rl.multi_value_columns)}")
     
     # Create initial perturbed dataset
     if args.dpo_data == 0:
