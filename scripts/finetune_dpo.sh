@@ -69,6 +69,8 @@ python3 DPOFeatureAndTarget.py \
   --save_steps "$DPO_SAVE_STEPS" \
   --save_total_limit "$DPO_SAVE_TOTAL_LIMIT" \
   ${RESUME:+--resume_from_checkpoint "$RESUME"} \
-  ${FD_AWARE:+--fd_config "$FD_CONFIG"}
+  ${FD_AWARE:+--fd_config "$FD_CONFIG"} \
+  ${FD_AWARE:+${DPO_TYPE_PROPORTIONS:+--type_proportions "$DPO_TYPE_PROPORTIONS"}} \
+  ${FD_AWARE:+${DPO_CELL_TERMINATOR:+--cell_terminator "$DPO_CELL_TERMINATOR"}}
 
 echo "DPO fine-tuning completed: $DPO_OUTPUT_DIR"

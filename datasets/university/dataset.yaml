@@ -79,9 +79,36 @@ dpo:
 
 # --- Phase 4 ---
 sampling:
+  # Default mix, used when a run_id names no variant below.
   type_proportions: {type1: 0.4, type2: 0.3, type3: 0.3}
   n_negatives: 1
   negative_source: marginal
+  # What a Type III completion ends with instead of the EOS token TRL appends
+  # to every completion. GReaT joins fields with ", ", so a mid-row cell is
+  # followed by a comma; training it to emit EOS there taught the model to end
+  # the row at the FD cell and took malformed rows from 0.44% to 84.38%.
+  cell_terminator: ","
+
+# Named DPO recipes, selected by run_id. The run directory is runs/<ds>/<run_id>,
+# so the directory name IS the recipe and runs/all_runs.csv records which recipe
+# produced which numbers -- no editing this file between runs.
+#
+# The dpo_type3_30pct results already on disk predate the terminator fix and are
+# NOT comparable to anything below.
+dpo_variants:
+  # Control. Type I/II only -- never run before, and without it "Type III broke
+  # generation" cannot be told apart from "DPO broke generation". The I:II ratio
+  # matches the other arms so only the type3 share differs.
+  dpo_t3_000:
+    type_proportions: {type1: 0.4, type2: 0.3, type3: 0.0}
+  # Maximum dose. Every pair puts gradient on an FD cell, so if cell-scoped DPO
+  # can move FD compliance at all it shows here. It also removes every pair
+  # whose completion reaches a row end, leaving row structure to the pretrained
+  # weights, beta and lambda_reg -- which is what the malformed gate tests.
+  dpo_t3_100:
+    type_proportions: {type1: 0.0, type2: 0.0, type3: 1.0}
+  dpo_t3_030:
+    type_proportions: {type1: 0.4, type2: 0.3, type3: 0.3}
 
 # --- Phase 5 ---
 ordering:

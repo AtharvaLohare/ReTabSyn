@@ -78,6 +78,54 @@ class DPOPositiveTrainer(DPOTrainer):
         super().__init__(*args, **kwargs)
         self.lambda_reg = lambda_reg
 
+    @staticmethod
+    def tokenize_row(features, processing_class, max_prompt_length,
+                     max_completion_length, add_special_tokens):
+        """As DPOTrainer.tokenize_row, but a cell-scoped pair ends in its own
+        suffix instead of EOS.
+
+        TRL appends eos_token_id to every completion unconditionally
+        (dpo_trainer.py:587-588). For a Type I or Type II pair that is correct:
+        their completions run to the end of the row, so EOS lands on a real row
+        boundary. A Type III completion is a single mid-row cell, so EOS lands
+        mid-row -- and dpo_loss below adds
+        lambda_reg * relu(ref_chosen_logps - policy_chosen_logps), which forces
+        the chosen sequence's total log-probability up. That total includes the
+        EOS token, so the model is actively trained to end the row at the FD
+        cell. University went 0.44% -> 84.38% malformed, and 107,997 of 108,000
+        discards were rows that simply stopped.
+
+        A row carrying a non-empty `completion_suffix` gets that string appended
+        to both completions and the trailing EOS removed, so the gradient lands
+        on the true continuation (",") instead. Rows without one are passed
+        through untouched, byte for byte.
+
+        This overrides rather than patches be_great/trl because vendor/ is a
+        gitignored symlink into site-packages: an edit there is invisible to git
+        and lost whenever the environment is rebuilt.
+        """
+        suffix = (features.get("completion_suffix") or "") if hasattr(features, "get") else ""
+        if not suffix:
+            return DPOTrainer.tokenize_row(
+                features, processing_class, max_prompt_length,
+                max_completion_length, add_special_tokens)
+
+        feats = dict(features)
+        feats["chosen"] = features["chosen"] + suffix
+        feats["rejected"] = features["rejected"] + suffix
+        out = DPOTrainer.tokenize_row(
+            feats, processing_class, max_prompt_length,
+            max_completion_length, add_special_tokens)
+
+        # Drop the EOS the parent appended. Guarded on the token actually being
+        # EOS: max_completion_length truncates AFTER the append, so a long
+        # completion may not end with it.
+        eos = processing_class.eos_token_id
+        for key in ("chosen_input_ids", "rejected_input_ids"):
+            if out[key] and out[key][-1] == eos:
+                out[key] = out[key][:-1]
+        return out
+
     def dpo_loss(
         self,
         policy_chosen_logps: torch.FloatTensor,

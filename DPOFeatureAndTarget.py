@@ -34,7 +34,7 @@ def _fmt_value(val):
     return str(val).strip()
 
 
-def make_fd_pair(row, fd, fdset, columns, rng):
+def make_fd_pair(row, fd, fdset, columns, rng, terminator=","):
     """Build ONE cell-scoped preference pair that isolates a functional dependency.
 
     The determinant is stated, the prompt stops immediately before the dependent
@@ -50,6 +50,22 @@ def make_fd_pair(row, fd, fdset, columns, rng):
     that do not, diluting the signal to almost nothing. Cutting the pair this way
     puts the loss exactly on the cell the FD governs -- restricting the span by
     construction instead of editing the loss function.
+
+    `terminator` is what the completion should end with. It matters because TRL
+    appends an EOS token to every completion (dpo_trainer.py:587), and
+    DPOPositiveTrainer's own term -- lambda_reg * relu(ref_chosen_logps -
+    policy_chosen_logps) -- forces the chosen sequence's total log-probability
+    up. That sum includes the appended EOS, so both the DPO margin and the
+    regulariser push P(EOS | "... education-num is 13") upward: the model is
+    trained to END THE ROW at the FD cell. Nothing pushes back, because Type I
+    and Type II are the only pairs whose completions reach a real row end and
+    they never see this context. University went from 0.44% to 84.38% malformed
+    rows, 107,997 of 108,000 discards being rows that simply stopped.
+
+    Emitting "," instead makes the same two terms push P("," | "... is 13") up,
+    which is the true continuation -- GReaT joins fields with ", ". The pair
+    carries the terminator rather than the trainer deciding, because the
+    tokenizer hook is a staticmethod and can only see the row.
 
     Returns None when the row cannot produce a usable pair (unseen determinant,
     or a dependent domain with only one value to choose from).
@@ -89,15 +105,22 @@ def make_fd_pair(row, fd, fdset, columns, rng):
 
     prompt = ", ".join(f"{c} is {_fmt_value(row[c])}" for c in prefix)
     prompt = f"{prompt}, {fd.dependent} is" if prompt else f"{fd.dependent} is"
+    # A dependent that IS the last column ends the row, so EOS is correct there
+    # and the suffix must stay empty. No current dataset declares such an FD --
+    # move_target_last puts the target last and no FD targets it -- but a future
+    # one could, and it would be silently wrong.
+    cols = list(columns)
+    is_last = cut == len(cols) - 1
     return {
         "prompt": prompt,
         "chosen": f" {_fmt_value(correct)}",
         "rejected": f" {_fmt_value(wrong)}",
+        "completion_suffix": "" if is_last else terminator,
     }
 
 
 def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr_threshold=0.1, Q=10, perturb_target_prob=0.5,
-                             fdset=None, type_proportions=None):
+                             fdset=None, type_proportions=None, cell_terminator=","):
     """
     Create perturbed dataset based on correlation between column pairs.
     
@@ -117,6 +140,8 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
             later draw and would change the Type I/II pairs too.
         type_proportions (dict): {"type1": .., "type2": .., "type3": ..}, used
             only when fdset is given.
+        cell_terminator (str): what a Type III completion ends with instead of
+            the EOS token TRL appends. See make_fd_pair for why this exists.
     """
     random.seed(42)
     np.random.seed(42)
@@ -192,7 +217,8 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
             u = fd_rng.random()
             if u < t3 and fd_list:
                 fd = fd_list[fd_rng.randrange(len(fd_list))]
-                pair = make_fd_pair(row, fd, fdset, df.columns, fd_rng)
+                pair = make_fd_pair(row, fd, fdset, df.columns, fd_rng,
+                                    terminator=cell_terminator)
                 if pair is not None:
                     data.append(pair)
                     n_type3 += 1
@@ -456,15 +482,27 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
         data.append({
             "prompt": prompt_str,
             "chosen": chosen_str,
-            "rejected": rejected_str
+            "rejected": rejected_str,
+            # Type I and Type II completions both run to the end of the row, so
+            # the EOS TRL appends lands where a row genuinely ends. Empty suffix
+            # means "leave the tokenization alone". Present on every row so the
+            # Dataset schema stays rectangular.
+            "completion_suffix": "",
         })
         
         if idx % 1000 == 0:
             print(f"Creating perturbed dataset: {idx} / {len(df)}")
         
     if fdset is not None:
+        # Report what was actually built. A row whose determinant is unseen
+        # falls through to Type I, so a run configured for 100% Type III is not
+        # literally 100% -- business_licenses skipped 886 rows. Print the
+        # realised share rather than the requested one.
+        realised = n_type3 / len(data) if data else 0.0
         print(f"Type III pairs: {n_type3} built, {n_type3_skipped} skipped "
               f"(unseen determinant or single-value domain)")
+        print(f"Realised mix: type3 {realised:.1%} of {len(data):,} pairs "
+              f"(requested {t3:.1%}); terminator={cell_terminator!r}")
 
     dataset = Dataset.from_pandas(pd.DataFrame(data))
 
@@ -565,11 +603,23 @@ def main(args):
             with open(args.fd_config) as f:
                 fd_cfg = yaml.safe_load(f)
             fdset = FDSet.from_config(fd_cfg).fit(train)
-            type_proportions = (fd_cfg.get("sampling") or {}).get("type_proportions")
-            print(f"FD-aware DPO: {len(fdset)} FD(s), type_proportions={type_proportions}")
+            sampling_cfg = fd_cfg.get("sampling") or {}
+            type_proportions = sampling_cfg.get("type_proportions")
+            cell_terminator = sampling_cfg.get("cell_terminator", ",")
+            # The CLI wins: it carries the dpo_variants entry that run_id names,
+            # so two arms of an experiment differ by run_id alone.
+            if args.type_proportions:
+                import json as _json
+                type_proportions = _json.loads(args.type_proportions)
+            if args.cell_terminator is not None:
+                cell_terminator = args.cell_terminator
+            print(f"FD-aware DPO: {len(fdset)} FD(s), "
+                  f"type_proportions={type_proportions}, "
+                  f"cell_terminator={cell_terminator!r}")
         dataset = create_perturbed_dataset(train, target_column, args.split_ratio, args.shuffle==1,
                                            perturb_target_prob=args.perturb_target_prob,
-                                           fdset=fdset, type_proportions=type_proportions)
+                                           fdset=fdset, type_proportions=type_proportions,
+                                           cell_terminator=cell_terminator)
         
         # Apply class balancing if minor_to_major_ratio is specified
         if args.minor_to_major_ratio != -1:
@@ -762,6 +812,14 @@ if __name__ == "__main__":
                              'FD-targeted preference pairs are mixed in per '
                              'sampling.type_proportions. Absent, behaviour is '
                              'exactly as before, RNG stream included.')
+    parser.add_argument('--type_proportions', type=str, default=None,
+                        help='JSON overriding sampling.type_proportions, e.g. '
+                             '\'{"type1":0,"type2":0,"type3":1.0}\'. Supplied by '
+                             'scripts/config.py from the dpo_variants entry named '
+                             'by run_id, so the run directory name is the recipe.')
+    parser.add_argument('--cell_terminator', type=str, default=None,
+                        help='What a Type III completion ends with instead of the '
+                             'EOS token TRL appends. Default "," -- see make_fd_pair.')
     parser.add_argument('--model_type', type=str, default='xgboost', choices=['xgboost', 'decision_tree'],
                       help='Type of model to use for training (xgboost or decision_tree)')
     

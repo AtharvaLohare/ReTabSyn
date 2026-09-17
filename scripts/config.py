@@ -10,6 +10,7 @@ source of truth.
 """
 
 import argparse
+import json
 import os
 import shlex
 import sys
@@ -39,6 +40,19 @@ def main():
     data_name = os.path.splitext(primary)[0]
     llm = tr.get("llm", "gpt2").replace("/", "-")
     test_idx = tr.get("test_idx", 0)
+
+    # DPO recipe. dpo_variants is keyed by run_id, so the run directory name IS
+    # the recipe: no editing dataset.yaml between arms of an experiment, and
+    # runs/all_runs.csv records which recipe produced which numbers. A run_id
+    # with no entry falls back to sampling.type_proportions.
+    sampling = cfg.get("sampling") or {}
+    variants = cfg.get("dpo_variants") or {}
+    variant = variants.get(run_id) or {}
+    if args.run_id and variants and run_id not in variants:
+        print(f"# note: run_id '{run_id}' names no dpo_variants entry; "
+              f"using sampling.type_proportions", file=sys.stderr)
+    type_props = variant.get("type_proportions") or sampling.get("type_proportions")
+    cell_terminator = variant.get("cell_terminator", sampling.get("cell_terminator", ","))
 
     pretrain_dir = os.path.join("runs", cfg["name"], "pretrain")
     dpo_dir = run_dir
@@ -95,6 +109,10 @@ def main():
         # keeps this bounded: the interval alone still scales with run length.
         "DPO_SAVE_STEPS": dpo.get("save_steps", 1000),
         "DPO_SAVE_TOTAL_LIMIT": dpo.get("save_total_limit", 1),
+        # JSON so the shell can carry it as one opaque word; empty means
+        # "leave it to the defaults in DPOFeatureAndTarget".
+        "DPO_TYPE_PROPORTIONS": json.dumps(type_props) if type_props else "",
+        "DPO_CELL_TERMINATOR": cell_terminator,
     }
     for k, v in out.items():
         print(f"{k}={shlex.quote(str(v))}")
