@@ -1,0 +1,110 @@
+{
+  "gender": {
+    "description": "The patient's recorded gender. Possible values are Male, Female, or Unknown/Invalid."
+  },
+  "age": {
+    "description": "The patient's age represented as a 10-year age group, such as 0–9, 10–19, 20–29, and so on up to 90–99 years."
+  },
+  "time_in_hospital": {
+    "description": "The total number of days the patient stayed in the hospital during this visit."
+  },
+  "num_lab_procedures": {
+    "description": "The total number of laboratory tests performed during the hospital visit, such as blood, urine, or other diagnostic tests."
+  },
+  "num_procedures": {
+    "description": "The number of medical procedures performed during the hospital visit, excluding laboratory tests."
+  },
+  "num_medications": {
+    "description": "The number of different medications the patient was given or used during the hospital visit."
+  },
+  "number_outpatient": {
+    "description": "The number of visits the patient made to a doctor or hospital as an outpatient during the year before this hospital admission. An outpatient visit does not involve staying in the hospital."
+  },
+  "number_emergency": {
+    "description": "The number of times the patient visited the emergency department during the year before this hospital admission."
+  },
+  "number_inpatient": {
+    "description": "The number of times the patient had been admitted to a hospital during the year before the current hospital visit."
+  },
+  "number_diagnoses": {
+    "description": "The total number of medical conditions or diagnoses recorded for the patient during the hospital visit."
+  },
+  "metformin": {
+    "description": "Metformin is a common medicine for type 2 diabetes. It mainly lowers blood sugar by reducing the amount of glucose produced by the liver and helping the body respond better to insulin. 'No' means it was not used, 'Steady' means treatment continued without change, 'Up' means it was increased, and 'Down' means it was decreased."
+  },
+  "repaglinide": {
+    "description": "Repaglinide is a diabetes medicine that stimulates the pancreas to release insulin, especially around meals, helping lower blood sugar. 'No' means it was not used, 'Steady' means no change, 'Up' means increased, and 'Down' means decreased."
+  },
+  "nateglinide": {
+    "description": "Nateglinide is a diabetes medicine that encourages the pancreas to release insulin around mealtimes, helping control blood sugar after eating. 'No' means it was not used, 'Steady' means no change, 'Up' means increased, and 'Down' means decreased."
+  },
+  "chlorpropamide": {
+    "description": "Chlorpropamide is an older diabetes medicine that stimulates the pancreas to release more insulin, helping lower blood sugar. 'No' means it was not used, 'Steady' means no change, 'Up' means increased, and 'Down' means decreased."
+  },
+  "glimepiride": {
+    "description": "Glimepiride is a diabetes medicine that encourages the pancreas to release more insulin, helping lower blood sugar. 'No' means it was not used, 'Steady' means no change, 'Up' means increased, and 'Down' means decreased."
+  },
+  "acetohexamide": {
+    "description": "Acetohexamide is an older diabetes medicine that stimulates the pancreas to release insulin and helps lower blood sugar. 'No' means it was not used, 'Steady' means no change, 'Up' means increased, and 'Down' means decreased."
+  },
+  "glipizide": {
+    "description": "Glipizide is a diabetes medicine that stimulates the pancreas to release insulin, helping lower blood sugar. 'No' means it was not used, 'Steady' means no change, 'Up' means increased, and 'Down' means decreased."
+  },
+  "glyburide": {
+    "description": "Glyburide is a diabetes medicine that increases insulin release from the pancreas, helping lower blood sugar. 'No' means it was not used, 'Steady' means no change, 'Up' means increased, and 'Down' means decreased."
+  },
+  "tolbutamide": {
+    "description": "Tolbutamide is an older diabetes medicine that stimulates the pancreas to release insulin and helps reduce blood sugar. 'No' means it was not used, 'Steady' means no change, 'Up' means increased, and 'Down' means decreased."
+  },
+  "pioglitazone": {
+    "description": "Pioglitazone is a diabetes medicine that makes the body's cells respond better to insulin, allowing glucose to move from the blood into the cells more effectively. This helps lower blood sugar. 'No' means it was not used, 'Steady' means no change, 'Up' means increased, and 'Down' means decreased."
+  },
+  "rosiglitazone": {
+    "description": "Rosiglitazone is a diabetes medicine that improves the body's sensitivity to insulin, helping cells use blood sugar more effectively. 'No' means it was not used, 'Steady' means no change, 'Up' means increased, and 'Down' means decreased."
+  },
+  "acarbose": {
+    "description": "Acarbose is a diabetes medicine that slows the digestion and absorption of carbohydrates, reducing the rise in blood sugar after meals. 'No' means it was not used, 'Steady' means no change, 'Up' means increased, and 'Down' means decreased."
+  },
+  "miglitol": {
+    "description": "Miglitol is a diabetes medicine that slows the digestion of carbohydrates, helping prevent blood sugar from rising too quickly after meals. 'No' means it was not used, 'Steady' means no change, 'Up' means increased, and 'Down' means decreased."
+  },
+  "troglitazone": {
+    "description": "Troglitazone was an older diabetes medicine that improved the body's response to insulin. It was later withdrawn because of serious liver-related safety problems. 'No' means it was not used, 'Steady' means no change, 'Up' means increased, and 'Down' means decreased."
+  },
+  "tolazamide": {
+    "description": "Tolazamide is an older diabetes medicine that stimulates the pancreas to release more insulin, helping lower blood sugar. 'No' means it was not used, 'Steady' means no change, 'Up' means increased, and 'Down' means decreased."
+  },
+  "examide": {
+    "description": "Examide was an experimental diabetes-drug category rather than a commonly used routine diabetes medicine. This column records whether its treatment status was absent, unchanged, increased, or decreased during the visit."
+  },
+  "citoglipton": {
+    "description": "Citoglipton was an experimental diabetes drug that was investigated for helping control blood sugar. This column records whether its treatment status was absent, unchanged, increased, or decreased during the visit."
+  },
+  "insulin": {
+    "description": "Insulin is a hormone that helps move glucose from the blood into the body's cells. Insulin treatment is used to lower blood sugar when the body does not produce enough insulin or cannot use it effectively. 'No' means it was not used, 'Steady' means no change, 'Up' means increased, and 'Down' means decreased."
+  },
+  "glyburide-metformin": {
+    "description": "A combination diabetes medicine containing glyburide and metformin. Glyburide increases insulin release, while metformin reduces glucose production by the liver and improves the body's response to insulin. 'No' means it was not used, 'Steady' means no change, 'Up' means increased, and 'Down' means decreased."
+  },
+  "glipizide-metformin": {
+    "description": "A combination diabetes medicine containing glipizide and metformin. Glipizide increases insulin release, while metformin helps reduce glucose production and improve insulin sensitivity. 'No' means it was not used, 'Steady' means no change, 'Up' means increased, and 'Down' means decreased."
+  },
+  "glimepiride-pioglitazone": {
+    "description": "A combination diabetes medicine containing glimepiride and pioglitazone. Glimepiride increases insulin release, while pioglitazone helps the body respond better to insulin. 'No' means it was not used, 'Steady' means no change, 'Up' means increased, and 'Down' means decreased."
+  },
+  "metformin-rosiglitazone": {
+    "description": "A combination diabetes medicine containing metformin and rosiglitazone. Metformin reduces glucose production by the liver, while rosiglitazone improves insulin sensitivity. 'No' means it was not used, 'Steady' means no change, 'Up' means increased, and 'Down' means decreased."
+  },
+  "metformin-pioglitazone": {
+    "description": "A combination diabetes medicine containing metformin and pioglitazone. Metformin reduces glucose production by the liver, while pioglitazone improves the body's response to insulin. 'No' means it was not used, 'Steady' means no change, 'Up' means increased, and 'Down' means decreased."
+  },
+  "change": {
+    "description": "Indicates whether any diabetes medication was changed during the hospital visit. 'Ch' means at least one diabetes medication was changed, while 'No' means no diabetes medication was changed."
+  },
+  "diabetesMed": {
+    "description": "Indicates whether the patient was prescribed or given at least one diabetes medicine during the hospital visit. 'Yes' means one or more diabetes medicines were used, while 'No' means none were used."
+  },
+  "readmitted": {
+    "description": "Indicates how soon the patient was readmitted to the hospital after discharge. '<30' means the patient was readmitted within 30 days, 'NO' means not readmitted, and '>30' means the patient was readmitted after 30 days."
+  }
+}

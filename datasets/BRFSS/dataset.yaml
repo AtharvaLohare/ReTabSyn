@@ -1,0 +1,174 @@
+# BRFSS -- CDC Behavioral Risk Factor Surveillance System.
+#
+# The strongest FD dataset in the project so far. Its ten rules are all
+# DERIVED-VALUE constraints: a column computed from another by a documented CDC
+# formula, so each is a genuine functional dependency rather than a statistical
+# association. They were verified against the data before being declared here.
+#
+# What makes it valuable is the spread. One dataset, one model, and determinant
+# cardinalities from 2 keys to 6,766 -- so the "training rows per rule" question
+# can be swept within a single run instead of across datasets:
+#
+#   EXERANY2 -> _TOTINDA          2 keys   ~174,000 rows/key   trivially memorised
+#   GENHLTH  -> _RFHLTH           5 keys    ~69,900 rows/key
+#   _AGEG5YR -> _AGE65YR         13 keys    ~26,900 rows/key
+#   HEIGHT3  -> HTIN4            56 keys     ~6,200 rows/key
+#   WEIGHT2  -> WTKG3           547 keys       ~640 rows/key
+#   _BMI5    -> _BMI5CAT      3,712 keys        ~94 rows/key
+#   WTKG3+HTM4 -> _BMI5       6,766 keys        ~52 rows/key   the useful zone
+
+name: BRFSS
+
+source:
+  kind: local
+  path: source/BRFSS.csv          # supplied, not downloadable
+
+target: DIABETE4                  # multiclass: 3.0 / 1.0 / 4.0 / 2.0 / 7.0
+conditional_col: null
+
+split:
+  test_size: 0.1
+  stratify: true                  # target is categorical and every class has
+                                  # >= 495 rows, so stratification is safe
+  random_state: 42
+
+columns: null                     # all 26
+
+outputs:
+  primary: BRFSS_20k.csv
+  subsample_size: 20000           # 349,341 rows at ~243 tokens would train for
+                                  # many hours; 20k matches business_licenses
+
+train:
+  llm: gpt2
+  epochs: 20
+  batch_size: 32
+  test_idx: 0
+  save_steps: 30000
+  n_aug: 0                        # SMOTE interpolates numeric columns, which
+                                  # would manufacture violations in every
+                                  # derived-value rule below
+
+fds:
+  # --- small determinant: expect these to be memorised outright ---
+  - id: exerany_to_totinda
+    determinant: [EXERANY2]
+    dependent: _TOTINDA
+    confidence: 0.99              # measured 0.99999
+    source: declared
+    mapping: null
+
+  - id: genhlth_to_rfhlth
+    determinant: [GENHLTH]
+    dependent: _RFHLTH
+    confidence: 0.99              # measured 1.00000
+    source: declared
+    mapping: null
+
+  - id: smoker_to_rfsmok
+    determinant: [_SMOKER3]
+    dependent: _RFSMOK3
+    confidence: 0.99              # measured 1.00000
+    source: declared
+    mapping: null
+
+  - id: ageg5yr_to_age65yr
+    determinant: [_AGEG5YR]
+    dependent: _AGE65YR
+    confidence: 0.99              # measured 1.00000
+    source: declared
+    mapping: null
+
+  # --- mid cardinality: unit conversions ---
+  - id: height_to_htin
+    determinant: [HEIGHT3]
+    dependent: HTIN4
+    confidence: 0.99              # measured 0.99998 -- feet/inches to inches
+    source: declared
+    mapping: null
+
+  - id: htin_to_htm
+    determinant: [HTIN4]
+    dependent: HTM4
+    confidence: 0.99              # measured 1.00000 -- inches to metres
+    source: declared
+    mapping: null
+
+  - id: weight_to_wtkg
+    determinant: [WEIGHT2]
+    dependent: WTKG3
+    confidence: 0.99              # measured 0.99998 -- pounds to kilograms
+    source: declared
+    mapping: null
+
+  # --- high cardinality: BMI and its categories ---
+  - id: bmi_to_bmicat
+    determinant: [_BMI5]
+    dependent: _BMI5CAT
+    confidence: 0.99              # measured 1.00000
+    source: declared
+    mapping: null
+
+  - id: bmi_to_rfbmi
+    determinant: [_BMI5]
+    dependent: _RFBMI5
+    confidence: 0.99              # measured 1.00000
+    source: declared
+    mapping: null
+
+  # Two-column determinant, and arithmetic rather than lookup: BMI computed
+  # from weight and height. 6,766 keys at ~52 rows each -- the regime where a
+  # rule is learnable but not memorisable.
+  - id: wtkg_htm_to_bmi
+    determinant: [WTKG3, HTM4]
+    dependent: _BMI5
+    confidence: 0.99              # measured 1.00000
+    source: declared
+    mapping: null
+
+# --- Phase 4 ---
+sampling:
+  type_proportions: {type1: 0.4, type2: 0.3, type3: 0.3}
+  n_negatives: 1
+  negative_source: marginal
+
+# --- Phase 5 ---
+ordering:
+  enabled: false
+  topo_prob: 0.0
+  apply_at_sampling: false
+
+# --- Phase 6 ---
+loss:
+  cell_scoped: false
+  length_normalize: false
+
+# --- Phase 3 ---
+sft:
+  fd_loss_weight: 1.0
+
+dpo:
+  epochs: 3
+  beta: 0.1
+  lambda_reg: 0.1
+  dpo_data: 0
+  shuffle: 1
+  n_aug: 0
+  perturb_target_prob: 0.5
+  split_ratio: 1
+  max_seq_len: 512
+  model_type: xgboost
+  save_steps: 1000
+  save_total_limit: 1
+
+eval:
+  temperatures: [0.7, 0.8, 1.0]
+  ipm_mode: exact
+  n_eval_rows: 20000
+  n_ipm_contexts: 500
+  frequency_buckets: [1, 10, 100, 1000]
+  support_key: BRFSS_20k.csv
+  fd_stats: datasets/BRFSS/fd_stats.json
+  # _BMI5 has 3,712 distinct values and WTKG3+HTM4 keys 6,766 -- exact IPM costs
+  # |dom(A)| x n_contexts forward passes, so cap it.
+  max_ipm_domain: 500

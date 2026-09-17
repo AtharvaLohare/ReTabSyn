@@ -1,0 +1,11 @@
+constraint_id,constraint,type,applicable_rows,violations,violation_rate_pct,satisfaction_pct,status,details
+C1,_AGEG5YR → _AGE65YR,Hard / Derived,345518,0,0.0,100.0,HOLDS,Consistency of reported-age group and 65+ classification
+C2,HEIGHT3 → HTIN4,Hard / Derived,349341,8,0.0023,99.9977,VIOLATED,Feet/inches to total inches conversion
+C3,HEIGHT3 → HTM4,Hard / Derived,349341,8,0.0023,99.9977,VIOLATED,Handles US and metric height representations
+C4,WEIGHT2 → WTKG3,Hard / Derived,349341,8,0.0023,99.9977,VIOLATED,Handles pounds and metric weight encoding
+C5,WTKG3 + HTIN4 → _BMI5,Hard / Derived,349341,0,0.0,100.0,HOLDS,BMI reconstructed using exact inch height; tolerance ±0.15
+C6,_BMI5 → _BMI5CAT,Hard / Derived,349341,0,0.0,100.0,HOLDS,BMI category consistency
+C7,_BMI5 → _RFBMI5,Hard / Derived,349341,0,0.0,100.0,HOLDS,Overweight/obesity risk-factor consistency
+C8,GENHLTH → _RFHLTH,Hard / Derived,349341,1,0.0003,99.9997,VIOLATED,Good/better versus fair/poor classification
+C9,EXERANY2 → _TOTINDA,Hard / Derived,349341,2,0.0006,99.9994,VIOLATED,Physical-activity consistency
+C10,_SMOKER3 → _RFSMOK3,Hard / Derived,349341,0,0.0,100.0,HOLDS,Current-smoking risk indicator consistency

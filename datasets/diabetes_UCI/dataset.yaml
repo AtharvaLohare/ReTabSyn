@@ -1,0 +1,110 @@
+# diabetes_UCI -- UCI Diabetes 130-US hospitals readmission data.
+#
+# NO FUNCTIONAL DEPENDENCIES ARE DECLARED, AND THAT IS DELIBERATE.
+#
+# The dataset ships seven hard constraints in constraints.ipynb, all verified
+# to hold on 100% of applicable rows. But none of them is a functional
+# dependency -- they are conditional and existential statements over SETS of
+# columns, which fd_spec cannot express:
+#
+#   C1  diabetesMed = No   ->  all 23 drug columns = No
+#   C2  diabetesMed = Yes  ->  at least one drug is active
+#   C3  change = No        ->  no drug is Up/Down
+#   C4  change = Ch        ->  diabetesMed = Yes
+#   C5  change = Ch        ->  at least one drug is active
+#   C6  any drug Up/Down   ->  change = Ch
+#   C7  any active drug    ->  diabetesMed = Yes
+#
+# An FD says "the value of A fixes the value of B". These say "IF a column takes
+# one particular value THEN a predicate holds over 23 other columns". C4 is the
+# closest to an FD and still is not one: change = Ch forces diabetesMed = Yes,
+# but change = No leaves diabetesMed free, so change does not determine it.
+#
+# Scanning all 1,122 ordered column pairs found 429 pairs at confidence >= 0.99,
+# and every one inspected is an artifact: the dependents (acetohexamide,
+# glimepiride-pioglitazone, metformin-pioglitazone) are almost entirely a single
+# value, so any column "predicts" them by always guessing it. This is the same
+# false positive as Adult's sex -> native-country, where 91% of rows were
+# United-States. None were declared.
+#
+# The dataset is prepared here so it is in the standard format and ready, but
+# measuring its constraints needs a constraint layer that can express
+# "at least one of these columns is active" -- a genuine extension, not a
+# config entry.
+
+name: diabetes_UCI
+
+source:
+  kind: local
+  path: source/diabetes_UCI.csv   # supplied, not downloadable
+
+target: readmitted                # multiclass: NO / >30 / <30
+conditional_col: null
+
+split:
+  test_size: 0.1
+  stratify: true                  # smallest class is <30 at 11,357 rows
+  random_state: 42
+
+columns: null                     # all 34
+
+outputs:
+  primary: diabetes_UCI_20k.csv
+  subsample_size: 20000           # 101,766 rows at ~251 tokens is a long train;
+                                  # 20k matches BRFSS and business_licenses
+
+train:
+  llm: gpt2
+  epochs: 20
+  batch_size: 32
+  test_idx: 0
+  save_steps: 30000
+  n_aug: 0
+
+fds: []                           # see the header -- none of the seven shipped
+                                  # constraints is a functional dependency
+
+# --- Phase 4 ---
+sampling:
+  type_proportions: {type1: 0.4, type2: 0.3, type3: 0.3}
+  n_negatives: 1
+  negative_source: marginal
+
+# --- Phase 5 ---
+ordering:
+  enabled: false
+  topo_prob: 0.0
+  apply_at_sampling: false
+
+# --- Phase 6 ---
+loss:
+  cell_scoped: false
+  length_normalize: false
+
+# --- Phase 3 ---
+sft:
+  fd_loss_weight: 1.0
+
+dpo:
+  epochs: 3
+  beta: 0.1
+  lambda_reg: 0.1
+  dpo_data: 0
+  shuffle: 1
+  n_aug: 0
+  perturb_target_prob: 0.5
+  split_ratio: 1
+  max_seq_len: 512
+  model_type: xgboost
+  save_steps: 1000
+  save_total_limit: 1
+
+eval:
+  temperatures: [0.7, 0.8, 1.0]
+  ipm_mode: exact
+  n_eval_rows: 20000
+  n_ipm_contexts: 500
+  frequency_buckets: [1, 10, 100, 1000]
+  support_key: diabetes_UCI_20k.csv
+  fd_stats: datasets/diabetes_UCI/fd_stats.json
+  max_ipm_domain: 500

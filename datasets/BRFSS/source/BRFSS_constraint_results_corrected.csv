@@ -1,0 +1,11 @@
+ID,Constraint,Type,Applicable,Violations,Violation_%,Status,Details
+C1,_AGEG5YR → _AGE65YR,Hard / Derived,345518,0,0.0,HOLDS,Both derived from reported AGE
+C2,HEIGHT3 → HTIN4,Hard / Derived,349341,8,0.0023,VIOLATED,Only standard feet/inches HEIGHT3 codes evaluated
+C3,HTIN4 → HTM4,Hard / Derived,349341,0,0.0,HOLDS,Tolerance accounts for 2-decimal storage
+C4,WEIGHT2 → WTKG3,Hard / Derived,349341,8,0.0023,VIOLATED,Includes CDC metric-weight branch
+C5,WTKG3 + HTM4 → _BMI5,Hard / Derived,349341,2472,0.7076,VIOLATED,Tolerance = ±0.25 BMI units due to stored rounding
+C6,_BMI5 → _BMI5CAT,Hard / Derived,349341,0,0.0,HOLDS,CDC BMI categories
+C7,_BMI5 → _RFBMI5,Hard / Derived,349341,0,0.0,HOLDS,CDC overweight/obese indicator
+C8,GENHLTH → _RFHLTH,Hard / Derived,349341,1,0.0003,VIOLATED,CDC good/better versus fair/poor classification
+C9,EXERANY2 → _TOTINDA,Hard / Derived,349341,2,0.0006,VIOLATED,CDC physical-activity indicator
+C10,_SMOKER3 → _RFSMOK3,Hard / Derived,349341,0,0.0,HOLDS,CDC current-smoker indicator
