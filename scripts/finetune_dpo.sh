@@ -25,7 +25,13 @@ eval "$(python scripts/config.py "$DATASET" ${RUN_ID_ARG:+--run_id "$RUN_ID_ARG"
 for path in "$DATA_PATH" ; do
     [ -f "$path" ] || { echo "Error: $path not found. Run: python datasets/$DATASET/prepare.py"; exit 1; }
 done
-for path in "$BASE_MODEL_PATH" "$PRETRAIN_DIR/sample.csv"; do
+# Only the model is a real precondition. This used to also require
+# $PRETRAIN_DIR/sample.csv as a proxy for "pretraining finished", but DPO never
+# opens that file -- DPOFeatureAndTarget.py reads --data_path, the real dataset.
+# Deleting a stale sample.csv therefore blocked a run that did not need it
+# (job 37865). model_great/ is the artifact pretraining writes last, so it is
+# the honest check.
+for path in "$BASE_MODEL_PATH" "$CHECKPOINT_PATH"; do
     [ -e "$path" ] || { echo "Error: $path not found. Run: scripts/pretrain.sh $DATASET $RUN_ID"; exit 1; }
 done
 
