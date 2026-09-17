@@ -11,6 +11,7 @@ where the raw data comes from and how it is cleaned.
 import json
 import os
 
+import numpy as np
 import pandas as pd
 import yaml
 from sklearn.model_selection import train_test_split
@@ -23,6 +24,11 @@ def load_dataset_config(dataset: str, root: str = "datasets") -> dict:
         cfg = yaml.safe_load(f)
     cfg.setdefault("name", dataset)
     cfg["_dir"] = os.path.join(root, dataset)
+    # split.indices_dir is written relative to the dataset directory, the same
+    # as source.path, so resolve it once here rather than in every prepare.py.
+    idx_dir = cfg.get("split", {}).get("indices_dir")
+    if idx_dir and not os.path.isabs(idx_dir):
+        cfg["split"]["indices_dir"] = os.path.join(cfg["_dir"], idx_dir)
     return cfg
 
 
@@ -77,8 +83,31 @@ def add_source_label(df: pd.DataFrame, target: str, split: dict) -> pd.DataFrame
     each of them independently passing a matching random_state.
 
     `split` accepts either test_size (a fraction) or test_num (a row count),
-    plus `stratify` (only meaningful for a categorical target).
+    plus `stratify` (only meaningful for a categorical target). If it names an
+    `indices_dir`, the split shipped with the dataset is used verbatim instead
+    and every other split key is ignored.
     """
+    idx_dir = split.get("indices_dir")
+    if idx_dir:
+        # The dataset ships its own split. Reproduce it exactly rather than
+        # drawing a fresh one: the baselines this data is compared against were
+        # trained on THEIR train.csv, so an independent split of the same size
+        # puts ~90% of their test rows into our training set. That contaminates
+        # every train-on-synthetic/test-on-real number and invalidates DCR
+        # outright. Sizes matching is not the same as membership matching.
+        tr = np.load(os.path.join(idx_dir, "train_indices.npy"))
+        te = np.load(os.path.join(idx_dir, "test_indices.npy"))
+        if len(tr) + len(te) != len(df):
+            raise ValueError(
+                f"shipped split covers {len(tr) + len(te)} rows but the frame "
+                f"has {len(df)} -- indices are positional into the full file, "
+                f"so they cannot be applied to a subsample or a filtered frame"
+            )
+        df = df.copy()
+        df["SOURCE_LABEL"] = "train"
+        df.iloc[te, df.columns.get_loc("SOURCE_LABEL")] = "test"
+        return df
+
     rs = split.get("random_state", 42)
     if "test_num" in split and split["test_num"]:
         test_size = int(split["test_num"])

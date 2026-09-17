@@ -42,6 +42,11 @@ target: readmitted                # multiclass: NO / >30 / <30
 conditional_col: null
 
 split:
+  # The dataset ships train_indices.npy / test_indices.npy. Use them: the
+  # baselines were trained on that exact split, so drawing our own -- even at
+  # the same 90/10 sizes -- would put ~90% of their test rows into our training
+  # set and contaminate every number computed against test.csv.
+  indices_dir: source
   test_size: 0.1
   stratify: true                  # smallest class is <30 at 11,357 rows
   random_state: 42
@@ -50,8 +55,7 @@ columns: null                     # all 34
 
 outputs:
   primary: diabetes_UCI.csv
-  subsample_size: 20000           # 101,766 rows at ~251 tokens is a long train;
-                                  # 20k matches BRFSS and business_licenses
+  subsample_size: null            # train on the full data -- see n_synth below
 
 train:
   llm: gpt2

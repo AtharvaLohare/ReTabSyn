@@ -27,6 +27,11 @@ target: DIABETE4                  # multiclass: 3.0 / 1.0 / 4.0 / 2.0 / 7.0
 conditional_col: null
 
 split:
+  # The dataset ships train_indices.npy / test_indices.npy. Use them: the
+  # baselines were trained on that exact split, so drawing our own -- even at
+  # the same 90/10 sizes -- would put ~90% of their test rows into our training
+  # set and contaminate every number computed against test.csv.
+  indices_dir: source
   test_size: 0.1
   stratify: true                  # target is categorical and every class has
                                   # >= 495 rows, so stratification is safe
@@ -36,8 +41,7 @@ columns: null                     # all 26
 
 outputs:
   primary: BRFSS.csv
-  subsample_size: 20000           # 349,341 rows at ~243 tokens would train for
-                                  # many hours; 20k matches business_licenses
+  subsample_size: null            # train on the full data -- see n_synth below
 
 train:
   llm: gpt2
