@@ -11,7 +11,8 @@ name: wilt
 
 source:
   kind: local
-  path: ../../csv/example/wilt.csv
+  path: source/wilt.csv           # was ../../csv/example/, moved here so the
+                                  # dataset is self-contained like the others
 
 target: class
 conditional_col: null
