@@ -598,6 +598,10 @@ def main(args):
         print(f"Creating perturbed dataset with split ratio {args.split_ratio}")
         fdset = None
         type_proportions = None
+        # Initialised here, not inside the branch: create_perturbed_dataset is
+        # called unconditionally below, so a run without --fd_config raised
+        # UnboundLocalError (jobs 37867, 37871). Unused when fdset is None.
+        cell_terminator = args.cell_terminator or ","
         if args.fd_config:
             import yaml
             with open(args.fd_config) as f:

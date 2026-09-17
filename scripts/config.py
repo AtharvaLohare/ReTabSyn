@@ -51,6 +51,12 @@ def main():
     if args.run_id and variants and run_id not in variants:
         print(f"# note: run_id '{run_id}' names no dpo_variants entry; "
               f"using sampling.type_proportions", file=sys.stderr)
+    # Naming a dpo_variants entry IS the request for FD-aware pairs, so turn it
+    # on rather than making the caller remember FD_AWARE=1 (jobs 37867 and 37871
+    # silently ran as plain Type I/II because it was missing). A control arm
+    # still needs this: type3=0 WITH an fdset is not the same as no fdset --
+    # create_perturbed_dataset draws from a separate RNG stream when an fdset is
+    # present, so only the former is a matched control.
     type_props = variant.get("type_proportions") or sampling.get("type_proportions")
     cell_terminator = variant.get("cell_terminator", sampling.get("cell_terminator", ","))
 
@@ -113,6 +119,7 @@ def main():
         # "leave it to the defaults in DPOFeatureAndTarget".
         "DPO_TYPE_PROPORTIONS": json.dumps(type_props) if type_props else "",
         "DPO_CELL_TERMINATOR": cell_terminator,
+        "FD_AWARE": "1" if variant else os.environ.get("FD_AWARE", ""),
     }
     for k, v in out.items():
         print(f"{k}={shlex.quote(str(v))}")
