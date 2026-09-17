@@ -29,7 +29,10 @@ echo "  synth rows   : ${N_SYNTH:-train-split size}"
 # Refuse to overwrite a finished run. config.py defaults run_id to
 # phase1_baseline, so omitting it would silently write over the Phase 1
 # results. Pass an explicit run_id, or set OVERWRITE=1 to reuse this one.
-if [ -n "$(ls -A "$CHECKPOINT_DIR" 2>/dev/null)" ] && [ -z "${OVERWRITE:-}" ]; then
+# Test for the saved model itself, not for any file: a cancelled job leaves an
+# empty trainer/ behind, which made this refuse to start a run that had never
+# produced a model.
+if [ -d "$CHECKPOINT_DIR/model_great" ] && [ -z "${OVERWRITE:-}" ]; then
     echo "Error: $PRETRAIN_DIR already contains a pretrained model."
     echo "       Pretraining runs ONCE per dataset and is reused by every DPO"
     echo "       variant, so this is almost never what you want."
