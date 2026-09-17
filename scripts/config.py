@@ -29,17 +29,19 @@ def main():
     tr = cfg.get("train", {})
     dpo = cfg.get("dpo", {})
     primary = cfg["outputs"]["primary"]
-    run_id = args.run_id or "phase1_baseline"
+    # Pretraining happens ONCE per dataset; DPO happens many times against it.
+    # So the pretrained model lives at runs/<dataset>/pretrain/ and each DPO
+    # variant is a sibling: runs/<dataset>/<run_id>/. run_id therefore names the
+    # DPO recipe, not the whole experiment.
+    run_id = args.run_id or "dpo"
     run_dir = os.path.join("runs", cfg["name"], run_id)
     # pretrain.py derives checkpoint names from the data file's basename
     data_name = os.path.splitext(primary)[0]
     llm = tr.get("llm", "gpt2").replace("/", "-")
     test_idx = tr.get("test_idx", 0)
 
-    # Two stages, identical shape: <run>/pretrain/ and <run>/dpo/, each holding
-    # model/ + sample.csv + samples/ + metrics.json.
-    pretrain_dir = os.path.join(run_dir, "pretrain")
-    dpo_dir = os.path.join(run_dir, "dpo")
+    pretrain_dir = os.path.join("runs", cfg["name"], "pretrain")
+    dpo_dir = run_dir
 
     out = {
         "DATASET": cfg["name"],
@@ -70,7 +72,11 @@ def main():
         # parallel "<run>_after_dpo" folder -- both stages of one run belong in
         # one run directory. run_id keeps the suffix so the two sets of rows
         # stay distinguishable in runs/all_runs.csv.
-        "DPO_EVAL_RUN_ID": f"{run_id}_after_dpo",
+        # run_id in all_runs.csv: "pretrain" for the shared baseline, the DPO
+        # recipe's own name for each variant. No "_after_dpo" suffix -- the
+        # name already says which stage it is.
+        "PRETRAIN_RUN_ID": "pretrain",
+        "DPO_EVAL_RUN_ID": run_id,
         "DPO_EVAL_DIR": dpo_dir,
         "DPO_EPOCHS": dpo.get("epochs", 3),
         "DPO_BETA": dpo.get("beta", 0.1),

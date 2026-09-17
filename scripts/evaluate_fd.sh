@@ -25,8 +25,8 @@ if [ "$EVAL_STAGE" = "dpo" ]; then
     fi
 else
     EVAL_MODEL="$BASE_MODEL_PATH"
-    EVAL_RUN_ID="$RUN_ID"
-    EVAL_OUT_DIR="$RUN_DIR"
+    EVAL_RUN_ID="$PRETRAIN_RUN_ID"
+    EVAL_OUT_DIR="$PRETRAIN_DIR"
     if [ ! -d "$EVAL_MODEL" ]; then
         echo "Error: $EVAL_MODEL not found. Run: scripts/pretrain.sh $DATASET ${RUN_ID}"
         exit 1
