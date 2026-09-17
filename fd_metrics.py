@@ -203,6 +203,9 @@ def invalid_probability_mass(model, tokenizer, fdset, fd, contexts, columns,
         "IPM_raw": float(np.mean(raw)) if raw else float("nan"),
         "IPM_renorm": float(np.mean(renorm)) if renorm else float("nan"),
         "IPM_raw_std": float(np.std(raw)) if raw else float("nan"),
+        "status": _ipm_status(raw, n_skipped, len(mapping), len(contexts))[0],
+        "unmeasurable_reason":
+            _ipm_status(raw, n_skipped, len(mapping), len(contexts))[1],
         "n_contexts": len(raw),
         "n_skipped": n_skipped,
         "domain_size": len(domain),
@@ -213,6 +216,25 @@ def invalid_probability_mass(model, tokenizer, fdset, fd, contexts, columns,
             for k, v in per_key.items()
         },
     }
+
+
+def _ipm_status(raw, n_skipped, n_keys, n_contexts) -> tuple:
+    """(status, reason) for an IPM result.
+
+    A bare nan reaching a results table reads as a number someone can quote.
+    `lng -> lat` produced one in all six business_licenses runs because every
+    probe context had a determinant absent from the training mapping -- the
+    determinant is a near-unique key, so there was nothing to score. That is
+    an unmeasurable rule, not a measurement of zero.
+    """
+    if raw:
+        return "ok", None
+    return "unmeasurable", (
+        f"none of the {n_contexts} probe contexts had a determinant value "
+        f"present in the training mapping ({n_skipped} skipped; the mapping "
+        f"holds {n_keys:,} keys). A determinant this close to unique has no "
+        f"known-correct dependent to score against."
+    )
 
 
 @torch.no_grad()
@@ -258,6 +280,9 @@ def _ipm_first_token(model, tokenizer, fdset, fd, contexts, columns,
         "mode": "first_token",
         "IPM_raw": float(np.mean(raw)) if raw else float("nan"),
         "IPM_renorm": float(np.mean(renorm)) if renorm else float("nan"),
+        "status": _ipm_status(raw, n_skipped, len(mapping), len(contexts))[0],
+        "unmeasurable_reason":
+            _ipm_status(raw, n_skipped, len(mapping), len(contexts))[1],
         "n_contexts": len(raw),
         "n_skipped": n_skipped,
         "domain_size": len(domain),

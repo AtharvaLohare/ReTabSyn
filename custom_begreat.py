@@ -21,12 +21,90 @@ import torch
 from tqdm import tqdm
 
 from be_great.great import GReaT, bcolors
-from be_great.great_utils import (
-    _convert_tokens_to_text,
-    _convert_text_to_tabular_data,
-)
+from be_great.great_utils import _convert_tokens_to_text
+
+
+def _field_column(fragment: str, columns: tp.List[str]) -> tp.Optional[str]:
+    """The column a fragment declares, or None if it declares none."""
+    head = fragment.strip().split(" is ", 1)[0]
+    return head if head in columns else None
+
+
+def convert_text_to_tabular_data(
+    text: tp.List[str], columns: tp.List[str],
+    multi_value_columns: tp.Optional[tp.Iterable[str]] = None,
+) -> pd.DataFrame:
+    """be_great's _convert_text_to_tabular_data, able to read commas in values.
+
+    A row serialises as "col is val, col is val, ..." and upstream parses it
+    back by splitting on ",". A value that contains one is indistinguishable
+    from a field boundary, so university's days="F,M,W" came back as "F" --
+    silently, in every generated row, which is why its days column sat at 0.91
+    TV distance in every run.
+
+    Given the columns whose values may hold a comma, a fragment is re-joined to
+    the previous field when BOTH hold:
+
+      * that field's column is one of them, and
+      * the fragment has no leading space.
+
+    The serialiser separates fields with ", " while a comma inside a value
+    carries none, so the space distinguishes them. Both tests are needed:
+    without the second, junk emitted after such a column ("days is W, GARBAGE")
+    would be absorbed into the value rather than dropped as it is today.
+
+    Left None, parsing is byte-for-byte upstream's, which is what every dataset
+    without commas in its values gets.
+
+    Known limit: a value containing ", " with the space cannot be told from a
+    field boundary, and falls back to upstream's truncating behaviour rather
+    than to absorbing junk.
+
+    This lives here rather than as an edit to vendor/be_great because vendor/
+    is a gitignored symlink into site-packages -- a change there is invisible
+    to git and lost whenever the environment is rebuilt.
+    """
+    generated = []
+    multi_value = set(multi_value_columns or ())
+
+    for t in text:
+        fragments = t.split(",")
+
+        if multi_value:
+            merged: tp.List[str] = []
+            for frag in fragments:
+                if _field_column(frag, columns) is not None:
+                    merged.append(frag)
+                elif (
+                    merged
+                    and frag[:1]
+                    and not frag[0].isspace()
+                    and _field_column(merged[-1], columns) in multi_value
+                ):
+                    merged[-1] += "," + frag
+            fragments = merged
+
+        td = dict.fromkeys(columns, "placeholder")
+        for f in fragments:
+            values = f.strip().split(" is ", 1)
+            if values[0] in columns and td[values[0]] == "placeholder":
+                try:
+                    td[values[0]] = values[1]
+                except IndexError:
+                    pass
+        generated.append(td)
+
+    df_gen = pd.DataFrame(generated)
+    df_gen.replace("None", None, inplace=True)
+    return df_gen
+
 
 class FDGReaT(GReaT):
+    #: Columns whose values may contain a comma. Set by the caller from the
+    #: training frame (see `multi_value_columns`); left unset, parsing behaves
+    #: exactly as upstream. Without it a value like "F,M,W" parses back as "F".
+    multi_value_columns = None
+
     def _legacy_sample(
         self,
         n_samples: int,
@@ -77,7 +155,10 @@ class FDGReaT(GReaT):
                     )
 
                     text_data = _convert_tokens_to_text(tokens, self.tokenizer)
-                    df_gen = _convert_text_to_tabular_data(text_data, self.columns)
+                    df_gen = convert_text_to_tabular_data(
+                        text_data, self.columns,
+                        multi_value_columns=self.multi_value_columns,
+                    )
                     stats["generated_total"] += len(df_gen)
                     stats["batches"] += 1
 

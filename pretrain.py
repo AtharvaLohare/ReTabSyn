@@ -2,10 +2,10 @@ import argparse
 import os
 import pandas as pd
 
-from dataset_utils import load_split
+from dataset_utils import comma_columns, load_split
 import numpy as np
 from sklearn.model_selection import train_test_split
-from be_great import GReaT
+from custom_begreat import FDGReaT
 
 from transformers import AutoTokenizer
 from smote import generate_smote_synthetic
@@ -137,9 +137,11 @@ def main():
     max_seq_len = calculate_max_seq_len(train, tokenizer)
     print("max_seq_len:", max_seq_len)
 
-    # Initialize the standard GReaT implementation.  The original repository
-    # referenced a missing CustomGReaT class; the local be_great version
-    # supports the required training, checkpointing, and sampling workflow.
+    # FDGReaT rather than GReaT: it is a drop-in subclass that tallies every
+    # discard reason during sampling, and whose parser can read a value
+    # containing a comma. vendor/be_great is a gitignored symlink into
+    # site-packages, so the fix has to live in tracked code to survive an
+    # environment rebuild.
     great_kwargs = {
         "llm": args.llm_name,
         "efficient_finetuning": args.efficient_finetuning,
@@ -154,7 +156,7 @@ def main():
         # selected model architecture (GPT-2 does not use q_proj/v_proj).
         great_kwargs["lora_config"] = {}
 
-    model_great = GReaT(
+    model_great = FDGReaT(
         **great_kwargs
     )
 
@@ -168,7 +170,7 @@ def main():
     
     if os.path.exists(checkpoint_path) and args.continue_training:
         print(f"Loading checkpoint from {checkpoint_path}")
-        model_great = GReaT.load_from_dir(checkpoint_path)
+        model_great = FDGReaT.load_from_dir(checkpoint_path)
 
     # Train model
     if not os.path.exists(checkpoint_path) or args.continue_training:
@@ -188,6 +190,13 @@ def main():
         base_model = model_great.model
         base_model.save_pretrained(base_model_path)
         print(f"Saved base model to {base_model_path}")
+
+    # Same reason as in evaluate_fd.load_model: a value containing a comma
+    # is otherwise parsed back truncated at the first one.
+    model_great.multi_value_columns = comma_columns(train)
+    if model_great.multi_value_columns:
+        print(f"multi-value columns (contain ','): "
+              f"{sorted(model_great.multi_value_columns)}")
 
     # Generate synthetic data
     synthetic_data = model_great.sample(n_samples=num_sample, max_length=max_seq_len, guided_sampling=args.guided_sampling)

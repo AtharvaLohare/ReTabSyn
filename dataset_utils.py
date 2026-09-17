@@ -17,6 +17,20 @@ import yaml
 from sklearn.model_selection import train_test_split
 
 
+#: Least share of training rows whose determinant value occurs more than once,
+#: for an FD to be measurable. Rows on a once-only key teach the model nothing
+#: it can reuse, so a rule below this leaves almost every generated row with a
+#: determinant never seen in training and therefore unscoreable.
+#:
+#: Measured on the rules already run, this separates cleanly where rows-per-key
+#: does not (1.51 usable vs 1.05 unusable is too fine a margin to trust):
+#:
+#:   zip -> council_district    55.0%  ->  47.4% of generated rows scoreable
+#:   issue+duration -> expiry   59.0%  ->  62.9%
+#:   lat -> lng                  8.4%  ->   0.04%   (8 rows out of 20,000)
+MIN_REPEAT_COVERAGE = 0.25
+
+
 def load_dataset_config(dataset: str, root: str = "datasets") -> dict:
     """Read datasets/<dataset>/dataset.yaml, the single source of truth."""
     path = os.path.join(root, dataset, "dataset.yaml")
@@ -124,6 +138,22 @@ def add_source_label(df: pd.DataFrame, target: str, split: dict) -> pd.DataFrame
     return df
 
 
+def comma_columns(df: pd.DataFrame) -> set:
+    """Columns whose values contain a comma.
+
+    GReaT serialises a row as "col is val, col is val, ..." and parses it back
+    by splitting on ",". A value that contains one -- university's
+    days="F,M,W" -- is therefore indistinguishable from a field boundary and
+    parsed back as "F". Handing this set to the sampler lets it tell the two
+    apart. Empty for every dataset that has no such value, in which case
+    parsing is unchanged.
+    """
+    return {
+        c for c in df.columns
+        if df[c].dtype == object and df[c].astype(str).str.contains(",", na=False).any()
+    }
+
+
 def build_fd_stats(frames: dict, fds: list, primary: str) -> dict:
     """Derive each FD's value mapping plus per-file training support.
 
@@ -155,6 +185,31 @@ def build_fd_stats(frames: dict, fds: list, primary: str) -> dict:
                 f"FD '{fd['id']}' is declared exact but {len(ambiguous)} "
                 f"determinant value(s) map to more than one {dep}: "
                 f"{list(ambiguous.index)[:5]}"
+            )
+
+        # A determinant close to unique cannot be measured. business_licenses
+        # declared lat -> lng, lng -> lat and lat -> addressed_license on
+        # 17,199 keys over 18,000 training rows, so only 8.4% of rows sat on a
+        # key seen more than once. Violation rate then came from 1-9 generated
+        # rows out of 20,000 and IPM returned nan in all six runs -- and both
+        # reached a results table looking like findings. Refuse the rule here,
+        # where a person reads the message.
+        train_rows = base[base["SOURCE_LABEL"] == "train"] \
+            if "SOURCE_LABEL" in base.columns else base
+        det_keys = (train_rows[det[0]].astype(str) if len(det) == 1
+                    else train_rows[det].astype(str).agg(" | ".join, axis=1))
+        vc = det_keys.value_counts()
+        coverage = float(vc[vc >= 2].sum()) / max(len(train_rows), 1)
+        if coverage < MIN_REPEAT_COVERAGE and not fd.get("allow_sparse", False):
+            raise ValueError(
+                f"FD '{fd['id']}' ({'+'.join(det)} -> {dep}): only "
+                f"{coverage:.1%} of {len(train_rows):,} training rows sit on a "
+                f"determinant value seen more than once ({len(vc):,} distinct "
+                f"values). Below {MIN_REPEAT_COVERAGE:.0%} almost every "
+                f"generated row carries a determinant never seen in training, "
+                f"so the violation denominator collapses and IPM has nothing "
+                f"to score. Drop the rule, or set allow_sparse: true to "
+                f"declare the limitation deliberately."
             )
 
         def _key(row):

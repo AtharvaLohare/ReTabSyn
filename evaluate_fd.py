@@ -23,7 +23,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 import fd_metrics as M
 from custom_begreat import FDGReaT
 from DPOUtils import calculate_max_seq_len
-from dataset_utils import load_split
+from dataset_utils import comma_columns, load_split
 from fd_spec import FDSet, canonicalize
 
 
@@ -59,6 +59,13 @@ def load_model(args, train):
     cond_col = args.conditional_col or train.columns[0]
     model._update_column_information(train)
     model._update_conditional_information(train, cond_col)
+    # Values containing a comma collide with the field separator when the
+    # generated sentence is parsed back; naming them lets the parser tell a
+    # comma inside a value from a field boundary. Empty for most datasets.
+    model.multi_value_columns = comma_columns(train)
+    if model.multi_value_columns:
+        print(f"multi-value columns (contain ','): "
+              f"{sorted(model.multi_value_columns)}")
     print(f"Loaded {args.base_model_path} (conditional_col={cond_col})")
     return model, tokenizer, max_seq_len
 

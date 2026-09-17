@@ -62,33 +62,31 @@ fds:
     source: declared
     mapping: null
 
-  - id: lat_to_addressed_license
-    determinant: [lat]
-    dependent: addressed_license
-    confidence: 0.99
-    source: declared
-    mapping: null
-
-  # --- expect these two to be dominated by unseen determinants ---
-  # lat takes 108,735 distinct values over 146,435 rows, and 76% of them appear
-  # exactly once, so each holds trivially: a near-unique key determines every
-  # other column. Most generated lat values will never have been seen in
-  # training, landing in n_unseen_determinant rather than in the violation rate.
-  # Their dependents are also too large to score IPM exactly -- see
-  # eval.max_ipm_domain below.
-  - id: lat_to_lng
-    determinant: [lat]
-    dependent: lng
-    confidence: 0.99
-    source: declared
-    mapping: null
-
-  - id: lng_to_lat
-    determinant: [lng]
-    dependent: lat
-    confidence: 0.99
-    source: declared
-    mapping: null
+  # --- RETIRED: the three lat/lng rules shipped in business_licenses_info.json
+  #
+  # They were declared, run, and produced numbers that cannot be used. lat takes
+  # 17,199 distinct values over 18,000 training rows, so only 8.4% of rows sit
+  # on a value seen more than once. Almost every generated latitude was one the
+  # model had never seen, which left:
+  #
+  #   lat -> addressed_license   4-9 scoreable rows out of 20,000
+  #   lat -> lng                 4-9 scoreable rows, "100% violation rate"
+  #   lng -> lat                 0-5 scoreable rows, IPM nan in all six runs
+  #
+  # A 100% violation rate computed from one row is not a finding, and the
+  # info.json metadata said so up front -- support 0.438, uniqueness_ratio
+  # 0.741. build_fd_stats now refuses any rule below MIN_REPEAT_COVERAGE, so
+  # re-adding these raises rather than silently producing the same numbers.
+  #
+  # addressed_license is doubly dead: it holds one distinct value ('Yes'), so
+  # nothing can ever be wrong.
+  #
+  # Kept here rather than deleted so the next person does not re-derive them
+  # from info.json and repeat the run.
+  #
+  #   - id: lat_to_addressed_license   determinant: [lat]  dependent: addressed_license
+  #   - id: lat_to_lng                 determinant: [lat]  dependent: lng
+  #   - id: lng_to_lat                 determinant: [lng]  dependent: lat
 
 dpo:
   epochs: 3
