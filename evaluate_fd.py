@@ -89,8 +89,9 @@ def evaluate_temperature(model, tokenizer, fdset, train, test, cfg, args, temper
     }
 
     if args.save_samples:
-        os.makedirs(args.out_dir, exist_ok=True)
-        df_gen.to_csv(os.path.join(args.out_dir, f"samples_T{temperature}.csv"), index=False)
+        sample_dir = os.path.join(args.out_dir, "samples")
+        os.makedirs(sample_dir, exist_ok=True)
+        df_gen.to_csv(os.path.join(sample_dir, f"T{temperature}.csv"), index=False)
 
     for fd in fdset:
         print(f"\n-- FD {fd.id} @ T={temperature}")

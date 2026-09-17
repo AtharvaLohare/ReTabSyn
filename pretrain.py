@@ -66,7 +66,9 @@ def main():
     data_name = os.path.splitext(os.path.basename(args.data_path))[0]
     llm_name = args.llm_name
     llm_name_for_saving = llm_name.replace("/", "-")
-    output_path = f"{args.synth_data_dir}/{data_name}_GReaT{llm_name_for_saving}_default_{args.test_idx}.csv"
+    # "sample.csv", not <data>_GReaT<llm>_default_<idx>.csv: the run directory
+    # already says which dataset and run this is.
+    output_path = os.path.join(args.synth_data_dir, "sample.csv")
 
     # Load and prepare data
     train, test = load_split(args.data_path, split_label=args.split_label,
@@ -147,8 +149,12 @@ def main():
     )
 
     # Load checkpoint if exists and continuing training
-    checkpoint_path = f"{args.checkpoint_dir}/great{llm_name_for_saving}_checkpoint_{data_name}_{args.test_idx}"
-    base_model_path = f"{args.checkpoint_dir}/trained_base_{llm_name_for_saving}_{data_name}_{args.test_idx}"
+    # Fixed names rather than great<llm>_checkpoint_<data>_<idx>: the run
+    # directory already records the dataset and run, so repeating them in the
+    # path only made it unreadable. "model" is the HuggingFace copy that
+    # everything actually loads; "model_great" is GReaT's own format.
+    checkpoint_path = os.path.join(args.checkpoint_dir, "model_great")
+    base_model_path = os.path.join(args.checkpoint_dir, "model")
     
     if os.path.exists(checkpoint_path) and args.continue_training:
         print(f"Loading checkpoint from {checkpoint_path}")

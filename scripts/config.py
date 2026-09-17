@@ -36,6 +36,11 @@ def main():
     llm = tr.get("llm", "gpt2").replace("/", "-")
     test_idx = tr.get("test_idx", 0)
 
+    # Two stages, identical shape: <run>/pretrain/ and <run>/dpo/, each holding
+    # model/ + sample.csv + samples/ + metrics.json.
+    pretrain_dir = os.path.join(run_dir, "pretrain")
+    dpo_dir = os.path.join(run_dir, "dpo")
+
     out = {
         "DATASET": cfg["name"],
         "DATA_PATH": os.path.join(d, "data", primary),
@@ -51,20 +56,22 @@ def main():
         "N_AUG": tr.get("n_aug", 0),
         "RUN_ID": run_id,
         "RUN_DIR": run_dir,
-        "CHECKPOINT_DIR": os.path.join(run_dir, "checkpoints"),
-        "SYNTH_DATA_DIR": os.path.join(run_dir, "synth_data"),
-        "TRAINER_DIR": os.path.join(run_dir, "trainer"),
-        "CHECKPOINT_PATH": os.path.join(
-            run_dir, "checkpoints", f"great{llm}_checkpoint_{data_name}_{test_idx}"),
-        "BASE_MODEL_PATH": os.path.join(
-            run_dir, "checkpoints", f"trained_base_{llm}_{data_name}_{test_idx}"),
-        # --- DPO stage (Phase 4) ---
-        "DPO_OUTPUT_DIR": os.path.join(run_dir, "dpo_model"),
-        # Evaluating the DPO'd model: same run tree, distinct run_id so the
-        # before and after rows sit side by side in runs/all_runs.csv.
+        "PRETRAIN_DIR": pretrain_dir,
+        "CHECKPOINT_DIR": pretrain_dir,
+        "SYNTH_DATA_DIR": pretrain_dir,
+        "TRAINER_DIR": os.path.join(pretrain_dir, "trainer"),
+        "CHECKPOINT_PATH": os.path.join(pretrain_dir, "model_great"),
+        "BASE_MODEL_PATH": os.path.join(pretrain_dir, "model"),
+        # --- DPO stage ---
+        "DPO_DIR": dpo_dir,
+        "DPO_OUTPUT_DIR": os.path.join(dpo_dir, "model"),
+        "DPO_SYNTH_DIR": dpo_dir,
+        # The DPO evaluation writes beside the DPO model rather than into a
+        # parallel "<run>_after_dpo" folder -- both stages of one run belong in
+        # one run directory. run_id keeps the suffix so the two sets of rows
+        # stay distinguishable in runs/all_runs.csv.
         "DPO_EVAL_RUN_ID": f"{run_id}_after_dpo",
-        "DPO_EVAL_DIR": os.path.join("runs", cfg["name"], f"{run_id}_after_dpo"),
-        "DPO_SYNTH_DIR": os.path.join(run_dir, "dpo_synth_data"),
+        "DPO_EVAL_DIR": dpo_dir,
         "DPO_EPOCHS": dpo.get("epochs", 3),
         "DPO_BETA": dpo.get("beta", 0.1),
         "DPO_LAMBDA_REG": dpo.get("lambda_reg", 0.1),

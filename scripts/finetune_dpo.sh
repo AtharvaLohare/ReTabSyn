@@ -25,7 +25,7 @@ eval "$(python scripts/config.py "$DATASET" ${RUN_ID_ARG:+--run_id "$RUN_ID_ARG"
 for path in "$DATA_PATH" ; do
     [ -f "$path" ] || { echo "Error: $path not found. Run: python datasets/$DATASET/prepare.py"; exit 1; }
 done
-for path in "$CHECKPOINT_PATH" "$BASE_MODEL_PATH" "$SYNTH_DATA_DIR"; do
+for path in "$BASE_MODEL_PATH" "$PRETRAIN_DIR/sample.csv"; do
     [ -e "$path" ] || { echo "Error: $path not found. Run: scripts/pretrain.sh $DATASET $RUN_ID"; exit 1; }
 done
 

@@ -700,11 +700,11 @@ def main(args):
     
     # Save final synthetic data
     os.makedirs(args.synth_data_dir, exist_ok=True)
-    new_synthetic_data.to_csv(
-        os.path.join(args.synth_data_dir, f"{data_name}_GReaTDPOFeatureTarget_default_{args.test_idx}.csv"),
-        index=False
-    )
-    print(f"Synthetic data after DPO training saved to: {args.synth_data_dir}/{data_name}_GReaTDPOFeatureTarget_default_{args.test_idx}.csv")
+    # "sample.csv", matching the pretrain stage -- the run directory already
+    # records the dataset and run.
+    sample_path = os.path.join(args.synth_data_dir, "sample.csv")
+    new_synthetic_data.to_csv(sample_path, index=False)
+    print(f"Synthetic data after DPO training saved to: {sample_path}")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='DPO Training Script')
