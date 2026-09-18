@@ -67,9 +67,28 @@ dpo:
 
 # --- Phase 4 ---
 sampling:
+  # Default mix, used when a run_id names no variant below.
   type_proportions: {type1: 0.4, type2: 0.3, type3: 0.3}
   n_negatives: 1
   negative_source: marginal
+  # What a Type III completion ends with instead of the EOS token TRL appends.
+  cell_terminator: ","
+
+# Named DPO recipes, selected by run_id: the run directory is runs/<ds>/<run_id>,
+# so the directory name IS the recipe and all_runs.csv records which recipe
+# produced which numbers. Naming a variant also switches FD-aware pairs on.
+dpo_variants:
+  # Control: Type I/II only. Needed to tell "Type III did X" apart from "DPO
+  # did X". type3=0 WITH an fdset is not the same as no fdset -- the type choice
+  # is drawn from a separate RNG stream when an fdset is present -- so only this
+  # is a matched control against the other arms.
+  dpo_t3_000:
+    type_proportions: {type1: 0.4, type2: 0.3, type3: 0.0}
+  dpo_t3_030:
+    type_proportions: {type1: 0.4, type2: 0.3, type3: 0.3}
+  # Maximum dose: every pair puts gradient on an FD cell.
+  dpo_t3_100:
+    type_proportions: {type1: 0.0, type2: 0.0, type3: 1.0}
 
 # --- Phase 5 ---
 ordering:
