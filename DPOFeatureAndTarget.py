@@ -284,10 +284,27 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
             # For target perturbation, split before target column
             target_idx = df.columns.get_loc(target)
             prompt_cols = df.columns[:target_idx]
-            prompt_str = ", ".join([f"{col} is {row[col]}" for col in prompt_cols])
-            
+            # The completion CONTINUES the row, so the separator between the
+            # last prompt field and the first completion field has to exist.
+            # Without it TRL concatenates "grade is B" + "tot_cred is 75" into
+            # "grade is Btot_cred is 75" -- and that is what the model was
+            # trained on. It learned to run a value straight into the next
+            # column name, which is why generated rows came back with a field
+            # like ", is Pol. Sci." or "ismester is Spring": the column name is
+            # fused away, the parser cannot find it, and the row is discarded.
+            # Type III never had this because its prompt already ends with the
+            # column name ("budget is") and its completion is just the value.
+            #
+            # The comma belongs to the prompt and the space to the completion.
+            # "grade is B," + " tot_cred is 75" tokenizes IDENTICALLY to the
+            # real row; "grade is B, " + "tot_cred is 75" inserts a stray space
+            # token instead.
+            _prefix = ", ".join([f"{col} is {row[col]}" for col in prompt_cols])
+            prompt_str = f"{_prefix}," if _prefix else ""
+            _sep = " " if _prefix else ""
+
             # Create chosen string (target with real value)
-            chosen_str = f"{target} is {row[target]}"
+            chosen_str = f"{_sep}{target} is {row[target]}"
             
             # Create rejected string (target with perturbed value)
             val = perturbed_row[target]
@@ -303,7 +320,7 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
             elif isinstance(val, (int, np.integer)):
                 val = int(val)
             
-            rejected_str = f"{target} is {val}"
+            rejected_str = f"{_sep}{target} is {val}"
             
         else:
             # Use existing correlation-based perturbation logic
@@ -432,7 +449,10 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
                 min_perturbed_idx = min([min(i,j) for i,j in chosen_pairs]) + 1
             
             prompt_cols = df.columns[:min_perturbed_idx]
-            prompt_str = ", ".join([f"{col} is {row[col]}" for col in prompt_cols])
+            # Same separator fix as the target-perturbation branch above.
+            _prefix = ", ".join([f"{col} is {row[col]}" for col in prompt_cols])
+            prompt_str = f"{_prefix}," if _prefix else ""
+            _sep = " " if _prefix else ""
 
             # Create chosen string (remaining columns with real values)
             chosen_cols = df.columns[min_perturbed_idx:]
@@ -447,7 +467,7 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
                 elif isinstance(val, (int, np.integer)):
                     val = int(val)
                 chosen_parts.append(f"{col} is {val}")
-            chosen_str = ", ".join(chosen_parts)
+            chosen_str = _sep + ", ".join(chosen_parts)
             
             # Create rejected string (remaining columns with perturbed values)
             # Format values properly to avoid tokenization issues
@@ -477,7 +497,7 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
                         val = round(float(val), 4)
                 
                 rejected_parts.append(f"{col} is {val}")
-            rejected_str = ", ".join(rejected_parts)
+            rejected_str = _sep + ", ".join(rejected_parts)
 
         data.append({
             "prompt": prompt_str,
