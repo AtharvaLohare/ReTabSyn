@@ -1,124 +1,301 @@
-# ReTabSyn: Reinforcement Learning for Realistic Tabular Synthesis
+# ReTabSyn — FD branch
 
-This repository contains code for training and fine-tuning language models for tabular data generation using GReaT (Generative Representation Learning for Tabular Data) and DPO (Direct Preference Optimization).
+Synthetic tabular data generation with [GReaT](https://github.com/kathrinse/be_great):
+a GPT-2 model is fine-tuned on a table's rows, then generates new rows that look
+like them. This branch (`exp/fd`) adds functional-dependency (FD) aware
+evaluation and fine-tuning on top of the original ReTabSyn code.
 
-## Table of Contents
+This README covers **training a model and generating synthetic data**. DPO
+fine-tuning is not documented here yet — see [DPO fine-tuning](#dpo-fine-tuning).
 
-1. [Environment Setup](#environment-setup)
-2. [Pre-training with GReaT](#pre-training-with-great)
-3. [DPO Fine-tuning](#dpo-fine-tuning)
-4. [Project Structure](#project-structure)
-5. [Requirements](#requirements)
+## Contents
 
-## Environment Setup
+1. [Setup](#1-setup)
+2. [How the repo is organised](#2-how-the-repo-is-organised)
+3. [Prepare a dataset](#3-prepare-a-dataset)
+4. [Train and generate](#4-train-and-generate)
+5. [Generate at another temperature](#5-generate-at-another-temperature)
+6. [Settings you will change](#6-settings-you-will-change)
+7. [Adding a new dataset](#7-adding-a-new-dataset)
+8. [Troubleshooting](#8-troubleshooting)
+9. [DPO fine-tuning](#dpo-fine-tuning)
 
-### 1. Install Conda Environment
+---
 
-The project uses a conda environment with all necessary dependencies. To set up the environment:
+## 1. Setup
 
-```bash
-# Create and activate the conda environment
-conda env create -f environment.yml
-conda activate rluf
-```
-
-### 2. Verify Installation
-
-After activating the environment, verify that all dependencies are installed correctly:
-
-```bash
-python -c "import torch; print(f'PyTorch version: {torch.__version__}')"
-python -c "import transformers; print(f'Transformers version: {transformers.__version__}')"
-python -c "import trl; print(f'TRL version: {trl.__version__}')"
-```
-
-### 3. Data Preparation
-
-Ensure your CSV data files are placed in the appropriate directories:
-- For pre-training: Place data files in `csv/` directory
-- The scripts expect specific data formats with optional `SOURCE_LABEL` column for train/test splits
-
-## Pre-training with GReaT
-
-### Overview
-
-The pre-training step uses GReaT (Generative Representation Learning for Tabular Data) to train a language model on tabular data. This creates a foundation model that can generate synthetic tabular data.
-
-### Running Pre-training
-
-Use the provided script to run pre-training:
+### Get the code
 
 ```bash
-# Make the script executable
-chmod +x runPretrain.sh
-
-# Run pre-training
-./runPretrain.sh
+git clone git@github.com:AtharvaLohare/ReTabSyn.git
+cd ReTabSyn
+git checkout exp/fd
 ```
 
-### Configuration Options
+### Create the conda environment
 
-The `runPretrain.sh` script includes the following key parameters:
+The scripts activate an environment named **`retabsyn`**, but `environment.yml`
+is named `rluf`. Pass `-n` so the name matches:
 
-- **LLM_NAME**: Base language model (default: "gpt2")
-- **DATA_PATH**: Path to input CSV file (default: "csv/imbalance/creditcard.csv")
-- **TEST_IDX**: Test index for multiple runs (default: 20005)
-- **DURATION**: Training duration/epochs (default: 50)
-- **BATCH_SIZE**: Batch size for training (default: 64)
-- **CHECKPOINT_DIR**: Directory for saving checkpoints (default: "checkpoints_imbalance")
-- **SYNTH_DATA_DIR**: Directory for saving synthetic data (default: "synth_data_imbalance")
-- **N_AUG**: Number of synthetic samples for augmentation (default: 1000)
+```bash
+conda env create -f environment.yml -n retabsyn
+```
+
+### Point the scripts at your machine
+
+Every run script sources `scripts/_env.sh`, which hardcodes two paths for the
+IITH cluster. On any other machine, edit them:
+
+```bash
+export HOME=/u/student/2023/es23btech11010                 # your home directory
+source /share/apps/anaconda3/2024.02-1/etc/profile.d/conda.sh   # your conda.sh
+```
+
+Check it works — this should print `CUDA available: True` on a GPU node:
+
+```bash
+source scripts/_env.sh
+```
+
+---
+
+## 2. How the repo is organised
+
+Each dataset lives in its own folder, and each run writes to its own folder:
+
+```
+datasets/<name>/
+    source/          raw data you supply, plus any shipped split indices
+    data/            prepared data the model trains on   (written by prepare.py)
+    dataset.yaml     every setting for this dataset
+    prepare.py       turns source/ into data/
+    fd_stats.json    FD lookup tables                    (written by prepare.py)
+
+runs/<name>/pretrain/
+    model/           the trained model
+    model_great/     the same model in GReaT's format
+    sample.csv       the synthetic data                  ← the output
+```
+
+Datasets available: `BRFSS`, `diabetes_UCI`, `university`, `business_licenses`,
+`adult`, `wilt`.
+
+`dataset.yaml` is the single source of truth. Nothing about a dataset is set on
+the command line.
+
+---
+
+## 3. Prepare a dataset
+
+Run once per dataset, and again whenever its source data changes:
+
+```bash
+source scripts/_env.sh
+python datasets/BRFSS/prepare.py
+```
+
+It reads `source/`, marks each row as `train` or `test`, and writes
+`data/BRFSS.csv`. Expected output:
+
+```
+Read datasets/BRFSS/source/BRFSS.csv: (349333, 26)
+Wrote datasets/BRFSS/data/BRFSS.csv: 349333 rows (314399 train / 34934 test)
+Wrote datasets/BRFSS/fd_stats.json
+```
+
+**The train/test split.** If the dataset ships `train_indices.npy` and
+`test_indices.npy` in `source/`, those are used exactly. This matters when
+comparing against other generators: they were trained on that split, so a
+different one would leak their test rows into our training data. BRFSS and
+diabetes_UCI both ship one. Other datasets get a seeded random split.
+
+`adult` downloads its data instead of reading `source/`.
+
+---
+
+## 4. Train and generate
+
+**Training and generation are one job.** It trains GPT-2 on the table, then
+immediately generates the synthetic data.
+
+### On the cluster (SLURM)
+
+```bash
+sbatch --job-name=pretrain_BRFSS slurm/job.sbatch pretrain BRFSS
+```
+
+The job runs on `cse-ai-gpu-all` with one GPU and a 24-hour limit.
+
+### Directly on a GPU node
+
+```bash
+bash scripts/pretrain.sh BRFSS
+```
+
+### Watching it
+
+```bash
+squeue -u $USER                                            # is it running?
+tail -f slurm/pretrain_BRFSS_<jobid>.out                   # which stage
+tr '\r' '\n' < slurm/pretrain_BRFSS_<jobid>.err | tail -1  # progress bar
+```
+
+The log prints `Fitting!` when training starts, and
+`Saved synthetic data to runs/BRFSS/pretrain/sample.csv` when it is done.
 
 ### Output
 
-The pre-training process will generate:
-- Checkpoint files in the specified `CHECKPOINT_DIR`
-- Synthetic data files in the specified `SYNTH_DATA_DIR`
-- Training logs and metrics
-
-## DPO Fine-tuning
-
-### Overview
-
-DPO (Direct Preference Optimization) fine-tuning improves the model's ability to generate high-quality synthetic data by learning from preference comparisons between generated samples.
-
-### Running DPO Fine-tuning
-
-Use the provided script to run DPO fine-tuning:
-
-```bash
-# Make the script executable
-chmod +x runFinetuneFeatureTarget.sh
-
-# Run DPO fine-tuning
-./runFinetuneFeatureTarget.sh
+```
+runs/BRFSS/pretrain/sample.csv     ← synthetic data
+runs/BRFSS/pretrain/model/         ← trained model
 ```
 
-### Configuration Options
+### How long it takes
 
-The `runFinetuneFeatureTarget.sh` script includes the following key parameters:
+Measured on one V100, running alone:
 
-- **llm**: Base language model (default: "gpt2")
-- **data_path**: Path to input CSV file
-- **synth_data_dir**: Directory containing synthetic data
-- **checkpoint_path**: Path to pre-trained model checkpoint
-- **base_model_path**: Path to base model
-- **output_dir**: Directory for saving DPO fine-tuned model
-- **max_seq_len**: Maximum sequence length (default: 512)
-- **epochs**: Number of training epochs (default: 3)
-- **N_aug**: Number of synthetic samples (default: 1000)
-- **perturb_target_prob**: Probability of perturbing target column (default: 0.5)
+| dataset | train rows | epochs | training | generation | total |
+|---|---|---|---|---|---|
+| diabetes_UCI | 90,990 | 10 | 2h 32m | 1h 20m | **3h 52m** |
+| BRFSS | 314,399 | 5 | 4h 01m | 4h 10m | **8h 11m** |
 
-### Prerequisites
+Generation runs at roughly 21–23 rows per second, so for large datasets it
+takes about as long as training.
 
-Before running DPO fine-tuning, ensure you have:
-1. Completed the pre-training step
-2. Generated synthetic data
-3. Located the checkpoint files from pre-training
+### Running several datasets
 
-### Output
+Submitting two at once can run out of GPU memory at startup. Chain them instead,
+so the second waits for the first:
 
-The DPO fine-tuning process will generate:
-- Fine-tuned model in the specified `output_dir`
-- Training logs and metrics
-- Evaluation results
+```bash
+A=$(sbatch --parsable --job-name=pretrain_diabetes_UCI slurm/job.sbatch pretrain diabetes_UCI)
+sbatch --dependency=afterany:$A --job-name=pretrain_BRFSS slurm/job.sbatch pretrain BRFSS
+```
+
+---
+
+## 5. Generate at another temperature
+
+Temperature controls how adventurous the model is. The default is **0.7**.
+
+- **Lower** — safer. The model favours common values, so rare categories come out
+  under-represented. At 0.7, BRFSS's rarer diabetes classes appear at about half
+  their real frequency.
+- **Higher** — more varied and closer to the real mix of rare values, but more
+  rows come out malformed.
+
+Once a model is trained, you can generate at a new temperature **without
+retraining**:
+
+```bash
+sbatch --export=ALL,OVERWRITE=1,TEMPERATURE=0.8 --job-name=gen_BRFSS_08 \
+       slurm/job.sbatch pretrain BRFSS
+```
+
+This loads the saved model, skips training, and writes a separate file:
+
+```
+runs/BRFSS/pretrain/sample.csv          ← temperature 0.7 (unchanged)
+runs/BRFSS/pretrain/sample_T0.8.csv     ← temperature 0.8 (new)
+```
+
+It takes only the generation time: about 4h 10m for BRFSS and 1h 20m for
+diabetes_UCI.
+
+> **Always set `TEMPERATURE` when using `OVERWRITE=1`.** Without it, the
+> temperature defaults to 0.7 and **replaces your existing `sample.csv`** with a
+> fresh draw from the same model.
+
+To use a different temperature permanently, set it in `dataset.yaml` instead
+(see below).
+
+---
+
+## 6. Settings you will change
+
+All in `datasets/<name>/dataset.yaml`:
+
+```yaml
+outputs:
+  primary: BRFSS.csv        # which prepared file to train on
+  subsample_size: null      # set a number to train on a random subset instead
+
+split:
+  indices_dir: source       # use the shipped train/test split, if there is one
+
+train:
+  epochs: 5                 # passes over the training data
+  batch_size: 32
+  n_synth: 349333           # how many synthetic rows to generate
+  temperature: 0.7          # optional; defaults to 0.7
+```
+
+**`n_synth`** — how many rows to generate. Left unset, it generates one row per
+*training* row. To compare against other generators, set it to the **full**
+dataset size (train + test), since that is what they produce. This does not show
+the model any test data; it only sets how many new rows to invent.
+
+**`epochs`** — larger datasets need fewer. BRFSS uses 5 and diabetes_UCI uses 10.
+
+After changing anything under `split` or `outputs`, run `prepare.py` again.
+
+---
+
+## 7. Adding a new dataset
+
+1. Create the folder and copy **only** the config and the prepare script:
+   ```bash
+   mkdir -p datasets/<new_name>/source
+   cp datasets/diabetes_UCI/dataset.yaml datasets/diabetes_UCI/prepare.py datasets/<new_name>/
+   ```
+   Don't copy the whole folder. That would bring diabetes_UCI's data and its
+   split indices along, and `prepare.py` would then try to apply diabetes's
+   train/test split to your data.
+2. Put your CSV in `datasets/<new_name>/source/`. If it comes with a split, add
+   its `train_indices.npy` and `test_indices.npy` there too.
+3. Edit `dataset.yaml` — at least `name`, `source.path`, `target`,
+   `outputs.primary`, `train.n_synth` and `train.epochs`.
+   - **No shipped split?** Delete the `indices_dir: source` line, so a seeded
+     random split is used instead.
+   - **No FDs to declare?** Set `fds: []`.
+4. In `prepare.py`, change `NAME = "diabetes_UCI"` to the new name.
+5. Prepare, then train:
+   ```bash
+   python datasets/<new_name>/prepare.py
+   sbatch --job-name=pretrain_<new_name> slurm/job.sbatch pretrain <new_name>
+   ```
+
+---
+
+## 8. Troubleshooting
+
+**`Error: runs/<name>/pretrain already contains a pretrained model.`**
+A model is already saved there. This protects you from retraining by accident.
+- To **retrain from scratch**, delete the run folder first:
+  `rm -rf runs/<name>`
+- To **generate at a new temperature** from the saved model, see
+  [section 5](#5-generate-at-another-temperature).
+
+**`torch.OutOfMemoryError: CUDA out of memory`**
+Another job is holding the GPU. Chain your jobs with `--dependency=afterany:<jobid>`
+rather than submitting them together.
+
+**`Error: datasets/<name>/data/<name>.csv not found`**
+Run `python datasets/<name>/prepare.py` first.
+
+**The job was killed for running out of time.**
+The limit is 24 hours in `slurm/job.sbatch`. BRFSS needs about 8, so this
+should only affect much larger datasets.
+
+**The synthetic file is smaller than I expected.**
+File managers measure in MiB (1,048,576 bytes), so a 41.7 MB file shows as
+about 39.8. Check the row count instead:
+`wc -l runs/<name>/pretrain/sample.csv`.
+
+---
+
+## DPO fine-tuning
+
+The DPO stage (`scripts/finetune_dpo.sh`) is under active development on this
+branch and is not documented here yet. Instructions will be added once it is
+stable.
