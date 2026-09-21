@@ -79,6 +79,10 @@ def main():
         # Synthetic row count. Other generators emit one row per REAL row, so
         # comparisons need the full dataset size rather than the train split.
         "N_SYNTH": tr.get("n_synth", ""),
+        # Generation temperature. An exported TEMPERATURE wins over the yaml, so
+        # one job can regenerate at a new temperature without editing config:
+        #   sbatch --export=ALL,OVERWRITE=1,TEMPERATURE=0.8 ... pretrain BRFSS
+        "TEMPERATURE": os.environ.get("TEMPERATURE") or tr.get("temperature", ""),
         "RUN_ID": run_id,
         "RUN_DIR": run_dir,
         "PRETRAIN_DIR": pretrain_dir,

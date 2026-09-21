@@ -40,6 +40,14 @@ def parse_args():
                         help='How many synthetic rows to generate. Defaults to the '
                              'training-split size; set it to the full dataset row '
                              'count to match other generators.')
+    parser.add_argument('--temperature', type=float, default=0.7,
+                        help='Sampling temperature for generation. 0.7 is the '
+                             'sampler default and writes sample.csv; any other value '
+                             'writes sample_T<temp>.csv beside it, so regenerating '
+                             'at a new temperature never overwrites an existing file. '
+                             'Higher values spread probability toward rarer values: '
+                             'at 0.7 the rare target classes come out at roughly half '
+                             'their real frequency.')
     parser.add_argument('--experiment_dir', type=str, default='trainer_great',
                         help='Where HF Trainer writes its intermediate checkpoints. '
                              'Defaults to be_great\'s shared trainer_great/, which '
@@ -71,8 +79,11 @@ def main():
     llm_name = args.llm_name
     llm_name_for_saving = llm_name.replace("/", "-")
     # "sample.csv", not <data>_GReaT<llm>_default_<idx>.csv: the run directory
-    # already says which dataset and run this is.
-    output_path = os.path.join(args.synth_data_dir, "sample.csv")
+    # already says which dataset and run this is. A non-default temperature gets
+    # its own file, so regenerating at 0.8 cannot overwrite the 0.7 output.
+    sample_name = ("sample.csv" if args.temperature == 0.7
+                   else f"sample_T{args.temperature}.csv")
+    output_path = os.path.join(args.synth_data_dir, sample_name)
 
     # Load and prepare data
     train, test = load_split(args.data_path, split_label=args.split_label,
@@ -168,12 +179,22 @@ def main():
     checkpoint_path = os.path.join(args.checkpoint_dir, "model_great")
     base_model_path = os.path.join(args.checkpoint_dir, "model")
     
-    if os.path.exists(checkpoint_path) and args.continue_training:
+    # A saved model is ALWAYS loaded. This used to happen only under
+    # --continue_training, while training was skipped whenever a model existed --
+    # so a re-run with OVERWRITE=1 did neither, and generated from the freshly
+    # constructed model above: stock GPT-2 that has never seen the table. It
+    # produced a normal-looking sample.csv of garbage with no error.
+    #
+    # Now a saved model is either continued (--continue_training) or used as-is
+    # to generate, and nothing is ever sampled from an untrained model. That also
+    # makes regenerating at a new temperature a generation-only job.
+    has_checkpoint = os.path.exists(checkpoint_path)
+    if has_checkpoint:
         print(f"Loading checkpoint from {checkpoint_path}")
         model_great = FDGReaT.load_from_dir(checkpoint_path)
 
     # Train model
-    if not os.path.exists(checkpoint_path) or args.continue_training:
+    if not has_checkpoint or args.continue_training:
         print("Fitting!")
         model_great.fit(
             train,
@@ -199,7 +220,10 @@ def main():
               f"{sorted(model_great.multi_value_columns)}")
 
     # Generate synthetic data
-    synthetic_data = model_great.sample(n_samples=num_sample, max_length=max_seq_len, guided_sampling=args.guided_sampling)
+    print(f"Generating {num_sample:,} rows at temperature {args.temperature} -> {output_path}")
+    synthetic_data = model_great.sample(n_samples=num_sample, max_length=max_seq_len,
+                                        temperature=args.temperature,
+                                        guided_sampling=args.guided_sampling)
     
     # Save synthetic data
     synthetic_data.to_csv(output_path, index=False)
