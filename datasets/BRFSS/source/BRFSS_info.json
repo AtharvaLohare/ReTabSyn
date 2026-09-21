@@ -65,7 +65,7 @@
     "file_type": "csv",
     "data_path": "/u/student/2024/cs24resch11013/DAG/Data/BRFSS/BRFSS.csv",
     "train_path": "/u/student/2024/cs24resch11013/DAG/Data/BRFSS/train.csv",
-    "test_path": "Data/BRFSS/test.csv",
+    "test_path": "/u/student/2024/cs24resch11013/DAG/Data/BRFSS/test.csv",
     "column_info": {
         "0": {
             "type": "numerical",
@@ -123,14 +123,9 @@
             "min": 1.0
         },
         "11": {
-            "type": "categorical",
-            "categorizes": [
-                1.0,
-                2.0,
-                3.0,
-                4.0,
-                7.0
-            ]
+            "type": "numerical",
+            "max": 7.0,
+            "min": 1.0
         },
         "12": {
             "type": "numerical",
@@ -278,7 +273,8 @@
                 "computer_representation": "Float"
             },
             "11": {
-                "sdtype": "categorical"
+                "sdtype": "numerical",
+                "computer_representation": "Float"
             },
             "12": {
                 "sdtype": "numerical",
@@ -338,8 +334,8 @@
             }
         }
     },
-    "train_num": 314406,
-    "test_num": 34935,
+    "train_num": 314399,
+    "test_num": 34934,
     "idx_mapping": {
         "0": 0,
         "1": 1,
@@ -396,10 +392,10 @@
         "24": 24,
         "25": 25
     },
-    "train_indices_path": "Data/BRFSS/train_indices.npy",
-    "test_indices_path": "Data/BRFSS/test_indices.npy",
+    "train_indices_path": "/u/student/2024/cs24resch11013/DAG/Data/BRFSS/train_indices.npy",
+    "test_indices_path": "/u/student/2024/cs24resch11013/DAG/Data/BRFSS/test_indices.npy",
     "split_source": "fast_train_test_split",
     "split_seed": 1234,
-    "train_indices_count": 314406,
-    "test_indices_count": 34935
+    "train_indices_count": 314399,
+    "test_indices_count": 34934
 }

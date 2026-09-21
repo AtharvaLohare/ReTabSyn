@@ -1,5 +1,13 @@
 # BRFSS -- CDC Behavioral Risk Factor Surveillance System.
 #
+# Refreshed 2026-09-20 from a re-cleaned source: 349,341 -> 349,333 rows. The 8
+# removed rows were the constraint violations, so nine of the ten rules below now
+# hold EXACTLY and are declared confidence 1.0 -- build_fd_stats verifies that and
+# raises if it ever stops being true. wtkg_htm_to_bmi keeps 0.99: it still has one
+# violating row, and the shipped constraint report (BRFSS_constraints_results.csv)
+# was not regenerated against the new file -- it still reports 349,341 rows and the
+# old violation counts.
+#
 # The strongest FD dataset in the project so far. Its ten rules are all
 # DERIVED-VALUE constraints: a column computed from another by a documented CDC
 # formula, so each is a genuine functional dependency rather than a statistical
@@ -54,35 +62,35 @@ train:
                                   # derived-value rule below
   # One synthetic row per REAL row. DAG and TabSyn both emit
   # len(full dataset), so a smaller count is not comparable.
-  n_synth: 349341
+  n_synth: 349333
 
 fds:
   # --- small determinant: expect these to be memorised outright ---
   - id: exerany_to_totinda
     determinant: [EXERANY2]
     dependent: _TOTINDA
-    confidence: 0.99              # measured 0.99999
+    confidence: 1.0              # measured 0.99999
     source: declared
     mapping: null
 
   - id: genhlth_to_rfhlth
     determinant: [GENHLTH]
     dependent: _RFHLTH
-    confidence: 0.99              # measured 1.00000
+    confidence: 1.0              # measured 1.00000
     source: declared
     mapping: null
 
   - id: smoker_to_rfsmok
     determinant: [_SMOKER3]
     dependent: _RFSMOK3
-    confidence: 0.99              # measured 1.00000
+    confidence: 1.0              # measured 1.00000
     source: declared
     mapping: null
 
   - id: ageg5yr_to_age65yr
     determinant: [_AGEG5YR]
     dependent: _AGE65YR
-    confidence: 0.99              # measured 1.00000
+    confidence: 1.0              # measured 1.00000
     source: declared
     mapping: null
 
@@ -90,21 +98,21 @@ fds:
   - id: height_to_htin
     determinant: [HEIGHT3]
     dependent: HTIN4
-    confidence: 0.99              # measured 0.99998 -- feet/inches to inches
+    confidence: 1.0              # measured 0.99998 -- feet/inches to inches
     source: declared
     mapping: null
 
   - id: htin_to_htm
     determinant: [HTIN4]
     dependent: HTM4
-    confidence: 0.99              # measured 1.00000 -- inches to metres
+    confidence: 1.0              # measured 1.00000 -- inches to metres
     source: declared
     mapping: null
 
   - id: weight_to_wtkg
     determinant: [WEIGHT2]
     dependent: WTKG3
-    confidence: 0.99              # measured 0.99998 -- pounds to kilograms
+    confidence: 1.0              # measured 0.99998 -- pounds to kilograms
     source: declared
     mapping: null
 
@@ -112,14 +120,14 @@ fds:
   - id: bmi_to_bmicat
     determinant: [_BMI5]
     dependent: _BMI5CAT
-    confidence: 0.99              # measured 1.00000
+    confidence: 1.0              # measured 1.00000
     source: declared
     mapping: null
 
   - id: bmi_to_rfbmi
     determinant: [_BMI5]
     dependent: _RFBMI5
-    confidence: 0.99              # measured 1.00000
+    confidence: 1.0              # measured 1.00000
     source: declared
     mapping: null
 

@@ -66,7 +66,7 @@ train:
   n_aug: 0
   # One synthetic row per REAL row. DAG and TabSyn both emit
   # len(full dataset), so a smaller count is not comparable.
-  n_synth: 101766
+  n_synth: 101101
 
 fds: []                           # see the header -- none of the seven shipped
                                   # constraints is a functional dependency

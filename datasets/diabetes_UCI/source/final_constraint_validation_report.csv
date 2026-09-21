@@ -1,0 +1,17 @@
+constraint_id,constraint,type,severity,applicable_rows,satisfied_rows,violations,satisfaction_rate_pct,violation_rate_pct,holds_in_real_data
+C1,diabetesMed = No -> all 23 drug columns = No,Cross-column semantic,Hard,23403,23403,0,100.0,0.0,True
+C2,diabetesMed = Yes -> at least one drug is active,Cross-column semantic,Hard,77698,77698,0,100.0,0.0,True
+C3,change = No -> no drug is Up/Down,Cross-column semantic,Hard,54755,54755,0,100.0,0.0,True
+C4,change = Ch -> diabetesMed = Yes,Cross-column dependency,Hard,46346,46346,0,100.0,0.0,True
+C5,change = Ch -> at least one drug is active,Cross-column semantic,Hard,46346,46346,0,100.0,0.0,True
+C6,Any drug Up/Down -> change = Ch,Reverse dependency,Hard,27361,27361,0,100.0,0.0,True
+C7,Any active drug -> diabetesMed = Yes,Reverse dependency,Hard,77698,77698,0,100.0,0.0,True
+P1,repaglinide + nateglinide should not both be active,Therapeutic duplication,Soft,101101,101101,0,100.0,0.0,True
+P2,pioglitazone + rosiglitazone should not both be active,Therapeutic duplication,Soft,101101,101101,0,100.0,0.0,True
+P3,acarbose + miglitol should not both be active,Therapeutic duplication,Soft,101101,101101,0,100.0,0.0,True
+P4,repaglinide + glimepiride should not both be active,Drug-class duplication,Soft,101101,101101,0,100.0,0.0,True
+P5,repaglinide + glipizide should not both be active,Drug-class duplication,Soft,101101,101101,0,100.0,0.0,True
+P6,repaglinide + glyburide should not both be active,Drug-class duplication,Soft,101101,101101,0,100.0,0.0,True
+P7,glimepiride + glipizide should not both be active,Same-class duplication,Soft,101101,101101,0,100.0,0.0,True
+P8,glimepiride + glyburide should not both be active,Same-class duplication,Soft,101101,101101,0,100.0,0.0,True
+P9,glipizide + glyburide should not both be active,Same-class duplication,Soft,101101,101101,0,100.0,0.0,True

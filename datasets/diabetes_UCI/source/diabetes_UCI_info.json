@@ -91,7 +91,7 @@
         },
         "3": {
             "type": "numerical",
-            "max": 132.0,
+            "max": 129.0,
             "min": 1.0
         },
         "4": {
@@ -106,7 +106,7 @@
         },
         "6": {
             "type": "numerical",
-            "max": 42.0,
+            "max": 40.0,
             "min": 0.0
         },
         "7": {
@@ -127,32 +127,32 @@
         "0": {
             "type": "categorical",
             "categorizes": [
-                "Female",
                 "Unknown/Invalid",
-                "Male"
+                "Male",
+                "Female"
             ]
         },
         "1": {
             "type": "categorical",
             "categorizes": [
-                "[40-50)",
-                "[0-10)",
-                "[80-90)",
-                "[70-80)",
-                "[20-30)",
-                "[60-70)",
-                "[50-60)",
-                "[90-100)",
+                "[30-40)",
                 "[10-20)",
-                "[30-40)"
+                "[40-50)",
+                "[70-80)",
+                "[60-70)",
+                "[0-10)",
+                "[20-30)",
+                "[80-90)",
+                "[50-60)",
+                "[90-100)"
             ]
         },
         "10": {
             "type": "categorical",
             "categorizes": [
                 "No",
-                "Up",
                 "Steady",
+                "Up",
                 "Down"
             ]
         },
@@ -160,8 +160,8 @@
             "type": "categorical",
             "categorizes": [
                 "No",
-                "Up",
                 "Steady",
+                "Up",
                 "Down"
             ]
         },
@@ -169,8 +169,8 @@
             "type": "categorical",
             "categorizes": [
                 "No",
-                "Up",
                 "Steady",
+                "Up",
                 "Down"
             ]
         },
@@ -178,8 +178,8 @@
             "type": "categorical",
             "categorizes": [
                 "No",
-                "Up",
                 "Steady",
+                "Up",
                 "Down"
             ]
         },
@@ -187,9 +187,9 @@
             "type": "categorical",
             "categorizes": [
                 "No",
-                "Up",
                 "Steady",
-                "Down"
+                "Down",
+                "Up"
             ]
         },
         "15": {
@@ -203,8 +203,8 @@
             "type": "categorical",
             "categorizes": [
                 "No",
-                "Up",
                 "Steady",
+                "Up",
                 "Down"
             ]
         },
@@ -212,8 +212,8 @@
             "type": "categorical",
             "categorizes": [
                 "No",
-                "Up",
                 "Steady",
+                "Up",
                 "Down"
             ]
         },
@@ -228,8 +228,8 @@
             "type": "categorical",
             "categorizes": [
                 "No",
-                "Up",
                 "Steady",
+                "Up",
                 "Down"
             ]
         },
@@ -237,26 +237,26 @@
             "type": "categorical",
             "categorizes": [
                 "No",
-                "Up",
                 "Steady",
-                "Down"
+                "Down",
+                "Up"
             ]
         },
         "21": {
             "type": "categorical",
             "categorizes": [
                 "No",
-                "Up",
                 "Steady",
-                "Down"
+                "Down",
+                "Up"
             ]
         },
         "22": {
             "type": "categorical",
             "categorizes": [
                 "No",
-                "Up",
                 "Steady",
+                "Up",
                 "Down"
             ]
         },
@@ -271,16 +271,16 @@
             "type": "categorical",
             "categorizes": [
                 "No",
-                "Up",
-                "Steady"
+                "Steady",
+                "Up"
             ]
         },
         "25": {
             "type": "categorical",
             "categorizes": [
                 "No",
-                "Up",
                 "Steady",
+                "Up",
                 "Down"
             ]
         },
@@ -288,8 +288,8 @@
             "type": "categorical",
             "categorizes": [
                 "No",
-                "Up",
                 "Steady",
+                "Up",
                 "Down"
             ]
         },
@@ -324,8 +324,8 @@
         "31": {
             "type": "categorical",
             "categorizes": [
-                "No",
-                "Ch"
+                "Ch",
+                "No"
             ]
         },
         "32": {
@@ -494,8 +494,8 @@
             }
         }
     },
-    "train_num": 91589,
-    "test_num": 10177,
+    "train_num": 90990,
+    "test_num": 10111,
     "idx_mapping": {
         "0": 8,
         "1": 9,
@@ -572,6 +572,12 @@
     "test_indices_path": "Data/diabetes_UCI/test_indices.npy",
     "split_source": "fast_train_test_split",
     "split_seed": 1234,
-    "train_indices_count": 91589,
-    "test_indices_count": 10177
+    "train_indices_count": 90990,
+    "test_indices_count": 10111,
+    "constraint_cleaning": true,
+    "constraint_cleaning_rule": "Remove any row violating P1-P9 or C1-C7",
+    "constraint_violations_path": "Data/diabetes_UCI/diabetes_UCI_constraint_violations.csv",
+    "constraint_backup_path": "Data/diabetes_UCI/diabetes_UCI_before_constraint_cleaning.csv",
+    "constraint_rows_removed": 0,
+    "constraint_rows_remaining": 101101
 }
