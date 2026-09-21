@@ -5,8 +5,7 @@ a GPT-2 model is fine-tuned on a table's rows, then generates new rows that look
 like them. This branch (`exp/fd`) adds functional-dependency (FD) aware
 evaluation and fine-tuning on top of the original ReTabSyn code.
 
-This README covers **training a model and generating synthetic data**. DPO
-fine-tuning is not documented here yet — see [DPO fine-tuning](#dpo-fine-tuning).
+This README covers **training a model and generating synthetic data**.
 
 ## Contents
 
@@ -18,7 +17,6 @@ fine-tuning is not documented here yet — see [DPO fine-tuning](#dpo-fine-tunin
 6. [Settings you will change](#6-settings-you-will-change)
 7. [Adding a new dataset](#7-adding-a-new-dataset)
 8. [Troubleshooting](#8-troubleshooting)
-9. [DPO fine-tuning](#dpo-fine-tuning)
 
 ---
 
@@ -294,8 +292,3 @@ about 39.8. Check the row count instead:
 
 ---
 
-## DPO fine-tuning
-
-The DPO stage (`scripts/finetune_dpo.sh`) is under active development on this
-branch and is not documented here yet. Instructions will be added once it is
-stable.
