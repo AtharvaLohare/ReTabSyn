@@ -10,13 +10,14 @@ This README covers **training a model and generating synthetic data**.
 ## Contents
 
 1. [Setup](#1-setup)
-2. [How the repo is organised](#2-how-the-repo-is-organised)
-3. [Prepare a dataset](#3-prepare-a-dataset)
-4. [Train and generate](#4-train-and-generate)
-5. [Generate at another temperature](#5-generate-at-another-temperature)
-6. [Settings you will change](#6-settings-you-will-change)
-7. [Adding a new dataset](#7-adding-a-new-dataset)
-8. [Troubleshooting](#8-troubleshooting)
+2. [Running on your own account or machine](#2-running-on-your-own-account-or-machine)
+3. [How the repo is organised](#3-how-the-repo-is-organised)
+4. [Prepare a dataset](#4-prepare-a-dataset)
+5. [Train and generate](#5-train-and-generate)
+6. [Generate at another temperature](#6-generate-at-another-temperature)
+7. [Settings you will change](#7-settings-you-will-change)
+8. [Adding a new dataset](#8-adding-a-new-dataset)
+9. [Troubleshooting](#9-troubleshooting)
 
 ---
 
@@ -39,25 +40,108 @@ is named `rluf`. Pass `-n` so the name matches:
 conda env create -f environment.yml -n retabsyn
 ```
 
-### Point the scripts at your machine
+### Before you run anything
 
-Every run script sources `scripts/_env.sh`, which hardcodes two paths for the
-IITH cluster. On any other machine, edit them:
+The scripts contain paths for the account that wrote them. **Unless you are that
+account, you have to change some of them first** — see
+[section 2](#2-running-on-your-own-account-or-machine). This applies even if you
+are on the same cluster.
+
+---
+
+## 2. Running on your own account or machine
+
+A few settings are hardcoded. Some are tied to **one user's account**, and some to
+**the IITH GPU cluster**. Which ones you change depends on where you are running.
+
+### What to change
+
+| file | line | setting | another user, same cluster | a different machine |
+|---|---|---|---|---|
+| `scripts/_env.sh` | 7 | `export HOME=/u/student/2023/es23btech11010` | **change** | **change** |
+| `scripts/_env.sh` | 8 | `source /share/apps/anaconda3/2024.02-1/etc/profile.d/conda.sh` | keep | **change** |
+| `slurm/job.sbatch` | 3 | `#SBATCH --partition=cse-ai-gpu-all` | keep | **change** |
+| `slurm/job.sbatch` | 14 | `#SBATCH --output=/u/student/2023/es23btech11010/ReTabSyn/slurm/%x_%j.out` | **change** | **change** |
+| `slurm/job.sbatch` | 15 | `#SBATCH --error=/u/student/2023/es23btech11010/ReTabSyn/slurm/%x_%j.err` | **change** | **change** |
+| `slurm/job.sbatch` | 27 | `cd /u/student/2023/es23btech11010/ReTabSyn` | **change** | **change** |
+
+Line numbers can drift as the files change, so search for the text if they
+don't match.
+
+- **`HOME`** must be *your* home directory. Conda looks there for the
+  `retabsyn` environment you created, so with someone else's path it activates
+  the wrong environment, or fails.
+- **`--output`, `--error` and `cd`** must point at *your* copy of the repo. With
+  someone else's path, the job either can't write its logs or runs their code.
+- **`conda.sh` and `--partition`** are shared by everyone on the IITH cluster, so
+  only change them on a different machine.
+
+`slurm/real_baseline.sbatch` has the same partition, output, error and `cd`
+lines. Change it too if you use it.
+
+### Finding your values
 
 ```bash
-export HOME=/u/student/2023/es23btech11010                 # your home directory
-source /share/apps/anaconda3/2024.02-1/etc/profile.d/conda.sh   # your conda.sh
+echo $HOME          # your home directory
+pwd                 # run inside the repo: this is the path for --output, --error and cd
+conda info --base   # conda.sh is at <this path>/etc/profile.d/conda.sh
+sinfo               # lists your cluster's partitions; pick one with GPUs
 ```
 
-Check it works — this should print `CUDA available: True` on a GPU node:
+### Check it works
 
 ```bash
 source scripts/_env.sh
 ```
 
+On a GPU node this should print `CUDA available: True`. If it prints `False`, or
+can't find the environment, recheck the `HOME` and `conda.sh` lines.
+
+### What you need
+
+- **An NVIDIA GPU with CUDA.** Training uses mixed precision (fp16), which needs
+  a GPU, so it will not run on a CPU. Everything here was tested on a 32 GB V100.
+- **Conda**, with the `retabsyn` environment from [Setup](#1-setup).
+- **SLURM is optional** — see below.
+
+### Without SLURM
+
+On a machine with a GPU but no SLURM, skip `slurm/job.sbatch` and run the script
+directly:
+
+```bash
+bash scripts/pretrain.sh BRFSS
+```
+
+Then only the two `scripts/_env.sh` lines matter. A BRFSS run takes about 8 hours,
+so start it inside `tmux` or with `nohup` — otherwise it stops when you
+disconnect:
+
+```bash
+nohup bash scripts/pretrain.sh BRFSS > pretrain_BRFSS.log 2>&1 &
+```
+
+### Getting the data
+
+Not every dataset's raw data is in the repository:
+
+| dataset | raw data |
+|---|---|
+| `university`, `wilt` | included — nothing to do |
+| `adult` | downloaded automatically by `prepare.py` |
+| `BRFSS`, `diabetes_UCI`, `business_licenses` | **not included** — get the CSV and put it in `datasets/<name>/source/` |
+
+The large CSVs are kept out of git on purpose. Their train/test split files and
+config *are* included, so once the CSV is in place, `prepare.py` runs as normal.
+
+**Use the same version of the CSV.** BRFSS and diabetes_UCI ship split files
+that match an exact row count. With a different version of the data,
+`prepare.py` stops with an error about the row count, rather than applying the
+wrong split.
+
 ---
 
-## 2. How the repo is organised
+## 3. How the repo is organised
 
 Each dataset lives in its own folder, and each run writes to its own folder:
 
@@ -83,7 +167,7 @@ the command line.
 
 ---
 
-## 3. Prepare a dataset
+## 4. Prepare a dataset
 
 Run once per dataset, and again whenever its source data changes:
 
@@ -111,7 +195,7 @@ diabetes_UCI both ship one. Other datasets get a seeded random split.
 
 ---
 
-## 4. Train and generate
+## 5. Train and generate
 
 **Training and generation are one job.** It trains GPT-2 on the table, then
 immediately generates the synthetic data.
@@ -172,7 +256,7 @@ sbatch --dependency=afterany:$A --job-name=pretrain_BRFSS slurm/job.sbatch pretr
 
 ---
 
-## 5. Generate at another temperature
+## 6. Generate at another temperature
 
 Temperature controls how adventurous the model is. The default is **0.7**.
 
@@ -209,7 +293,7 @@ To use a different temperature permanently, set it in `dataset.yaml` instead
 
 ---
 
-## 6. Settings you will change
+## 7. Settings you will change
 
 All in `datasets/<name>/dataset.yaml`:
 
@@ -239,7 +323,7 @@ After changing anything under `split` or `outputs`, run `prepare.py` again.
 
 ---
 
-## 7. Adding a new dataset
+## 8. Adding a new dataset
 
 1. Create the folder and copy **only** the config and the prepare script:
    ```bash
@@ -265,14 +349,14 @@ After changing anything under `split` or `outputs`, run `prepare.py` again.
 
 ---
 
-## 8. Troubleshooting
+## 9. Troubleshooting
 
 **`Error: runs/<name>/pretrain already contains a pretrained model.`**
 A model is already saved there. This protects you from retraining by accident.
 - To **retrain from scratch**, delete the run folder first:
   `rm -rf runs/<name>`
 - To **generate at a new temperature** from the saved model, see
-  [section 5](#5-generate-at-another-temperature).
+  [section 6](#6-generate-at-another-temperature).
 
 **`torch.OutOfMemoryError: CUDA out of memory`**
 Another job is holding the GPU. Chain your jobs with `--dependency=afterany:<jobid>`
