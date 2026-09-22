@@ -251,7 +251,11 @@ class FDGReaT(GReaT):
                 print(f"{bcolors.FAIL}An error has occurred: {str(e)}{bcolors.ENDC}")
                 print(f"{bcolors.WARNING}Consider fine-tuning for longer, or increasing max_length.{bcolors.ENDC}")
 
-        if dfs:
+        # sum(len) rather than `if dfs`: a batch whose rows were ALL discarded
+        # still appends an empty frame, so the guard below never fired for the
+        # case it was written for -- a model that generates only malformed rows
+        # returned an empty frame, and every metric downstream came out nan.
+        if sum(len(d) for d in dfs):
             df_gen = pd.concat(dfs).reset_index(drop=True)
             stats["kept"] = int(len(df_gen))
             out = df_gen.head(n_samples)
