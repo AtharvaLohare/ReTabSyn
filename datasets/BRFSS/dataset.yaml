@@ -32,6 +32,8 @@ source:
   path: source/BRFSS.csv          # supplied, not downloadable
 
 target: DIABETE4                  # multiclass: 3.0 / 1.0 / 4.0 / 2.0 / 7.0
+task: classification              # the labels are stored as numbers, so without
+                                  # this the utility metric fits a regression
 conditional_col: null
 
 split:

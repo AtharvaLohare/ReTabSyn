@@ -52,28 +52,135 @@ def fd_violation_rate(df_gen, fdset, fd) -> dict:
 # Metric 2 -- invalid probability mass
 # --------------------------------------------------------------------------
 
-def _format_value(v) -> str:
-    """Match GReaTDataset._format_value so prompts look like training text."""
-    if isinstance(v, float) and float(v).is_integer():
-        return str(int(v))
-    return str(v).strip()
+def format_cell(value, dtype=None) -> str:
+    """Write one cell exactly as GReaT's training text does.
 
+    GReaTDataset._format_value is str(value).strip() on the value Arrow hands
+    back for the column (pretrain.py leaves float_precision unset). Arrow hands
+    back an int for an integer column, a float for a float column and None for
+    a missing cell. So the column's TYPE decides the text, not the value: BRFSS
+    stores every column as float64, and its model trained on "_BMI5 is 2249.0",
+    never on "2249".
 
-def build_ipm_prompt(row, fd, columns) -> str:
-    """Serialize a row up to the dependent, in GReaT's "col is val, " format.
+    This used to collapse every whole-number float to an int, which matches no
+    text GReaT ever wrote. On BRFSS, and on business_licenses' censustract and
+    council_district, it put every IPM prompt and candidate in a format the
+    model had never seen.
 
-    Columns preceding the dependent are used as context; any determinant column
-    that would fall after it is pulled in, since the FD is unanswerable without
-    the determinant stated.
+    `dtype` is the training column's dtype. Without it the value's own Python
+    type decides, which is only safe when the value was not upcast on the way
+    here (pandas iterrows turns ints into floats in an all-numeric frame).
     """
-    order = [c for c in columns if c != fd.dependent]
-    cut = list(columns).index(fd.dependent) if fd.dependent in columns else len(order)
-    prefix = [c for c in order[:cut]]
+    if value is None or (not isinstance(value, str) and pd.isna(value)):
+        return "None"
+    kind = getattr(dtype, "kind", None)
+    if kind in ("i", "u"):
+        return str(int(value))
+    if kind == "f":
+        return str(float(value))
+    if kind == "b":
+        return str(bool(value))
+    return str(value).strip()
+
+
+def ipm_prefix(fd, columns) -> list:
+    """The columns an IPM prompt states before asking for the dependent.
+
+    Every column preceding the dependent in the table's own order, plus any
+    determinant column that falls after it -- the FD is unanswerable without
+    its determinant stated. So IPM measures one direction only: determinant
+    written first, dependent asked for. Generation also meets the reverse
+    (dependent already written, determinant still to come); this does not.
+    """
+    columns = list(columns)
+    cut = columns.index(fd.dependent) if fd.dependent in columns else len(columns)
+    prefix = [c for c in columns[:cut] if c != fd.dependent]
     for c in fd.determinant:
         if c not in prefix:
             prefix.append(c)
-    parts = [f"{c} is {_format_value(row[c])}" for c in prefix]
-    return ", ".join(parts) + f", {fd.dependent} is"
+    return prefix
+
+
+def build_ipm_prompt(row, fd, columns, dtypes=None) -> str:
+    """Serialize a row up to the dependent, in GReaT's "col is val, " format.
+
+    Ends "..., <dependent> is", so each candidate is scored as " <value>".
+    `dtypes` maps column -> training dtype; see format_cell for why it matters.
+    """
+    dtypes = dtypes or {}
+    parts = [f"{c} is {format_cell(row[c], dtypes.get(c))}" for c in ipm_prefix(fd, columns)]
+    return ", ".join(parts + [f"{fd.dependent} is"])
+
+
+def candidate_texts(fd, domain, dtypes=None, reference=None) -> list:
+    """How each dom(A) value was written in training, without the leading space.
+
+    Taken from the training column itself when it is given: canonicalize()
+    folds "007" into 7, so a canonical value cannot be trusted to reproduce the
+    original text of a string that looks like a number.
+    """
+    raw = {}
+    if reference is not None and fd.dependent in reference.columns:
+        for v in pd.unique(reference[fd.dependent]):
+            raw.setdefault(canonicalize(v), v)
+    dtype = (dtypes or {}).get(fd.dependent)
+    return [format_cell(raw.get(v, v), dtype) for v in domain]
+
+
+def score_candidates(model, prompt_ids, cand_ids, device, batch_size=64, pad_id=0) -> list:
+    """log P(candidate | prompt) for each candidate, summed over its tokens.
+
+    Right-padded. Every sequence then starts at position 0, so the prompt and
+    each candidate sit exactly where they would on their own, and the padding
+    lies after the last scored token, where a causal model cannot see it.
+
+    This used to be left-padded without position_ids. GPT-2 numbers positions
+    from 0 whatever the attention mask says, so a candidate one token shorter
+    than the longest had every token -- the prompt's included -- read one
+    position late. The model's confident answers then scored as near
+    impossible: P(Saucon | Accounting) came out 0.0001 against 1.0000 scored
+    alone, and university's dept_to_budget IPM of 0.082, identical in every
+    run, was exactly the 3 departments whose budget is 4 tokens long where the
+    other 14 are 5 (41 of 500 contexts).
+    """
+    n_prompt = len(prompt_ids)
+    out = []
+    for start in range(0, len(cand_ids), batch_size):
+        chunk = cand_ids[start:start + batch_size]
+        width = n_prompt + max(len(c) for c in chunk)
+        input_ids = torch.full((len(chunk), width), pad_id, dtype=torch.long, device=device)
+        attn = torch.zeros((len(chunk), width), dtype=torch.long, device=device)
+        for i, c in enumerate(chunk):
+            seq = prompt_ids + c
+            input_ids[i, :len(seq)] = torch.tensor(seq, dtype=torch.long, device=device)
+            attn[i, :len(seq)] = 1
+        # Only the positions that predict candidate tokens are needed. Slicing
+        # before the softmax keeps memory at batch x candidate x vocab rather
+        # than batch x whole-sequence x vocab, which matters for BRFSS's long
+        # prompts.
+        logits = model(input_ids=input_ids, attention_mask=attn).logits[:, n_prompt - 1:width - 1]
+        logprobs = torch.log_softmax(logits.float(), dim=-1)
+        for i, c in enumerate(chunk):
+            steps = torch.arange(len(c), device=device)
+            toks = torch.tensor(c, dtype=torch.long, device=device)
+            out.append(logprobs[i, steps, toks].sum().item())
+    return out
+
+
+def _check_batching(model, prompt_ids, cand_ids, batched, indices, device, pad_id, tol=1e-2):
+    """Batched scores must equal the same candidates scored one at a time.
+
+    The padding bug above went unnoticed through every run because nothing
+    compared the two. This costs a handful of forward passes per FD.
+    """
+    for i in indices:
+        alone = score_candidates(model, prompt_ids, [cand_ids[i]], device, 1, pad_id)[0]
+        if abs(alone - batched[i]) > tol:
+            raise RuntimeError(
+                f"IPM batching changes the answer: candidate {i} scores "
+                f"{batched[i]:.4f} in a batch but {alone:.4f} alone. Padding or "
+                f"position handling is wrong; the IPM would be meaningless."
+            )
 
 
 def _sample_domain(domain, mapping, max_domain, seed=42):
@@ -105,7 +212,7 @@ def _sample_domain(domain, mapping, max_domain, seed=42):
 @torch.no_grad()
 def invalid_probability_mass(model, tokenizer, fdset, fd, contexts, columns,
                              mode="exact", device="cuda", batch_size=64,
-                             max_domain=None) -> dict:
+                             max_domain=None, reference=None) -> dict:
     """How much probability the model puts on wrong dependent values.
 
     Reports two numbers per context, averaged:
@@ -114,6 +221,17 @@ def invalid_probability_mass(model, tokenizer, fdset, fd, contexts, columns,
                    Moves when the model drifts off-domain entirely.
       IPM_renorm = 1 - P(correct) / sum_{v in dom(A)} P(v)
                    mass on the wrong *valid* values. Isolates the FD itself.
+
+    reference: the training frame. It supplies each column's dtype and each
+        value's original text, so prompts and candidates read exactly as the
+        model saw them in training (see format_cell). Without it the contexts'
+        own dtypes are used, which is right only if they match training.
+
+    Each candidate is scored together with what follows a value in real text:
+    "," while columns remain to be written, EOS when the dependent completes
+    the row. Scoring the bare value would credit it with the mass of any longer
+    value it is a token-prefix of, and would count a model that stops the row
+    right after the value as having answered correctly.
 
     mode="exact" teacher-forces each candidate's full token sequence.
     mode="first_token" is a cheap approximation and is ambiguous when two
@@ -128,19 +246,32 @@ def invalid_probability_mass(model, tokenizer, fdset, fd, contexts, columns,
         sampled = True
         print(f"      dom({fd.dependent}) = {len(full_domain):,} values; "
               f"scoring IPM against a {len(domain):,}-value sample (approximate)")
-    cand_strs = [f" {_format_value(v)}" for v in domain]
+
+    dtypes = dict((reference if reference is not None else contexts).dtypes)
+    texts = candidate_texts(fd, domain, dtypes, reference)
+    columns = list(columns)
+    row_ends = len(ipm_prefix(fd, columns)) + 1 >= len(columns)
 
     model.eval()
     model.to(device)
 
     if mode == "first_token":
         return _ipm_first_token(model, tokenizer, fdset, fd, contexts, columns,
-                                domain, cand_strs, mapping, device)
+                                domain, [f" {t}" for t in texts], mapping, device,
+                                dtypes)
 
-    cand_ids = [tokenizer(s, add_special_tokens=False)["input_ids"] for s in cand_strs]
+    eos = tokenizer.eos_token_id
+    pad = eos if eos is not None else 0
+    if row_ends:
+        cand_ids = [tokenizer(f" {t}", add_special_tokens=False)["input_ids"] + [eos]
+                    for t in texts]
+    else:
+        cand_ids = [tokenizer(f" {t},", add_special_tokens=False)["input_ids"]
+                    for t in texts]
 
     raw, renorm, n_skipped = [], [], 0
     per_key = defaultdict(list)
+    example = None
 
     for _, row in contexts.iterrows():
         key = fd.key(row)
@@ -154,32 +285,13 @@ def invalid_probability_mass(model, tokenizer, fdset, fd, contexts, columns,
             n_skipped += 1
             continue
 
-        prompt = build_ipm_prompt(row, fd, columns)
+        prompt = build_ipm_prompt(row, fd, columns, dtypes)
         prompt_ids = tokenizer(prompt, add_special_tokens=False)["input_ids"]
 
-        logps = []
-        for start in range(0, len(cand_ids), batch_size):
-            chunk = cand_ids[start:start + batch_size]
-            seqs = [prompt_ids + c for c in chunk]
-            width = max(len(s) for s in seqs)
-            # Left-pad so every candidate's scored tokens stay aligned to the end.
-            pad = tokenizer.eos_token_id or 0
-            input_ids = torch.tensor(
-                [[pad] * (width - len(s)) + s for s in seqs], device=device
-            )
-            attn = torch.tensor(
-                [[0] * (width - len(s)) + [1] * len(s) for s in seqs], device=device
-            )
-            logits = model(input_ids=input_ids, attention_mask=attn).logits
-            logprobs = torch.log_softmax(logits.float(), dim=-1)
-
-            for i, c in enumerate(chunk):
-                total = 0.0
-                for j, tok in enumerate(c):
-                    # position of tok in this padded row
-                    pos = width - len(c) + j
-                    total += logprobs[i, pos - 1, tok].item()
-                logps.append(total)
+        logps = score_candidates(model, prompt_ids, cand_ids, device, batch_size, pad)
+        if example is None:
+            check = sorted({correct_i, *range(min(7, len(cand_ids)))})
+            _check_batching(model, prompt_ids, cand_ids, logps, check, device, pad)
 
         logps = np.array(logps, dtype=np.float64)
         p_correct = math.exp(logps[correct_i])
@@ -191,8 +303,21 @@ def invalid_probability_mass(model, tokenizer, fdset, fd, contexts, columns,
         renorm.append(ipm_renorm)
         per_key[key].append((ipm_raw, ipm_renorm))
 
+        if example is None:
+            # Recorded so a reader of metrics.json can see exactly what was
+            # asked, and check it against the training text by eye.
+            top = np.argsort(-logps)[:3]
+            example = {
+                "prompt": prompt,
+                "correct": texts[correct_i],
+                "p_correct": p_correct,
+                "top3": [(texts[i], float(math.exp(logps[i]))) for i in top],
+            }
+
     return {
         "mode": "exact_sampled_domain" if sampled else "exact",
+        "scoring": "right_padded",
+        "terminator": "<eos>" if row_ends else ",",
         "domain_sampled": sampled,
         "domain_size_full": len(full_domain),
         "approximation_note": (
@@ -209,6 +334,7 @@ def invalid_probability_mass(model, tokenizer, fdset, fd, contexts, columns,
         "n_contexts": len(raw),
         "n_skipped": n_skipped,
         "domain_size": len(domain),
+        "example": example,
         "per_key": {
             str(k): {"IPM_raw": float(np.mean([a for a, _ in v])),
                      "IPM_renorm": float(np.mean([b for _, b in v])),
@@ -239,7 +365,7 @@ def _ipm_status(raw, n_skipped, n_keys, n_contexts) -> tuple:
 
 @torch.no_grad()
 def _ipm_first_token(model, tokenizer, fdset, fd, contexts, columns,
-                     domain, cand_strs, mapping, device) -> dict:
+                     domain, cand_strs, mapping, device, dtypes=None) -> dict:
     """One forward pass per context; sums next-token mass over wrong candidates.
 
     Two candidates sharing a first token (GPT-2 BPE gives " 9" and " 90" the
@@ -265,7 +391,7 @@ def _ipm_first_token(model, tokenizer, fdset, fd, contexts, columns,
             continue
         correct_tok = first_ids[domain.index(correct)]
 
-        prompt = build_ipm_prompt(row, fd, columns)
+        prompt = build_ipm_prompt(row, fd, columns, dtypes)
         ids = torch.tensor(
             [tokenizer(prompt, add_special_tokens=False)["input_ids"]], device=device
         )
@@ -381,6 +507,11 @@ def malformed_summary(stats) -> dict:
         "drop_nan_flag": stats.get("drop_nan_flag", 0),
         "drop_numeric_coercion": stats.get("drop_numeric_coercion", 0),
         "batches": stats.get("batches", 0),
+        # Which columns the discarded rows were missing, and how many rows ran
+        # to max_length without the model ending them. Both come straight from
+        # the sampler; they are what exposed the tot_cred-last failure.
+        "missing_by_column": stats.get("missing_by_column", {}),
+        "ended_without_eos": stats.get("ended_without_eos", 0),
     }
 
 
@@ -404,8 +535,11 @@ def marginal_distance(df_real, df_gen, categorical_columns=None) -> dict:
         if col not in df_gen.columns:
             continue
         if col in categorical_columns:
-            p = df_real[col].astype(str).value_counts(normalize=True)
-            q = df_gen[col].astype(str).value_counts(normalize=True)
+            # format_cell rather than astype(str): a missing cell is NaN ("nan")
+            # in the real frame but None ("None") in the parsed generated one,
+            # and the two must count as the same category.
+            p = df_real[col].map(format_cell).value_counts(normalize=True)
+            q = df_gen[col].map(format_cell).value_counts(normalize=True)
             idx = p.index.union(q.index)
             tv = 0.5 * float((p.reindex(idx, fill_value=0) - q.reindex(idx, fill_value=0)).abs().sum())
             out[col] = {"type": "categorical", "tv_distance": tv}
@@ -425,11 +559,19 @@ def correlation_delta(df_real, df_gen) -> dict:
     create_combined_correlation_matrix assembles its blocks in type order, so
     the result is NOT indexed by df.columns -- both matrices are reindexed to a
     common column order before comparison (blocker C.2).
-    """
-    from feature_correlation import create_combined_correlation_matrix
 
-    m_real = create_combined_correlation_matrix(df_real)
-    m_gen = create_combined_correlation_matrix(df_gen)
+    Both matrices are typed from the REAL frame. Each used to detect its own
+    column types, and the generator returns every numeric column as float, so
+    8 of university's 19 columns (credits, year, start_hr, ...) were
+    categorical in one matrix and continuous in the other: a cell held Theil's
+    U on one side and Pearson or the correlation ratio on the other, and their
+    difference measured nothing.
+    """
+    from feature_correlation import create_combined_correlation_matrix, detect_column_types
+
+    types = detect_column_types(df_real)
+    m_real = create_combined_correlation_matrix(df_real, column_types=types)
+    m_gen = create_combined_correlation_matrix(df_gen, column_types=types)
 
     cols = [c for c in df_real.columns if c in m_real.columns and c in m_gen.columns]
     m_real = m_real.reindex(index=cols, columns=cols)

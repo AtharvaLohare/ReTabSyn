@@ -89,16 +89,28 @@ def compute_correlation(df, continuous_columns, categorical_columns):
    
     return (pearson_sub_matrix, theils_u_matrix, correl_ratio_mat)
 
-def create_combined_correlation_matrix(df):
+def create_combined_correlation_matrix(df, column_types=None):
     """
     Create a single correlation matrix combining all columns using appropriate correlation methods.
-    
+
     Args:
         df (pd.DataFrame): Input dataframe with mixed numerical and categorical columns
+        column_types (tuple, optional): (continuous_columns, categorical_columns)
+            to use instead of detecting them from df. Two frames are only
+            comparable if both are typed the same way, and detection is not
+            stable across them: GReaT returns every numeric column as float, so
+            an int column with a handful of values (university's credits, year,
+            start_hr, ...) is categorical in the real frame and continuous in
+            the generated one, and the two matrices then hold Theil's U and
+            Pearson for the same cell.
     Returns:
         pd.DataFrame: Combined correlation matrix
     """
-    continuous_columns, categorical_columns = detect_column_types(df)
+    if column_types is None:
+        continuous_columns, categorical_columns = detect_column_types(df)
+    else:
+        continuous_columns = [c for c in column_types[0] if c in df.columns]
+        categorical_columns = [c for c in column_types[1] if c in df.columns]
     all_columns = continuous_columns + categorical_columns
     n_cols = len(all_columns)
     

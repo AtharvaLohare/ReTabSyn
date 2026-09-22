@@ -116,12 +116,26 @@ class FDGReaT(GReaT):
         drop_nan: bool = False,
         device: str = "cuda",
         return_stats: bool = False,
+        return_text: bool = False,
     ):
         """As GReaT._legacy_sample, but tallies every discard reason.
 
         With return_stats=True returns (df, stats) where stats records how many
         rows were generated and how many were dropped by each filter.
         malformed_rate = 1 - kept / generated_total.
+
+        stats also carries missing_by_column (for rows discarded as incomplete,
+        how often each column was the one absent) and ended_without_eos (rows
+        that ran to max_length rather than being ended by the model).
+
+        With return_text=True as well, stats["raw_rows"] holds every generated
+        row as the model wrote it: its text, whether the model ended it, and
+        what became of it ("kept", "missing_column", "all_nan", "nan_flag",
+        "bad_number", or "surplus" for a kept row beyond n_samples). The parsed
+        DataFrame loses the column order and every discarded row, and both were
+        needed to see that DPO had taught the model to stop after tot_cred.
+
+        The rows returned are identical with or without either flag.
         """
         stats = {
             "generated_total": 0,
@@ -132,7 +146,11 @@ class FDGReaT(GReaT):
             "kept": 0,
             "batches": 0,
             "truncated_to_n_samples": 0,
+            "missing_by_column": {},
+            "ended_without_eos": 0,
         }
+        raw_rows = [] if return_text else None
+        eos_id = self.tokenizer.eos_token_id
 
         great_start = self._get_start_sampler(start_col, start_col_dist)
         self.model.to(device)
@@ -162,24 +180,43 @@ class FDGReaT(GReaT):
                     stats["generated_total"] += len(df_gen)
                     stats["batches"] += 1
 
+                    # The start prompt is left-padded with EOS and a finished
+                    # row is right-padded with it, so only the generated part
+                    # says whether the model ended the row itself.
+                    ended = (tokens[:, start_tokens.shape[1]:] == eos_id).any(dim=1).tolist()
+                    stats["ended_without_eos"] += sum(not e for e in ended)
+                    status = pd.Series("kept", index=df_gen.index, dtype=object)
+
                     # Remove rows where we have not generated anything
                     before = len(df_gen)
-                    df_gen = df_gen[~(df_gen == "placeholder").any(axis=1)]
+                    missing = df_gen == "placeholder"
+                    incomplete = missing.any(axis=1)
+                    for col, n in missing[incomplete].sum().items():
+                        if n:
+                            stats["missing_by_column"][col] = (
+                                stats["missing_by_column"].get(col, 0) + int(n))
+                    status[incomplete] = "missing_column"
+                    df_gen = df_gen[~incomplete]
                     stats["drop_placeholder"] += before - len(df_gen)
 
                     # Remove rows where all values are NaN
                     before = len(df_gen)
+                    kept_idx = df_gen.index
                     df_gen = df_gen.dropna(how="all")
+                    status[kept_idx.difference(df_gen.index)] = "all_nan"
                     stats["drop_all_nan"] += before - len(df_gen)
 
                     # Optional: Remove rows with any NaN values
                     if drop_nan:
                         before = len(df_gen)
+                        kept_idx = df_gen.index
                         df_gen = df_gen.dropna()
+                        status[kept_idx.difference(df_gen.index)] = "nan_flag"
                         stats["drop_nan_flag"] += before - len(df_gen)
 
                     # Remove rows with flawed numerical values but keep NaNs
                     before = len(df_gen)
+                    kept_idx = df_gen.index
                     for i_num_cols in self.num_cols:
                         coerced_series = pd.to_numeric(
                             df_gen[i_num_cols], errors="coerce"
@@ -187,7 +224,17 @@ class FDGReaT(GReaT):
                         df_gen = df_gen[
                             coerced_series.notnull() | df_gen[i_num_cols].isna()
                         ]
+                    status[kept_idx.difference(df_gen.index)] = "bad_number"
                     stats["drop_numeric_coercion"] += before - len(df_gen)
+
+                    if raw_rows is not None:
+                        for i, text in enumerate(text_data):
+                            raw_rows.append({
+                                "text": text,
+                                "ended_with_eos": bool(ended[i]),
+                                "status": status.iloc[i],
+                                "missing": list(missing.columns[missing.iloc[i].to_numpy()]),
+                            })
 
                     df_gen[self.num_cols] = df_gen[self.num_cols].astype(float)
 
@@ -225,6 +272,16 @@ class FDGReaT(GReaT):
             1 - stats["kept"] / stats["generated_total"]
             if stats["generated_total"] else float("nan")
         )
+
+        if raw_rows is not None:
+            # Kept rows past n_samples were generated fine but cut by head().
+            n_kept = 0
+            for r in raw_rows:
+                if r["status"] == "kept":
+                    n_kept += 1
+                    if n_kept > n_samples:
+                        r["status"] = "surplus"
+            stats["raw_rows"] = raw_rows
 
         return (out, stats) if return_stats else out
 

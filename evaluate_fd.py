@@ -10,6 +10,7 @@ path from datasets/<dataset>/dataset.yaml.
 
 import argparse
 import csv
+import gzip
 import json
 import os
 import time
@@ -83,8 +84,10 @@ def evaluate_temperature(model, tokenizer, fdset, train, test, cfg, args, temper
         max_length=args.max_length,
         device=device,
         return_stats=True,
+        return_text=args.save_samples,
     )
     sample_seconds = time.time() - t0
+    raw_rows = stats.pop("raw_rows", None)
     print(f"sampled {len(df_gen)} rows in {sample_seconds:.0f}s")
 
     out = {
@@ -99,6 +102,14 @@ def evaluate_temperature(model, tokenizer, fdset, train, test, cfg, args, temper
         sample_dir = os.path.join(args.out_dir, "samples")
         os.makedirs(sample_dir, exist_ok=True)
         df_gen.to_csv(os.path.join(sample_dir, f"T{temperature}.csv"), index=False)
+        if raw_rows is not None:
+            # Every generated row as written, discarded ones included, in the
+            # model's own column order -- what the parsed CSV cannot show.
+            raw_path = os.path.join(sample_dir, f"T{temperature}_raw.jsonl.gz")
+            with gzip.open(raw_path, "wt") as f:
+                for r in raw_rows:
+                    f.write(json.dumps(r) + "\n")
+            print(f"wrote {len(raw_rows)} raw rows to {raw_path}")
 
     for fd in fdset:
         print(f"\n-- FD {fd.id} @ T={temperature}")
@@ -119,7 +130,7 @@ def evaluate_temperature(model, tokenizer, fdset, train, test, cfg, args, temper
             ipm_cache[fd.id] = M.invalid_probability_mass(
                 model.model, tokenizer, fdset, fd, contexts, list(train.columns),
                 mode=ev.get("ipm_mode", "exact"), device=device,
-                max_domain=ev.get("max_ipm_domain"),
+                max_domain=ev.get("max_ipm_domain"), reference=train,
             )
         ipm = ipm_cache[fd.id]
         print(f"   IPM_raw        : {ipm['IPM_raw']:.5f}  (temperature-independent)")
@@ -161,19 +172,24 @@ def evaluate_temperature(model, tokenizer, fdset, train, test, cfg, args, temper
         print("   computing downstream utility (train on synthetic, test on real) ...")
         from DPOUtils import train_and_predict
         target = train.columns[-1]
+        # dataset.yaml can declare the task; otherwise it is inferred from the
+        # target. Inference cannot tell a class label stored as a number from a
+        # quantity: BRFSS's DIABETE4 (1.0/2.0/3.0/4.0/7.0) was scored by RMSE.
+        task = cfg.get("task")
         # Rows whose target is a value the real data never had are malformed,
         # not a new class: at T=1.0 the model invents labels like 'high' and
         # 'in excess', a handful of rows each. Training a classifier on them
         # turns a 2-class problem into a 7-class one with singleton classes,
         # which is both meaningless and unfit-able. Drop them and report the
         # count -- never fold malformed rows into a quality number.
-        # Only a CATEGORICAL target can be out of domain. An invented label like
-        # 'high' is malformed; a numeric target taking a value the training split
+        # Only a class label can be out of domain, whether stored as text or as
+        # a number. An invented label like 'high' is malformed; a regression
+        # target taking a value the training split
         # happens not to contain is perfectly legitimate, and dropping those rows
         # discards the whole sample. Comparison also has to canonicalize: the
         # generator casts numeric columns to float, so a target stored as 81 in
         # training arrives as '81.0' and a raw string match rejects every row.
-        if pd.api.types.is_numeric_dtype(train[target]):
+        if task == "regression" or (task is None and pd.api.types.is_numeric_dtype(train[target])):
             df_util, n_dropped = df_gen, 0
         else:
             valid = {canonicalize(v) for v in train[target].unique()}
@@ -186,7 +202,7 @@ def evaluate_temperature(model, tokenizer, fdset, train, test, cfg, args, temper
         try:
             _, _, _, util = train_and_predict(
                 df_util, target, model_type=args.utility_model,
-                test_df=test, return_metrics=True,
+                test_df=test, return_metrics=True, task=task,
             )
             util["n_dropped_invalid_target"] = n_dropped
             util["invalid_target_rate"] = n_dropped / len(df_gen) if len(df_gen) else float("nan")
@@ -305,6 +321,10 @@ def main():
         "n_train": int(len(train)),
         "n_test": int(len(test)),
         "config_eval": cfg["eval"],
+        # Results written before this version used left-padded IPM, value
+        # formatting that ignored column type, and correlation matrices typed
+        # differently on each side. Their IPM and corr_delta are not comparable.
+        "metrics_version": 2,
         "by_temperature": {},
     }
 

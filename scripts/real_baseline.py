@@ -17,7 +17,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from dataset_utils import load_split          # noqa: E402
+from dataset_utils import load_dataset_config, load_split  # noqa: E402
 from DPOUtils import train_and_predict        # noqa: E402
 
 DATASETS = {
@@ -39,7 +39,8 @@ for name, path in DATASETS.items():
     t0 = time.time()
     try:
         _, _, _, m = train_and_predict(train, target, model_type="xgboost",
-                                       test_df=test, return_metrics=True)
+                                       test_df=test, return_metrics=True,
+                                       task=load_dataset_config(name).get("task"))
         m["seconds"] = round(time.time() - t0, 1)
         m["target"] = target
         results[name] = m

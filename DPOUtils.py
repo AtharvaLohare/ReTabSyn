@@ -224,7 +224,7 @@ def find_optimal_threshold(model, X_train, y_train, task_type, cv=5):
 
 
 def train_and_predict(input_df, target_column, categorical_columns=None, model_type='xgboost', custom_param_grid=None,
-                      test_df=None, return_metrics=False):
+                      test_df=None, return_metrics=False, task=None):
     """Train a downstream model and report held-out performance.
 
     test_df: when given, the model trains on all of input_df and is evaluated
@@ -235,8 +235,28 @@ def train_and_predict(input_df, target_column, categorical_columns=None, model_t
         metrics) with the scores that are otherwise only printed and appended
         to model_performance_log.csv.
 
-    Both default to the previous behavior, so existing callers are unaffected.
+    task: "classification" or "regression" overrides inference from the
+        target column. Inference cannot tell a class label stored as a number
+        from a quantity -- BRFSS's DIABETE4 (1.0/2.0/3.0/4.0/7.0) has five
+        numeric values and was fitted as a regression. A numeric label under
+        "classification" is label-encoded like a categorical one, after
+        canonicalizing so 3 and 3.0 are the same class.
+
+    All three default to the previous behavior, so existing callers are unaffected.
     """
+    if task not in (None, "classification", "regression"):
+        raise ValueError(f"task must be 'classification', 'regression' or None, not {task!r}")
+    if task == "classification" and input_df[target_column].dtype != object:
+        from fd_spec import canonicalize
+
+        def _as_label(v):
+            return str(canonicalize(v))
+
+        input_df = input_df.copy()
+        input_df[target_column] = input_df[target_column].map(_as_label)
+        if test_df is not None:
+            test_df = test_df.copy()
+            test_df[target_column] = test_df[target_column].map(_as_label)
     df = input_df.copy()
     if categorical_columns is None:
         categorical_columns = df.select_dtypes(include=['object']).columns.tolist()
@@ -274,11 +294,14 @@ def train_and_predict(input_df, target_column, categorical_columns=None, model_t
     # column picked up 5 junk values ('high', '10K', 'in excess', ...) got
     # scored with RMSE instead of F1, making it incomparable to the other runs.
     original_target = input_df[target_column]
-    is_classification = (
-        original_target.dtype == 'object'
-        or str(original_target.dtype) == 'category'
-        or original_target.nunique() <= 2
-    )
+    if task is not None:
+        is_classification = task == "classification"
+    else:
+        is_classification = (
+            original_target.dtype == 'object'
+            or str(original_target.dtype) == 'category'
+            or original_target.nunique() <= 2
+        )
     
     if is_classification:
         task_type = "multi_class" if len(y.value_counts()) > 2 else "binary"
