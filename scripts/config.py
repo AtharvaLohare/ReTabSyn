@@ -110,6 +110,7 @@ def main():
         "DPO_LAMBDA_REG": dpo.get("lambda_reg", 0.1),
         "DPO_DATA": dpo.get("dpo_data", 0),
         "DPO_SHUFFLE": dpo.get("shuffle", 1),
+        "DPO_PAIR_ORDER": dpo.get("pair_order", "random"),
         "DPO_N_AUG": dpo.get("n_aug", 0),
         "DPO_PERTURB_TARGET_PROB": dpo.get("perturb_target_prob", 0.5),
         "DPO_SPLIT_RATIO": dpo.get("split_ratio", 1),

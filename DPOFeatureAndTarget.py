@@ -15,6 +15,7 @@ from trl import  DPOConfig
 from scipy.special import softmax
 
 from custom_begreat import FDGReaT
+from fd_metrics import candidate_texts, format_cell
 
 from smote import generate_smote_synthetic
 
@@ -34,7 +35,86 @@ def _fmt_value(val):
     return str(val).strip()
 
 
-def make_fd_pair(row, fd, fdset, columns, rng, terminator=","):
+def _float_decimals(series):
+    """The most decimal places a float column is written with in training text.
+
+    A perturbed number is drawn uniformly inside a quantile, so it arrives with
+    six decimals. Written as-is, "budget is 95321.418207" beside real budgets
+    like "120000.0" lets the model tell chosen from rejected by its digits
+    alone. Rounding it to the column's own precision leaves only the value.
+    """
+    best = 0
+    for v in pd.unique(series.dropna()):
+        s = format_cell(v, series.dtype)
+        if "." in s and "e" not in s:
+            best = max(best, len(s.split(".", 1)[1].rstrip("0")))
+    return min(best, 6)
+
+
+def _perturbed_text(value, clean, dtype, decimals):
+    """Text for a perturbed cell, written the way training text writes its column."""
+    if not isinstance(value, str) and (pd.isna(value) or
+                                       (isinstance(value, (int, float, np.number)) and np.isinf(value))):
+        value = clean
+    kind = getattr(dtype, "kind", None)
+    if kind in ("i", "u"):
+        return str(int(round(float(value))))
+    if kind == "f":
+        return str(float(round(float(value), decimals)))
+    return format_cell(value, dtype)
+
+
+def _span_pair(row, perturbed_row, order, perturbed_cols, dtypes, decimals, terminator):
+    """One Type I/II preference pair in a given column order.
+
+    The prompt is every column before the first perturbed one, then that
+    column's name; the completions run from its value to the last perturbed
+    cell -- usually just the one value:
+
+        prompt   : "semester is Fall, dept_name is Physics, ..., grade is"
+        chosen   : " A-,"       (real value)
+        rejected : " C+,"       (perturbed value)
+
+    This replaces pairs built in the table's fixed order, whose completions ran
+    to the end of the row. Every one of those ended "..., tot_cred is N" plus
+    EOS, and DPO taught the model exactly that: after DPO 127 of 200 rows ended
+    with tot_cred (7 of 200 before), and 67 of the 81 discarded rows were
+    missing grade because the row had already stopped.
+
+    GReaT pretrains on a fresh random order per row, so `order` is shuffled per
+    pair and the pair looks like the text the model already knows. The
+    perturbed cell lands at a random position rather than last: the paper
+    (section 3.4) puts all other columns first, but that would make the
+    perturbed column the one every row ends with -- the same habit again.
+
+    The completion ends with `terminator` rather than EOS unless the span
+    reaches the last column, for the reason given in make_fd_pair.
+    """
+    pos = sorted(order.index(c) for c in set(perturbed_cols))
+    start, end = pos[0], pos[-1]
+    first = order[start]
+    ctx = ", ".join(f"{c} is {format_cell(row[c], dtypes[c])}" for c in order[:start])
+    prompt = f"{ctx}, {first} is" if ctx else f"{first} is"
+    perturbed = set(perturbed_cols)
+
+    def cell(c, rejected):
+        if rejected and c in perturbed:
+            return _perturbed_text(perturbed_row[c], row[c], dtypes[c], decimals.get(c, 6))
+        return format_cell(row[c], dtypes[c])
+
+    def completion(rejected):
+        rest = "".join(f", {c} is {cell(c, rejected)}" for c in order[start + 1:end + 1])
+        return f" {cell(first, rejected)}{rest}"
+
+    return {
+        "prompt": prompt,
+        "chosen": completion(False),
+        "rejected": completion(True),
+        "completion_suffix": "" if end == len(order) - 1 else terminator,
+    }
+
+
+def make_fd_pair(row, fd, fdset, columns, rng, terminator=",", dtypes=None, reference=None):
     """Build ONE cell-scoped preference pair that isolates a functional dependency.
 
     The determinant is stated, the prompt stops immediately before the dependent
@@ -66,6 +146,15 @@ def make_fd_pair(row, fd, fdset, columns, rng, terminator=","):
     which is the true continuation -- GReaT joins fields with ", ". The pair
     carries the terminator rather than the trainer deciding, because the
     tokenizer hook is a staticmethod and can only see the row.
+
+    `columns` sets the order the prompt states columns in: the table's order,
+    or a shuffled one (pair_order="random").
+
+    With `dtypes` (column -> training dtype) and `reference` (the training
+    frame), cells are written as GReaT's training text writes them; see
+    fd_metrics.format_cell. Without them the legacy _fmt_value is used, which
+    turns a whole-number float into an int and so writes "2249" for a BRFSS
+    column the model only ever saw as "2249.0".
 
     Returns None when the row cannot produce a usable pair (unseen determinant,
     or a dependent domain with only one value to choose from).
@@ -103,7 +192,12 @@ def make_fd_pair(row, fd, fdset, columns, rng, terminator=","):
         if c not in prefix:
             prefix.append(c)
 
-    prompt = ", ".join(f"{c} is {_fmt_value(row[c])}" for c in prefix)
+    if dtypes is None:
+        prompt = ", ".join(f"{c} is {_fmt_value(row[c])}" for c in prefix)
+        correct_text, wrong_text = _fmt_value(correct), _fmt_value(wrong)
+    else:
+        prompt = ", ".join(f"{c} is {format_cell(row[c], dtypes[c])}" for c in prefix)
+        correct_text, wrong_text = candidate_texts(fd, [correct_c, wrong], dtypes, reference)
     prompt = f"{prompt}, {fd.dependent} is" if prompt else f"{fd.dependent} is"
     # A dependent that IS the last column ends the row, so EOS is correct there
     # and the suffix must stay empty. No current dataset declares such an FD --
@@ -113,14 +207,15 @@ def make_fd_pair(row, fd, fdset, columns, rng, terminator=","):
     is_last = cut == len(cols) - 1
     return {
         "prompt": prompt,
-        "chosen": f" {_fmt_value(correct)}",
-        "rejected": f" {_fmt_value(wrong)}",
+        "chosen": f" {correct_text}",
+        "rejected": f" {wrong_text}",
         "completion_suffix": "" if is_last else terminator,
     }
 
 
 def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr_threshold=0.1, Q=10, perturb_target_prob=0.5,
-                             fdset=None, type_proportions=None, cell_terminator=","):
+                             fdset=None, type_proportions=None, cell_terminator=",",
+                             pair_order="random"):
     """
     Create perturbed dataset based on correlation between column pairs.
     
@@ -142,7 +237,16 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
             only when fdset is given.
         cell_terminator (str): what a Type III completion ends with instead of
             the EOS token TRL appends. See make_fd_pair for why this exists.
+        pair_order (str): "random" builds every pair in its own shuffled
+            column order, scoped to the perturbed cell(s) and written as
+            GReaT's training text writes each column -- see _span_pair.
+            "table" is the original construction, byte for byte: fixed column
+            order, Type I/II completions running to the end of the row, legacy
+            number formatting. `shuffle` never changed the text, so every run
+            before pair_order existed was "table" whatever shuffle said.
     """
+    if pair_order not in ("random", "table"):
+        raise ValueError(f"pair_order must be 'random' or 'table', got {pair_order!r}")
     random.seed(42)
     np.random.seed(42)
     
@@ -209,6 +313,17 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
         t1, t2, t3 = t1 / total, t2 / total, t3 / total
         n_type3 = n_type3_skipped = 0
 
+    # Column orders come from their own RNG so the perturbation draws below
+    # consume exactly the same stream as they do in "table" mode.
+    order_rng = random.Random(1234)
+    dtypes = df.dtypes.to_dict()
+    decimals = {c: _float_decimals(df[c]) for c in df.columns if df[c].dtype.kind == "f"}
+
+    def shuffled():
+        order = list(df.columns)
+        order_rng.shuffle(order)
+        return order
+
     data = []
     for idx, row in df.iterrows():
         if fdset is not None:
@@ -217,8 +332,13 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
             u = fd_rng.random()
             if u < t3 and fd_list:
                 fd = fd_list[fd_rng.randrange(len(fd_list))]
-                pair = make_fd_pair(row, fd, fdset, df.columns, fd_rng,
-                                    terminator=cell_terminator)
+                if pair_order == "random":
+                    pair = make_fd_pair(row, fd, fdset, shuffled(), fd_rng,
+                                        terminator=cell_terminator,
+                                        dtypes=dtypes, reference=df)
+                else:
+                    pair = make_fd_pair(row, fd, fdset, df.columns, fd_rng,
+                                        terminator=cell_terminator)
                 if pair is not None:
                     data.append(pair)
                     n_type3 += 1
@@ -280,7 +400,18 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
                             perturbed_row[target] = int(new_value)
                         else:
                             perturbed_row[target] = round(float(new_value), 6)
-            
+
+            if pair_order == "random":
+                order = shuffled()
+                # A target drawn first would leave nothing to condition on.
+                if order[0] == target:
+                    order[0], order[1] = order[1], order[0]
+                data.append(_span_pair(row, perturbed_row, order, [target],
+                                       dtypes, decimals, cell_terminator))
+                if idx % 1000 == 0:
+                    print(f"Creating perturbed dataset: {idx} / {len(df)}")
+                continue
+
             # For target perturbation, split before target column
             target_idx = df.columns.get_loc(target)
             prompt_cols = df.columns[:target_idx]
@@ -334,8 +465,11 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
                 pair_idx = np.random.choice(len(pairs), p=pair_probs)
                 chosen_pairs.append(pairs[pair_idx])
             
+            if pair_order == "random":
+                order = shuffled()
+                current_columns = df.columns.tolist()
             # If shuffle is True, create shuffled column order
-            if shuffle:
+            elif shuffle:
                 # Get unique column names involved in chosen pairs
                 involved_cols = set()
                 for i, j in chosen_pairs:
@@ -367,6 +501,7 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
             
             # Step 4: Perturb chosen pairs
             perturbed_row = row.copy()
+            perturbed_cols = []
             for i, j in chosen_pairs:
                 col_i = current_columns[i]
                 col_j = current_columns[j]
@@ -379,11 +514,15 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
                 # and rejected come out byte-identical. That silently wasted
                 # ~48% of Type II pairs (192 of 400 measured on wilt), each
                 # contributing a constant loss with zero gradient.
-                if df.columns.get_loc(col_i) > df.columns.get_loc(col_j):
+                # In "random" mode "later" means later in this pair's own
+                # order, which also puts the correlated partner in the prompt.
+                position = order.index if pair_order == "random" else df.columns.get_loc
+                if position(col_i) > position(col_j):
                     to_perturb_col = col_i
                 else:
                     to_perturb_col = col_j
-                
+                perturbed_cols.append(to_perturb_col)
+
                 if df[to_perturb_col].dtype == 'object' or len(df[to_perturb_col].unique()) <= 15:
                     # Categorical perturbation
                     current_value = row[to_perturb_col]
@@ -430,6 +569,13 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
                         perturbed_row[to_perturb_col] = int(new_value)
                     else:
                         perturbed_row[to_perturb_col] = round(float(new_value), 6)
+
+            if pair_order == "random":
+                data.append(_span_pair(row, perturbed_row, order, perturbed_cols,
+                                       dtypes, decimals, cell_terminator))
+                if idx % 1000 == 0:
+                    print(f"Creating perturbed dataset: {idx} / {len(df)}")
+                continue
 
             # Create dataset entry once per row (outside the perturbation loop)
             # Use the minimum perturbation index to determine split point
@@ -525,6 +671,13 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
               f"(requested {t3:.1%}); terminator={cell_terminator!r}")
 
     dataset = Dataset.from_pandas(pd.DataFrame(data))
+
+    # The raw text is the first thing to read when a run goes wrong; the
+    # separator and tot_cred bugs were both visible here in minutes.
+    print(f"pair_order={pair_order}; first pairs as the trainer will see them:")
+    for d in data[:3]:
+        print(f"  prompt  : {d['prompt']!r}\n  chosen  : {d['chosen'] + d['completion_suffix']!r}\n"
+              f"  rejected: {d['rejected'] + d['completion_suffix']!r}")
 
     # A pair whose two sides are identical teaches nothing: it contributes a
     # constant -logsigmoid(0) with zero gradient. Report rather than hide it.
@@ -643,7 +796,8 @@ def main(args):
         dataset = create_perturbed_dataset(train, target_column, args.split_ratio, args.shuffle==1,
                                            perturb_target_prob=args.perturb_target_prob,
                                            fdset=fdset, type_proportions=type_proportions,
-                                           cell_terminator=cell_terminator)
+                                           cell_terminator=cell_terminator,
+                                           pair_order=args.pair_order)
         
         # Apply class balancing if minor_to_major_ratio is specified
         if args.minor_to_major_ratio != -1:
@@ -844,6 +998,11 @@ if __name__ == "__main__":
     parser.add_argument('--cell_terminator', type=str, default=None,
                         help='What a Type III completion ends with instead of the '
                              'EOS token TRL appends. Default "," -- see make_fd_pair.')
+    parser.add_argument('--pair_order', type=str, default='random', choices=['random', 'table'],
+                        help='"random": each pair in its own shuffled column order, '
+                             'completion scoped to the perturbed cell. "table": the '
+                             'original fixed-order pairs, byte for byte. See '
+                             'create_perturbed_dataset.')
     parser.add_argument('--model_type', type=str, default='xgboost', choices=['xgboost', 'decision_tree'],
                       help='Type of model to use for training (xgboost or decision_tree)')
     

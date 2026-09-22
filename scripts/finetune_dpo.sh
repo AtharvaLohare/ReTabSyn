@@ -68,6 +68,7 @@ python3 DPOFeatureAndTarget.py \
   --lambda_reg "$DPO_LAMBDA_REG" \
   --dpo_data "$DPO_DATA" \
   --shuffle "$DPO_SHUFFLE" \
+  --pair_order "$DPO_PAIR_ORDER" \
   --N_aug "$DPO_N_AUG" \
   --perturb_target_prob "$DPO_PERTURB_TARGET_PROB" \
   --split_ratio "$DPO_SPLIT_RATIO" \
