@@ -29,6 +29,24 @@ from fd_spec import canonicalize
 # Metric 1 -- FD violation rate
 # --------------------------------------------------------------------------
 
+def wilson_interval(k, n, z=1.96) -> tuple:
+    """95% confidence interval for k successes in n trials (Wilson score).
+
+    Every rate here is measured on a finite sample, so two runs of the same
+    model differ by chance alone. Without an interval, 3 violations in 20,000
+    against 6 in 20,000 reads as "doubled" when it is noise. Wilson rather
+    than the textbook normal interval because the rates of interest sit at or
+    near 0, where the normal interval returns a width of exactly zero.
+    """
+    if not n:
+        return (float("nan"), float("nan"))
+    p = k / n
+    denom = 1 + z * z / n
+    centre = p + z * z / (2 * n)
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return (max(0.0, (centre - half) / denom), min(1.0, (centre + half) / denom))
+
+
 def fd_violation_rate(df_gen, fdset, fd) -> dict:
     """Share of evaluated rows whose dependent value contradicts the mapping.
 
@@ -38,8 +56,10 @@ def fd_violation_rate(df_gen, fdset, fd) -> dict:
     """
     mask, info = fdset.violations(df_gen, fd)
     n_eval = info["n_evaluated"]
+    lo, hi = wilson_interval(info["n_violations"], n_eval)
     return {
         "violation_rate": (info["n_violations"] / n_eval) if n_eval else float("nan"),
+        "violation_rate_ci95": [lo, hi],
         "n_violations": info["n_violations"],
         "n_evaluated": n_eval,
         "n_unseen_determinant": info["n_unseen_determinant"],
@@ -328,6 +348,17 @@ def invalid_probability_mass(model, tokenizer, fdset, fd, contexts, columns,
         "IPM_raw": float(np.mean(raw)) if raw else float("nan"),
         "IPM_renorm": float(np.mean(renorm)) if renorm else float("nan"),
         "IPM_raw_std": float(np.std(raw)) if raw else float("nan"),
+        # Averaged over n_contexts held-out rows, so it carries sampling error
+        # like any other mean. Two models differ only if their intervals part.
+        "IPM_raw_sem": (float(np.std(raw, ddof=1) / math.sqrt(len(raw)))
+                        if len(raw) > 1 else float("nan")),
+        # Clipped to [0, 1]: this is a normal approximation around a mean of
+        # probabilities, and on a small or skewed sample it otherwise reports a
+        # lower bound below zero, which no probability mass can take.
+        "IPM_raw_ci95": (
+            [max(0.0, float(np.mean(raw) - 1.96 * np.std(raw, ddof=1) / math.sqrt(len(raw)))),
+             min(1.0, float(np.mean(raw) + 1.96 * np.std(raw, ddof=1) / math.sqrt(len(raw))))]
+            if len(raw) > 1 else [float("nan"), float("nan")]),
         "status": _ipm_status(raw, n_skipped, len(mapping), len(contexts))[0],
         "unmeasurable_reason":
             _ipm_status(raw, n_skipped, len(mapping), len(contexts))[1],
@@ -498,8 +529,12 @@ def violation_by_determinant_frequency(df_gen, fdset, fd, train_support,
 
 def malformed_summary(stats) -> dict:
     """Reported on its own; never folded into the violation rate."""
+    total = stats.get("generated_total", 0)
+    discarded = total - stats.get("kept", 0)
+    lo, hi = wilson_interval(discarded, total)
     return {
         "malformed_rate": stats.get("malformed_rate", float("nan")),
+        "malformed_rate_ci95": [lo, hi],
         "generated_total": stats.get("generated_total", 0),
         "kept": stats.get("kept", 0),
         "drop_placeholder": stats.get("drop_placeholder", 0),

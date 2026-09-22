@@ -123,7 +123,12 @@ def create_combined_correlation_matrix(df, column_types=None):
     if len(continuous_columns) > 0:
         num_mat = pd.DataFrame(df[continuous_columns])
         num_mat = fillNa_cont(num_mat)
-        pearson_corr = np.corrcoef(num_mat, rowvar=False)
+        # np.corrcoef returns a bare scalar for a single column, and indexing it
+        # as [i, j] raises IndexError. atleast_2d makes it the 1x1 matrix the
+        # loop below expects. No current dataset types only one column as
+        # continuous (adult is the fewest, with two), but a column-subset or a
+        # new dataset would crash the whole evaluation on it.
+        pearson_corr = np.atleast_2d(np.corrcoef(num_mat, rowvar=False))
         for i, col1 in enumerate(continuous_columns):
             for j, col2 in enumerate(continuous_columns):
                 combined_corr.loc[col1, col2] = pearson_corr[i, j]

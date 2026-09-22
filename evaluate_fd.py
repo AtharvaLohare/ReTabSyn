@@ -13,6 +13,7 @@ import csv
 import gzip
 import json
 import os
+import random
 import time
 
 import numpy as np
@@ -71,11 +72,76 @@ def load_model(args, train):
     return model, tokenizer, max_seq_len
 
 
-def evaluate_temperature(model, tokenizer, fdset, train, test, cfg, args, temperature, ipm_cache):
+def utility_sample(df, n, seed):
+    """At most n rows, with the index reset.
+
+    Both utility models -- the one trained on synthetic rows and the real-data
+    reference it is compared against -- must be trained on the SAME number of
+    rows, or part of any difference is just training-set size. Adult generates
+    20,000 rows against a 1,600-row training split: 12.5x more data is enough
+    on its own to make synthetic data look as good as real.
+
+    The index is reset because correlation_ratio in feature_correlation.py
+    indexes measurements by label, and a subsample carries its parent's labels.
+    """
+    if len(df) <= n:
+        return df.reset_index(drop=True)
+    return df.sample(n=n, random_state=seed).reset_index(drop=True)
+
+
+def real_reference(train, test, cfg, args, n_util):
+    """Fidelity floor and utility ceiling, from real data only.
+
+    Computed once per run, not once per temperature: on BRFSS the correlation
+    matrix of 314,399 training rows is the expensive part, and the figure does
+    not depend on the model or the temperature.
+
+    fidelity: real train vs real held-out test. No generated sample can beat
+    it, so it says how much of a marginal or correlation delta is just sampling
+    noise -- 0.0045 of university's 0.012, for instance.
+    utility: a model trained on n_util REAL rows and scored on the same test
+    split as every synthetic one. That is the number TSTR is a fraction of.
+    """
+    out = {"n_util": n_util}
+    if not args.skip_fidelity:
+        print(f"\n=== real reference: fidelity floor (train vs held-out test) ===")
+        out["fidelity"] = {
+            "marginals": M.marginal_distance(train, test),
+            "correlation": M.correlation_delta(train, test),
+        }
+        print(f"   mean marginal distance : {out['fidelity']['marginals']['_mean']:.4f}")
+        print(f"   mean |corr delta|      : {out['fidelity']['correlation']['mean_abs_corr_delta']:.4f}")
+    if not args.skip_utility:
+        from DPOUtils import train_and_predict
+        target = train.columns[-1]
+        print(f"=== real reference: utility, trained on {n_util:,} real rows ===")
+        try:
+            _, _, _, util = train_and_predict(
+                utility_sample(train, n_util, args.seed), target,
+                model_type=args.utility_model, test_df=test,
+                return_metrics=True, task=cfg.get("task"),
+            )
+            out["utility"] = util
+        except Exception as e:
+            print(f"   real utility failed: {e}")
+            out["utility"] = {"error": str(e)}
+    return out
+
+
+def evaluate_temperature(model, tokenizer, fdset, train, test, cfg, args, temperature,
+                         ipm_cache, n_util):
     ev = cfg["eval"]
     device = args.device
 
-    print(f"\n=== T={temperature}: sampling {ev['n_eval_rows']} rows ===")
+    # Sampling is stochastic, so without a seed the same model scores
+    # differently on every run and no comparison between two runs can separate
+    # a real change from sampling luck. One seed per temperature, recorded.
+    seed = args.seed + int(round(float(temperature) * 100))
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+
+    print(f"\n=== T={temperature}: sampling {ev['n_eval_rows']} rows (seed {seed}) ===")
     t0 = time.time()
     df_gen, stats = model._legacy_sample(
         n_samples=ev["n_eval_rows"],
@@ -92,6 +158,7 @@ def evaluate_temperature(model, tokenizer, fdset, train, test, cfg, args, temper
 
     out = {
         "temperature": temperature,
+        "seed": seed,
         "n_generated": int(len(df_gen)),
         "sample_seconds": round(sample_seconds, 1),
         "malformed": M.malformed_summary(stats),
@@ -199,6 +266,11 @@ def evaluate_temperature(model, tokenizer, fdset, train, test, cfg, args, temper
         if n_dropped:
             bad = df_gen.loc[~keep, target].astype(str).value_counts().to_dict()
             print(f"   dropped {n_dropped} row(s) with out-of-domain target: {bad}")
+        # Same training-set size as the real-data reference; see utility_sample.
+        df_util = utility_sample(df_util, n_util, args.seed)
+        if len(df_util) < n_util:
+            print(f"   WARNING: only {len(df_util)} usable synthetic rows for utility, "
+                  f"against {n_util} real rows in the reference -- not comparable")
         try:
             _, _, _, util = train_and_predict(
                 df_util, target, model_type=args.utility_model,
@@ -278,6 +350,10 @@ def main():
     p.add_argument("--skip_fidelity", action="store_true")
     p.add_argument("--skip_utility", action="store_true")
     p.add_argument("--save_samples", action="store_true")
+    p.add_argument("--seed", type=int, default=1234,
+                   help="base seed; each temperature uses seed + round(100*T), "
+                        "and the utility subsample uses the seed itself. "
+                        "Recorded in metrics.json so a run can be repeated.")
     args = p.parse_args()
 
     with open(args.fd_config) as f:
@@ -328,10 +404,19 @@ def main():
         "by_temperature": {},
     }
 
+    # One training-set size for every utility model in this run, real or
+    # synthetic: the smaller of the real training split and what we generate.
+    # BRFSS trains on 314,399 rows and we generate 20,000, so there the real
+    # reference is subsampled instead.
+    n_util = min(len(train), int(cfg["eval"]["n_eval_rows"]))
+    results["utility_n_train"] = n_util
+    results["seed"] = args.seed
+    results["real_reference"] = real_reference(train, test, cfg, args, n_util)
+
     ipm_cache = {}
     for T in cfg["eval"]["temperatures"]:
         results["by_temperature"][str(T)] = evaluate_temperature(
-            model, tokenizer, fdset, train, test, cfg, args, T, ipm_cache
+            model, tokenizer, fdset, train, test, cfg, args, T, ipm_cache, n_util
         )
 
     os.makedirs(args.out_dir, exist_ok=True)
@@ -349,13 +434,27 @@ def append_flat_rows(results, args):
     One table across every dataset and phase, so rows are directly comparable.
     """
     path = "runs/all_runs.csv"
+    # utility_rmse and the real_* columns exist because a regression target --
+    # university's tot_cred -- has neither an f1 nor an auroc, so its utility
+    # was computed, written to metrics.json and then dropped from this table
+    # entirely. The real_* columns carry the reference each figure is only
+    # meaningful against: the fidelity floor and the same-sized real-data model.
     fields = [
         "dataset", "run_id", "timestamp", "decode", "data_path", "temperature", "fd_id",
-        "violation_rate", "n_violations", "n_evaluated", "n_unseen_determinant",
-        "IPM_raw", "IPM_renorm", "malformed_rate", "n_generated",
-        "marginal_mean", "corr_delta_mean", "utility_f1", "utility_auroc",
+        "violation_rate", "violation_ci_lo", "violation_ci_hi",
+        "n_violations", "n_evaluated", "n_unseen_determinant",
+        "IPM_raw", "IPM_raw_ci_lo", "IPM_raw_ci_hi", "IPM_renorm",
+        "malformed_rate", "malformed_ci_lo", "malformed_ci_hi", "n_generated",
+        "marginal_mean", "corr_delta_mean",
+        "real_marginal_mean", "real_corr_delta_mean",
+        "utility_f1", "utility_auroc", "utility_rmse", "utility_n_train",
+        "real_utility_f1", "real_utility_auroc", "real_utility_rmse",
+        "seed", "metrics_version",
     ]
     rows = []
+    ref = results.get("real_reference", {}) or {}
+    ref_fid = ref.get("fidelity", {}) or {}
+    ref_util = ref.get("utility", {}) or {}
     for T, block in results["by_temperature"].items():
         fid_util = block.get("utility_tstr", {}) or {}
         for fd_id, r in block["fds"].items():
@@ -368,17 +467,32 @@ def append_flat_rows(results, args):
                 "temperature": T,
                 "fd_id": fd_id,
                 "violation_rate": r["violation"]["violation_rate"],
+                "violation_ci_lo": r["violation"]["violation_rate_ci95"][0],
+                "violation_ci_hi": r["violation"]["violation_rate_ci95"][1],
                 "n_violations": r["violation"]["n_violations"],
                 "n_evaluated": r["violation"]["n_evaluated"],
                 "n_unseen_determinant": r["violation"]["n_unseen_determinant"],
                 "IPM_raw": r["ipm"]["IPM_raw"],
+                "IPM_raw_ci_lo": r["ipm"].get("IPM_raw_ci95", [None, None])[0],
+                "IPM_raw_ci_hi": r["ipm"].get("IPM_raw_ci95", [None, None])[1],
                 "IPM_renorm": r["ipm"]["IPM_renorm"],
                 "malformed_rate": block["malformed"]["malformed_rate"],
+                "malformed_ci_lo": block["malformed"]["malformed_rate_ci95"][0],
+                "malformed_ci_hi": block["malformed"]["malformed_rate_ci95"][1],
                 "n_generated": block["n_generated"],
                 "marginal_mean": block.get("fidelity", {}).get("marginals", {}).get("_mean"),
                 "corr_delta_mean": block.get("fidelity", {}).get("correlation", {}).get("mean_abs_corr_delta"),
+                "real_marginal_mean": ref_fid.get("marginals", {}).get("_mean"),
+                "real_corr_delta_mean": ref_fid.get("correlation", {}).get("mean_abs_corr_delta"),
                 "utility_f1": fid_util.get("f1"),
                 "utility_auroc": fid_util.get("auroc"),
+                "utility_rmse": fid_util.get("rmse"),
+                "utility_n_train": fid_util.get("n_train"),
+                "real_utility_f1": ref_util.get("f1"),
+                "real_utility_auroc": ref_util.get("auroc"),
+                "real_utility_rmse": ref_util.get("rmse"),
+                "seed": results.get("seed"),
+                "metrics_version": results.get("metrics_version"),
             })
 
     os.makedirs("runs", exist_ok=True)

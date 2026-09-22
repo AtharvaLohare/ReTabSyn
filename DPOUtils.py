@@ -304,7 +304,29 @@ def train_and_predict(input_df, target_column, categorical_columns=None, model_t
         )
     
     if is_classification:
-        task_type = "multi_class" if len(y.value_counts()) > 2 else "binary"
+        # XGBoost requires the training labels to be exactly 0..k-1. The encoder
+        # above is fitted on train + test + an "unknown" placeholder, so a class
+        # the training rows lack leaves a gap and every fit fails with "Invalid
+        # classes inferred from unique values of `y`". Synthetic data misses
+        # classes routinely -- a rare label simply never gets generated -- and
+        # that must cost utility, not abort the metric.
+        #
+        # Test rows whose class the training data never had are mapped to a
+        # sentinel index no model can predict, so they count as errors in F1
+        # rather than being quietly dropped (dropping them would reward a model
+        # that collapsed to one class). AUROC has no probability column for
+        # them, so it is computed over the remaining rows and the count is
+        # reported alongside.
+        present = sorted(pd.unique(y))
+        remap = {c: i for i, c in enumerate(present)}
+        unseen_class = len(present)
+        y = y.map(remap)
+        n_test_unseen_class = 0
+        if y_ext is not None:
+            n_test_unseen_class = int((~y_ext.isin(remap)).sum())
+            y_ext = y_ext.map(lambda v: remap.get(v, unseen_class))
+
+        task_type = "multi_class" if len(present) > 2 else "binary"
         if test_df is not None:
             X_train, y_train, X_test, y_test = X, y, X_ext, y_ext
         else:
@@ -372,20 +394,45 @@ def train_and_predict(input_df, target_column, categorical_columns=None, model_t
         else:
             y_pred = best_model.predict(X_test)  # Use default prediction for multiclass
         
+        # Test rows of a class the training data never held sit in y_test as
+        # `unseen_class` and count as errors, never as their own class:
+        # `labels` pins the averaging to the classes the model could predict,
+        # while a row of an unpredictable class predicted as one of them still
+        # counts against that class's precision.
         average = 'binary' if task_type == 'binary' else "macro"
-        f1 = f1_score(y_test, y_pred, average=average)
-        
-        # Calculate AUROC
-        if task_type == 'binary':
-            auroc = roc_auc_score(y_test, y_proba[:, 1])
-        else:
-            auroc = roc_auc_score(y_test, y_proba, multi_class='ovr', average='macro')
-        
+        if n_test_unseen_class and average == 'binary':
+            # y_test now holds three distinct labels, which binary F1 rejects.
+            # Macro over the two trainable classes is the honest replacement,
+            # and the switch is recorded so no one compares it with a binary F1.
+            average = "macro"
+        labels = list(range(len(present))) if average == "macro" else None
+        f1 = f1_score(y_test, y_pred, average=average, labels=labels)
+
+        # AUROC needs a probability column per class, and there is none for a
+        # class the model never saw, so those rows sit out. Reported, not hidden.
+        scorable = y_test != unseen_class if n_test_unseen_class else None
+        y_true_auc = y_test[scorable] if scorable is not None else y_test
+        proba_auc = y_proba[scorable.values] if scorable is not None else y_proba
+        try:
+            if task_type == 'binary':
+                auroc = roc_auc_score(y_true_auc, proba_auc[:, 1])
+            else:
+                auroc = roc_auc_score(y_true_auc, proba_auc, multi_class='ovr',
+                                      average='macro',
+                                      labels=list(range(len(present))))
+        except ValueError as e:
+            # A test split holding only one class has no ROC curve at all.
+            print(f"AUROC undefined: {e}")
+            auroc = float("nan")
+
         print(f"Test F1 (optimal threshold): {f1:.4f}")
         print(f"Test AUROC: {auroc:.4f}")
         metrics = {"task": task_type, "f1": float(f1), "auroc": float(auroc),
                    "threshold": float(optimal_threshold), "n_train": int(len(X_train)),
-                   "n_test": int(len(X_test))}
+                   "n_test": int(len(X_test)),
+                   "n_classes_train": len(present),
+                   "n_test_rows_of_unseen_class": n_test_unseen_class,
+                   "f1_average": average}
         
         # Log best parameters, F1 score, AUROC, and optimal threshold
         with open('model_performance_log.csv', 'a') as f:
