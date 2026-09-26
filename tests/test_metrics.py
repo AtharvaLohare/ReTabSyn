@@ -411,6 +411,139 @@ def test_malformed_summary_reports_rate_and_interval():
 
 
 # --------------------------------------------------------------------------
+# Null handling -- a blank cell is a malformed row, not a wrong value
+# --------------------------------------------------------------------------
+
+@check
+def test_blank_dependent_is_excluded_not_counted_as_a_violation():
+    """A row the model left empty must not be charged to the violation rate.
+
+    `deps != expected` is True when deps is None, so before this was fixed a
+    blank cell was reported as a wrong value -- double-charging the same row
+    against both the malformed rate and the violation rate, and inflating the
+    violation rate exactly when DPO starts damaging the generator.
+    """
+    df = toy_frame(60)
+    fdset = toy_fdset(df)
+    fd = fdset.get("dept_to_budget")
+
+    gen = df.copy()
+    gen.loc[0, "budget"] = np.nan          # blank dependent, determinant intact
+    gen.loc[1, "dept_name"] = np.nan       # blank determinant
+    gen.loc[2, "budget"] = 999.0           # a genuine wrong value
+
+    mask, info = fdset.violations(gen, fd)
+    assert info["n_violations"] == 1, info            # only the planted one
+    assert bool(mask.iloc[2]) and not bool(mask.iloc[0])
+    assert info["n_null_dependent"] == 1, info
+    assert info["n_null_determinant"] == 1, info
+    # Both blanks leave the denominator, so they cannot dilute the rate either.
+    assert info["n_evaluated"] == len(gen) - 2, info
+
+    # And the count must reach metrics.json, or a reader cannot tell an excluded
+    # blank from a row that was never generated.
+    rate = M.fd_violation_rate(gen, fdset, fd)
+    assert rate["n_null_dependent"] == 1, rate
+    assert rate["violation_rate"] == 1 / info["n_evaluated"], rate
+
+
+@check
+def test_null_determinant_and_dependent_stay_out_of_mapping_and_domain():
+    """(None,) is not NaN, so dropna() left it in the mapping.
+
+    Its value then joined dom(A) -- an extra candidate the model is scored
+    against, and a different IPM_renorm denominator. A key whose modal value
+    came out None is worse still: violations() would then score every correct
+    row on that key as wrong.
+    """
+    df = toy_frame(120)
+    clean = toy_fdset(df)
+    fd = clean.get("dept_to_budget")
+
+    dirty = df.copy()
+    dirty.loc[dirty.index[:10], "dept_name"] = np.nan   # null determinants
+    dirty.loc[dirty.index[10:20], "budget"] = np.nan    # null dependents
+    fitted = toy_fdset(dirty)
+
+    mapping = fitted.mappings[fd.id]
+    assert not any(k is None or any(v is None for v in k) for k in mapping), mapping
+    assert not any(v is None for v in mapping.values()), mapping
+    assert None not in fitted.domain(fd)
+    # The nulls removed no real value, so the domain is unchanged.
+    assert fitted.domain(fd) == clean.domain(fd)
+
+
+# --------------------------------------------------------------------------
+# Frequency bucketing -- the IPM lookup
+# --------------------------------------------------------------------------
+
+@check
+def test_bucketed_ipm_matches_support_and_ignores_unmatched_keys():
+    """train_support is keyed by tuple, ipm_per_key by str(tuple).
+
+    The lookup joining them used to scan all of train_support per IPM key,
+    which is 108,735 x 500 str() calls on BRFSS. This pins the RESULT so the
+    dict-indexed version cannot drift: each IPM value must land in the bucket
+    its key's training support implies, and a key absent from train_support
+    must be skipped rather than mis-bucketed.
+    """
+    df = toy_frame(200)
+    fdset = toy_fdset(df)
+    fd = fdset.get("dept_to_budget")
+
+    # Counts set explicitly rather than measured: the point of the test is that
+    # each IPM value lands in the bucket its key's support implies, so the three
+    # keys must sit in three DIFFERENT buckets. Drawn from the frame they do not
+    # (88 and 15 are both 11-100).
+    frequent, middling, rare = (("Physics",), ("Math",), ("History",))
+    support = {frequent: 5000, middling: 50, rare: 3}
+    buckets = (1, 10, 100, 1000)
+    b_freq, b_mid, b_rare = (M.bucket_label(support[k], buckets)
+                             for k in (frequent, middling, rare))
+    assert len({b_freq, b_mid, b_rare}) == 3, (b_freq, b_mid, b_rare)
+
+    ipm_per_key = {
+        str(frequent): {"IPM_raw": 0.25},
+        str(rare): {"IPM_raw": 0.75},
+        "('NotADept',)": {"IPM_raw": 0.99},             # absent from support
+    }
+    out = M.violation_by_determinant_frequency(
+        df, fdset, fd, support, buckets=buckets, ipm_per_key=ipm_per_key)
+
+    assert out[b_freq]["IPM_test_prompts"] == 0.25, out
+    assert out[b_rare]["IPM_test_prompts"] == 0.75, out
+    # No IPM was supplied for the middling key, so that bucket must carry none
+    # rather than borrow a neighbour's.
+    assert "IPM_test_prompts" not in out[b_mid], out
+    # 0.99 belongs to no bucket, so no bucket may average it in.
+    assert all(abs(v.get("IPM_test_prompts", 0) - 0.99) > 1e-9 for v in out.values()), out
+
+
+# --------------------------------------------------------------------------
+# Utility target -- declared, not positional
+# --------------------------------------------------------------------------
+
+@check
+def test_utility_target_prefers_the_declared_column():
+    """The target was taken as train.columns[-1].
+
+    That is correct only because dataset_utils.move_target_last enforces it at
+    prep time -- a convention in another file, not a contract. A frame prepared
+    without it scored whatever sat last, silently.
+    """
+    from evaluate_fd import utility_target
+    df = toy_frame(20)                                   # last column: credits
+    assert utility_target({"target": "budget"}, df) == "budget"
+    assert utility_target({}, df) == "credits"           # fallback unchanged
+    try:
+        utility_target({"target": "no_such_column"}, df)
+    except KeyError:
+        pass
+    else:
+        raise AssertionError("a declared target not in the frame must raise")
+
+
+# --------------------------------------------------------------------------
 
 def main():
     failures = []

@@ -738,10 +738,10 @@ def main(args):
             )
             
         # Concatenate original and synthetic data
-        print(f"Training set augmented from {len(train) - N_aug} to {len(train)} samples")
         print("synthetic_train missing rows:", synthetic_train.isnull().sum())
+        n_before = len(train)
         train = pd.concat([train, synthetic_train], ignore_index=True)
-        print(f"Training set augmented from {len(train) - N_aug} to {len(train)} samples")
+        print(f"Training set augmented from {n_before} to {len(train)} samples")
 
     # Calculate max sequence length
     tokenizer = AutoTokenizer.from_pretrained(args.llm)
@@ -964,8 +964,13 @@ if __name__ == "__main__":
     parser.add_argument('--epochs', type=int, default=3, help='Number of training epochs')
     parser.add_argument('--lambda_reg', type=float, default=0.1, help='Lambda regularization parameter')
     parser.add_argument('--dpo_data', type=int, default=2, help='Mode for using real / synthetic data in DPO training: 0 is real, 1 is synthetic corrected, 2 is both.')
-    parser.add_argument('--N_aug', type=int, default=-1,
-                        help='Number of SMOTE synthetic samples to generate for data augmentation. If negative, use len(train)')
+    parser.add_argument('--N_aug', type=int, default=0,
+                        help='Number of SMOTE synthetic samples to generate for '
+                             'data augmentation. 0 disables it (the default, and '
+                             'what scripts/config.py resolves to). A negative '
+                             'value is a MULTIPLE of the training-split size, so '
+                             '-1 augments by 1x -- which is why it is not the '
+                             'default.')
     parser.add_argument('--perturb_target_prob', type=float, default=0.5, 
                         help='Probability of perturbing only target column vs correlation-based perturbation')
     parser.add_argument('--minor_to_major_ratio', type=float, default=-1, 

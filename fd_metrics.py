@@ -64,6 +64,7 @@ def fd_violation_rate(df_gen, fdset, fd) -> dict:
         "n_evaluated": n_eval,
         "n_unseen_determinant": info["n_unseen_determinant"],
         "n_null_determinant": info["n_null_determinant"],
+        "n_null_dependent": info["n_null_dependent"],
         "n_rows": info["n_rows"],
     }
 
@@ -500,12 +501,21 @@ def violation_by_determinant_frequency(df_gen, fdset, fd, train_support,
 
     ipm_by_bucket = {}
     if ipm_per_key:
+        # Index train_support by str(key) ONCE. The previous form rescanned the
+        # whole mapping for every IPM key and broke on the first match, which
+        # is fine for university's 17 keys and quadratic everywhere else:
+        # BRFSS has 108,735 keys against up to 500 IPM contexts, i.e. ~54M
+        # str() calls per FD per temperature, times 10 FDs and 3 temperatures.
+        # setdefault preserves the first-match-wins behaviour of the `break`.
+        support_by_str = {}
+        for key, sup in train_support.items():
+            support_by_str.setdefault(str(key), sup)
         tmp = defaultdict(list)
         for k_str, vals in ipm_per_key.items():
-            for key, sup in train_support.items():
-                if str(key) == k_str:
-                    tmp[bucket_label(sup, buckets)].append(vals["IPM_raw"])  # from test prompts
-                    break
+            sup = support_by_str.get(k_str)
+            if sup is None:
+                continue
+            tmp[bucket_label(sup, buckets)].append(vals["IPM_raw"])  # from test prompts
         ipm_by_bucket = {b: float(np.mean(v)) for b, v in tmp.items()}
 
     out = {}

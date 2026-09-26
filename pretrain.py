@@ -58,8 +58,14 @@ def parse_args():
                         help='Directory for saving synthetic data')
     parser.add_argument('--save_steps', type=int, default=30000,
                         help='Steps between saving checkpoints')
-    parser.add_argument('--N_aug', type=int, default=-1,
-                        help='Number of SMOTE synthetic samples to generate for data augmentation. If negative, use len(train)')
+    parser.add_argument('--N_aug', type=int, default=0,
+                        help='Number of SMOTE synthetic samples to generate for '
+                             'data augmentation. 0 disables it (the default, and '
+                             'what scripts/config.py resolves to). A negative '
+                             'value is a MULTIPLE of the training-split size, so '
+                             '-1 augments by 1x -- which is why it is not the '
+                             'default: a direct caller would silently train on '
+                             'twice the rows.')
     parser.add_argument('--guided_sampling', action='store_true',
                         help='Whether to use guided sampling.')
     parser.add_argument('--shuffle_data', action='store_true',
@@ -125,10 +131,10 @@ def main():
             )
             
         # Concatenate original and synthetic data
-        print(f"Training set augmented from {len(train) - N_aug} to {len(train)} samples")
         print("synthetic_train missing rows:", synthetic_train.isnull().sum())
+        n_before = len(train)
         train = pd.concat([train, synthetic_train], ignore_index=True)
-        print(f"Training set augmented from {len(train) - N_aug} to {len(train)} samples")
+        print(f"Training set augmented from {n_before} to {len(train)} samples")
     
     if args.shuffle_data:
         train = train.sample(
@@ -194,7 +200,8 @@ def main():
         model_great = FDGReaT.load_from_dir(checkpoint_path)
 
     # Train model
-    if not has_checkpoint or args.continue_training:
+    trained = not has_checkpoint or args.continue_training
+    if trained:
         print("Fitting!")
         model_great.fit(
             train,
@@ -202,8 +209,13 @@ def main():
             conditional_col=cond_col,
         )
 
-    # Save model and checkpoints
-    if not os.path.exists(checkpoint_path):
+    # Save whenever training ran, overwriting the checkpoint we continued from.
+    # This used to be guarded on the checkpoint NOT existing, which is exactly
+    # the case --continue_training cannot satisfy: it loads a checkpoint, trains
+    # for however many epochs, and then skipped the save. Hours of training were
+    # discarded with no error, and the sample below came from the continued
+    # model while the on-disk checkpoint stayed at its pre-continuation state.
+    if trained:
         os.makedirs(checkpoint_path, exist_ok=True)
         model_great.save(checkpoint_path)
         print(f"Saved checkpoint to {checkpoint_path}")

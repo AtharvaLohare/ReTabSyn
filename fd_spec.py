@@ -132,7 +132,22 @@ class FDSet:
 
             keys = self._keys(df, fd)
             deps = df[fd.dependent].map(canonicalize)
-            grouped = pd.DataFrame({"key": keys, "dep": deps}).dropna(subset=["key"])
+            grouped = pd.DataFrame({"key": keys, "dep": deps})
+            # dropna(subset=["key"]) does NOT remove (None,): a tuple holding
+            # None is not itself NaN. Such a key would enter the mapping, and
+            # its value would then join dom(A) -- adding a candidate the model
+            # is scored against and shifting the IPM_renorm denominator.
+            #
+            # Null dependents are dropped for the same reason one step later: a
+            # key whose modal value came out None would map to None, and
+            # violations() would then score every correctly-generated row on
+            # that key as a violation.
+            grouped = grouped[
+                grouped["key"].map(
+                    lambda k: k is not None and not any(v is None for v in k)
+                )
+                & grouped["dep"].notna()
+            ]
 
             mapping, support, key_conf = {}, {}, {}
             modal_total = 0
@@ -177,7 +192,15 @@ class FDSet:
 
         seen = keys.map(lambda k: k in mapping)
         null_key = keys.map(lambda k: any(v is None for v in k))
-        evaluable = seen & ~null_key
+        # A row the model left BLANK in the dependent column is a malformed row,
+        # not a wrong value. `deps != expected` is True when deps is None, so
+        # without this the malformed-rate metric and the violation-rate metric
+        # would both charge for the same row -- and the violation rate would
+        # climb precisely when DPO starts damaging the generator, which is the
+        # case these runs exist to detect. Null determinants were already
+        # excluded; this closes the other half.
+        null_dep = deps.isna()
+        evaluable = seen & ~null_key & ~null_dep
 
         expected = keys.where(evaluable).map(lambda k: mapping.get(k) if k == k else None)
         mask = evaluable & (deps != expected)
@@ -187,6 +210,7 @@ class FDSet:
             "n_evaluated": int(evaluable.sum()),
             "n_unseen_determinant": int((~seen & ~null_key).sum()),
             "n_null_determinant": int(null_key.sum()),
+            "n_null_dependent": int((null_dep & ~null_key).sum()),
             "n_violations": int(mask.sum()),
         }
         return mask.fillna(False), info

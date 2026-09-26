@@ -89,6 +89,30 @@ def utility_sample(df, n, seed):
     return df.sample(n=n, random_state=seed).reset_index(drop=True)
 
 
+def utility_target(cfg, train):
+    """The column the downstream utility model predicts.
+
+    dataset.yaml declares it; train.columns[-1] is only a fallback. The two
+    agree on all five prepared datasets because dataset_utils.move_target_last
+    puts the declared target last at prep time -- but that is a convention
+    enforced in a different file, not a contract. A dataset prepared without
+    that call would have scored whatever happened to be the last column, with
+    no error and a plausible-looking number in metrics.json.
+    """
+    declared = cfg.get("target")
+    if not declared:
+        return train.columns[-1]
+    if declared not in train.columns:
+        raise KeyError(
+            f"dataset.yaml declares target '{declared}', which is not in the "
+            f"training columns: {list(train.columns)}"
+        )
+    if declared != train.columns[-1]:
+        print(f"   note: declared target '{declared}' is not the last column "
+              f"('{train.columns[-1]}') -- using the declared one")
+    return declared
+
+
 def real_reference(train, test, cfg, args, n_util):
     """Fidelity floor and utility ceiling, from real data only.
 
@@ -113,7 +137,7 @@ def real_reference(train, test, cfg, args, n_util):
         print(f"   mean |corr delta|      : {out['fidelity']['correlation']['mean_abs_corr_delta']:.4f}")
     if not args.skip_utility:
         from DPOUtils import train_and_predict
-        target = train.columns[-1]
+        target = utility_target(cfg, train)
         print(f"=== real reference: utility, trained on {n_util:,} real rows ===")
         try:
             _, _, _, util = train_and_predict(
@@ -238,7 +262,7 @@ def evaluate_temperature(model, tokenizer, fdset, train, test, cfg, args, temper
     if not args.skip_utility:
         print("   computing downstream utility (train on synthetic, test on real) ...")
         from DPOUtils import train_and_predict
-        target = train.columns[-1]
+        target = utility_target(cfg, train)
         # dataset.yaml can declare the task; otherwise it is inferred from the
         # target. Inference cannot tell a class label stored as a number from a
         # quantity: BRFSS's DIABETE4 (1.0/2.0/3.0/4.0/7.0) was scored by RMSE.
