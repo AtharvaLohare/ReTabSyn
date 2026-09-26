@@ -138,6 +138,39 @@ def add_source_label(df: pd.DataFrame, target: str, split: dict) -> pd.DataFrame
     return df
 
 
+def subsample_train(df: pd.DataFrame, n: int, random_state: int = 42) -> pd.DataFrame:
+    """Keep every test row; thin the TRAIN rows down to n.
+
+    For a dataset that ships its own split, add_source_label refuses to label a
+    subsample at all -- the indices are positional into the full file, so any
+    subsample would need a fresh split, and a fresh split puts ~90% of the
+    baselines' test rows into our training set. That guard is correct, so the
+    only safe way to make such a dataset cheaper to train on is to drop train
+    rows AFTER labelling and leave the test side exactly as shipped.
+
+    BRFSS is why this exists: 314,399 train rows means DPO builds 314,399 pairs
+    and one arm runs 12-18h against a 24h limit. Thinning the train side to
+    50,000 costs ~2h per arm instead, keeps all 34,934 shipped test rows, and
+    leaves every FD measurable (wtkg_htm_to_bmi holds 97.6% repeat coverage and
+    13.2 rows per key, against the 25% floor above).
+
+    The frame must already carry SOURCE_LABEL.
+    """
+    if "SOURCE_LABEL" not in df.columns:
+        raise KeyError("subsample_train expects a labelled frame; call add_source_label first")
+    tr = df[df["SOURCE_LABEL"] == "train"]
+    te = df[df["SOURCE_LABEL"] == "test"]
+    if n >= len(tr):
+        return df
+    kept = tr.sample(n=n, random_state=random_state)
+    # Original row order, so the file reads like a thinned version of the source
+    # rather than a reshuffle of it.
+    out = pd.concat([kept, te]).sort_index().reset_index(drop=True)
+    print(f"Thinned train {len(tr):,} -> {len(kept):,}; kept all {len(te):,} test rows "
+          f"as shipped ({len(out):,} total)")
+    return out
+
+
 def comma_columns(df: pd.DataFrame) -> set:
     """Columns whose values contain a comma.
 

@@ -50,8 +50,19 @@ split:
 columns: null                     # all 26
 
 outputs:
-  primary: BRFSS.csv
-  subsample_size: null            # train on the full data -- see n_synth below
+  # BRFSS_train50k.csv, not BRFSS.csv: the full file has 314,399 train rows, and
+  # DPO builds one pair per row, so one arm runs 12-18h against a 24h SLURM
+  # limit -- two arms plus pretrain and evals is ~52h. The shipped split is
+  # positional into the full file, so subsample_size cannot be used (prepare.py
+  # refuses it); train_subsample_size thins only the train rows and keeps all
+  # 34,934 test rows exactly as shipped, so nothing is contaminated.
+  #
+  # Every FD stays measurable at this size: wtkg_htm_to_bmi keeps 97.6% repeat
+  # coverage and 13.2 rows per key, against the 25% floor in dataset_utils.
+  # Switch primary back to BRFSS.csv for the full-size run.
+  primary: BRFSS_train50k.csv
+  subsample_size: null            # unusable here -- see train_subsample_size
+  train_subsample_size: 50000
 
 train:
   llm: gpt2
@@ -62,9 +73,12 @@ train:
   n_aug: 0                        # SMOTE interpolates numeric columns, which
                                   # would manufacture violations in every
                                   # derived-value rule below
-  # One synthetic row per REAL row. DAG and TabSyn both emit
-  # len(full dataset), so a smaller count is not comparable.
-  n_synth: 349333
+  # One synthetic row per row of the file being trained on. 349333 (the full
+  # dataset size, which DAG and TabSyn both emit) is the value for a full-size
+  # run; against a 50k train split that comparison does not hold anyway, and
+  # generating 349,333 rows would add ~3h to the pretrain job for nothing --
+  # evaluate_fd generates its own fresh rows and never reads sample.csv.
+  n_synth: 50000
 
 fds:
   # --- small determinant: expect these to be memorised outright ---
@@ -210,7 +224,7 @@ eval:
   n_eval_rows: 20000
   n_ipm_contexts: 500
   frequency_buckets: [1, 10, 100, 1000]
-  support_key: BRFSS.csv
+  support_key: BRFSS_train50k.csv
   fd_stats: datasets/BRFSS/fd_stats.json
   # _BMI5 has 3,712 distinct values and WTKG3+HTM4 keys 6,766 -- exact IPM costs
   # |dom(A)| x n_contexts forward passes, so cap it.
