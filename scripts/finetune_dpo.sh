@@ -78,6 +78,10 @@ python3 DPOFeatureAndTarget.py \
   ${RESUME:+--resume_from_checkpoint "$RESUME"} \
   ${FD_AWARE:+--fd_config "$FD_CONFIG"} \
   ${FD_AWARE:+${DPO_TYPE_PROPORTIONS:+--type_proportions "$DPO_TYPE_PROPORTIONS"}} \
-  ${FD_AWARE:+${DPO_CELL_TERMINATOR:+--cell_terminator "$DPO_CELL_TERMINATOR"}}
+  ${FD_AWARE:+${DPO_CELL_TERMINATOR:+--cell_terminator "$DPO_CELL_TERMINATOR"}} \
+  ${DPO_ONPOLICY_SAMPLES:+--onpolicy_samples "$DPO_ONPOLICY_SAMPLES"} \
+  ${DPO_ONPOLICY_EXCLUDE_FDS:+--onpolicy_exclude_fds "$DPO_ONPOLICY_EXCLUDE_FDS"} \
+  ${DPO_RPO_ALPHA:+--rpo_alpha "$DPO_RPO_ALPHA"} \
+  ${DPO_SKIP_FINAL_SAMPLE:+--skip_final_sample}
 
 echo "DPO fine-tuning completed: $DPO_OUTPUT_DIR"

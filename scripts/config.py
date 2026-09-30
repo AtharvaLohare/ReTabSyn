@@ -105,7 +105,9 @@ def main():
         "PRETRAIN_RUN_ID": "pretrain",
         "DPO_EVAL_RUN_ID": run_id,
         "DPO_EVAL_DIR": dpo_dir,
-        "DPO_EPOCHS": dpo.get("epochs", 3),
+        # A variant may set its own epoch count (on-policy pairs are ~40x
+        # fewer than perturbation pairs, so they need more passes).
+        "DPO_EPOCHS": variant.get("epochs", dpo.get("epochs", 3)),
         "DPO_BETA": dpo.get("beta", 0.1),
         "DPO_LAMBDA_REG": dpo.get("lambda_reg", 0.1),
         "DPO_DATA": dpo.get("dpo_data", 0),
@@ -125,6 +127,12 @@ def main():
         "DPO_TYPE_PROPORTIONS": json.dumps(type_props) if type_props else "",
         "DPO_CELL_TERMINATOR": cell_terminator,
         "FD_AWARE": "1" if variant else os.environ.get("FD_AWARE", ""),
+        # On-policy recipe (onpolicy_pairs.py). Empty means off, so every
+        # existing variant runs exactly as before.
+        "DPO_ONPOLICY_SAMPLES": ",".join(variant.get("onpolicy_samples") or []),
+        "DPO_ONPOLICY_EXCLUDE_FDS": ",".join(variant.get("exclude_fds") or []),
+        "DPO_RPO_ALPHA": variant.get("rpo_alpha", ""),
+        "DPO_SKIP_FINAL_SAMPLE": "1" if variant.get("skip_final_sample") else "",
     }
     for k, v in out.items():
         print(f"{k}={shlex.quote(str(v))}")

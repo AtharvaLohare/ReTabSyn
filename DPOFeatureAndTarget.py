@@ -199,12 +199,15 @@ def make_fd_pair(row, fd, fdset, columns, rng, terminator=",", dtypes=None, refe
         prompt = ", ".join(f"{c} is {format_cell(row[c], dtypes[c])}" for c in prefix)
         correct_text, wrong_text = candidate_texts(fd, [correct_c, wrong], dtypes, reference)
     prompt = f"{prompt}, {fd.dependent} is" if prompt else f"{fd.dependent} is"
-    # A dependent that IS the last column ends the row, so EOS is correct there
-    # and the suffix must stay empty. No current dataset declares such an FD --
-    # move_target_last puts the target last and no FD targets it -- but a future
-    # one could, and it would be silently wrong.
+    # A dependent that ends the row is followed by EOS, not the terminator, so
+    # the suffix must stay empty. "Ends the row" means every other column is
+    # already in the prompt -- NOT that the dependent sat last in `columns`:
+    # a determinant moved up from after the dependent leaves the dependent last
+    # even when it was second-to-last. Testing the original position trained a
+    # "," where the row really ends in ~1/(n(n-1)) of pairs (the pretrained
+    # model's own answer there was "<value><|endoftext|>").
     cols = list(columns)
-    is_last = cut == len(cols) - 1
+    is_last = len(prefix) == len(cols) - 1
     return {
         "prompt": prompt,
         "chosen": f" {correct_text}",
@@ -690,6 +693,29 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
 
     return dataset
 
+def onpolicy_dataset(args, fdset, train):
+    """Pairs from the model's own FD violations; see onpolicy_pairs.py."""
+    import glob
+    from onpolicy_pairs import build_onpolicy_pairs
+    if fdset is None:
+        raise ValueError("--onpolicy_samples needs --fd_config: the pairs are FD corrections")
+    paths = sorted({p for pat in args.onpolicy_samples.split(",") for p in glob.glob(pat.strip())})
+    if not paths:
+        raise FileNotFoundError(f"--onpolicy_samples matched no files: {args.onpolicy_samples}")
+    exclude = [x for x in (args.onpolicy_exclude_fds or "").split(",") if x]
+    pairs, stats = build_onpolicy_pairs(paths, fdset, train, exclude_fds=exclude)
+    print(f"on-policy pairs from {len(paths)} sample file(s): {paths}")
+    print(f"  excluded FDs: {exclude or 'none'}")
+    for k in sorted(stats):
+        print(f"  {k}: {stats[k]}")
+    if not pairs:
+        raise RuntimeError("no on-policy pairs were built; nothing to train on")
+    for d in pairs[:3]:
+        print(f"  prompt  : ...{d['prompt'][-120:]!r}\n  chosen  : {d['chosen'][:100]!r}\n"
+              f"  rejected: {d['rejected'][:100]!r}")
+    return Dataset.from_pandas(pd.DataFrame(pairs))
+
+
 def main(args):
     # Set environment variable
     os.environ['TOKENIZERS_PARALLELISM'] = 'false'
@@ -793,11 +819,14 @@ def main(args):
             print(f"FD-aware DPO: {len(fdset)} FD(s), "
                   f"type_proportions={type_proportions}, "
                   f"cell_terminator={cell_terminator!r}")
-        dataset = create_perturbed_dataset(train, target_column, args.split_ratio, args.shuffle==1,
-                                           perturb_target_prob=args.perturb_target_prob,
-                                           fdset=fdset, type_proportions=type_proportions,
-                                           cell_terminator=cell_terminator,
-                                           pair_order=args.pair_order)
+        if args.onpolicy_samples:
+            dataset = onpolicy_dataset(args, fdset, train)
+        else:
+            dataset = create_perturbed_dataset(train, target_column, args.split_ratio, args.shuffle==1,
+                                               perturb_target_prob=args.perturb_target_prob,
+                                               fdset=fdset, type_proportions=type_proportions,
+                                               cell_terminator=cell_terminator,
+                                               pair_order=args.pair_order)
         
         # Apply class balancing if minor_to_major_ratio is specified
         if args.minor_to_major_ratio != -1:
@@ -866,8 +895,10 @@ def main(args):
     
     # Split into train and test
     print(f"Splitting dataset into train and test with ratio {args.test_train_ratio}")
+    # Seeded: without it, which pairs trained and which were held out differed
+    # on every run and could not be recovered afterwards.
     train_dataset, test_dataset = dpo_dataset.train_test_split(
-        test_size=args.test_train_ratio
+        test_size=args.test_train_ratio, seed=42
     ).values()
     
     # Initialize tokenizer and models
@@ -897,6 +928,9 @@ def main(args):
         # training goes.
         save_steps=args.save_steps,
         save_total_limit=args.save_total_limit,
+        # NLL on the chosen completion (RPO). None keeps plain DPO, as every
+        # run before on-policy pairs used.
+        rpo_alpha=args.rpo_alpha,
         # learning_rate=5e-5,  # Add proper DPO learning rate (10-100x smaller than SFT)
         # lr_scheduler_type="cosine",  # Add learning rate scheduler
         # warmup_ratio=0.1,  # Add warmup for stable training
@@ -927,6 +961,11 @@ def main(args):
     # Load fine tuned model in GReaT
     # Generate new synthetic data
     #model = AutoModelForCausalLM.from_pretrained(args.output_dir)
+    if args.skip_final_sample:
+        # Nothing reads this file: evaluate_fd.py draws its own samples. On
+        # BRFSS it cost 32 of the 136 minutes of a DPO job.
+        print("Skipping the final sample.csv (--skip_final_sample)")
+        return
     great_model_before_rl.model = model
     new_synthetic_data = great_model_before_rl.sample(
         n_samples=original_N,
@@ -1011,6 +1050,19 @@ if __name__ == "__main__":
     parser.add_argument('--model_type', type=str, default='xgboost', choices=['xgboost', 'decision_tree'],
                       help='Type of model to use for training (xgboost or decision_tree)')
     
+    parser.add_argument('--onpolicy_samples', type=str, default=None,
+                        help='Comma-separated globs of *_raw.jsonl.gz files the '
+                             'PRETRAINED model generated. When given, the pairs '
+                             'are its own FD violations corrected (onpolicy_pairs.py) '
+                             'instead of Type I/II/III perturbations.')
+    parser.add_argument('--onpolicy_exclude_fds', type=str, default=None,
+                        help='Comma-separated FD ids never used as a pair source.')
+    parser.add_argument('--rpo_alpha', type=float, default=None,
+                        help='Weight of an NLL term on the chosen completion '
+                             '(TRL DPOConfig.rpo_alpha). Unset: plain DPO.')
+    parser.add_argument('--skip_final_sample', action='store_true',
+                        help='Do not generate sample.csv after training; '
+                             'evaluate_fd.py samples on its own.')
     args = parser.parse_args()
     
     main(args)

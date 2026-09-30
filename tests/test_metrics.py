@@ -562,6 +562,65 @@ def test_utility_target_prefers_the_declared_column():
         raise AssertionError("a declared target not in the frame must raise")
 
 
+@check
+def test_fd_pair_ends_with_eos_when_the_moved_determinant_leaves_the_dependent_last():
+    """Order [credits, budget, dept_name]: dept_name moves up before budget,
+    so every other column is stated and budget ends the row -- EOS, not ","."""
+    from DPOFeatureAndTarget import make_fd_pair
+    import random
+    df = toy_frame(n=60, seed=2)
+    fs = toy_fdset(df)
+    fd = fs.get("dept_to_budget")
+    row = df.iloc[0]
+    kw = dict(terminator=",", dtypes=df.dtypes.to_dict(), reference=df)
+    last = make_fd_pair(row, fd, fs, ["credits", "budget", "dept_name"], random.Random(0), **kw)
+    assert last["prompt"].endswith("dept_name is " + row["dept_name"] + ", budget is"), last
+    assert last["completion_suffix"] == "", last
+    mid = make_fd_pair(row, fd, fs, ["budget", "credits", "dept_name"], random.Random(0), **kw)
+    assert mid["completion_suffix"] == ",", mid
+
+
+def onpolicy_fixture():
+    df = toy_frame(n=200, seed=5)
+    df["credits"] = df["credits"].astype(float)
+    return df, toy_fdset(df)
+
+
+@check
+def test_onpolicy_pair_fixes_the_dependent_written_after_its_determinant():
+    from onpolicy_pairs import OnPolicyPairBuilder, parse_fields
+    df, fs = onpolicy_fixture()
+    text = "credits is 3.0, dept_name is Math, budget is 794541.46"   # Physics' budget
+    fields = parse_fields(text, list(df.columns))
+    pair = OnPolicyPairBuilder(fs, df).build(fields)
+    assert pair["prompt"] == "credits is 3.0, dept_name is Math, budget is", pair
+    assert pair["chosen"] == " 210627.58" and pair["rejected"] == " 794541.46", pair
+    assert pair["completion_suffix"] == "", pair          # runs to the row end
+
+
+@check
+def test_onpolicy_pair_fixes_the_determinant_written_after_its_dependent():
+    from onpolicy_pairs import OnPolicyPairBuilder, parse_fields
+    df, fs = onpolicy_fixture()
+    text = "budget is 210627.58, dept_name is Physics, credits is 4.0"   # Math's budget
+    pair = OnPolicyPairBuilder(fs, df).build(parse_fields(text, list(df.columns)))
+    assert pair["prompt"] == "budget is 210627.58, dept_name is", pair
+    assert pair["chosen"] == " Math, credits is 4.0", pair
+    assert pair["rejected"] == " Physics, credits is 4.0", pair
+
+
+@check
+def test_onpolicy_skips_clean_rows_and_text_it_cannot_rebuild():
+    from onpolicy_pairs import OnPolicyPairBuilder, parse_fields
+    df, fs = onpolicy_fixture()
+    cols = list(df.columns)
+    ok = "dept_name is Math, budget is 210627.58, credits is 3.0"
+    assert OnPolicyPairBuilder(fs, df).build(parse_fields(ok, cols)) is None
+    assert parse_fields("dept_name is Math, budget is210627.58, credits is 3.0", cols) is None
+    assert parse_fields(ok + ", credits is 4.0", cols) is None          # repeated column
+    assert parse_fields("dept_name is Math, budget is 210627.58", cols) is None
+
+
 # --------------------------------------------------------------------------
 
 def main():

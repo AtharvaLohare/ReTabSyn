@@ -188,6 +188,27 @@ dpo_variants:
   # weights, beta and lambda_reg -- which is what the malformed gate tests.
   dpo_t3_100:
     type_proportions: {type1: 0.0, type2: 0.0, type3: 1.0}
+  # Control: Type I/II only, in the same 4:3 ratio as dpo_t3_030, so the
+  # difference between the two is the Type III share alone.
+  dpo_t3_000:
+    type_proportions: {type1: 0.4, type2: 0.3, type3: 0.0}
+    skip_final_sample: true
+  # On-policy (onpolicy_pairs.py): the pretrained model's own FD violations,
+  # corrected, instead of real rows with a random wrong value. The audit of
+  # 2026-09-27 found random negatives already sit at ~1e-9, so DPO spent its
+  # updates pushing them lower and leaked probability onto untrained tokens.
+  # Completions run to the row end with an NLL term (rpo_alpha) on the chosen
+  # side, so every token after the fix is anchored. wtkg_htm_to_bmi is BMI
+  # arithmetic, ~89% violated in every arm, and is not used as a pair source.
+  # ~1,000 training pairs against 40,000, hence 10 epochs.
+  dpo_onpolicy:
+    onpolicy_samples:
+      - runs/BRFSS/pretrain/samples/T*_raw.jsonl.gz
+      - runs/BRFSS/onpolicy_pool/samples/T*_raw.jsonl.gz
+    exclude_fds: [wtkg_htm_to_bmi]
+    rpo_alpha: 1.0
+    epochs: 10
+    skip_final_sample: true
 
 # --- Phase 5 ---
 ordering:
