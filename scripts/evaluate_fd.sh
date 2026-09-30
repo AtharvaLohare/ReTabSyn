@@ -33,6 +33,13 @@ else
     fi
 fi
 
+# Refuse to overwrite finished results, as finetune_dpo.sh does for models.
+if [ -f "$EVAL_OUT_DIR/metrics.json" ] && [ -z "${OVERWRITE:-}" ]; then
+    echo "Error: $EVAL_OUT_DIR/metrics.json already exists."
+    echo "       Evaluate under a new run_id, or set OVERWRITE=1 to replace it."
+    exit 1
+fi
+
 echo "=== FD evaluation ==="
 echo "  dataset : $DATASET"
 echo "  stage   : $EVAL_STAGE"

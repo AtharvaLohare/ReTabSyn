@@ -319,14 +319,27 @@ def train_and_predict(input_df, target_column, categorical_columns=None, model_t
         # reported alongside.
         present = sorted(pd.unique(y))
         remap = {c: i for i, c in enumerate(present)}
-        unseen_class = len(present)
         y = y.map(remap)
         n_test_unseen_class = 0
+        # A class the real test rows hold but the training rows lack gets its
+        # OWN index past the trainable ones. They used to share one sentinel
+        # that the F1 average then left out, so the score was averaged only
+        # over the classes the synthetic data happened to contain: BRFSS's
+        # dpo_t3_030 generated 2 of DIABETE4's 5 classes and scored a 2-class
+        # macro F1 of 0.566, against 0.226 over all 5.
+        missing = []
         if y_ext is not None:
+            missing = sorted(c for c in pd.unique(y_ext) if c not in remap)
             n_test_unseen_class = int((~y_ext.isin(remap)).sum())
-            y_ext = y_ext.map(lambda v: remap.get(v, unseen_class))
+            ext_map = {**remap, **{c: len(present) + j for j, c in enumerate(missing)}}
+            y_ext = y_ext.map(ext_map)
+        n_classes_real = len(present) + len(missing)
 
+        # What the model can be FITTED as depends on the classes it was given;
+        # what the task IS depends on the real data. Only the second decides
+        # how the score is averaged and what `task` reports.
         task_type = "multi_class" if len(present) > 2 else "binary"
+        report_task = "multi_class" if n_classes_real > 2 else "binary"
         if test_df is not None:
             X_train, y_train, X_test, y_test = X, y, X_ext, y_ext
         else:
@@ -394,23 +407,16 @@ def train_and_predict(input_df, target_column, categorical_columns=None, model_t
         else:
             y_pred = best_model.predict(X_test)  # Use default prediction for multiclass
         
-        # Test rows of a class the training data never held sit in y_test as
-        # `unseen_class` and count as errors, never as their own class:
-        # `labels` pins the averaging to the classes the model could predict,
-        # while a row of an unpredictable class predicted as one of them still
-        # counts against that class's precision.
-        average = 'binary' if task_type == 'binary' else "macro"
-        if n_test_unseen_class and average == 'binary':
-            # y_test now holds three distinct labels, which binary F1 rejects.
-            # Macro over the two trainable classes is the honest replacement,
-            # and the switch is recorded so no one compares it with a binary F1.
-            average = "macro"
-        labels = list(range(len(present))) if average == "macro" else None
-        f1 = f1_score(y_test, y_pred, average=average, labels=labels)
+        # Averaged over EVERY real class. A class the model never saw cannot be
+        # predicted, so it scores F1 = 0 and pulls the macro average down --
+        # which is the cost of generating data that lacks it.
+        average = 'binary' if report_task == 'binary' else "macro"
+        labels = list(range(n_classes_real)) if average == "macro" else None
+        f1 = f1_score(y_test, y_pred, average=average, labels=labels, zero_division=0)
 
         # AUROC needs a probability column per class, and there is none for a
         # class the model never saw, so those rows sit out. Reported, not hidden.
-        scorable = y_test != unseen_class if n_test_unseen_class else None
+        scorable = y_test < len(present) if n_test_unseen_class else None
         y_true_auc = y_test[scorable] if scorable is not None else y_test
         proba_auc = y_proba[scorable.values] if scorable is not None else y_proba
         try:
@@ -427,10 +433,12 @@ def train_and_predict(input_df, target_column, categorical_columns=None, model_t
 
         print(f"Test F1 (optimal threshold): {f1:.4f}")
         print(f"Test AUROC: {auroc:.4f}")
-        metrics = {"task": task_type, "f1": float(f1), "auroc": float(auroc),
+        metrics = {"task": report_task, "fit_task": task_type,
+                   "f1": float(f1), "auroc": float(auroc),
                    "threshold": float(optimal_threshold), "n_train": int(len(X_train)),
                    "n_test": int(len(X_test)),
                    "n_classes_train": len(present),
+                   "n_classes_real": n_classes_real,
                    "n_test_rows_of_unseen_class": n_test_unseen_class,
                    "f1_average": average}
         

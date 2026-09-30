@@ -363,10 +363,29 @@ def test_utility_runs_when_a_class_is_missing_from_the_training_rows():
     train, test = utility_frames(["a", "c"], ["a", "b", "c"])
     _, _, _, m = train_and_predict(train, "label", test_df=test,
                                    return_metrics=True, task="classification")
-    assert m["task"] == "binary" and m["n_classes_train"] == 2, m
+    # The model can only be fitted as binary, but the TASK has three classes,
+    # and the score must be averaged over all three.
+    assert m["fit_task"] == "binary" and m["n_classes_train"] == 2, m
+    assert m["task"] == "multi_class" and m["n_classes_real"] == 3, m
     # Every test row of the missing class counts as an error, never dropped.
     assert m["n_test_rows_of_unseen_class"] > 0, m
     assert 0.0 <= m["f1"] <= 1.0 and not np.isnan(m["f1"]), m
+
+
+@check
+def test_missing_class_scores_zero_in_the_average_not_left_out():
+    """BRFSS dpo_t3_030 generated 2 of 5 classes and scored a 2-class macro F1.
+
+    x1 separates the classes perfectly, so the two trainable classes score
+    ~1.0 each. Averaged over all three real classes, the missing one adds a 0:
+    the result must be ~2/3, never ~1.
+    """
+    from DPOUtils import train_and_predict
+    train, test = utility_frames(["a", "c"], ["a", "b", "c"], n=300, seed=7)
+    _, _, _, m = train_and_predict(train, "label", test_df=test,
+                                   return_metrics=True, task="classification")
+    assert m["f1_average"] == "macro", m
+    assert 0.5 < m["f1"] < 0.72, m
 
 
 @check
