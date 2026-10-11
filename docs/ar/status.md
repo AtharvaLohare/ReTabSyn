@@ -1,19 +1,19 @@
 # Status, evidence and decision log
 
-Last updated: 2026-10-12, after Prompt 3 (roadmap B2): rule pipeline, metrics, profiler and dataset cards built and verified.
+Last updated: 2026-10-12, after Prompt 4 (roadmap B3): the §5.2 flags, the sampler, the scorer and the Gate 2 evaluator built and verified.
 Update this file at the end of every Claude Code session: the snapshot, the checklist and the decision log.
 
 ## 1. Snapshot
 
 | Item | State |
 |---|---|
-| Branch | `exp/ar-mining` = `main` (`59f4898`) + the `.gitignore` commit (`d7eeeb3`) + the handoff commits (`602e3d4`, `7994d5f`) + this decision commit. No vanilla `.py` file is changed: `git diff --name-only main..HEAD -- '*.py'` lists only `reference/ar/*.py` |
-| Experiment code in the repo | B2 built: `assoc/` (paths, cards, runs, data, prepare_data, env_check, config, itemize, rules, mine_rules, metrics, baselines, augment, profile), `configs/ar/rules.yaml`, four cards in `configs/ar/datasets/` (adult, diabetes_UCI, BRFSS CONFIRMED; wilt DRAFT), `slurm/ar/{common.sh,env_check.sbatch}`, `tests/` (171 tests). No sampler, scorer or Phase-2 code yet (B3, B4) |
+| Branch | `exp/ar-mining` = `main` (`59f4898`) + the `.gitignore`, handoff, B1, B2 and B3 commits. Two vanilla `.py` files now differ from `main`, by the protocol §5.2 flags and nothing else (§2.8): `git diff --name-only main..HEAD -- '*.py'` lists `pretrain.py`, `DPOFeatureAndTarget.py` and `reference/ar/*.py`. `DPOUtils.py`, `feature_correlation.py` and `smote.py` are untouched |
+| Experiment code in the repo | B3 built: `assoc/` (paths, cards, runs, data, prepare_data, env_check, config, itemize, rules, mine_rules, metrics, baselines, augment, profile, **vanilla, train, sample, utility, privacy, score, gate2, b3_checks**), `configs/ar/rules.yaml`, four cards in `configs/ar/datasets/` (adult, diabetes_UCI, BRFSS CONFIRMED; wilt DRAFT), `slurm/ar/{common.sh,env_check.sbatch,b3_gpu_checks.sbatch}`, `tests/` (304 tests). No Phase-2 code and no batch pipelines yet (B4, B5) |
 | Handoff files | `CLAUDE.md`, `docs/ar/*` (including `datasets.md`), `reference/ar/*` |
 | Datasets | The code must be general to all datasets (user, 2026-10-11): everything dataset-specific lives in dataset cards (`datasets.md`, protocol §13). Chosen for this build (user, 2026-10-11): `adult` (reference), `diabetes_UCI` and `BRFSS` (study), plus `wilt` as a pipeline check only. Cards CONFIRMED on disk for `adult`, `diabetes_UCI` and `BRFSS` (2026-10-12); `wilt` stays DRAFT by decision. **Runnable set after Gate 1: `adult` only** (Q13, option (a)) |
-| Model runs (A, B, C) | NOT RUN. The only GPU work so far is the B1 environment check (SMOKE): a 50-row, 1-epoch vanilla A + B run, job 41144 on `dgx-v100-01`, `runs/env_check/` |
+| Model runs (A, B, C) | NOT RUN. The only GPU work so far is the environment check and the two B3 checks (SMOKE): a 50-row, 1-epoch vanilla A + B run plus 200-row sampling in each setting, jobs 41144 and 41146 on `dgx-v100-01`, `runs/env_check/` |
 | Rule pipeline on real Adult data | Ported to `assoc/` and reproduced on the cluster for seeds 0–2: every §4.8 count and every §2.1 seed-0 check is exact (§2.7). The REFERENCE numbers (Claude web sandbox) are unchanged |
-| Current phase | **B2 complete (2026-10-12).** Rule pipeline and metrics ported and proven against the reference module and the §4.8 regression; profiler matches its Adult REFERENCE output; wilt smoke end to end; diabetes_UCI and BRFSS cards CONFIRMED with data, rules and recorded Gate 1. **Gate 1 passes only on adult**: diabetes_UCI fails at all three seeds and BRFSS fails at seed 0, so by §13 G9 both are reported and stopped (§2.7), which the user accepted on 2026-10-12 (Q13, option (a)). Phase 1 therefore covers adult only. Next: B3 (Prompt 4) |
+| Current phase | **B3 complete (2026-10-12).** The §5.2 flags added with the vanilla default path unchanged (GPU check A); `assoc/sample.py`, `assoc/score.py` and `assoc/gate2.py` built and tested; floors and real-data references committed for all three CONFIRMED datasets; the Adult seed-0 floor and test-side counts exact against §2.1; both GPU checks passed; pytest 304. Next: B4 (Prompt 5). Earlier: **B2 complete (2026-10-12).** Rule pipeline and metrics ported and proven against the reference module and the §4.8 regression; profiler matches its Adult REFERENCE output; wilt smoke end to end; diabetes_UCI and BRFSS cards CONFIRMED with data, rules and recorded Gate 1. **Gate 1 passes only on adult**: diabetes_UCI fails at all three seeds and BRFSS fails at seed 0, so by §13 G9 both are reported and stopped (§2.7), which the user accepted on 2026-10-12 (Q13, option (a)). Phase 1 therefore covers adult only. Next: B3 (Prompt 4) |
 | Superseded document | The web spec doc "Association-Rule Calibration for ReTabSyn: Reproducible Experiment Specification" (claude.ai/code/artifact/143e617a-aec5-4e0b-a970-05e18fc315a7). Where it differs from `docs/ar/*`, `docs/ar` wins. Main differences: data built from `adult.zip` (same rows); the definition of vanilla; the two sampling settings; the environment; the flags; open questions Q2–Q5 |
 
 ## 2. Evidence register
@@ -334,6 +334,155 @@ carrying a value no training row has is 0.907 (`_AGEG5YR`), 0.701 (`GENHLTH`), 0
 0.530 (`_SMOKER3`), 0.469 (`SMOKE100`) down to 0.036 (`_RFBMI5`); with them it is 0.000 everywhere
 (`results/ar/BRFSS/profile.md`).
 
+### 2.8 Model integration, sampler, scorer and Gate 2 (2026-10-12, Prompt 4, roadmap B3)
+
+The flags, the sampler, the scorer and the Gate 2 evaluator are built and checked. **No model has
+been trained on real data yet:** the only GPU work remains the tiny environment check, so every
+number in this section is either ACTUAL on real rows with no model (the floors) or SMOKE.
+
+**The protocol §5.2 flags (vanilla files).** `git diff main -- pretrain.py DPOFeatureAndTarget.py`
+adds nothing but the flags and their guards: `pretrain.py` gains `--seed` and
+`--skip_final_sample` (+23/−8 lines), `DPOFeatureAndTarget.py` gains `--seed`,
+`--learning_rate`, `--batch_size`, `--save_strategy`, `--pair_split_seed` and
+`--skip_final_sample` (+60/−13). Each value flag defaults to `None` and is read only inside an
+`if args.<flag> is not None:` guard that fills an extra-kwargs dictionary, so with the flags absent
+the code passes exactly the same arguments as before; `--skip_final_sample` wraps the existing
+`sample()` and its `to_csv` in an `else` branch. `tests/test_vanilla_flags.py` proves this
+statically: it diffs the two files' option tables against `main` (the difference must be exactly
+the §5.2 list), checks every added default, checks that each flag is read only inside its guard,
+and checks that no other protected vanilla file differs from `main`. GPU check A below is the
+behavioural half.
+
+**New code.** `assoc/vanilla.py` (the §5.3 command lines, the derived A folder names, the §5.4 log
+checks, the §2.2 run layout), `assoc/train.py` (the A/B wrapper: manifest, `DONE`, §5.4 checks,
+the augmented-frame hash), `assoc/sample.py` (protocol §6), `assoc/utility.py` (§7.3 for all three
+target types), `assoc/privacy.py` (§7.4), `assoc/score.py` (§7.1–§7.6), `assoc/gate2.py` (§9),
+`assoc/b3_checks.py` and `slurm/ar/b3_gpu_checks.sbatch` (the two GPU checks). `assoc/augment.py`
+gained the order-invariant frame hash and the vanilla CSV reader; `assoc/runs.py` now writes strict
+JSON (a non-finite metric becomes `null`, not `NaN`). The G1 literal scan still passes over
+`assoc/` and `slurm/ar/` with an empty allow-list (one wording collision was reworded, as before:
+"NO" in a comment of the new job script).
+
+**Augmented-frame hash (protocol §6 step 1).** `augment.frame_fingerprint` sorts the rows
+canonically before hashing, with the column names and their order in the hash, so the row shuffle
+`pretrain.py` applies cannot change it, while a changed value, a changed column order or a
+duplicated row all do. `augmented_frame_fingerprint` is what A's, B's and every sampler's manifest
+records. It is tested against a **direct** call of `smote.generate_smote_synthetic` with the
+vanilla arguments: the helper's SMOTE rows are frame-equal to that call's, and the hash of
+`train + direct call` equals the helper's hash (`tests/test_augment_hash.py`, 10 tests).
+
+**Floors and real-data references (ACTUAL, real rows, no model).** `python -m assoc.score
+--dataset <d> --seed 0 1 2 --floor` scores each seed's 1,000 real training rows against that
+dataset's test split, which is both the §7.1 floor and the §7.3 real-data reference. Committed to
+`results/ar/<d>/phase1/floor_and_real/{s0,s1,s2}.json, summary.csv, summary.md` for all three
+CONFIRMED datasets. Target-rule floor per seed:
+
+| Dataset | Seed | wMAE | Exaggeration | Retention | Primary utility | Real test forbidden rate |
+|---|---|---|---|---|---|---|
+| adult | 0 | 0.0295 | +0.0119 | 1.0152 | 0.8133 (AUROC) | 0.630% |
+| adult | 1 | 0.0348 | +0.0160 | 0.9296 | 0.8174 | 0.287% |
+| adult | 2 | 0.0393 | +0.0109 | 0.8968 | 0.8228 | 0.044% |
+| diabetes_UCI | 0 | 0.0469 | +0.0405 | 1.1241 | 0.5682 (macro OvR AUROC) | n/a (no forbidden pairs) |
+| diabetes_UCI | 1 | 0.0583 | +0.0307 | 1.5192 | 0.5598 | n/a |
+| diabetes_UCI | 2 | 0.0463 | +0.0420 | — (no rule in the retention window) | 0.5623 | n/a |
+| BRFSS | 0 | 0.0408 | +0.0357 | 0.7132 | 0.7209 (AUROC) | 0.222% |
+| BRFSS | 1 | 0.0246 | −0.0010 | 0.9516 | 0.7226 | 0.496% |
+| BRFSS | 2 | 0.0343 | +0.0325 | 0.8842 | 0.7084 | n/a (no forbidden pairs at this seed) |
+
+The floor's exact-copy share is 1.000 and its median DCR is 0.000 at every seed, as it must be: the
+table *is* the training rows. These are floors for two datasets that Gate 1 already stopped
+(§2.7); they are recorded because the scorer must be proven on every CONFIRMED card, not because
+diabetes_UCI or BRFSS became runnable.
+
+**Adult seed-0 regression, exact (§2.1).** Reproduced by `assoc/score.py` on the cluster, in
+`retabsyn_ar`: target rules wMAE 0.029549, exaggeration +0.011885, retention 1.01524, hardening 0,
+logit slope 0.88016; held-out rules wMAE 0.029242, exaggeration +0.021994, retention 0.92379,
+hardening 0, logit slope 0.95573; real test forbidden-pair rate 0.63018%; and the test-side counts
+of `{marital-status=Married-civ-spouse} -> {sex=Male}`: n_A 4,149, n_Ab 3,683, test confidence
+0.88768, against the training-side target 0.86739 (460 / 399). Every §2.1 floor number now
+matches. Locked in by `tests/test_adult_floor.py`, which also checks that no `assoc/` module
+outside the scorer names the test file.
+
+**Sampler (protocol §6).** `python -m assoc.sample --dataset <d> --seed <s> --stage A|B --setting
+model|default --n 10000`. It rebuilds the augmented frame and hashes it, rebuilds GReaT the way
+`DPOFeatureAndTarget.py` does (`GReaT(llm="gpt2")`, `.model` from the checkpoint,
+`_update_column_information`, `_update_conditional_information`), computes S42's `max_length` and
+stops if it exceeds 1,024 (S46), applies S40's setting to the generation config and logs the
+effective config, then runs its own seeded loop (S45; a fixed seed per seed/stage/setting) that
+mirrors be_great 0.0.9 `_legacy_sample` — the same start sampler built once outside the loop, the
+same `generate(input_ids=…, max_length=L, do_sample=True, temperature=T, pad_token_id=50256)`
+call, the same `_convert_tokens_to_text` decoding — and counts every sequence. `be_great` is not
+modified. The parser is the strict one: split on ",", then on " is ", first occurrence of each
+known column wins; a row is valid only when every card column is present, no value is the literal
+`"None"`, and every numeric column parses. Failures are counted by reason
+(`none_value`, `missing_columns`, `numeric_unparsable`) with up to three example texts per reason,
+so a failure can be read rather than guessed. Outputs: `samples.csv` (card order, numeric columns
+typed), `order.csv` (the column written at each position), `sample_stats.json`, the manifest, then
+`DONE`. `tests/test_sample_parser.py` (19 tests) checks the parser and the order logging on
+hand-written generated texts for the Adult card and for the BRFSS card (whose text-coded
+categoricals must stay text), plus the S40 settings and the S45 seed table.
+
+**Scorer (protocol §7.1–§7.6).** `assoc/score.py` is the only module that reads the test split. Per
+table it writes the §7.1 metrics for the target, held-out and hard rule sets, a per-rule table (the
+test-split truth next to the table's own counts), the §7.2 forbidden rate next to the real test
+rate, §7.3 utility, §7.4 DCR and exact copies with the holdout and SMOTE references, and the §7.6
+diagnostics (the parse-failure rate, and per rule the share of region rows whose consequent column
+was generated after all its LHS columns, with the weighted error split by that order). Utility
+covers all three target types: binary and multiclass share the six classifiers (AUROC / macro
+one-vs-rest AUROC, with ECE and Brier for logistic regression and XGBoost), regression uses the
+five regressors (R², RMSE); the primary utility (S58) is the mean over models.
+`tests/test_utility.py` (19 tests) computes ECE, Brier, macro AUROC and RMSE by hand and checks the
+end-to-end path on tiny hand-made binary, multiclass and regression tables, including the class
+alignment (a class missing from the training table gets probability 0 in every row) and the
+missing-class and single-class flags. `tests/test_score_units.py` (17 tests) does the same for the
+per-rule table, the order diagnostics and the privacy metrics, each with hand-computed values.
+
+**Gate 2 evaluator (protocol §9).** `python -m assoc.gate2 --dataset <d>`. The decision is a pure
+function of a metrics structure, so it can be tested directly; the evaluator recomputes every input
+from the saved samples in its own process (it re-scores each table rather than reading a score
+file) and verifies each table's folder itself (`DONE`, `manifest.json`, `samples.csv`,
+`sample_stats.json`, the row count, the recorded parse-failure rate). It applies §9.1's
+preconditions and §9.2's table with the settled readings — exaggeration relative to the floor (Q2)
+and condition (c) in every seed (Q3) — and writes `docs/ar/<d>/gate2.md` (inputs with artifact
+paths, every condition per seed, the verdict, the default-setting comparison, B versus A) and
+`results/ar/<d>/gate2.json`. `tests/test_gate2.py` (26 tests) drives every outcome from hand-made
+tables: GO via (a), via (b) and via (c); the strongest case; "STOP: no problem"; "STOP: sampler
+only"; "Mixed"; and five ways to fail a precondition. Two tests pin the settled answers: a table
+that merely copies the training rows cannot trigger condition (b), and (c) fails when one seed sits
+inside the window. Plumbing checked end to end on adult seed 0 with no samples on disk: the
+evaluator recomputes the floor in process (0.0295 / +0.0119 / 1.0152, matching §2.1) and reports
+`STOP: precondition failed`, naming each missing table. That run was written to the scratchpad, not
+to `docs/ar/adult/`, so no misleading verdict is committed.
+
+**GPU check A — the vanilla path (SMOKE, job 41146 on `dgx-v100-01`, 2026-10-12).** The tiny
+environment check re-run with the **modified** scripts and **no** new flag: both scripts exited 0,
+A's two folders carry their derived names (`greatgpt2_checkpoint_slice50_0`,
+`trained_base_gpt2_slice50_0`), `B/model` exists, the DPO log has one `train_loss` (0.6975) and no
+error or traceback, and `DONE` plus `manifest.json` are present. Both scripts still ran their final
+`sample()` and wrote their CSV, which is the point: the default path is unchanged. Each of those
+two CSVs holds 0 data rows — vanilla be_great's own sampler parses nothing out of a 1-epoch model
+trained on 50 rows (known behaviour, §4.4) — so this check proves the plumbing, never a result.
+
+**GPU check B — the sampler (SMOKE, same job).** On check A's model, 200 rows requested in each
+setting, capped at 20 batches. All three required confirmations hold:
+
+| Setting | Logged generation config | max_length | Sequences | Valid rows | Parse-failure rate | Frame hash |
+|---|---|---|---|---|---|---|
+| model | `top_k` 0, temperature 1.0, `top_p` 1.0, `do_sample` true, `pad_token_id` 50256 | 132 (S42; ≤ 1,024) | 2,000 | 0 | 1.0000 | matches check A's |
+| default | `top_k` 50, temperature 0.7, `top_p` 1.0, `do_sample` true, `pad_token_id` 50256 | 132 | 2,000 | 0 | 1.0000 | matches check A's |
+
+The hash both settings rebuilt is `1ddab7f780aee47f…`, equal to the one check A recorded for the
+same 50-row frame at `--N_aug 0`. The parse-failure rate is 100%, every failure
+`missing_columns`, and the recorded example texts say why: the model continues the correct start
+prompt with English prose ("age is 37, raising the most thoughts for Tess. …"). A 1-epoch model on
+50 rows has not learned the row format, and vanilla be_great's own sampler parsed nothing from the
+same checkpoint either, so this is the model, not the sampler. The parse-failure precondition (S55)
+is therefore untested against a trained model and will first be exercised by the B5 smoke.
+Artifacts: `runs/env_check/b3_checks.json`, `runs/env_check/samples/{model,default}/`,
+`slurm/ar_b3_checks-41146.out`.
+
+**Tests:** pytest 304 passing, including the G1 scan and the Adult floor regression.
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
@@ -436,7 +585,7 @@ Mirrors `roadmap.md`. Tick each item with the date and the artifact path.
 - [x] **B0 (2026-10-11):** handoff read; repo state and all 8 sha256 values verified; the code facts spot-checked with file:line; all 33 DEFAULT settings CONFIRMED as recommended; the Adult card values confirmed; Q2–Q5 answered; S74–S77 decided; the dataset list recorded. Artifacts: `docs/ar/protocol.md` §1/§9/§10.7–§10.9/§11, this file §6 and §7
 - [x] **B1 (2026-10-12):** environment cloned and locked (`env/requirements.lock.txt`, sha256 `a5a42cb62820e3cb…`; ten pure additions including `mlxtend 0.23.4`, no core version changed, `pip check` clean); `slurm/ar/common.sh` (activates by prefix, resolves `HF_HOME`, defines `REPO`/`RUNS`/`RESULTS`/`CONFIGS`); run utilities `assoc/runs.py` (seeding, §2.3 manifest, `DONE`, unfinished-folder deletion); `configs/ar/datasets/adult.yaml` CONFIRMED (sha256 `3b348862e661b136…`); generic loader `assoc/{cards,data,prepare_data}.py`; Adult data for seeds 0–2 with the §3.3 counts exact (`runs/adult/data/`, committed `results/ar/adult/data_manifest.json`); G1 literal scan passes over 7 modules and 2 job scripts with an empty allow-list; env-check job 41144 on `dgx-v100-01` passed the CLAUDE.md success rule (`runs/env_check/`, 3:00); pytest 75/75; stale `__pycache__` removed. Also measured, beyond B1's scope: the §4.8 regression reproduces exactly for seeds 0–2 with the locked libraries, via the reference pipeline (§2.6)
 - [x] **B2 (2026-10-12):** rules, metrics, baselines and the profiler ported into `assoc/`, dataset-agnostic (`itemize`, `rules`, `mine_rules`, `metrics`, `baselines`, `augment`, `profile`, `config`); `configs/ar/rules.yaml` = S11–S29 + S51; the §4.8 regression exact for Adult seeds 0–2 and Adult Gate 1 PASS (103/105/102); every §2.1 seed-0 check exact; function-by-function equivalence with `reference/ar/assoc_audit.py`; the profiler reproduces its Adult REFERENCE output (§13 G5); wilt DRAFT card smoked end to end (`runs/wilt/smoke/`); diabetes_UCI and BRFSS cards CONFIRMED after the user's 13 decisions, with data, rules and Gate 1 recorded. **Gate 1 fails for diabetes_UCI (all seeds) and BRFSS (seed 0), so both are marked not runnable (§13 G9); no threshold was changed.** pytest 171/171. Artifacts: `results/ar/{adult,diabetes_UCI,BRFSS}/` (data manifest, profile, rules), §2.7
-- [ ] B3: flags added (diff limited to the flags); vanilla path unchanged; sampler; scorer for all three target types; floors and real-data references for every CONFIRMED dataset; Gate 2 evaluator tested; GPU checks passed
+- [x] **B3 (2026-10-12):** the protocol §5.2 flags added to `pretrain.py` and `DPOFeatureAndTarget.py`, the diff limited to them and each guarded so the default path passes the same arguments as before (`tests/test_vanilla_flags.py`); the order-invariant augmented-frame hash, tested against a direct `smote.generate_smote_synthetic` call; `assoc/{vanilla,train,sample,utility,privacy,score,gate2,b3_checks}.py`; the §4.8-style regression for the floor is exact at Adult seed 0 (target wMAE 0.0295, exaggeration +0.0119, retention 1.015; held-out wMAE 0.0292; real test forbidden rate 0.63%; test-side Married → Male 4,149 / 3,683); floors and real-data references committed for adult, diabetes_UCI and BRFSS; the Gate 2 evaluator gives every §9.2 outcome on hand-made tables and was smoked end to end; GPU check A (the vanilla path with no new flag) and GPU check B (the sampler, both settings) passed in job 41146; pytest 304/304. Artifacts: `results/ar/<d>/phase1/floor_and_real/`, `runs/env_check/b3_checks.json`, §2.8
 - [ ] B4: lever check; D1–D3; C ported with its four tests passing; tuning grid approved and in `configs/ar/phase2.yaml`; go/no-go evaluator tested
 - [ ] B5: batch pipelines with dry-runs; SLURM smoke passed for every CONFIRMED dataset (Phase 1) and Adult (Phase 2); `docs/ar/RUNBOOK.md`; tags `phase1-prereg-<d>`
 
@@ -482,6 +631,10 @@ Append entries; never edit past ones.
 
 | Date | Decision | By | Notes |
 |---|---|---|---|
+| 2026-10-12 | **B3 built (Prompt 4).** The protocol §5.2 flags added to the two vanilla scripts and nothing else; the augmented-frame hash helper; `assoc/sample.py` (protocol §6), `assoc/score.py` (§7.1–§7.6, all three target types), `assoc/gate2.py` (§9) and the A/B training wrapper; floors and real-data references for every CONFIRMED dataset; the Adult seed-0 floor and test-side counts exact against §2.1; both GPU checks passed; pytest 304 | Claude Code | §2.8, §5 |
+| 2026-10-12 | `assoc/runs.py` now writes strict JSON: a non-finite metric is written as `null`, not `NaN`, in every `manifest.json` and committed result file. An undefined metric (an empty rule group, a median over no rows) is a real outcome and must stay machine-readable; `NaN` is not JSON and other tools refuse it. No metric value changed | Claude Code | `results/ar/<d>/phase1/floor_and_real/` |
+| 2026-10-12 | The §5.3 training settings (S32–S37) live as named constants in `assoc/train.py` rather than in a new `configs/ar/phase1.yaml`. The protocol's layout lists that file, but nothing in B3 needs to vary those values, and inventing a config schema now could clash with the batch pipelines of B5. If B5 needs one, it lifts the constants | Claude Code | `protocol.md` §2.1, §5.3 |
+| 2026-10-12 | The CatBoost training log folder (`catboost_info/`, written into the working directory by the utility models) is git-ignored. The §7.3 constructors are left exactly as the protocol spells them, so the folder is ignored rather than suppressed with an extra argument | Claude Code | `.gitignore` |
 | Before 2026-10-11 | DPO for functional dependencies abandoned as the main direction | User + Claude (web) | §3 |
 | Before 2026-10-11 | Direction: calibrated preservation of soft association-rule structure. The transaction view is for mining and scoring only; the generator is unchanged | User | `research_spec.md` §1–3 |
 | Before 2026-10-11 | Design: Adult, N = 1,000, 500/500 mining/validation, untouched test split, 3 seeds; FP-growth (support 0.02, LHS ≤ 2, non-label RHS); Fisher + Holm validation; 10,000 rows per table | User | S04–S07, S20–S23, S44 |

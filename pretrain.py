@@ -44,6 +44,11 @@ def parse_args():
                         help='Whether to use guided sampling.')
     parser.add_argument('--shuffle_data', action='store_true',
                         help='Whether to shuffle data.')
+    parser.add_argument('--seed', type=int, default=None,
+                        help='Training seed, passed to GReaT as the training argument "seed". '
+                             'When the flag is absent, nothing is passed.')
+    parser.add_argument('--skip_final_sample', action='store_true',
+                        help='Skip the final sample() call and its CSV.')
     return parser.parse_args()
 
 
@@ -145,6 +150,11 @@ def main():
         # selected model architecture (GPT-2 does not use q_proj/v_proj).
         great_kwargs["lora_config"] = {}
 
+    # Extra training arguments, built only from flags that were given, so that
+    # without the flag exactly the same arguments are passed as before.
+    if args.seed is not None:
+        great_kwargs["seed"] = args.seed
+
     model_great = GReaT(
         **great_kwargs
     )
@@ -177,11 +187,14 @@ def main():
         print(f"Saved base model to {base_model_path}")
 
     # Generate synthetic data
-    synthetic_data = model_great.sample(n_samples=num_sample, max_length=max_seq_len, guided_sampling=args.guided_sampling)
-    
-    # Save synthetic data
-    synthetic_data.to_csv(output_path, index=False)
-    print(f"Saved synthetic data to {output_path}")
+    if args.skip_final_sample:
+        print("Skipping the final sample() and its CSV")
+    else:
+        synthetic_data = model_great.sample(n_samples=num_sample, max_length=max_seq_len, guided_sampling=args.guided_sampling)
+
+        # Save synthetic data
+        synthetic_data.to_csv(output_path, index=False)
+        print(f"Saved synthetic data to {output_path}")
 
 if __name__ == "__main__":
     main()

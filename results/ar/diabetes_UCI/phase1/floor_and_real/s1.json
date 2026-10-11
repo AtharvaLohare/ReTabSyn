@@ -1,0 +1,538 @@
+{
+  "dataset": "diabetes_UCI",
+  "card_sha256": "8501e6b8702de81bcdf823b6b290f665d72a30f3c1f4b61e7a34748f209e807a",
+  "seed": 1,
+  "label": "floor_and_real",
+  "rows": 1000,
+  "test_rows": 20221,
+  "train_rows": 1000,
+  "rules_folder": "/u/student/2023/es23btech11010/ReTabSyn/results/ar/diabetes_UCI/rules/s1",
+  "association": {
+    "target": {
+      "n_rules_total": 20,
+      "n_rules": 20,
+      "MAE": 0.0844138104642855,
+      "wMAE": 0.05831572045279094,
+      "exaggeration": 0.030704279855339522,
+      "exception_retention": 1.5192221891731115,
+      "hardening_rate": 0.0,
+      "logit_slope": 0.5518498714743789,
+      "rules_missing_in_syn": 0,
+      "rules_missing_in_real": 0
+    },
+    "heldout": {
+      "n_rules_total": 4,
+      "n_rules": 4,
+      "MAE": 0.06483300417980914,
+      "wMAE": 0.027371086066535485,
+      "exaggeration": 0.027371086066535485,
+      "exception_retention": 0.9991794448778757,
+      "hardening_rate": 0.0,
+      "logit_slope": 0.6856412917400984,
+      "rules_missing_in_syn": 0,
+      "rules_missing_in_real": 0
+    },
+    "hard": {
+      "n_rules": 0,
+      "note": "no rules in this group for this seed"
+    }
+  },
+  "per_rule": {
+    "target": [
+      {
+        "rule": "{num_medications=>=22} -> {time_in_hospital=>=6}",
+        "rhs_column": "time_in_hospital",
+        "target_train": 0.5673076923076923,
+        "test": {
+          "nA": 4098,
+          "nAb": 2357,
+          "conf": 0.5751586139580283,
+          "w": 0.20266060036595618,
+          "base": 0.285149102418278
+        },
+        "table": {
+          "nA": 208,
+          "nAb": 118,
+          "conf": 0.5673076923076923
+        }
+      },
+      {
+        "rule": "{number_diagnoses=9, time_in_hospital=>=6} -> {num_medications=>=22}",
+        "rhs_column": "num_medications",
+        "target_train": 0.4913294797687861,
+        "test": {
+          "nA": 3563,
+          "nAb": 1685,
+          "conf": 0.47291608195341006,
+          "w": 0.17620295732159635,
+          "base": 0.20266060036595618
+        },
+        "table": {
+          "nA": 173,
+          "nAb": 85,
+          "conf": 0.4913294797687861
+        }
+      },
+      {
+        "rule": "{num_medications=>=22, number_diagnoses=9} -> {time_in_hospital=>=6}",
+        "rhs_column": "time_in_hospital",
+        "target_train": 0.5862068965517241,
+        "test": {
+          "nA": 2665,
+          "nAb": 1685,
+          "conf": 0.6322701688555347,
+          "w": 0.1317936798377924,
+          "base": 0.285149102418278
+        },
+        "table": {
+          "nA": 145,
+          "nAb": 85,
+          "conf": 0.5862068965517241
+        }
+      },
+      {
+        "rule": "{gender=Female, time_in_hospital=>=6} -> {num_medications=>=22}",
+        "rhs_column": "num_medications",
+        "target_train": 0.4482758620689655,
+        "test": {
+          "nA": 3197,
+          "nAb": 1316,
+          "conf": 0.41163590866437283,
+          "w": 0.1581029622669502,
+          "base": 0.20266060036595618
+        },
+        "table": {
+          "nA": 145,
+          "nAb": 65,
+          "conf": 0.4482758620689655
+        }
+      },
+      {
+        "rule": "{num_procedures=>=3, number_diagnoses=9} -> {num_medications=>=22}",
+        "rhs_column": "num_medications",
+        "target_train": 0.5,
+        "test": {
+          "nA": 2365,
+          "nAb": 1124,
+          "conf": 0.47526427061310783,
+          "w": 0.11695761831759062,
+          "base": 0.20266060036595618
+        },
+        "table": {
+          "nA": 114,
+          "nAb": 57,
+          "conf": 0.5
+        }
+      },
+      {
+        "rule": "{num_lab_procedures=>=60, time_in_hospital=>=6} -> {num_medications=>=22}",
+        "rhs_column": "num_medications",
+        "target_train": 0.5520833333333334,
+        "test": {
+          "nA": 2058,
+          "nAb": 1081,
+          "conf": 0.5252672497570456,
+          "w": 0.10177538202858415,
+          "base": 0.20266060036595618
+        },
+        "table": {
+          "nA": 96,
+          "nAb": 53,
+          "conf": 0.5520833333333334
+        }
+      },
+      {
+        "rule": "{gender=Female, num_procedures=>=3} -> {num_medications=>=22}",
+        "rhs_column": "num_medications",
+        "target_train": 0.4631578947368421,
+        "test": {
+          "nA": 2170,
+          "nAb": 869,
+          "conf": 0.40046082949308753,
+          "w": 0.10731417832945947,
+          "base": 0.20266060036595618
+        },
+        "table": {
+          "nA": 95,
+          "nAb": 44,
+          "conf": 0.4631578947368421
+        }
+      },
+      {
+        "rule": "{num_medications=>=22, num_procedures=>=3} -> {time_in_hospital=>=6}",
+        "rhs_column": "time_in_hospital",
+        "target_train": 0.6853932584269663,
+        "test": {
+          "nA": 1680,
+          "nAb": 1130,
+          "conf": 0.6726190476190477,
+          "w": 0.08308194451312992,
+          "base": 0.285149102418278
+        },
+        "table": {
+          "nA": 89,
+          "nAb": 61,
+          "conf": 0.6853932584269663
+        }
+      },
+      {
+        "rule": "{gender=Male, num_medications=>=22} -> {time_in_hospital=>=6}",
+        "rhs_column": "time_in_hospital",
+        "target_train": 0.6385542168674698,
+        "test": {
+          "nA": 1779,
+          "nAb": 1041,
+          "conf": 0.5851602023608768,
+          "w": 0.0879778448147965,
+          "base": 0.285149102418278
+        },
+        "table": {
+          "nA": 83,
+          "nAb": 53,
+          "conf": 0.6385542168674698
+        }
+      },
+      {
+        "rule": "{num_lab_procedures=>=60, num_medications=>=22} -> {time_in_hospital=>=6}",
+        "rhs_column": "time_in_hospital",
+        "target_train": 0.6463414634146342,
+        "test": {
+          "nA": 1409,
+          "nAb": 1081,
+          "conf": 0.7672107877927609,
+          "w": 0.06968003560654765,
+          "base": 0.285149102418278
+        },
+        "table": {
+          "nA": 82,
+          "nAb": 53,
+          "conf": 0.6463414634146342
+        }
+      },
+      {
+        "rule": "{num_procedures=>=3, time_in_hospital=>=6} -> {num_medications=>=22}",
+        "rhs_column": "num_medications",
+        "target_train": 0.7530864197530864,
+        "test": {
+          "nA": 1788,
+          "nAb": 1130,
+          "conf": 0.6319910514541387,
+          "w": 0.08842292666040255,
+          "base": 0.20266060036595618
+        },
+        "table": {
+          "nA": 81,
+          "nAb": 61,
+          "conf": 0.7530864197530864
+        }
+      },
+      {
+        "rule": "{num_lab_procedures=>=60, num_procedures=>=3} -> {num_medications=>=22}",
+        "rhs_column": "num_medications",
+        "target_train": 0.6451612903225806,
+        "test": {
+          "nA": 1115,
+          "nAb": 685,
+          "conf": 0.6143497757847534,
+          "w": 0.055140695316749914,
+          "base": 0.20266060036595618
+        },
+        "table": {
+          "nA": 62,
+          "nAb": 40,
+          "conf": 0.6451612903225806
+        }
+      },
+      {
+        "rule": "{num_lab_procedures=>=60, num_procedures=>=3} -> {time_in_hospital=>=6}",
+        "rhs_column": "time_in_hospital",
+        "target_train": 0.5967741935483871,
+        "test": {
+          "nA": 1115,
+          "nAb": 769,
+          "conf": 0.6896860986547085,
+          "w": 0.055140695316749914,
+          "base": 0.285149102418278
+        },
+        "table": {
+          "nA": 62,
+          "nAb": 37,
+          "conf": 0.5967741935483871
+        }
+      },
+      {
+        "rule": "{age=[50-60), time_in_hospital=>=6} -> {num_medications=>=22}",
+        "rhs_column": "num_medications",
+        "target_train": 0.5833333333333334,
+        "test": {
+          "nA": 916,
+          "nAb": 442,
+          "conf": 0.48253275109170307,
+          "w": 0.045299441175016074,
+          "base": 0.20266060036595618
+        },
+        "table": {
+          "nA": 48,
+          "nAb": 28,
+          "conf": 0.5833333333333334
+        }
+      },
+      {
+        "rule": "{num_procedures=0, number_diagnoses=<5} -> {num_medications=<10}",
+        "rhs_column": "num_medications",
+        "target_train": 0.5714285714285714,
+        "test": {
+          "nA": 974,
+          "nAb": 603,
+          "conf": 0.6190965092402464,
+          "w": 0.04816774640225508,
+          "base": 0.2075070471292221
+        },
+        "table": {
+          "nA": 42,
+          "nAb": 24,
+          "conf": 0.5714285714285714
+        }
+      },
+      {
+        "rule": "{insulin=Down, num_lab_procedures=>=60} -> {num_medications=>=22}",
+        "rhs_column": "num_medications",
+        "target_train": 0.631578947368421,
+        "test": {
+          "nA": 648,
+          "nAb": 297,
+          "conf": 0.4583333333333333,
+          "w": 0.032045892883635824,
+          "base": 0.20266060036595618
+        },
+        "table": {
+          "nA": 38,
+          "nAb": 24,
+          "conf": 0.631578947368421
+        }
+      },
+      {
+        "rule": "{insulin=Down, num_medications=>=22} -> {num_lab_procedures=>=60}",
+        "rhs_column": "num_lab_procedures",
+        "target_train": 0.6486486486486487,
+        "test": {
+          "nA": 799,
+          "nAb": 297,
+          "conf": 0.3717146433041302,
+          "w": 0.039513377182137384,
+          "base": 0.2042431135947777
+        },
+        "table": {
+          "nA": 37,
+          "nAb": 24,
+          "conf": 0.6486486486486487
+        }
+      },
+      {
+        "rule": "{insulin=Up, time_in_hospital=>=6} -> {num_medications=>=22}",
+        "rhs_column": "num_medications",
+        "target_train": 0.6486486486486487,
+        "test": {
+          "nA": 862,
+          "nAb": 475,
+          "conf": 0.5510440835266821,
+          "w": 0.04262895010137975,
+          "base": 0.20266060036595618
+        },
+        "table": {
+          "nA": 37,
+          "nAb": 24,
+          "conf": 0.6486486486486487
+        }
+      },
+      {
+        "rule": "{readmitted=<30, time_in_hospital=>=6} -> {num_medications=>=22}",
+        "rhs_column": "num_medications",
+        "target_train": 0.6756756756756757,
+        "test": {
+          "nA": 721,
+          "nAb": 312,
+          "conf": 0.43273231622746183,
+          "w": 0.035656001186884924,
+          "base": 0.20266060036595618
+        },
+        "table": {
+          "nA": 37,
+          "nAb": 25,
+          "conf": 0.6756756756756757
+        }
+      },
+      {
+        "rule": "{num_medications=>=22, readmitted=<30} -> {time_in_hospital=>=6}",
+        "rhs_column": "time_in_hospital",
+        "target_train": 0.7142857142857143,
+        "test": {
+          "nA": 503,
+          "nAb": 312,
+          "conf": 0.6202783300198808,
+          "w": 0.024875129815538303,
+          "base": 0.285149102418278
+        },
+        "table": {
+          "nA": 35,
+          "nAb": 25,
+          "conf": 0.7142857142857143
+        }
+      }
+    ],
+    "heldout": [
+      {
+        "rule": "{readmitted=NO} -> {number_inpatient=0}",
+        "rhs_column": "number_inpatient",
+        "target_train": 0.7598499061913696,
+        "test": {
+          "nA": 10826,
+          "nAb": 8224,
+          "conf": 0.7596526879733974,
+          "w": 0.5353840067256812,
+          "base": 0.6649522773354434
+        },
+        "table": {
+          "nA": 533,
+          "nAb": 405,
+          "conf": 0.7598499061913696
+        }
+      },
+      {
+        "rule": "{num_medications=<10} -> {num_procedures=0}",
+        "rhs_column": "num_procedures",
+        "target_train": 0.7142857142857143,
+        "test": {
+          "nA": 4196,
+          "nAb": 2798,
+          "conf": 0.6668255481410867,
+          "w": 0.2075070471292221,
+          "base": 0.4618465951238811
+        },
+        "table": {
+          "nA": 182,
+          "nAb": 130,
+          "conf": 0.7142857142857143
+        }
+      },
+      {
+        "rule": "{gender=Male, num_medications=>=22} -> {num_procedures=>=3}",
+        "rhs_column": "num_procedures",
+        "target_train": 0.5421686746987951,
+        "test": {
+          "nA": 1779,
+          "nAb": 811,
+          "conf": 0.4558740865654862,
+          "w": 0.0879778448147965,
+          "base": 0.21606250927253845
+        },
+        "table": {
+          "nA": 83,
+          "nAb": 45,
+          "conf": 0.5421686746987951
+        }
+      },
+      {
+        "rule": "{age=[60-70), num_medications=>=22} -> {num_procedures=>=3}",
+        "rhs_column": "num_procedures",
+        "target_train": 0.5740740740740741,
+        "test": {
+          "nA": 1072,
+          "nAb": 481,
+          "conf": 0.44869402985074625,
+          "w": 0.053014193165520994,
+          "base": 0.21606250927253845
+        },
+        "table": {
+          "nA": 54,
+          "nAb": 31,
+          "conf": 0.5740740740740741
+        }
+      }
+    ]
+  },
+  "forbidden": {
+    "n_pairs": 0,
+    "rate": null,
+    "real_test_rate": null
+  },
+  "unseen_items": {
+    "table": [],
+    "test": [
+      "pioglitazone=Down",
+      "repaglinide=Down",
+      "repaglinide=Up"
+    ]
+  },
+  "utility": {
+    "target_type": "multiclass",
+    "metric": "macro_ovr_auroc",
+    "classes": [
+      "NO",
+      ">30",
+      "<30"
+    ],
+    "class_order_source": "card target_classes",
+    "rows": {
+      "train_used": 1000,
+      "train_dropped_bad_label": 0,
+      "test_used": 20221,
+      "test_dropped_bad_label": 0
+    },
+    "train_class_counts": {
+      "NO": 533,
+      ">30": 339,
+      "<30": 128
+    },
+    "models": {
+      "logistic_regression": {
+        "auroc": 0.5921033632485236,
+        "ece": 0.04956477734746404,
+        "brier": 0.5742346762649817
+      },
+      "gaussian_nb": {
+        "auroc": 0.5225507720539796
+      },
+      "decision_tree": {
+        "auroc": 0.5217522838528451
+      },
+      "random_forest": {
+        "auroc": 0.5791253986332845
+      },
+      "xgboost": {
+        "auroc": 0.5650537302385484,
+        "ece": 0.23074868419133712,
+        "brier": 0.6943072968055217
+      },
+      "catboost": {
+        "auroc": 0.5783467823654597
+      }
+    },
+    "primary": 0.5598220550654401,
+    "flags": []
+  },
+  "privacy": {
+    "dcr": {
+      "median": 0.0,
+      "p5": 0.0,
+      "mean": 1.4329928493703971e-08,
+      "zero_share": 0.83,
+      "rows": 1000
+    },
+    "exact_copy_share": 1.0,
+    "train_rows": 1000,
+    "reference": {
+      "holdout_dcr": {
+        "median": 0.5605948648933066,
+        "p5": 0.19440881663025256,
+        "mean": 0.8554944271966605,
+        "zero_share": 4.9453538400672565e-05,
+        "rows": 20221
+      },
+      "holdout_exact_copy_share": 4.9453538400672565e-05,
+      "smote_augmented_exact_copy_share": 0.49583333333333335
+    }
+  },
+  "table_path": null,
+  "source": "the seed's 1,000 real training rows"
+}

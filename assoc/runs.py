@@ -222,17 +222,47 @@ class RunRecorder:
     def finish(self) -> Path:
         """Write ``manifest.json``, then ``DONE``. Returns the manifest path."""
         path = self.run_dir / MANIFEST
-        path.write_text(json.dumps(self.manifest(), indent=2, default=str) + "\n")
+        write_json(path, self.manifest())
         (self.run_dir / DONE).write_text(
             time.strftime("%Y-%m-%dT%H:%M:%S%z") + "\n"
         )
         return path
 
 
+def json_safe(value: Any) -> Any:
+    """Replace every non-finite float with ``None``.
+
+    ``json.dumps`` writes ``NaN`` and ``Infinity``, which are not JSON and which
+    other tools refuse to read. A metric that is undefined (an empty rule set, a
+    median over no rows) is written as ``null`` instead.
+    """
+    import math
+
+    if isinstance(value, float):
+        return None if not math.isfinite(value) else value
+    if isinstance(value, dict):
+        return {k: json_safe(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [json_safe(v) for v in value]
+    try:
+        import numpy as np
+    except ImportError:          # pragma: no cover - numpy is always present here
+        return value
+    if isinstance(value, np.floating):
+        return None if not np.isfinite(value) else float(value)
+    if isinstance(value, np.integer):
+        return int(value)
+    if isinstance(value, np.bool_):
+        return bool(value)
+    return value
+
+
 def write_json(path: str | Path, payload: Any) -> Path:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, indent=2, default=str) + "\n")
+    path.write_text(
+        json.dumps(json_safe(payload), indent=2, allow_nan=False, default=str) + "\n"
+    )
     return path
 
 

@@ -4,53 +4,27 @@
 
 It proves the locked environment can actually train both stages, before any
 real run. Nothing here is a result: outputs live in ``runs/env_check/`` and are
-labelled SMOKE. The vanilla scripts are called exactly as they are on ``main``
--- the protocol §5.2 flags do not exist yet (they arrive in roadmap B3).
+labelled SMOKE. The vanilla scripts are called with **no** protocol §5.2 flag,
+so this is also GPU check A of roadmap B3: the default path of the flagged
+scripts must behave exactly as it did before the flags were added.
 """
 from __future__ import annotations
 
 import argparse
-import re
-import subprocess
 import sys
 from pathlib import Path
 
 import pandas as pd
 
+from .augment import augmented_frame_fingerprint, vanilla_training_frame
 from .cards import Card, load_card
 from .data import DataError
 from .paths import REPO, runs_root
 from .runs import RunRecorder, is_done, package_versions, seed_all, slurm_info
+from .vanilla import LLM, LOSS, TRACEBACK, checkpoint_names, run_logged
 
-LLM = "gpt2"                      # S31, already cached under ~/.cache/huggingface
-TRACEBACK = re.compile(r"Traceback \(most recent call last\)|^\s*\w*Error:", re.MULTILINE)
-# A short run never reaches a logging boundary (logging_steps=10), so the
-# per-step "loss" lines can be absent while the final "train_loss" is present.
-LOSS = re.compile(r"'(?:train_)?loss':\s*([-0-9.eE+]+)")
-
-
-def checkpoint_names(data_name: str, test_idx: int, llm: str = LLM) -> tuple[str, str]:
-    """A's folder names, derived from the naming code in ``pretrain.py`` (protocol §5.3).
-
-    Derived, never hardcoded: the caller verifies the folders exist afterwards.
-    """
-    llm_for_saving = llm.replace("/", "-")
-    return (
-        f"great{llm_for_saving}_checkpoint_{data_name}_{test_idx}",
-        f"trained_base_{llm_for_saving}_{data_name}_{test_idx}",
-    )
-
-
-def _run(cmd: list[str], log_path: Path, cwd: Path) -> tuple[int, str]:
-    """Run a command, tee its output to ``log_path``, and return (code, output)."""
-    print(f"\n$ {' '.join(cmd)}\n", flush=True)
-    proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
-    output = proc.stdout + proc.stderr
-    log_path.write_text(output)
-    tail = output.strip().splitlines()[-25:]
-    print("\n".join(tail), flush=True)
-    print(f"[exit {proc.returncode}] log: {log_path}", flush=True)
-    return proc.returncode, output
+_run = run_logged
+N_AUG = 0                         # this check trains on the raw slice, with no SMOTE rows
 
 
 def make_slice(card: Card, run_dir: Path, rows: int, seed: int = 0) -> Path:
@@ -109,6 +83,11 @@ def main(argv=None) -> int:
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args(argv)
+    print(
+        "[check A] the vanilla scripts are called with no protocol §5.2 flag, so the "
+        "default path must be unchanged",
+        flush=True,
+    )
 
     card = load_card(args.dataset)
     run_dir = runs_root() / "env_check"
@@ -132,6 +111,15 @@ def main(argv=None) -> int:
     data_path = make_slice(card, run_dir, args.rows, seed=args.seed)
     recorder.add_input(data_path)
     data_name = data_path.stem
+
+    # The augmented frame the two scripts build from this slice (--N_aug 0, so
+    # it is the slice itself). Recorded so the sampler can prove it rebuilt the
+    # same frame (protocol §6 step 1).
+    frame_hash = augmented_frame_fingerprint(
+        vanilla_training_frame(data_path), args.seed, N_AUG
+    )
+    recorder.note("augmented_frame", {"n_aug": N_AUG, "sha256": frame_hash})
+    print(f"[frame] augmented-frame sha256 (n_aug={N_AUG}): {frame_hash}", flush=True)
     logs = run_dir / "logs"
     logs.mkdir(parents=True, exist_ok=True)
 
@@ -148,7 +136,7 @@ def main(argv=None) -> int:
             "--batch_size", "8",
             "--save_steps", "30000",
             "--split_label",
-            "--N_aug", "0",
+            "--N_aug", str(N_AUG),
             "--checkpoint_dir", str(a_dir),
             "--synth_data_dir", str(a_dir / "synth"),
         ],
@@ -185,7 +173,7 @@ def main(argv=None) -> int:
             "--dpo_data", "0",
             "--shuffle", "1",
             "--perturb_target_prob", "0.5",
-            "--N_aug", "0",
+            "--N_aug", str(N_AUG),
         ],
         logs / "dpo.log",
         cwd=run_dir,

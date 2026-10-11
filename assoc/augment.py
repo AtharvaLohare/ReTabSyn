@@ -8,9 +8,10 @@ from ``pretrain.py:78-105`` and ``DPOFeatureAndTarget.py:353-380``, with
 """
 from __future__ import annotations
 
+import hashlib
 import math
 import sys
-from typing import Iterable, Sequence
+from typing import Sequence
 
 import numpy as np
 import pandas as pd
@@ -22,6 +23,22 @@ DYNAMIC_N_AUG = -114514          # the vanilla flag value for the dynamic strate
 SERIALIZED_SEPARATOR = ", "
 MAX_LENGTH_FACTOR = 1.3          # S42
 GPT2_CONTEXT = 1024              # S46
+
+
+def vanilla_training_frame(path) -> pd.DataFrame:
+    """The training rows exactly as the vanilla scripts read them.
+
+    ``pd.read_csv`` with no dtype hints, then the ``SOURCE_LABEL`` split
+    (``pretrain.py:64-71``, ``DPOFeatureAndTarget.py:338-343``). Reading the
+    prepared CSV this way reproduces the dtypes the loader wrote (S17), which is
+    what makes the integer-column list and the frame hash comparable.
+    """
+    from .data import SOURCE_LABEL
+
+    data = pd.read_csv(path)
+    if SOURCE_LABEL in data.columns:
+        data = data[data[SOURCE_LABEL] == "train"].drop(columns=[SOURCE_LABEL])
+    return data.reset_index(drop=True)
 
 
 def integer_columns(df: pd.DataFrame) -> list[str]:
@@ -84,6 +101,53 @@ def augmented_frame(
         return train.reset_index(drop=True), train.iloc[0:0].copy()
     synthetic = smote_rows(train, count, 42 + int(seed))
     return pd.concat([train, synthetic], ignore_index=True), synthetic
+
+
+# ------------------------------------------------- order-invariant frame hash
+FIELD_SEP = "\x1f"          # between the cells of one row
+RECORD_SEP = "\x1e"         # between rows, and after the column header
+NULL_CELL = "\x00"          # a missing value
+
+
+def _cell(value) -> str:
+    """One cell as text, deterministically and without losing float precision."""
+    if isinstance(value, np.generic):
+        value = value.item()
+    if value is None:
+        return NULL_CELL
+    if isinstance(value, float):
+        return NULL_CELL + "nan" if math.isnan(value) else repr(value)
+    try:
+        if value is pd.NA or pd.isna(value):
+            return NULL_CELL
+    except (TypeError, ValueError):
+        pass
+    return str(value)
+
+
+def frame_fingerprint(df: pd.DataFrame) -> str:
+    """Order-invariant sha256 of a frame's contents (protocol §6 step 1).
+
+    The rows are sorted canonically before hashing, so the shuffle
+    ``pretrain.py`` applies cannot change the value; the column names and their
+    order are part of the hash, because the generator's column order matters.
+    """
+    columns = [str(c) for c in df.columns]
+    rows = sorted(
+        FIELD_SEP.join(_cell(v) for v in row)
+        for row in df.itertuples(index=False, name=None)
+    )
+    digest = hashlib.sha256()
+    digest.update((FIELD_SEP.join(columns) + RECORD_SEP).encode("utf-8"))
+    for row in rows:
+        digest.update((row + RECORD_SEP).encode("utf-8"))
+    return digest.hexdigest()
+
+
+def augmented_frame_fingerprint(train: pd.DataFrame, seed: int, n_aug: int = DYNAMIC_N_AUG) -> str:
+    """The hash recorded in A's, B's and every sampler's manifest."""
+    augmented, _ = augmented_frame(train, seed, n_aug)
+    return frame_fingerprint(augmented)
 
 
 def serialize_row(row: pd.Series) -> str:

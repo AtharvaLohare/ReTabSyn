@@ -472,8 +472,11 @@ def main(args):
     
     # Split into train and test
     print(f"Splitting dataset into train and test with ratio {args.test_train_ratio}")
+    split_kwargs = {}
+    if args.pair_split_seed is not None:
+        split_kwargs["seed"] = args.pair_split_seed
     train_dataset, test_dataset = dpo_dataset.train_test_split(
-        test_size=args.test_train_ratio
+        test_size=args.test_train_ratio, **split_kwargs
     ).values()
     
     # Initialize tokenizer and models
@@ -484,6 +487,17 @@ def main(args):
     model = AutoModelForCausalLM.from_pretrained(args.base_model_path)
     model_ref = AutoModelForCausalLM.from_pretrained(args.base_model_path)
     
+    # Extra DPOConfig arguments, built only from flags that were given.
+    dpo_config_kwargs = {}
+    if args.seed is not None:
+        dpo_config_kwargs["seed"] = args.seed
+    if args.learning_rate is not None:
+        dpo_config_kwargs["learning_rate"] = args.learning_rate
+    if args.batch_size is not None:
+        dpo_config_kwargs["per_device_train_batch_size"] = args.batch_size
+    if args.save_strategy is not None:
+        dpo_config_kwargs["save_strategy"] = args.save_strategy
+
     # Configure DPO training with disabled shuffling for debugging
     training_args = DPOConfig(
         beta=args.beta,
@@ -491,6 +505,7 @@ def main(args):
         num_train_epochs=args.epochs,
         logging_steps=10,  # More frequent logging
         save_steps=100,    # Save more frequently in case of crash
+        **dpo_config_kwargs,
         # learning_rate=5e-5,  # Add proper DPO learning rate (10-100x smaller than SFT)
         # lr_scheduler_type="cosine",  # Add learning rate scheduler
         # warmup_ratio=0.1,  # Add warmup for stable training
@@ -516,18 +531,21 @@ def main(args):
     # Generate new synthetic data
     #model = AutoModelForCausalLM.from_pretrained(args.output_dir)
     great_model_before_rl.model = model
-    new_synthetic_data = great_model_before_rl.sample(
-        n_samples=original_N,
-        max_length=max_seq_len
-    )
-    
-    # Save final synthetic data
-    os.makedirs(args.synth_data_dir, exist_ok=True)
-    new_synthetic_data.to_csv(
-        os.path.join(args.synth_data_dir, f"{data_name}_GReaTDPOFeatureTarget_default_{args.test_idx}.csv"),
-        index=False
-    )
-    print(f"Synthetic data after DPO training saved to: {args.synth_data_dir}/{data_name}_GReaTDPOFeatureTarget_default_{args.test_idx}.csv")
+    if args.skip_final_sample:
+        print("Skipping the final sample() and its CSV")
+    else:
+        new_synthetic_data = great_model_before_rl.sample(
+            n_samples=original_N,
+            max_length=max_seq_len
+        )
+
+        # Save final synthetic data
+        os.makedirs(args.synth_data_dir, exist_ok=True)
+        new_synthetic_data.to_csv(
+            os.path.join(args.synth_data_dir, f"{data_name}_GReaTDPOFeatureTarget_default_{args.test_idx}.csv"),
+            index=False
+        )
+        print(f"Synthetic data after DPO training saved to: {args.synth_data_dir}/{data_name}_GReaTDPOFeatureTarget_default_{args.test_idx}.csv")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='DPO Training Script')
@@ -565,6 +583,22 @@ if __name__ == "__main__":
     # Add new model type argument
     parser.add_argument('--model_type', type=str, default='xgboost', choices=['xgboost', 'decision_tree'],
                       help='Type of model to use for training (xgboost or decision_tree)')
+
+    # Reproducibility and run-control flags. Each defaults to None / False, and
+    # is forwarded only when it was given, so without the flags exactly the same
+    # arguments are passed as before.
+    parser.add_argument('--seed', type=int, default=None,
+                        help='Passed to DPOConfig(seed=...).')
+    parser.add_argument('--learning_rate', type=float, default=None,
+                        help='Passed to DPOConfig(learning_rate=...).')
+    parser.add_argument('--batch_size', type=int, default=None,
+                        help='Passed to DPOConfig(per_device_train_batch_size=...).')
+    parser.add_argument('--save_strategy', type=str, default=None,
+                        help='Passed to DPOConfig(save_strategy=...).')
+    parser.add_argument('--pair_split_seed', type=int, default=None,
+                        help='Passed to the DPO pair train_test_split(seed=...).')
+    parser.add_argument('--skip_final_sample', action='store_true',
+                        help='Skip the final sample() call and its CSV.')
     
     args = parser.parse_args()
     

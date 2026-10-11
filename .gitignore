@@ -15,6 +15,9 @@ Markdowns/
 # downstream-utility scratch log written by DPOUtils.train_and_predict
 model_performance_log.csv
 
+# CatBoost writes its training log into the working directory (assoc/utility.py)
+catboost_info/
+
 # local data, run outputs, notes and reference files
 runs/
 datasets/*/data/
