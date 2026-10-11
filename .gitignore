@@ -14,3 +14,11 @@ Markdowns/
 
 # downstream-utility scratch log written by DPOUtils.train_and_predict
 model_performance_log.csv
+
+# local data, run outputs, notes and reference files
+runs/
+datasets/*/data/
+datasets/*/source/*.csv
+markdowns/
+*.pdf
+vendor/
