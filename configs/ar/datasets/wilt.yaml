@@ -1,0 +1,40 @@
+# Dataset card: wilt -- PIPELINE CHECK ONLY (datasets.md §2.6, §3).
+#
+# DRAFT: a DRAFT card may be used only for profiling and smoke tests (§13 G10).
+# wilt is never a study result and gets no prereg tag. All five features are
+# numeric, so every item is a bin and the test split is small (968 rows).
+name: wilt
+role: pipeline-check
+status: DRAFT
+
+source:
+  files:
+    - path: csv/example/wilt.csv
+      sha256: a8a5b7ba68e2d0edcb70f517d34577034c1ac6608aab7f64245109aed2c5aec1
+  reader:
+    header: 0
+  na_values: []
+  value_fixes: []
+
+columns: [GLCM_Pan, Mean_G, Mean_R, Mean_NIR, SD_Plan, class]
+
+types:
+  numeric: [GLCM_Pan, Mean_G, Mean_R, Mean_NIR, SD_Plan]
+  categorical: [class]
+
+target_type: binary
+positive_class: "all other land cover"     # the labels look swapped relative to UCI; irrelevant here
+target_classes: null
+drop_columns: []
+transaction_exclude: []
+text_codes: []
+
+split: {test_size: 0.2, random_state: 42, n_train: 1000}
+
+expected:
+  raw_rows: 4839
+  rows_with_na: 0
+  clean_rows: 4839
+  class_counts: {"Diseased Tree": 4578, "all other land cover": 261}
+  pool_rows: 3871
+  test_rows: 968

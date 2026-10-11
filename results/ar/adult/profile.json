@@ -1,0 +1,1280 @@
+{
+  "dataset": "adult",
+  "card": {
+    "path": "/u/student/2023/es23btech11010/ReTabSyn/configs/ar/datasets/adult.yaml",
+    "status": "CONFIRMED",
+    "sha256": "3b348862e661b136d1e4b5086a84c4c1ea14f1fdb3a1cf3ec07f5f3c44872dff",
+    "role": "reference"
+  },
+  "label": "PROFILE (flags only; the profiler decides nothing)",
+  "thresholds": {
+    "type_distinct_min": 15,
+    "near_constant_share": 0.99,
+    "dependency_share": 0.99,
+    "dependency_rows_per_value": 5,
+    "determination_score": 0.999,
+    "leakage_score": 0.99,
+    "leakage_bins": 20,
+    "feature_distinct_max": 500
+  },
+  "part_a": {
+    "rows": 48842,
+    "columns": {
+      "age": {
+        "dtype": "int64",
+        "distinct": 74,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 36,
+            "count": 1348,
+            "share": 0.02759919741206339
+          },
+          {
+            "value": 35,
+            "count": 1337,
+            "share": 0.027373981409442694
+          },
+          {
+            "value": 33,
+            "count": 1335,
+            "share": 0.02733303304532984
+          },
+          {
+            "value": 23,
+            "count": 1329,
+            "share": 0.027210187952991276
+          },
+          {
+            "value": 31,
+            "count": 1325,
+            "share": 0.02712829122476557
+          },
+          {
+            "value": 34,
+            "count": 1303,
+            "share": 0.02667785921952418
+          },
+          {
+            "value": 28,
+            "count": 1280,
+            "share": 0.026206953032226362
+          },
+          {
+            "value": 37,
+            "count": 1280,
+            "share": 0.026206953032226362
+          },
+          {
+            "value": 30,
+            "count": 1278,
+            "share": 0.02616600466811351
+          },
+          {
+            "value": 38,
+            "count": 1264,
+            "share": 0.025879366119323535
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 17,
+          "largest_values": [
+            90,
+            89,
+            88,
+            87,
+            86
+          ]
+        }
+      },
+      "workclass": {
+        "dtype": "object",
+        "distinct": 8,
+        "missing": 2799,
+        "missing_share": 0.05730723557593874,
+        "top_values": [
+          {
+            "value": "Private",
+            "count": 33906,
+            "share": 0.6941976168052086
+          },
+          {
+            "value": "Self-emp-not-inc",
+            "count": 3862,
+            "share": 0.07907129110192047
+          },
+          {
+            "value": "Local-gov",
+            "count": 3136,
+            "share": 0.06420703492895459
+          },
+          {
+            "value": "State-gov",
+            "count": 1981,
+            "share": 0.04055935465378158
+          },
+          {
+            "value": "Self-emp-inc",
+            "count": 1695,
+            "share": 0.034703738585643504
+          },
+          {
+            "value": "Federal-gov",
+            "count": 1432,
+            "share": 0.029319028704803244
+          },
+          {
+            "value": "Without-pay",
+            "count": 21,
+            "share": 0.0004299578231849638
+          },
+          {
+            "value": "Never-worked",
+            "count": 10,
+            "share": 0.00020474182056426845
+          }
+        ]
+      },
+      "fnlwgt": {
+        "dtype": "int64",
+        "distinct": 28523,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 203488,
+            "count": 21,
+            "share": 0.0004299578231849638
+          },
+          {
+            "value": 120277,
+            "count": 19,
+            "share": 0.0003890094590721101
+          },
+          {
+            "value": 190290,
+            "count": 19,
+            "share": 0.0003890094590721101
+          },
+          {
+            "value": 125892,
+            "count": 18,
+            "share": 0.0003685352770156832
+          },
+          {
+            "value": 126569,
+            "count": 18,
+            "share": 0.0003685352770156832
+          },
+          {
+            "value": 99185,
+            "count": 17,
+            "share": 0.0003480610949592564
+          },
+          {
+            "value": 113364,
+            "count": 17,
+            "share": 0.0003480610949592564
+          },
+          {
+            "value": 126675,
+            "count": 17,
+            "share": 0.0003480610949592564
+          },
+          {
+            "value": 111567,
+            "count": 16,
+            "share": 0.00032758691290282955
+          },
+          {
+            "value": 186934,
+            "count": 16,
+            "share": 0.00032758691290282955
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 12285,
+          "largest_values": [
+            1490400,
+            1484705,
+            1455435,
+            1366120,
+            1268339
+          ]
+        }
+      },
+      "education": {
+        "dtype": "object",
+        "distinct": 16,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "HS-grad",
+            "count": 15784,
+            "share": 0.32316448957864136
+          },
+          {
+            "value": "Some-college",
+            "count": 10878,
+            "share": 0.22271815240981122
+          },
+          {
+            "value": "Bachelors",
+            "count": 8025,
+            "share": 0.16430531100282544
+          },
+          {
+            "value": "Masters",
+            "count": 2657,
+            "share": 0.05439990172392613
+          },
+          {
+            "value": "Assoc-voc",
+            "count": 2061,
+            "share": 0.04219728921829573
+          },
+          {
+            "value": "11th",
+            "count": 1812,
+            "share": 0.03709921788624544
+          },
+          {
+            "value": "Assoc-acdm",
+            "count": 1601,
+            "share": 0.03277916547233938
+          },
+          {
+            "value": "10th",
+            "count": 1389,
+            "share": 0.02843863887637689
+          },
+          {
+            "value": "7th-8th",
+            "count": 955,
+            "share": 0.01955284386388764
+          },
+          {
+            "value": "Prof-school",
+            "count": 834,
+            "share": 0.01707546783505999
+          }
+        ]
+      },
+      "education-num": {
+        "dtype": "int64",
+        "distinct": 16,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 9,
+            "count": 15784,
+            "share": 0.32316448957864136
+          },
+          {
+            "value": 10,
+            "count": 10878,
+            "share": 0.22271815240981122
+          },
+          {
+            "value": 13,
+            "count": 8025,
+            "share": 0.16430531100282544
+          },
+          {
+            "value": 14,
+            "count": 2657,
+            "share": 0.05439990172392613
+          },
+          {
+            "value": 11,
+            "count": 2061,
+            "share": 0.04219728921829573
+          },
+          {
+            "value": 7,
+            "count": 1812,
+            "share": 0.03709921788624544
+          },
+          {
+            "value": 12,
+            "count": 1601,
+            "share": 0.03277916547233938
+          },
+          {
+            "value": 6,
+            "count": 1389,
+            "share": 0.02843863887637689
+          },
+          {
+            "value": 4,
+            "count": 955,
+            "share": 0.01955284386388764
+          },
+          {
+            "value": 15,
+            "count": 834,
+            "share": 0.01707546783505999
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1,
+          "largest_values": [
+            16,
+            15,
+            14,
+            13,
+            12
+          ]
+        }
+      },
+      "marital-status": {
+        "dtype": "object",
+        "distinct": 7,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "Married-civ-spouse",
+            "count": 22379,
+            "share": 0.45819172024077637
+          },
+          {
+            "value": "Never-married",
+            "count": 16117,
+            "share": 0.32998239220343145
+          },
+          {
+            "value": "Divorced",
+            "count": 6633,
+            "share": 0.13580524958027926
+          },
+          {
+            "value": "Separated",
+            "count": 1530,
+            "share": 0.031325498546333076
+          },
+          {
+            "value": "Widowed",
+            "count": 1518,
+            "share": 0.031079808361655952
+          },
+          {
+            "value": "Married-spouse-absent",
+            "count": 628,
+            "share": 0.012857786331436059
+          },
+          {
+            "value": "Married-AF-spouse",
+            "count": 37,
+            "share": 0.0007575447360877933
+          }
+        ]
+      },
+      "occupation": {
+        "dtype": "object",
+        "distinct": 14,
+        "missing": 2809,
+        "missing_share": 0.05751197739650301,
+        "top_values": [
+          {
+            "value": "Prof-specialty",
+            "count": 6172,
+            "share": 0.1263666516522665
+          },
+          {
+            "value": "Craft-repair",
+            "count": 6112,
+            "share": 0.12513820072888088
+          },
+          {
+            "value": "Exec-managerial",
+            "count": 6086,
+            "share": 0.12460587199541379
+          },
+          {
+            "value": "Adm-clerical",
+            "count": 5611,
+            "share": 0.11488063551861104
+          },
+          {
+            "value": "Sales",
+            "count": 5504,
+            "share": 0.11268989803857336
+          },
+          {
+            "value": "Other-service",
+            "count": 4923,
+            "share": 0.10079439826378936
+          },
+          {
+            "value": "Machine-op-inspct",
+            "count": 3022,
+            "share": 0.06187297817452193
+          },
+          {
+            "value": "Transport-moving",
+            "count": 2355,
+            "share": 0.04821669874288522
+          },
+          {
+            "value": "Handlers-cleaners",
+            "count": 2072,
+            "share": 0.04242250522091642
+          },
+          {
+            "value": "Farming-fishing",
+            "count": 1490,
+            "share": 0.030506531264076
+          }
+        ]
+      },
+      "relationship": {
+        "dtype": "object",
+        "distinct": 6,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "Husband",
+            "count": 19716,
+            "share": 0.4036689734245117
+          },
+          {
+            "value": "Not-in-family",
+            "count": 12583,
+            "share": 0.257626632816019
+          },
+          {
+            "value": "Own-child",
+            "count": 7581,
+            "share": 0.15521477416977192
+          },
+          {
+            "value": "Unmarried",
+            "count": 5125,
+            "share": 0.10493018303918758
+          },
+          {
+            "value": "Wife",
+            "count": 2331,
+            "share": 0.04772531837353098
+          },
+          {
+            "value": "Other-relative",
+            "count": 1506,
+            "share": 0.030834118176978828
+          }
+        ]
+      },
+      "race": {
+        "dtype": "object",
+        "distinct": 5,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "White",
+            "count": 41762,
+            "share": 0.855042791040498
+          },
+          {
+            "value": "Black",
+            "count": 4685,
+            "share": 0.09592154293435977
+          },
+          {
+            "value": "Asian-Pac-Islander",
+            "count": 1519,
+            "share": 0.031100282543712377
+          },
+          {
+            "value": "Amer-Indian-Eskimo",
+            "count": 470,
+            "share": 0.009622865566520618
+          },
+          {
+            "value": "Other",
+            "count": 406,
+            "share": 0.0083125179149093
+          }
+        ]
+      },
+      "sex": {
+        "dtype": "object",
+        "distinct": 2,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "Male",
+            "count": 32650,
+            "share": 0.6684820441423365
+          },
+          {
+            "value": "Female",
+            "count": 16192,
+            "share": 0.33151795585766347
+          }
+        ]
+      },
+      "capital-gain": {
+        "dtype": "int64",
+        "distinct": 123,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 0,
+            "count": 44807,
+            "share": 0.9173866754023177
+          },
+          {
+            "value": 15024,
+            "count": 513,
+            "share": 0.010503255394946972
+          },
+          {
+            "value": 7688,
+            "count": 410,
+            "share": 0.008394414643135006
+          },
+          {
+            "value": 7298,
+            "count": 364,
+            "share": 0.007452602268539372
+          },
+          {
+            "value": 99999,
+            "count": 244,
+            "share": 0.00499570042176815
+          },
+          {
+            "value": 3103,
+            "count": 152,
+            "share": 0.0031120756725768806
+          },
+          {
+            "value": 5178,
+            "count": 146,
+            "share": 0.0029892305802383195
+          },
+          {
+            "value": 5013,
+            "count": 117,
+            "share": 0.0023954793006019407
+          },
+          {
+            "value": 4386,
+            "count": 108,
+            "share": 0.0022112116620940994
+          },
+          {
+            "value": 8614,
+            "count": 82,
+            "share": 0.0016788829286270013
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 0,
+          "largest_values": [
+            99999,
+            41310,
+            34095,
+            27828,
+            25236
+          ]
+        }
+      },
+      "capital-loss": {
+        "dtype": "int64",
+        "distinct": 99,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 0,
+            "count": 46560,
+            "share": 0.9532779165472339
+          },
+          {
+            "value": 1902,
+            "count": 304,
+            "share": 0.006224151345153761
+          },
+          {
+            "value": 1977,
+            "count": 253,
+            "share": 0.005179968060275992
+          },
+          {
+            "value": 1887,
+            "count": 233,
+            "share": 0.004770484419147455
+          },
+          {
+            "value": 2415,
+            "count": 72,
+            "share": 0.0014741411080627328
+          },
+          {
+            "value": 1485,
+            "count": 71,
+            "share": 0.001453666926006306
+          },
+          {
+            "value": 1848,
+            "count": 67,
+            "share": 0.0013717701977805986
+          },
+          {
+            "value": 1590,
+            "count": 62,
+            "share": 0.0012693992874984645
+          },
+          {
+            "value": 1602,
+            "count": 62,
+            "share": 0.0012693992874984645
+          },
+          {
+            "value": 1876,
+            "count": 59,
+            "share": 0.001207976741329184
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 0,
+          "largest_values": [
+            4356,
+            3900,
+            3770,
+            3683,
+            3175
+          ]
+        }
+      },
+      "hours-per-week": {
+        "dtype": "int64",
+        "distinct": 96,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 40,
+            "count": 22803,
+            "share": 0.46687277343270134
+          },
+          {
+            "value": 50,
+            "count": 4246,
+            "share": 0.08693337701158839
+          },
+          {
+            "value": 45,
+            "count": 2717,
+            "share": 0.05562835264731174
+          },
+          {
+            "value": 60,
+            "count": 2177,
+            "share": 0.04457229433684124
+          },
+          {
+            "value": 35,
+            "count": 1937,
+            "share": 0.0396584906432988
+          },
+          {
+            "value": 20,
+            "count": 1862,
+            "share": 0.03812292698906679
+          },
+          {
+            "value": 30,
+            "count": 1700,
+            "share": 0.034806109495925636
+          },
+          {
+            "value": 55,
+            "count": 1051,
+            "share": 0.021518365341304614
+          },
+          {
+            "value": 25,
+            "count": 958,
+            "share": 0.019614266410056917
+          },
+          {
+            "value": 48,
+            "count": 770,
+            "share": 0.01576512018344867
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1,
+          "largest_values": [
+            99,
+            98,
+            97,
+            96,
+            95
+          ]
+        }
+      },
+      "native-country": {
+        "dtype": "object",
+        "distinct": 41,
+        "missing": 857,
+        "missing_share": 0.017546374022357807,
+        "top_values": [
+          {
+            "value": "United-States",
+            "count": 43832,
+            "share": 0.8974243478973015
+          },
+          {
+            "value": "Mexico",
+            "count": 951,
+            "share": 0.019470947135661932
+          },
+          {
+            "value": "Philippines",
+            "count": 295,
+            "share": 0.006039883706645919
+          },
+          {
+            "value": "Germany",
+            "count": 206,
+            "share": 0.00421768150362393
+          },
+          {
+            "value": "Puerto-Rico",
+            "count": 184,
+            "share": 0.0037672494983825395
+          },
+          {
+            "value": "Canada",
+            "count": 182,
+            "share": 0.003726301134269686
+          },
+          {
+            "value": "El-Salvador",
+            "count": 155,
+            "share": 0.0031734982187461612
+          },
+          {
+            "value": "India",
+            "count": 151,
+            "share": 0.0030916014905204535
+          },
+          {
+            "value": "Cuba",
+            "count": 138,
+            "share": 0.002825437123786905
+          },
+          {
+            "value": "England",
+            "count": 127,
+            "share": 0.0026002211211662092
+          }
+        ]
+      },
+      "income": {
+        "dtype": "object",
+        "distinct": 4,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "<=50K",
+            "count": 24720,
+            "share": 0.5061217804348717
+          },
+          {
+            "value": "<=50K.",
+            "count": 12435,
+            "share": 0.25459645387166785
+          },
+          {
+            "value": ">50K",
+            "count": 7841,
+            "share": 0.16053806150444289
+          },
+          {
+            "value": ">50K.",
+            "count": 3846,
+            "share": 0.07874370418901765
+          }
+        ]
+      }
+    },
+    "target": "income",
+    "target_counts": {
+      "<=50K": 24720,
+      "<=50K.": 12435,
+      ">50K": 7841,
+      ">50K.": 3846
+    },
+    "note": "whole source file, before cleaning; the only step besides data preparation that sees rows which fall in the test split"
+  },
+  "part_b": {
+    "counts": {
+      "raw_rows": 48842,
+      "rows_with_na": 3620,
+      "rows_dropped_by_target_classes": 0,
+      "clean_rows": 45222,
+      "class_counts": {
+        "<=50K": 34014,
+        ">50K": 11208
+      },
+      "pool_rows": 36177,
+      "test_rows": 9045
+    },
+    "types": {
+      "age": {
+        "dtype": "int64",
+        "distinct": 73,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "workclass": {
+        "dtype": "object",
+        "distinct": 7,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "fnlwgt": {
+        "dtype": "int64",
+        "distinct": 23065,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "education": {
+        "dtype": "object",
+        "distinct": 16,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "education-num": {
+        "dtype": "int64",
+        "distinct": 16,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "marital-status": {
+        "dtype": "object",
+        "distinct": 7,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "occupation": {
+        "dtype": "object",
+        "distinct": 14,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "relationship": {
+        "dtype": "object",
+        "distinct": 6,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "race": {
+        "dtype": "object",
+        "distinct": 5,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "sex": {
+        "dtype": "object",
+        "distinct": 2,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "capital-gain": {
+        "dtype": "int64",
+        "distinct": 119,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "capital-loss": {
+        "dtype": "int64",
+        "distinct": 92,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "hours-per-week": {
+        "dtype": "int64",
+        "distinct": 96,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "native-country": {
+        "dtype": "object",
+        "distinct": 41,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "income": {
+        "dtype": "object",
+        "distinct": 2,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      }
+    },
+    "top_value_shares": {
+      "age": {
+        "share": 0.028167067473809326,
+        "value": 31,
+        "flag": false
+      },
+      "workclass": {
+        "share": 0.7361859745141941,
+        "value": "Private",
+        "flag": false
+      },
+      "fnlwgt": {
+        "share": 0.000525195566243746,
+        "value": 203488,
+        "flag": false
+      },
+      "education": {
+        "share": 0.32562125107112255,
+        "value": "HS-grad",
+        "flag": false
+      },
+      "education-num": {
+        "share": 0.32562125107112255,
+        "value": 9,
+        "flag": false
+      },
+      "marital-status": {
+        "share": 0.4673134864693037,
+        "value": "Married-civ-spouse",
+        "flag": false
+      },
+      "occupation": {
+        "share": 0.13353788318544932,
+        "value": "Craft-repair",
+        "flag": false
+      },
+      "relationship": {
+        "share": 0.41509799043591233,
+        "value": "Husband",
+        "flag": false
+      },
+      "race": {
+        "share": 0.8613760123835587,
+        "value": "White",
+        "flag": false
+      },
+      "sex": {
+        "share": 0.6764518893219449,
+        "value": "Male",
+        "flag": false
+      },
+      "capital-gain": {
+        "share": 0.917212593636841,
+        "value": 0,
+        "flag": false
+      },
+      "capital-loss": {
+        "share": 0.9533128783481217,
+        "value": 0,
+        "flag": false
+      },
+      "hours-per-week": {
+        "share": 0.47223373966885035,
+        "value": 40,
+        "flag": false
+      },
+      "native-country": {
+        "share": 0.912955745363076,
+        "value": "United-States",
+        "flag": false
+      },
+      "income": {
+        "share": 0.7537662050474058,
+        "value": "<=50K",
+        "flag": false
+      }
+    },
+    "dependencies": [
+      {
+        "determines": "education",
+        "determined": "education-num",
+        "share": 1.0,
+        "x_values": 16
+      },
+      {
+        "determines": "education-num",
+        "determined": "education",
+        "share": 1.0,
+        "x_values": 16
+      }
+    ],
+    "determination": {
+      "age": {
+        "metric": "R2",
+        "score": 0.24739666796845317,
+        "flag": false,
+        "features_skipped": []
+      },
+      "workclass": {
+        "metric": "accuracy",
+        "score": 0.6828459284648128,
+        "flag": false,
+        "features_skipped": []
+      },
+      "fnlwgt": {
+        "metric": "R2",
+        "score": -0.2646304915226645,
+        "flag": false,
+        "features_skipped": []
+      },
+      "education": {
+        "metric": "accuracy",
+        "score": 1.0,
+        "flag": true,
+        "features_skipped": []
+      },
+      "education-num": {
+        "metric": "R2",
+        "score": 1.0,
+        "flag": true,
+        "features_skipped": []
+      },
+      "marital-status": {
+        "metric": "accuracy",
+        "score": 0.8173475592901763,
+        "flag": false,
+        "features_skipped": []
+      },
+      "occupation": {
+        "metric": "accuracy",
+        "score": 0.27198850129913205,
+        "flag": false,
+        "features_skipped": []
+      },
+      "relationship": {
+        "metric": "accuracy",
+        "score": 0.7507324893581735,
+        "flag": false,
+        "features_skipped": []
+      },
+      "race": {
+        "metric": "accuracy",
+        "score": 0.8396815744375035,
+        "flag": false,
+        "features_skipped": []
+      },
+      "sex": {
+        "metric": "accuracy",
+        "score": 0.8216595721156504,
+        "flag": false,
+        "features_skipped": []
+      },
+      "capital-gain": {
+        "metric": "R2",
+        "score": -0.20961803646609978,
+        "flag": false,
+        "features_skipped": []
+      },
+      "capital-loss": {
+        "metric": "R2",
+        "score": -0.29154889987568455,
+        "flag": false,
+        "features_skipped": []
+      },
+      "hours-per-week": {
+        "metric": "R2",
+        "score": -0.01611827288213452,
+        "flag": false,
+        "features_skipped": []
+      },
+      "native-country": {
+        "metric": "accuracy",
+        "score": 0.9105533749792691,
+        "flag": false,
+        "features_skipped": []
+      },
+      "income": {
+        "metric": "accuracy",
+        "score": 0.8209409033114047,
+        "flag": false,
+        "features_skipped": []
+      }
+    },
+    "leakage": {
+      "age": {
+        "metric": "AUROC",
+        "score": 0.7055359089091974,
+        "flag": false
+      },
+      "workclass": {
+        "metric": "AUROC",
+        "score": 0.5675539227226793,
+        "flag": false
+      },
+      "fnlwgt": {
+        "metric": "AUROC",
+        "score": 0.530766498760219,
+        "flag": false
+      },
+      "education": {
+        "metric": "AUROC",
+        "score": 0.7141142040871615,
+        "flag": false
+      },
+      "education-num": {
+        "metric": "AUROC",
+        "score": 0.7105831924031564,
+        "flag": false
+      },
+      "marital-status": {
+        "metric": "AUROC",
+        "score": 0.7686608969398546,
+        "flag": false
+      },
+      "occupation": {
+        "metric": "AUROC",
+        "score": 0.7231530791620999,
+        "flag": false
+      },
+      "relationship": {
+        "metric": "AUROC",
+        "score": 0.7776581726309961,
+        "flag": false
+      },
+      "race": {
+        "metric": "AUROC",
+        "score": 0.5379292086921988,
+        "flag": false
+      },
+      "sex": {
+        "metric": "AUROC",
+        "score": 0.6164014505945958,
+        "flag": false
+      },
+      "capital-gain": {
+        "metric": "AUROC",
+        "score": 0.5901406735136604,
+        "flag": false
+      },
+      "capital-loss": {
+        "metric": "AUROC",
+        "score": 0.5,
+        "flag": false
+      },
+      "hours-per-week": {
+        "metric": "AUROC",
+        "score": 0.6663310255754412,
+        "flag": false
+      },
+      "native-country": {
+        "metric": "AUROC",
+        "score": 0.5303793013289423,
+        "flag": false
+      }
+    },
+    "smote": {
+      "as_carded": {
+        "seed": 0,
+        "train_rows": 1000,
+        "smote_rows": 5000,
+        "augmented_rows": 6000,
+        "text_codes_applied": false,
+        "integer_columns": [
+          "age",
+          "fnlwgt",
+          "education-num",
+          "capital-gain",
+          "capital-loss",
+          "hours-per-week"
+        ],
+        "per_column": {
+          "workclass": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "education": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "marital-status": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "occupation": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "relationship": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "race": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "sex": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "native-country": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "income": {
+            "unseen_share": 0.0,
+            "examples": []
+          }
+        },
+        "worst": [
+          "workclass",
+          0.0
+        ]
+      }
+    },
+    "note": "the pool only; the test rows are never read here",
+    "tokens": {
+      "rows": 6000,
+      "longest_row_tokens": 109,
+      "median_row_tokens": 94.0,
+      "max_length": 142,
+      "gpt2_context": 1024,
+      "fits_context": true,
+      "longest_row_index": 370
+    }
+  },
+  "recommendations": [
+    "dependency `education` -> `education-num` (share 1.0000, 16 values): consider transaction_exclude",
+    "dependency `education-num` -> `education` (share 1.0000, 16 values): consider transaction_exclude",
+    "`education` is determined by the other columns (accuracy 1.0000): consider transaction_exclude",
+    "`education-num` is determined by the other columns (R2 1.0000): consider transaction_exclude"
+  ]
+}
