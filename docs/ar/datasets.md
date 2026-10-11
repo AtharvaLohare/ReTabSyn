@@ -15,7 +15,7 @@ Facts below come from `markdowns/main_repo_audit.md` §3–§4 unless marked oth
 | `columns` | Generator column order. The first column is the start column; the last is the target | The 15 UCI columns, `age` first, `income` last |
 | `types` | Every column, numeric or categorical (S15). Explicit in a CONFIRMED card; the profiler drafts it | Numeric: `age`, `fnlwgt`, `education-num`, `capital-gain`, `capital-loss`, `hours-per-week`. The rest categorical |
 | `target_type` | `binary` (with `positive_class`), `multiclass` (with the class order) or `regression` | `binary`, positive class `>50K` |
-| `target_classes` | Optional map that merges, renames or drops target classes | none |
+| `target_classes` | Optional map `{old: new}` that merges, renames or drops target classes. `new: null` drops that class, and **a value the map does not list is dropped too**, which is why the map names the classes it keeps (protocol §7.3). For a `multiclass` target the class order is the order in which the kept values first appear in this map, so a multiclass card spells it out even when it renames nothing | none |
 | `drop_columns` | Columns removed from the dataset entirely (leakage, identifiers) | none |
 | `transaction_exclude` | Columns kept in the generator table but left out of the transaction view (weights, recodings, derived columns) | `fnlwgt`, `education-num` |
 | `text_codes` | Categorical columns stored as numbers that are written as text codes (`c2` for 2.0) in every table, so that the vanilla code treats them as categorical (protocol S17, §13 G2) | none (Adult's categorical columns are already text) |

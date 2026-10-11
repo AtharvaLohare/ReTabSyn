@@ -22,3 +22,6 @@ datasets/*/source/*.csv
 markdowns/
 *.pdf
 vendor/
+
+# conda clone transcript (local provenance only)
+env/clone_log.txt

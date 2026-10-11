@@ -1,6 +1,6 @@
 # Status, evidence and decision log
 
-Last updated: 2026-10-11, after Prompt 1 (roadmap B0): intake verified and every decision recorded.
+Last updated: 2026-10-11, after Prompt 2 (roadmap B1): environment, generic loader and Adult data built and verified.
 Update this file at the end of every Claude Code session: the snapshot, the checklist and the decision log.
 
 ## 1. Snapshot
@@ -8,12 +8,12 @@ Update this file at the end of every Claude Code session: the snapshot, the chec
 | Item | State |
 |---|---|
 | Branch | `exp/ar-mining` = `main` (`59f4898`) + the `.gitignore` commit (`d7eeeb3`) + the handoff commits (`602e3d4`, `7994d5f`) + this decision commit. No vanilla `.py` file is changed: `git diff --name-only main..HEAD -- '*.py'` lists only `reference/ar/*.py` |
-| Experiment code in the repo | None yet: no `assoc/`, no tests, no job scripts, no evaluation code |
+| Experiment code in the repo | B1 built: `assoc/` (paths, cards, runs, data, prepare_data, env_check), `configs/ar/datasets/adult.yaml` (CONFIRMED), `slurm/ar/{common.sh,env_check.sbatch}`, `tests/` (75 tests). No rules, metrics, sampler or scorer yet (B2, B3) |
 | Handoff files | `CLAUDE.md`, `docs/ar/*` (including `datasets.md`), `reference/ar/*` |
 | Datasets | The code must be general to all datasets (user, 2026-10-11): everything dataset-specific lives in dataset cards (`datasets.md`, protocol §13). Chosen for this build (user, 2026-10-11): `adult` (reference), `diabetes_UCI` and `BRFSS` (study), plus `wilt` as a pipeline check only. The Adult card's values are confirmed; the card file itself is written in Prompt 2, so no card file is CONFIRMED on disk yet |
-| Model runs (A, B, C) | NOT RUN |
+| Model runs (A, B, C) | NOT RUN. The only GPU work so far is the B1 environment check (SMOKE): a 50-row, 1-epoch vanilla A + B run, job 41144 on `dgx-v100-01`, `runs/env_check/` |
 | Rule pipeline on real Adult data | REFERENCE only (Claude web sandbox, seeds 0–2) |
-| Current phase | B0 complete (2026-10-11): repo state and hashes verified, code facts spot-checked, every decision recorded. Next: B1 (Prompt 2) |
+| Current phase | B1 complete (2026-10-11) except `mlxtend`, which is open question Q12: `mlxtend==0.25.0` needs Python >= 3.11 and cannot be installed in this Python 3.10.21 environment. Next: B2 (Prompt 3), which needs Q12 answered first because the miner is mlxtend |
 | Superseded document | The web spec doc "Association-Rule Calibration for ReTabSyn: Reproducible Experiment Specification" (claude.ai/code/artifact/143e617a-aec5-4e0b-a970-05e18fc315a7). Where it differs from `docs/ar/*`, `docs/ar` wins. Main differences: data built from `adult.zip` (same rows); the definition of vanilla; the two sampling settings; the environment; the flags; open questions Q2–Q5 |
 
 ## 2. Evidence register
@@ -275,7 +275,14 @@ These scripts expect `data/adult-all.csv` relative to the working directory (see
   - Everything under `datasets/` is git-ignored. Only `csv/example/wilt.csv` is tracked.
 
 ### 4.2 Environment
-**Current `retabsyn` env:**
+
+**`retabsyn_ar` (S80, built 2026-10-11, roadmap B1).** `conda create --clone retabsyn` (50,518 files, 6,986 MB; the clone took about 80 minutes over NFS), then `pip install -c env/constraints_before.txt statsmodels pytest`.
+- Added: `statsmodels 0.15.0` (the sandbox version), `pytest 9.1.1`, and the transitive `formulaic 1.2.2`, `patsy 1.0.3`, `interface_meta 2.0.1`, `wrapt 2.5.0`, `pluggy 1.6.0`, `iniconfig 2.3.1`, `tomli 2.5.0`. Nine additions, nothing removed or changed (`env/freeze_diff.txt`).
+- The constraints file pins all 99 packages that were already installed, so the three additions could not move the core stack. Verified unchanged: torch 2.6.0+cu118, transformers 4.48.0, trl 0.13.0, be-great 0.0.9, datasets 5.0.1, numpy 2.2.6, pandas 2.3.3, scikit-learn 1.7.2, scipy 1.15.3. `pip check`: "No broken requirements found".
+- **`mlxtend` is NOT installed (open question Q12).** `mlxtend==0.25.0` (S80, S20) requires Python >= 3.11; this environment is Python 3.10.21, where the newest available version is 0.24.0. `env/requirements.lock.txt` is therefore complete apart from the miner.
+- Files: `env/freeze_before.txt`, `env/constraints_before.txt`, `env/requirements.lock.txt` (sha256 recorded in every manifest), `env/freeze_diff.txt`.
+
+**Original `retabsyn` env (untouched; the vanilla baseline):**
 - Python 3.10.21, torch 2.6.0+cu118, transformers 4.48.0.
 - trl 0.13.0 and be-great 0.0.9 are the unmodified wheels.
 - Other versions: datasets 5.0.1, numpy 2.2.6, pandas 2.3.3, scikit-learn 1.7.2, xgboost 3.2.0, catboost 1.2.10, dython 0.7.12.
@@ -322,6 +329,9 @@ Seeding the pair split with `--pair_split_seed` is allowed: it adds no new behav
 | Only one GPU node; no partition time limit | `--time` set from the timing run |
 | No scratch space; 200 GB NFS home | Keep `runs/` small |
 | Vanilla scripts hard-code `HOME` and conda paths | New scripts take paths only from `slurm/ar/common.sh` |
+| On `dgx-v100-01` `$HOME` is `/home/student/2023/es23btech11010`, which carries **no** `.cache`; the Hugging Face cache and the conda envs are reachable only as `/u/student/2023/es23btech11010` (measured in job 41142, 2026-10-11). Both spellings work on the login node, so this only shows up inside a job | `slurm/ar/common.sh` resolves `AR_ENV_PREFIX` and `HF_HOME` from derived candidates (`$HOME`, then the repository's parent) and activates conda **by prefix**, because the compute node does not resolve the environment by name either |
+| SLURM copies a batch script into its spool directory, so `${BASH_SOURCE[0]}` does not point at the repository (job 41139) | `slurm/ar/*.sbatch` locate `common.sh` through `${AR_REPO:-${SLURM_SUBMIT_DIR:-$PWD}}` and fail with a clear message if it is unreadable |
+| The site's `sbatch` wrapper rejects `--wrap` ("Script arguments not permitted with --wrap option") | Use a script file; pass parameters as positional arguments |
 | Stale `__pycache__/` in the working tree (`scripts/__pycache__`, `tests/__pycache__`; no `.pytest_cache/` exists, verified 2026-10-11 with `find`) | Delete them in B1 |
 | Wilt labels look swapped | Irrelevant: wilt is a pipeline check only (`datasets.md` §2.6) |
 | Categories stored as numbers (BRFSS, parts of business_licenses and university) are interpolated by SMOTE into codes that do not exist (by reading the audit; not measured) | The profiler's SMOTE check measures it; the card's `text_codes` field prevents it (protocol S17, §13 G2) |
@@ -332,7 +342,7 @@ Mirrors `roadmap.md`. Tick each item with the date and the artifact path.
 
 **Build (Claude Code):**
 - [x] **B0 (2026-10-11):** handoff read; repo state and all 8 sha256 values verified; the code facts spot-checked with file:line; all 33 DEFAULT settings CONFIRMED as recommended; the Adult card values confirmed; Q2–Q5 answered; S74–S77 decided; the dataset list recorded. Artifacts: `docs/ar/protocol.md` §1/§9/§10.7–§10.9/§11, this file §6 and §7
-- [ ] B1: `retabsyn_ar` env locked; `slurm/ar/common.sh`; run and manifest utilities; Adult card CONFIRMED; generic loader; Adult data with exact counts; G1 test passes; env-check job passed
+- [x] **B1 (2026-10-11), except `mlxtend` (Q12):** environment cloned and locked (`env/requirements.lock.txt`, sha256 `84ec69aa2923958c…`; nine pure additions, no core version changed, `pip check` clean) — `mlxtend` still missing, see Q12; `slurm/ar/common.sh` (activates by prefix, resolves `HF_HOME`, defines `REPO`/`RUNS`/`RESULTS`/`CONFIGS`); run utilities `assoc/runs.py` (seeding, §2.3 manifest, `DONE`, unfinished-folder deletion); `configs/ar/datasets/adult.yaml` CONFIRMED (sha256 `3b348862e661b136…`); generic loader `assoc/{cards,data,prepare_data}.py`; Adult data for seeds 0–2 with the §3.3 counts exact (`runs/adult/data/`, committed `results/ar/adult/data_manifest.json`); G1 literal scan passes over 7 modules and 2 job scripts with an empty allow-list; env-check job 41144 on `dgx-v100-01` passed the CLAUDE.md success rule (`runs/env_check/`, 3:00); pytest 75/75; stale `__pycache__` removed
 - [ ] B2: rules and metrics ported, dataset-agnostic; Adult regression exact for seeds 0–2; Adult Gate 1 passed; profiler matches its Adult REFERENCE output; wilt smoke; every chosen dataset's card CONFIRMED, with data, rules and Gate 1 recorded
 - [ ] B3: flags added (diff limited to the flags); vanilla path unchanged; sampler; scorer for all three target types; floors and real-data references for every CONFIRMED dataset; Gate 2 evaluator tested; GPU checks passed
 - [ ] B4: lever check; D1–D3; C ported with its four tests passing; tuning grid approved and in `configs/ar/phase2.yaml`; go/no-go evaluator tested
@@ -342,7 +352,7 @@ Mirrors `roadmap.md`. Tick each item with the date and the artifact path.
 
 | Dataset | Card CONFIRMED | Gate 1 | Prereg tag | Phase 1 run verified | Gate 2 verdict | Phase 2 run | Go/no-go |
 |---|---|---|---|---|---|---|---|
-| adult | | | | | | | |
+| adult | yes (2026-10-11, `configs/ar/datasets/adult.yaml`) | | | | | | |
 | diabetes_UCI | | | | | | | |
 | BRFSS | | | | | | | |
 
@@ -366,6 +376,7 @@ Answered on 2026-10-11 (Prompt 1), in one message from the user: "Confirm everyt
 | Q8 | α-precision/β-recall and MIA: implement or skip | Decide before the report | Prompt 8 | Still open, by design. Decide before the report (Prompt 8). S54 keeps the status CONFIRMED / NOT SPECIFIED: Shape and Corr are confirmed, α-precision/β-recall and MIA are not |
 | Q9 | Add CGM-relax (closest prior work) as an extra baseline | Only if Phase 2 is promising | After the Phase-2 runs | Still open, by design. Revisit only if Phase 2 is promising |
 | Q10 | Which further datasets to build cards for, and in what order | diabetes_UCI, then BRFSS; business_licenses and university optional; wilt only as a pipeline check (`datasets.md` §3). Supersedes the earlier answer "only if Phase 2 is promising" (decision log, 2026-10-11) | Prompt 1 | **adult, diabetes_UCI, BRFSS**, with **wilt as a pipeline check only**. business_licenses and university stay optional for Prompt 7 (BD) |
+| Q12 | **`mlxtend==0.25.0` (S80, S20) cannot be installed:** it requires Python >= 3.11, and `retabsyn_ar` is Python 3.10.21 (cloned from `retabsyn`, which runs vanilla A and B). The newest version available for 3.10 is 0.24.0 | Install `mlxtend==0.24.0`. Between 0.24.0 and 0.25.0 the only `frequent_patterns` changes are an `n_jobs` argument for `apriori` and stricter `min_support` validation for `apriori`/`fpgrowth`/`fpmax`/`hmine`; `association_rules` has no listed changes. The protocol uses `fpgrowth` with `min_support=0.02` (inside the valid `(0, 1]` interval) and `max_len=3`, so neither change affects our path. 0.24.0 also added the scikit-learn 1.8.0 / pandas 2.3.3 compatibility this env needs. The §4.8 regression is the proof: if the seed-0–2 counts do not reproduce exactly, stop and ask. Rebuilding on Python 3.11 is not proposed, because it would change the torch/transformers/trl builds that define vanilla | Prompt 3 (B2), before any mining code runs | Open, raised 2026-10-11 |
 | Q11 | Each chosen dataset's open card decisions (`datasets.md` §2) | Settled with profiler evidence in Prompt 3 (later datasets: Prompt 7) | Before that dataset's prereg tag | Still open, by design. Settled with profiler evidence in Prompt 3 (later datasets: Prompt 7), before that dataset's prereg tag |
 
 ## 7. Decision log
@@ -400,4 +411,9 @@ Append entries; never edit past ones.
 | 2026-10-11 | **S77 (Q7): no E.** Extra SFT is dropped from the run matrix. Adding it later would be a new decision | User | S77; `protocol.md` §10.8, §10.9 |
 | 2026-10-11 | **Q10: datasets for this build are `adult` (reference), `diabetes_UCI` and `BRFSS` (study), with `wilt` as a pipeline check only.** business_licenses and university stay optional for Prompt 7 (BD). Their card decisions come in Prompt 3 with profiler evidence (Q11) | User | `datasets.md` §3; `roadmap.md` B2 |
 | 2026-10-11 | Protocol §6 step 1 made exact: the augmented frame's `integer_columns` is every `int64/int32/int16/int8` column, as both vanilla scripts build it (`pretrain.py:88-92`, `DPOFeatureAndTarget.py:366-369`); passing `None` rounds nothing (`smote.py:41-42`, whose docstring claims otherwise). Wording only, so the port reproduces vanilla exactly | Claude Code | Prompt 1 report (b) |
+| 2026-10-11 | **B1 built (Prompt 2).** `retabsyn_ar` cloned and locked; `slurm/ar/common.sh`; `assoc/` run, card and data modules; Adult card CONFIRMED on disk; Adult data for seeds 0–2 with the §3.3 counts exact; G1 scan and 75 tests passing; env-check job 41144 passed | Claude Code | §5, §4.2 |
+| 2026-10-11 | **Q12 raised: `mlxtend==0.25.0` (S80, S20) cannot be installed on Python 3.10.21** (it requires >= 3.11); 0.24.0 is the newest available. Not substituted, because S80 and S20 are CONFIRMED. The miner is therefore not installed and B2 cannot start until this is answered | Claude Code | §6 Q12 |
+| 2026-10-11 | Cluster facts found while making the env check pass, all recorded as hazards: SLURM's spool copy breaks `${BASH_SOURCE[0]}`; the compute node resolves neither the conda env by name nor `$HOME/.cache` (only the `/u/...` spelling of home carries `.cache`), so `common.sh` activates by prefix and exports `HF_HOME`; the site `sbatch` rejects `--wrap` | Claude Code | §4.4 |
+| 2026-10-11 | The env check's loss check was widened to accept `train_loss`: a run short enough to miss `logging_steps=10` reports no per-step `loss`, which failed job 41143 although both scripts exited 0. Checker bug, not an environment fault | Claude Code | `assoc/env_check.py` |
+| 2026-10-11 | Protocol §6 step 1 made exact about `integer_columns`; `datasets.md` §1 now states that `target_classes` drops any value it does not list and that a multiclass card's class order comes from that map (protocol §7.3). Documentation of existing fields, no new field | Claude Code | Prompt 1 report (b), B1 |
 | 2026-10-11 | Audit filename corrected in the docs: the file on disk is `markdowns/main_repo_audit.md`, not the `retabsyn_repo_audit.md` name the handoff used. References fixed in `CLAUDE.md`, `status.md` §2.4 and `datasets.md`. Documentation only; no effect on the research design | Claude Code | Prompt 1 report (b) |
