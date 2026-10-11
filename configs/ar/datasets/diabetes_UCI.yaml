@@ -1,0 +1,58 @@
+# Dataset card: diabetes_UCI -- study dataset (datasets.md §2.2, §3).
+#
+# DRAFT: the proposed values from datasets.md §2.2. Its open decisions are
+# settled with the user in Prompt 3 on the profiler's evidence
+# (results/ar/diabetes_UCI/profile.md), then this card becomes CONFIRMED.
+name: diabetes_UCI
+role: study
+status: DRAFT
+
+source:
+  files:
+    - path: datasets/diabetes_UCI/source/diabetes_UCI.csv
+      sha256: 4602419284f6a1f96c31b3cd0f4dc09c828d43ce216bc3927a2e5cf6bc60a8af
+  reader:
+    header: 0
+  na_values: []
+  value_fixes: []
+
+# Source order, which already ends with the target (datasets.md §2.2).
+columns: [gender, age,
+          time_in_hospital, num_lab_procedures, num_procedures, num_medications,
+          number_outpatient, number_emergency, number_inpatient, number_diagnoses,
+          metformin, repaglinide, nateglinide, chlorpropamide, glimepiride, acetohexamide,
+          glipizide, glyburide, tolbutamide, pioglitazone, rosiglitazone, acarbose,
+          miglitol, troglitazone, tolazamide, insulin,
+          glyburide-metformin, glipizide-metformin, glimepiride-pioglitazone,
+          metformin-rosiglitazone, metformin-pioglitazone,
+          change, diabetesMed, readmitted]
+
+types:
+  numeric: [time_in_hospital, num_lab_procedures, num_procedures, num_medications,
+            number_outpatient, number_emergency, number_inpatient, number_diagnoses]
+  categorical: [gender, age,
+                metformin, repaglinide, nateglinide, chlorpropamide, glimepiride, acetohexamide,
+                glipizide, glyburide, tolbutamide, pioglitazone, rosiglitazone, acarbose,
+                miglitol, troglitazone, tolazamide, insulin,
+                glyburide-metformin, glipizide-metformin, glimepiride-pioglitazone,
+                metformin-rosiglitazone, metformin-pioglitazone,
+                change, diabetesMed, readmitted]
+
+target_type: multiclass
+# The class order is the order of the kept values in target_classes (protocol §7.3),
+# so the identity map below fixes it as NO, >30, <30 and keeps all three classes.
+target_classes: {"NO": "NO", ">30": ">30", "<30": "<30"}
+drop_columns: []
+transaction_exclude: [change, diabetesMed]   # proposed: probably determined by the drug columns
+text_codes: []                               # the categorical columns are already text
+
+split: {test_size: 0.2, random_state: 42, n_train: 1000}
+
+expected:
+  raw_rows: 101101
+  rows_with_na: 0
+  rows_dropped_by_target_classes: 0
+  clean_rows: 101101
+  class_counts: {"NO": 54530, ">30": 35290, "<30": 11281}
+  pool_rows: 80880
+  test_rows: 20221

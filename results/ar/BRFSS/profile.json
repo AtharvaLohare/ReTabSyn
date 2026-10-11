@@ -1,0 +1,2288 @@
+{
+  "dataset": "BRFSS",
+  "card": {
+    "path": "/u/student/2023/es23btech11010/ReTabSyn/configs/ar/datasets/BRFSS.yaml",
+    "status": "DRAFT",
+    "sha256": "370e41a65b017d10110087a4457c376f24a557a873c07ee6f014dc5f9d455be9",
+    "role": "study"
+  },
+  "label": "PROFILE (flags only; the profiler decides nothing)",
+  "thresholds": {
+    "type_distinct_min": 15,
+    "near_constant_share": 0.99,
+    "dependency_share": 0.99,
+    "dependency_rows_per_value": 5,
+    "determination_score": 0.999,
+    "leakage_score": 0.99,
+    "leakage_bins": 20,
+    "feature_distinct_max": 500
+  },
+  "part_a": {
+    "rows": 349333,
+    "columns": {
+      "SEXVAR": {
+        "dtype": "float64",
+        "distinct": 2,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 2.0,
+            "count": 176668,
+            "share": 0.5057294901998952
+          },
+          {
+            "value": 1.0,
+            "count": 172665,
+            "share": 0.4942705098001048
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1.0,
+          "largest_values": [
+            2.0,
+            1.0
+          ]
+        }
+      },
+      "_AGE_G": {
+        "dtype": "float64",
+        "distinct": 6,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 6.0,
+            "count": 149823,
+            "share": 0.4288830428273309
+          },
+          {
+            "value": 4.0,
+            "count": 53340,
+            "share": 0.15269098539216164
+          },
+          {
+            "value": 3.0,
+            "count": 50159,
+            "share": 0.14358506067276783
+          },
+          {
+            "value": 2.0,
+            "count": 40306,
+            "share": 0.11537988108767279
+          },
+          {
+            "value": 5.0,
+            "count": 31104,
+            "share": 0.08903825289909628
+          },
+          {
+            "value": 1.0,
+            "count": 24601,
+            "share": 0.07042277712097053
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1.0,
+          "largest_values": [
+            6.0,
+            5.0,
+            4.0,
+            3.0,
+            2.0
+          ]
+        }
+      },
+      "_AGEG5YR": {
+        "dtype": "float64",
+        "distinct": 13,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 10.0,
+            "count": 41718,
+            "share": 0.11942186967735656
+          },
+          {
+            "value": 11.0,
+            "count": 39291,
+            "share": 0.11247434396406866
+          },
+          {
+            "value": 13.0,
+            "count": 35897,
+            "share": 0.10275868583844068
+          },
+          {
+            "value": 12.0,
+            "count": 32098,
+            "share": 0.09188367546152239
+          },
+          {
+            "value": 8.0,
+            "count": 30259,
+            "share": 0.08661935746121895
+          },
+          {
+            "value": 7.0,
+            "count": 27003,
+            "share": 0.07729873788047507
+          },
+          {
+            "value": 5.0,
+            "count": 25932,
+            "share": 0.07423289526039624
+          },
+          {
+            "value": 1.0,
+            "count": 24601,
+            "share": 0.07042277712097053
+          },
+          {
+            "value": 6.0,
+            "count": 24560,
+            "share": 0.07030541059676583
+          },
+          {
+            "value": 4.0,
+            "count": 23867,
+            "share": 0.0683216300778913
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1.0,
+          "largest_values": [
+            14.0,
+            13.0,
+            12.0,
+            11.0,
+            10.0
+          ]
+        }
+      },
+      "_AGE65YR": {
+        "dtype": "float64",
+        "distinct": 3,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 1.0,
+            "count": 196506,
+            "share": 0.5625177123260614
+          },
+          {
+            "value": 2.0,
+            "count": 149004,
+            "share": 0.4265385749413883
+          },
+          {
+            "value": 3.0,
+            "count": 3823,
+            "share": 0.010943712732550317
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1.0,
+          "largest_values": [
+            3.0,
+            2.0,
+            1.0
+          ]
+        }
+      },
+      "GENHLTH": {
+        "dtype": "float64",
+        "distinct": 5,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 3.0,
+            "count": 118534,
+            "share": 0.33931520927023784
+          },
+          {
+            "value": 2.0,
+            "count": 114911,
+            "share": 0.3289440161679544
+          },
+          {
+            "value": 4.0,
+            "count": 50236,
+            "share": 0.14380548073042054
+          },
+          {
+            "value": 1.0,
+            "count": 49411,
+            "share": 0.1414438372555699
+          },
+          {
+            "value": 5.0,
+            "count": 16241,
+            "share": 0.046491456575817346
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1.0,
+          "largest_values": [
+            5.0,
+            4.0,
+            3.0,
+            2.0,
+            1.0
+          ]
+        }
+      },
+      "PHYSHLTH": {
+        "dtype": "float64",
+        "distinct": 31,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 88.0,
+            "count": 205266,
+            "share": 0.5875940721317482
+          },
+          {
+            "value": 30.0,
+            "count": 27145,
+            "share": 0.07770522681796452
+          },
+          {
+            "value": 2.0,
+            "count": 22224,
+            "share": 0.06361838131524934
+          },
+          {
+            "value": 1.0,
+            "count": 14746,
+            "share": 0.042211872339572847
+          },
+          {
+            "value": 3.0,
+            "count": 13448,
+            "share": 0.038496219939141166
+          },
+          {
+            "value": 5.0,
+            "count": 12578,
+            "share": 0.03600575954748048
+          },
+          {
+            "value": 10.0,
+            "count": 8557,
+            "share": 0.02449525238096601
+          },
+          {
+            "value": 7.0,
+            "count": 7360,
+            "share": 0.02106872239381908
+          },
+          {
+            "value": 15.0,
+            "count": 7338,
+            "share": 0.02100574523448973
+          },
+          {
+            "value": 4.0,
+            "count": 7213,
+            "share": 0.020647920465572962
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1.0,
+          "largest_values": [
+            88.0,
+            77.0,
+            30.0,
+            29.0,
+            28.0
+          ]
+        }
+      },
+      "MENTHLTH": {
+        "dtype": "float64",
+        "distinct": 31,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 88.0,
+            "count": 203057,
+            "share": 0.5812705928154511
+          },
+          {
+            "value": 30.0,
+            "count": 21111,
+            "share": 0.06043230957281448
+          },
+          {
+            "value": 2.0,
+            "count": 20071,
+            "share": 0.057455207495427
+          },
+          {
+            "value": 5.0,
+            "count": 17198,
+            "share": 0.04923096300664409
+          },
+          {
+            "value": 10.0,
+            "count": 13215,
+            "share": 0.03782923456988031
+          },
+          {
+            "value": 3.0,
+            "count": 12821,
+            "share": 0.036701370898254676
+          },
+          {
+            "value": 1.0,
+            "count": 12182,
+            "share": 0.03487217067955217
+          },
+          {
+            "value": 15.0,
+            "count": 12131,
+            "share": 0.03472617817383414
+          },
+          {
+            "value": 20.0,
+            "count": 7705,
+            "share": 0.02205631875602935
+          },
+          {
+            "value": 7.0,
+            "count": 6757,
+            "share": 0.019342575708564607
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1.0,
+          "largest_values": [
+            88.0,
+            77.0,
+            30.0,
+            29.0,
+            28.0
+          ]
+        }
+      },
+      "CVDINFR4": {
+        "dtype": "float64",
+        "distinct": 3,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 2.0,
+            "count": 327067,
+            "share": 0.9362613895623946
+          },
+          {
+            "value": 1.0,
+            "count": 20392,
+            "share": 0.05837410150200525
+          },
+          {
+            "value": 7.0,
+            "count": 1874,
+            "share": 0.005364508935600129
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1.0,
+          "largest_values": [
+            7.0,
+            2.0,
+            1.0
+          ]
+        }
+      },
+      "CVDCRHD4": {
+        "dtype": "float64",
+        "distinct": 3,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 2.0,
+            "count": 323845,
+            "share": 0.9270380983187961
+          },
+          {
+            "value": 1.0,
+            "count": 22449,
+            "share": 0.06426246589929953
+          },
+          {
+            "value": 7.0,
+            "count": 3039,
+            "share": 0.008699435781904371
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1.0,
+          "largest_values": [
+            7.0,
+            2.0,
+            1.0
+          ]
+        }
+      },
+      "CVDSTRK3": {
+        "dtype": "float64",
+        "distinct": 3,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 2.0,
+            "count": 332776,
+            "share": 0.9526039624083611
+          },
+          {
+            "value": 1.0,
+            "count": 15725,
+            "share": 0.04501435592972894
+          },
+          {
+            "value": 7.0,
+            "count": 832,
+            "share": 0.0023816816619099826
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1.0,
+          "largest_values": [
+            7.0,
+            2.0,
+            1.0
+          ]
+        }
+      },
+      "ASTHMA3": {
+        "dtype": "float64",
+        "distinct": 3,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 2.0,
+            "count": 292141,
+            "share": 0.8362822865288994
+          },
+          {
+            "value": 1.0,
+            "count": 56035,
+            "share": 0.16040568741000708
+          },
+          {
+            "value": 7.0,
+            "count": 1157,
+            "share": 0.00331202606109357
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1.0,
+          "largest_values": [
+            7.0,
+            2.0,
+            1.0
+          ]
+        }
+      },
+      "DIABETE4": {
+        "dtype": "float64",
+        "distinct": 5,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 3.0,
+            "count": 288996,
+            "share": 0.8272794153429536
+          },
+          {
+            "value": 1.0,
+            "count": 48896,
+            "share": 0.13996959920763283
+          },
+          {
+            "value": 4.0,
+            "count": 8470,
+            "share": 0.024246206341799945
+          },
+          {
+            "value": 2.0,
+            "count": 2476,
+            "share": 0.007087793022703266
+          },
+          {
+            "value": 7.0,
+            "count": 495,
+            "share": 0.0014169860849103863
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1.0,
+          "largest_values": [
+            7.0,
+            4.0,
+            3.0,
+            2.0,
+            1.0
+          ]
+        }
+      },
+      "EXERANY2": {
+        "dtype": "float64",
+        "distinct": 2,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 1.0,
+            "count": 272351,
+            "share": 0.7796314691139973
+          },
+          {
+            "value": 2.0,
+            "count": 76982,
+            "share": 0.22036853088600275
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1.0,
+          "largest_values": [
+            2.0,
+            1.0
+          ]
+        }
+      },
+      "_TOTINDA": {
+        "dtype": "float64",
+        "distinct": 2,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 1.0,
+            "count": 272351,
+            "share": 0.7796314691139973
+          },
+          {
+            "value": 2.0,
+            "count": 76982,
+            "share": 0.22036853088600275
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1.0,
+          "largest_values": [
+            2.0,
+            1.0
+          ]
+        }
+      },
+      "SMOKE100": {
+        "dtype": "float64",
+        "distinct": 2,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 2.0,
+            "count": 211466,
+            "share": 0.6053421806700198
+          },
+          {
+            "value": 1.0,
+            "count": 137867,
+            "share": 0.3946578193299803
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1.0,
+          "largest_values": [
+            2.0,
+            1.0
+          ]
+        }
+      },
+      "_SMOKER3": {
+        "dtype": "float64",
+        "distinct": 4,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 4.0,
+            "count": 211466,
+            "share": 0.6053421806700198
+          },
+          {
+            "value": 3.0,
+            "count": 100088,
+            "share": 0.2865117237707288
+          },
+          {
+            "value": 1.0,
+            "count": 26487,
+            "share": 0.07582163723438667
+          },
+          {
+            "value": 2.0,
+            "count": 11292,
+            "share": 0.032324458324864816
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1.0,
+          "largest_values": [
+            4.0,
+            3.0,
+            2.0,
+            1.0
+          ]
+        }
+      },
+      "_RFSMOK3": {
+        "dtype": "float64",
+        "distinct": 2,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 1.0,
+            "count": 311554,
+            "share": 0.8918539044407485
+          },
+          {
+            "value": 2.0,
+            "count": 37779,
+            "share": 0.10814609555925149
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1.0,
+          "largest_values": [
+            2.0,
+            1.0
+          ]
+        }
+      },
+      "WEIGHT2": {
+        "dtype": "float64",
+        "distinct": 547,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 200.0,
+            "count": 18431,
+            "share": 0.05276054652723905
+          },
+          {
+            "value": 180.0,
+            "count": 16857,
+            "share": 0.048254817037039155
+          },
+          {
+            "value": 150.0,
+            "count": 15057,
+            "share": 0.043102140364637755
+          },
+          {
+            "value": 160.0,
+            "count": 14695,
+            "share": 0.042065879833854805
+          },
+          {
+            "value": 170.0,
+            "count": 13933,
+            "share": 0.03988458004253821
+          },
+          {
+            "value": 190.0,
+            "count": 12383,
+            "share": 0.03544755290797033
+          },
+          {
+            "value": 140.0,
+            "count": 10973,
+            "share": 0.031411289514589234
+          },
+          {
+            "value": 175.0,
+            "count": 10255,
+            "share": 0.02935594404193134
+          },
+          {
+            "value": 220.0,
+            "count": 9542,
+            "share": 0.027314911560030113
+          },
+          {
+            "value": 165.0,
+            "count": 9511,
+            "share": 0.027226171017338756
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 50.0,
+          "largest_values": [
+            9289.0,
+            9238.0,
+            9225.0,
+            9210.0,
+            9205.0
+          ]
+        }
+      },
+      "HEIGHT3": {
+        "dtype": "float64",
+        "distinct": 56,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 506.0,
+            "count": 30189,
+            "share": 0.08641897559062556
+          },
+          {
+            "value": 504.0,
+            "count": 28631,
+            "share": 0.08195904767084701
+          },
+          {
+            "value": 510.0,
+            "count": 27937,
+            "share": 0.07997240455382114
+          },
+          {
+            "value": 507.0,
+            "count": 27890,
+            "share": 0.07983786244070844
+          },
+          {
+            "value": 505.0,
+            "count": 26357,
+            "share": 0.07544949947471324
+          },
+          {
+            "value": 508.0,
+            "count": 26218,
+            "share": 0.0750515983316778
+          },
+          {
+            "value": 509.0,
+            "count": 25397,
+            "share": 0.07270140524943249
+          },
+          {
+            "value": 600.0,
+            "count": 24972,
+            "share": 0.0714848010351155
+          },
+          {
+            "value": 503.0,
+            "count": 23188,
+            "share": 0.06637792593313543
+          },
+          {
+            "value": 502.0,
+            "count": 22465,
+            "share": 0.06430826746972086
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 300.0,
+          "largest_values": [
+            711.0,
+            710.0,
+            709.0,
+            707.0,
+            706.0
+          ]
+        }
+      },
+      "WTKG3": {
+        "dtype": "float64",
+        "distinct": 546,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 9072.0,
+            "count": 18431,
+            "share": 0.05276054652723905
+          },
+          {
+            "value": 8165.0,
+            "count": 16857,
+            "share": 0.048254817037039155
+          },
+          {
+            "value": 6804.0,
+            "count": 15057,
+            "share": 0.043102140364637755
+          },
+          {
+            "value": 7257.0,
+            "count": 14695,
+            "share": 0.042065879833854805
+          },
+          {
+            "value": 7711.0,
+            "count": 13933,
+            "share": 0.03988458004253821
+          },
+          {
+            "value": 8618.0,
+            "count": 12383,
+            "share": 0.03544755290797033
+          },
+          {
+            "value": 6350.0,
+            "count": 10973,
+            "share": 0.031411289514589234
+          },
+          {
+            "value": 7938.0,
+            "count": 10255,
+            "share": 0.02935594404193134
+          },
+          {
+            "value": 9979.0,
+            "count": 9542,
+            "share": 0.027314911560030113
+          },
+          {
+            "value": 7484.0,
+            "count": 9511,
+            "share": 0.027226171017338756
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 2268.0,
+          "largest_values": [
+            29030.0,
+            28900.0,
+            28576.0,
+            28077.0,
+            27896.0
+          ]
+        }
+      },
+      "HTIN4": {
+        "dtype": "float64",
+        "distinct": 56,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 66.0,
+            "count": 30189,
+            "share": 0.08641897559062556
+          },
+          {
+            "value": 64.0,
+            "count": 28631,
+            "share": 0.08195904767084701
+          },
+          {
+            "value": 70.0,
+            "count": 27937,
+            "share": 0.07997240455382114
+          },
+          {
+            "value": 67.0,
+            "count": 27890,
+            "share": 0.07983786244070844
+          },
+          {
+            "value": 65.0,
+            "count": 26357,
+            "share": 0.07544949947471324
+          },
+          {
+            "value": 68.0,
+            "count": 26218,
+            "share": 0.0750515983316778
+          },
+          {
+            "value": 69.0,
+            "count": 25397,
+            "share": 0.07270140524943249
+          },
+          {
+            "value": 72.0,
+            "count": 24972,
+            "share": 0.0714848010351155
+          },
+          {
+            "value": 63.0,
+            "count": 23188,
+            "share": 0.06637792593313543
+          },
+          {
+            "value": 62.0,
+            "count": 22465,
+            "share": 0.06430826746972086
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 36.0,
+          "largest_values": [
+            95.0,
+            94.0,
+            93.0,
+            91.0,
+            90.0
+          ]
+        }
+      },
+      "HTM4": {
+        "dtype": "float64",
+        "distinct": 56,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 168.0,
+            "count": 30189,
+            "share": 0.08641897559062556
+          },
+          {
+            "value": 163.0,
+            "count": 28631,
+            "share": 0.08195904767084701
+          },
+          {
+            "value": 178.0,
+            "count": 27937,
+            "share": 0.07997240455382114
+          },
+          {
+            "value": 170.0,
+            "count": 27890,
+            "share": 0.07983786244070844
+          },
+          {
+            "value": 165.0,
+            "count": 26357,
+            "share": 0.07544949947471324
+          },
+          {
+            "value": 173.0,
+            "count": 26218,
+            "share": 0.0750515983316778
+          },
+          {
+            "value": 175.0,
+            "count": 25397,
+            "share": 0.07270140524943249
+          },
+          {
+            "value": 183.0,
+            "count": 24972,
+            "share": 0.0714848010351155
+          },
+          {
+            "value": 160.0,
+            "count": 23188,
+            "share": 0.06637792593313543
+          },
+          {
+            "value": 157.0,
+            "count": 22465,
+            "share": 0.06430826746972086
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 91.0,
+          "largest_values": [
+            241.0,
+            239.0,
+            236.0,
+            231.0,
+            229.0
+          ]
+        }
+      },
+      "_BMI5": {
+        "dtype": "float64",
+        "distinct": 3712,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 2663.0,
+            "count": 3757,
+            "share": 0.010754781254562265
+          },
+          {
+            "value": 2441.0,
+            "count": 2878,
+            "share": 0.00823855747953958
+          },
+          {
+            "value": 2744.0,
+            "count": 2870,
+            "share": 0.008215656694328907
+          },
+          {
+            "value": 2746.0,
+            "count": 2842,
+            "share": 0.008135503946091551
+          },
+          {
+            "value": 2712.0,
+            "count": 2653,
+            "share": 0.007594472895489404
+          },
+          {
+            "value": 2510.0,
+            "count": 2414,
+            "share": 0.006910311937320551
+          },
+          {
+            "value": 3228.0,
+            "count": 2074,
+            "share": 0.005937028565866952
+          },
+          {
+            "value": 2953.0,
+            "count": 2035,
+            "share": 0.005825387237964922
+          },
+          {
+            "value": 2870.0,
+            "count": 2032,
+            "share": 0.005816799443510919
+          },
+          {
+            "value": 2929.0,
+            "count": 2020,
+            "share": 0.0057824482656949104
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1205.0,
+          "largest_values": [
+            9984.0,
+            9765.0,
+            9656.0,
+            9652.0,
+            9602.0
+          ]
+        }
+      },
+      "_BMI5CAT": {
+        "dtype": "float64",
+        "distinct": 4,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 3.0,
+            "count": 123089,
+            "share": 0.35235434384956477
+          },
+          {
+            "value": 4.0,
+            "count": 116937,
+            "share": 0.3347436400225573
+          },
+          {
+            "value": 2.0,
+            "count": 103215,
+            "share": 0.29546306818995055
+          },
+          {
+            "value": 1.0,
+            "count": 6092,
+            "share": 0.017438947937927423
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1.0,
+          "largest_values": [
+            4.0,
+            3.0,
+            2.0,
+            1.0
+          ]
+        }
+      },
+      "_RFBMI5": {
+        "dtype": "float64",
+        "distinct": 2,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 2.0,
+            "count": 240026,
+            "share": 0.6870979838721221
+          },
+          {
+            "value": 1.0,
+            "count": 109307,
+            "share": 0.312902016127878
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1.0,
+          "largest_values": [
+            2.0,
+            1.0
+          ]
+        }
+      },
+      "_RFHLTH": {
+        "dtype": "float64",
+        "distinct": 2,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 1.0,
+            "count": 282856,
+            "share": 0.8097030626937621
+          },
+          {
+            "value": 2.0,
+            "count": 66477,
+            "share": 0.1902969373062379
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1.0,
+          "largest_values": [
+            2.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "target": "DIABETE4",
+    "target_counts": {
+      "3.0": 288996,
+      "1.0": 48896,
+      "4.0": 8470,
+      "2.0": 2476,
+      "7.0": 495
+    },
+    "note": "whole source file, before cleaning; the only step besides data preparation that sees rows which fall in the test split"
+  },
+  "part_b": {
+    "counts": {
+      "raw_rows": 349333,
+      "rows_with_na": 0,
+      "rows_dropped_by_target_classes": 2971,
+      "clean_rows": 346362,
+      "class_counts": {
+        "no": 297466,
+        "yes": 48896
+      },
+      "pool_rows": 277089,
+      "test_rows": 69273
+    },
+    "types": {
+      "SEXVAR": {
+        "dtype": "object",
+        "distinct": 2,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "_AGE_G": {
+        "dtype": "object",
+        "distinct": 6,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "_AGEG5YR": {
+        "dtype": "object",
+        "distinct": 13,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "_AGE65YR": {
+        "dtype": "object",
+        "distinct": 3,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "GENHLTH": {
+        "dtype": "object",
+        "distinct": 5,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "PHYSHLTH": {
+        "dtype": "int64",
+        "distinct": 31,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "MENTHLTH": {
+        "dtype": "int64",
+        "distinct": 31,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "CVDINFR4": {
+        "dtype": "object",
+        "distinct": 3,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "CVDCRHD4": {
+        "dtype": "object",
+        "distinct": 3,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "CVDSTRK3": {
+        "dtype": "object",
+        "distinct": 3,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "ASTHMA3": {
+        "dtype": "object",
+        "distinct": 3,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "EXERANY2": {
+        "dtype": "object",
+        "distinct": 2,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "_TOTINDA": {
+        "dtype": "object",
+        "distinct": 2,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "SMOKE100": {
+        "dtype": "object",
+        "distinct": 2,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "_SMOKER3": {
+        "dtype": "object",
+        "distinct": 4,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "_RFSMOK3": {
+        "dtype": "object",
+        "distinct": 2,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "WEIGHT2": {
+        "dtype": "int64",
+        "distinct": 522,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "HEIGHT3": {
+        "dtype": "int64",
+        "distinct": 54,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "WTKG3": {
+        "dtype": "int64",
+        "distinct": 521,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "HTIN4": {
+        "dtype": "int64",
+        "distinct": 54,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "HTM4": {
+        "dtype": "int64",
+        "distinct": 54,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "_BMI5": {
+        "dtype": "int64",
+        "distinct": 3539,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "_BMI5CAT": {
+        "dtype": "object",
+        "distinct": 4,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "_RFBMI5": {
+        "dtype": "object",
+        "distinct": 2,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "_RFHLTH": {
+        "dtype": "object",
+        "distinct": 2,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "DIABETE4": {
+        "dtype": "object",
+        "distinct": 2,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      }
+    },
+    "top_value_shares": {
+      "SEXVAR": {
+        "share": 0.5029539245513175,
+        "value": "c2",
+        "flag": false
+      },
+      "_AGE_G": {
+        "share": 0.42998819873758976,
+        "value": "c6",
+        "flag": false
+      },
+      "_AGEG5YR": {
+        "share": 0.11982431637488317,
+        "value": "c10",
+        "flag": false
+      },
+      "_AGE65YR": {
+        "share": 0.5614982911627672,
+        "value": "c1",
+        "flag": false
+      },
+      "GENHLTH": {
+        "share": 0.3390968244859955,
+        "value": "c3",
+        "flag": false
+      },
+      "PHYSHLTH": {
+        "share": 0.5877786559553068,
+        "value": 88,
+        "flag": false
+      },
+      "MENTHLTH": {
+        "share": 0.5826972561162659,
+        "value": 88,
+        "flag": false
+      },
+      "CVDINFR4": {
+        "share": 0.9361252160858063,
+        "value": "c2",
+        "flag": false
+      },
+      "CVDCRHD4": {
+        "share": 0.9272435932137327,
+        "value": "c2",
+        "flag": false
+      },
+      "CVDSTRK3": {
+        "share": 0.9525134523564631,
+        "value": "c2",
+        "flag": false
+      },
+      "ASTHMA3": {
+        "share": 0.8371858861232312,
+        "value": "c2",
+        "flag": false
+      },
+      "EXERANY2": {
+        "share": 0.7795437566991111,
+        "value": "c1",
+        "flag": false
+      },
+      "_TOTINDA": {
+        "share": 0.7795437566991111,
+        "value": "c1",
+        "flag": false
+      },
+      "SMOKE100": {
+        "share": 0.6051773978757727,
+        "value": "c2",
+        "flag": false
+      },
+      "_SMOKER3": {
+        "share": 0.6051773978757727,
+        "value": "c4",
+        "flag": false
+      },
+      "_RFSMOK3": {
+        "share": 0.8920130355228826,
+        "value": "c1",
+        "flag": false
+      },
+      "WEIGHT2": {
+        "share": 0.05282418284377943,
+        "value": 200,
+        "flag": false
+      },
+      "HEIGHT3": {
+        "share": 0.08666529526614193,
+        "value": 506,
+        "flag": false
+      },
+      "WTKG3": {
+        "share": 0.05282418284377943,
+        "value": 9072,
+        "flag": false
+      },
+      "HTIN4": {
+        "share": 0.08666529526614193,
+        "value": 66,
+        "flag": false
+      },
+      "HTM4": {
+        "share": 0.08666529526614193,
+        "value": 168,
+        "flag": false
+      },
+      "_BMI5": {
+        "share": 0.010751058324220738,
+        "value": 2663,
+        "flag": false
+      },
+      "_BMI5CAT": {
+        "share": 0.35263399124469036,
+        "value": "c3",
+        "flag": false
+      },
+      "_RFBMI5": {
+        "share": 0.6868370812266095,
+        "value": "c2",
+        "flag": false
+      },
+      "_RFHLTH": {
+        "share": 0.8094402881384681,
+        "value": "c1",
+        "flag": false
+      },
+      "DIABETE4": {
+        "share": 0.8583992868717272,
+        "value": "no",
+        "flag": false
+      }
+    },
+    "dependencies": [
+      {
+        "determines": "_AGEG5YR",
+        "determined": "_AGE_G",
+        "share": 0.9942545535910845,
+        "x_values": 13
+      },
+      {
+        "determines": "_AGEG5YR",
+        "determined": "_AGE65YR",
+        "share": 1.0,
+        "x_values": 13
+      },
+      {
+        "determines": "GENHLTH",
+        "determined": "_RFHLTH",
+        "share": 1.0,
+        "x_values": 5
+      },
+      {
+        "determines": "EXERANY2",
+        "determined": "_TOTINDA",
+        "share": 1.0,
+        "x_values": 2
+      },
+      {
+        "determines": "_TOTINDA",
+        "determined": "EXERANY2",
+        "share": 1.0,
+        "x_values": 2
+      },
+      {
+        "determines": "_SMOKER3",
+        "determined": "SMOKE100",
+        "share": 1.0,
+        "x_values": 4
+      },
+      {
+        "determines": "_SMOKER3",
+        "determined": "_RFSMOK3",
+        "share": 1.0,
+        "x_values": 4
+      },
+      {
+        "determines": "WEIGHT2",
+        "determined": "WTKG3",
+        "share": 1.0,
+        "x_values": 522
+      },
+      {
+        "determines": "HEIGHT3",
+        "determined": "HTIN4",
+        "share": 1.0,
+        "x_values": 54
+      },
+      {
+        "determines": "HEIGHT3",
+        "determined": "HTM4",
+        "share": 1.0,
+        "x_values": 54
+      },
+      {
+        "determines": "WTKG3",
+        "determined": "WEIGHT2",
+        "share": 0.9999494747175095,
+        "x_values": 521
+      },
+      {
+        "determines": "HTIN4",
+        "determined": "HEIGHT3",
+        "share": 1.0,
+        "x_values": 54
+      },
+      {
+        "determines": "HTIN4",
+        "determined": "HTM4",
+        "share": 1.0,
+        "x_values": 54
+      },
+      {
+        "determines": "HTM4",
+        "determined": "HEIGHT3",
+        "share": 1.0,
+        "x_values": 54
+      },
+      {
+        "determines": "HTM4",
+        "determined": "HTIN4",
+        "share": 1.0,
+        "x_values": 54
+      },
+      {
+        "determines": "_BMI5",
+        "determined": "_BMI5CAT",
+        "share": 1.0,
+        "x_values": 3539
+      },
+      {
+        "determines": "_BMI5",
+        "determined": "_RFBMI5",
+        "share": 1.0,
+        "x_values": 3539
+      },
+      {
+        "determines": "_BMI5CAT",
+        "determined": "_RFBMI5",
+        "share": 1.0,
+        "x_values": 4
+      }
+    ],
+    "determination": {
+      "SEXVAR": {
+        "metric": "accuracy",
+        "score": 0.822830127395431,
+        "flag": false,
+        "features_skipped": []
+      },
+      "_AGE_G": {
+        "metric": "accuracy",
+        "score": 0.9933739940091667,
+        "flag": false,
+        "features_skipped": []
+      },
+      "_AGEG5YR": {
+        "metric": "accuracy",
+        "score": 0.5050055938503736,
+        "flag": false,
+        "features_skipped": []
+      },
+      "_AGE65YR": {
+        "metric": "accuracy",
+        "score": 1.0,
+        "flag": true,
+        "features_skipped": []
+      },
+      "GENHLTH": {
+        "metric": "accuracy",
+        "score": 0.4998448157638313,
+        "flag": false,
+        "features_skipped": []
+      },
+      "PHYSHLTH": {
+        "metric": "R2",
+        "score": -0.15226954167757123,
+        "flag": false,
+        "features_skipped": []
+      },
+      "MENTHLTH": {
+        "metric": "R2",
+        "score": -0.12341208659796199,
+        "flag": false,
+        "features_skipped": []
+      },
+      "CVDINFR4": {
+        "metric": "accuracy",
+        "score": 0.9254466057959507,
+        "flag": false,
+        "features_skipped": []
+      },
+      "CVDCRHD4": {
+        "metric": "accuracy",
+        "score": 0.9140928940055577,
+        "flag": false,
+        "features_skipped": []
+      },
+      "CVDSTRK3": {
+        "metric": "accuracy",
+        "score": 0.9343895485221408,
+        "flag": false,
+        "features_skipped": []
+      },
+      "ASTHMA3": {
+        "metric": "accuracy",
+        "score": 0.7694756216391786,
+        "flag": false,
+        "features_skipped": []
+      },
+      "EXERANY2": {
+        "metric": "accuracy",
+        "score": 1.0,
+        "flag": true,
+        "features_skipped": []
+      },
+      "_TOTINDA": {
+        "metric": "accuracy",
+        "score": 1.0,
+        "flag": true,
+        "features_skipped": []
+      },
+      "SMOKE100": {
+        "metric": "accuracy",
+        "score": 1.0,
+        "flag": true,
+        "features_skipped": []
+      },
+      "_SMOKER3": {
+        "metric": "accuracy",
+        "score": 0.9590674510086975,
+        "flag": false,
+        "features_skipped": []
+      },
+      "_RFSMOK3": {
+        "metric": "accuracy",
+        "score": 1.0,
+        "flag": true,
+        "features_skipped": []
+      },
+      "WEIGHT2": {
+        "metric": "R2",
+        "score": -0.09797354769639077,
+        "flag": false,
+        "features_skipped": []
+      },
+      "HEIGHT3": {
+        "metric": "R2",
+        "score": 0.9999994536395268,
+        "flag": true,
+        "features_skipped": []
+      },
+      "WTKG3": {
+        "metric": "R2",
+        "score": 0.9991255140422359,
+        "flag": true,
+        "features_skipped": []
+      },
+      "HTIN4": {
+        "metric": "R2",
+        "score": 0.9999490203888974,
+        "flag": true,
+        "features_skipped": []
+      },
+      "HTM4": {
+        "metric": "R2",
+        "score": 0.99995573861337,
+        "flag": true,
+        "features_skipped": []
+      },
+      "_BMI5": {
+        "metric": "R2",
+        "score": 0.9983262261074801,
+        "flag": false,
+        "features_skipped": []
+      },
+      "_BMI5CAT": {
+        "metric": "accuracy",
+        "score": 0.9999855642571006,
+        "flag": true,
+        "features_skipped": []
+      },
+      "_RFBMI5": {
+        "metric": "accuracy",
+        "score": 1.0,
+        "flag": true,
+        "features_skipped": []
+      },
+      "_RFHLTH": {
+        "metric": "accuracy",
+        "score": 1.0,
+        "flag": true,
+        "features_skipped": []
+      },
+      "DIABETE4": {
+        "metric": "accuracy",
+        "score": 0.8233498141398101,
+        "flag": false,
+        "features_skipped": []
+      }
+    },
+    "leakage": {
+      "SEXVAR": {
+        "metric": "AUROC",
+        "score": 0.5126617617761966,
+        "flag": false
+      },
+      "_AGE_G": {
+        "metric": "AUROC",
+        "score": 0.6792567070945238,
+        "flag": false
+      },
+      "_AGEG5YR": {
+        "metric": "AUROC",
+        "score": 0.6876019777033336,
+        "flag": false
+      },
+      "_AGE65YR": {
+        "metric": "AUROC",
+        "score": 0.6375382097464994,
+        "flag": false
+      },
+      "GENHLTH": {
+        "metric": "AUROC",
+        "score": 0.6975874440275885,
+        "flag": false
+      },
+      "PHYSHLTH": {
+        "metric": "AUROC",
+        "score": 0.5972420997867036,
+        "flag": false
+      },
+      "MENTHLTH": {
+        "metric": "AUROC",
+        "score": 0.5388930103747109,
+        "flag": false
+      },
+      "CVDINFR4": {
+        "metric": "AUROC",
+        "score": 0.5534477845503925,
+        "flag": false
+      },
+      "CVDCRHD4": {
+        "metric": "AUROC",
+        "score": 0.5590544437455779,
+        "flag": false
+      },
+      "CVDSTRK3": {
+        "metric": "AUROC",
+        "score": 0.5339192116768336,
+        "flag": false
+      },
+      "ASTHMA3": {
+        "metric": "AUROC",
+        "score": 0.523369648193621,
+        "flag": false
+      },
+      "EXERANY2": {
+        "metric": "AUROC",
+        "score": 0.5884672137126675,
+        "flag": false
+      },
+      "_TOTINDA": {
+        "metric": "AUROC",
+        "score": 0.5884672137126675,
+        "flag": false
+      },
+      "SMOKE100": {
+        "metric": "AUROC",
+        "score": 0.5444139944516405,
+        "flag": false
+      },
+      "_SMOKER3": {
+        "metric": "AUROC",
+        "score": 0.5489884521035915,
+        "flag": false
+      },
+      "_RFSMOK3": {
+        "metric": "AUROC",
+        "score": 0.5012028368511343,
+        "flag": false
+      },
+      "WEIGHT2": {
+        "metric": "AUROC",
+        "score": 0.6206703878245169,
+        "flag": false
+      },
+      "HEIGHT3": {
+        "metric": "AUROC",
+        "score": 0.5189133493715109,
+        "flag": false
+      },
+      "WTKG3": {
+        "metric": "AUROC",
+        "score": 0.6218058000068379,
+        "flag": false
+      },
+      "HTIN4": {
+        "metric": "AUROC",
+        "score": 0.5189133493715109,
+        "flag": false
+      },
+      "HTM4": {
+        "metric": "AUROC",
+        "score": 0.5189133493715109,
+        "flag": false
+      },
+      "_BMI5": {
+        "metric": "AUROC",
+        "score": 0.6501221953369298,
+        "flag": false
+      },
+      "_BMI5CAT": {
+        "metric": "AUROC",
+        "score": 0.6321230449622929,
+        "flag": false
+      },
+      "_RFBMI5": {
+        "metric": "AUROC",
+        "score": 0.5882457397154335,
+        "flag": false
+      },
+      "_RFHLTH": {
+        "metric": "AUROC",
+        "score": 0.6207120229330824,
+        "flag": false
+      }
+    },
+    "smote": {
+      "with_text_codes": {
+        "seed": 0,
+        "train_rows": 1000,
+        "smote_rows": 5000,
+        "augmented_rows": 6000,
+        "text_codes_applied": true,
+        "integer_columns": [
+          "PHYSHLTH",
+          "MENTHLTH",
+          "WEIGHT2",
+          "HEIGHT3",
+          "WTKG3",
+          "HTIN4",
+          "HTM4",
+          "_BMI5"
+        ],
+        "per_column": {
+          "SEXVAR": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "_AGE_G": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "_AGEG5YR": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "_AGE65YR": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "GENHLTH": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "CVDINFR4": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "CVDCRHD4": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "CVDSTRK3": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "ASTHMA3": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "EXERANY2": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "_TOTINDA": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "SMOKE100": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "_SMOKER3": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "_RFSMOK3": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "_BMI5CAT": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "_RFBMI5": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "_RFHLTH": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "DIABETE4": {
+            "unseen_share": 0.0,
+            "examples": []
+          }
+        },
+        "worst": [
+          "SEXVAR",
+          0.0
+        ]
+      },
+      "without_text_codes": {
+        "seed": 0,
+        "train_rows": 1000,
+        "smote_rows": 5000,
+        "augmented_rows": 6000,
+        "text_codes_applied": false,
+        "integer_columns": [
+          "PHYSHLTH",
+          "MENTHLTH",
+          "WEIGHT2",
+          "HEIGHT3",
+          "WTKG3",
+          "HTIN4",
+          "HTM4",
+          "_BMI5"
+        ],
+        "per_column": {
+          "SEXVAR": {
+            "unseen_share": 0.2442,
+            "examples": [
+              "1.0414973255099063",
+              "1.440255338666325",
+              "1.93016520286255",
+              "1.1745898512471864",
+              "1.7117779449909496"
+            ]
+          },
+          "_AGE_G": {
+            "unseen_share": 0.7144,
+            "examples": [
+              "4.29997806970054",
+              "5.823731138046617",
+              "4.639231172474956",
+              "3.39395669581503",
+              "3.3929739339124225"
+            ]
+          },
+          "_AGEG5YR": {
+            "unseen_share": 0.907,
+            "examples": [
+              "6.939960525460971",
+              "11.559327845116542",
+              "8.917693517424867",
+              "12.669000450672689",
+              "4.78791339163006"
+            ]
+          },
+          "_AGE65YR": {
+            "unseen_share": 0.4608,
+            "examples": [
+              "1.659995613940108",
+              "1.9118655690233086",
+              "1.3196155862374779",
+              "1.0414973255099063",
+              "1.559744661333675"
+            ]
+          },
+          "GENHLTH": {
+            "unseen_share": 0.7228,
+            "examples": [
+              "3.319991227880216",
+              "3.319615586237478",
+              "2.330999549327311",
+              "2.3929739339124225",
+              "2.9585026744900937"
+            ]
+          },
+          "CVDINFR4": {
+            "unseen_share": 0.1352,
+            "examples": [
+              "1.6721160059817415",
+              "1.3821329088259877",
+              "1.0867703137207294",
+              "1.7653162995253862",
+              "1.4051485536784067"
+            ]
+          },
+          "CVDCRHD4": {
+            "unseen_share": 0.1374,
+            "examples": [
+              "1.0881344309766914",
+              "1.3196155862374779",
+              "4.086569267227086",
+              "1.665557472881896",
+              "1.5166275918542753"
+            ]
+          },
+          "CVDSTRK3": {
+            "unseen_share": 0.0884,
+            "examples": [
+              "1.06983479713745",
+              "1.8786970019944658",
+              "1.1745898512471864",
+              "1.582686146554583",
+              "1.5708505080416781"
+            ]
+          },
+          "ASTHMA3": {
+            "unseen_share": 0.2822,
+            "examples": [
+              "1.340004386059892",
+              "1.8345002253363445",
+              "1.5353477680616567",
+              "1.3330725525413194",
+              "1.1745898512471864"
+            ]
+          },
+          "EXERANY2": {
+            "unseen_share": 0.3454,
+            "examples": [
+              "1.659995613940108",
+              "1.0881344309766914",
+              "1.5353477680616567",
+              "1.2882220550090504",
+              "1.7232458680486915"
+            ]
+          },
+          "_TOTINDA": {
+            "unseen_share": 0.3454,
+            "examples": [
+              "1.659995613940108",
+              "1.0881344309766914",
+              "1.5353477680616567",
+              "1.2882220550090504",
+              "1.7232458680486915"
+            ]
+          },
+          "SMOKE100": {
+            "unseen_share": 0.4898,
+            "examples": [
+              "1.0881344309766914",
+              "1.5353477680616567",
+              "1.8035130330437887",
+              "1.93016520286255",
+              "1.947173313635278"
+            ]
+          },
+          "_SMOKER3": {
+            "unseen_share": 0.5748,
+            "examples": [
+              "3.0881344309766914",
+              "3.0706955361233135",
+              "3.4105390991313667",
+              "3.93016520286255",
+              "3.947173313635278"
+            ]
+          },
+          "_RFSMOK3": {
+            "unseen_share": 0.1988,
+            "examples": [
+              "1.4646522319383433",
+              "1.1964869669562113",
+              "1.4897858679882408",
+              "1.8024440943215216",
+              "1.9150337101105337"
+            ]
+          },
+          "_BMI5CAT": {
+            "unseen_share": 0.0814,
+            "examples": [
+              "2.4822740000815435",
+              "3.8024440943215216",
+              "3.9150337101105337",
+              "2.576807919638256",
+              "3.5957583578929606"
+            ]
+          },
+          "_RFBMI5": {
+            "unseen_share": 0.0374,
+            "examples": [
+              "1.4822740000815435",
+              "1.5768079196382558",
+              "1.4051485536784067",
+              "1.937794908474309",
+              "1.7300017210808614"
+            ]
+          },
+          "_RFHLTH": {
+            "unseen_share": 0.2868,
+            "examples": [
+              "1.659995613940108",
+              "1.3196155862374779",
+              "1.1654997746636555",
+              "1.1964869669562113",
+              "1.8254101487528136"
+            ]
+          },
+          "DIABETE4": {
+            "unseen_share": 0.0,
+            "examples": []
+          }
+        },
+        "worst": [
+          "_AGEG5YR",
+          0.907
+        ]
+      }
+    },
+    "note": "the pool only; the test rows are never read here",
+    "tokens": {
+      "rows": 6000,
+      "longest_row_tokens": 210,
+      "median_row_tokens": 209.0,
+      "max_length": 273,
+      "gpt2_context": 1024,
+      "fits_context": true,
+      "longest_row_index": 1
+    }
+  },
+  "recommendations": [
+    "dependency `_AGEG5YR` -> `_AGE_G` (share 0.9943, 13 values): consider transaction_exclude",
+    "dependency `_AGEG5YR` -> `_AGE65YR` (share 1.0000, 13 values): consider transaction_exclude",
+    "dependency `GENHLTH` -> `_RFHLTH` (share 1.0000, 5 values): consider transaction_exclude",
+    "dependency `EXERANY2` -> `_TOTINDA` (share 1.0000, 2 values): consider transaction_exclude",
+    "dependency `_TOTINDA` -> `EXERANY2` (share 1.0000, 2 values): consider transaction_exclude",
+    "dependency `_SMOKER3` -> `SMOKE100` (share 1.0000, 4 values): consider transaction_exclude",
+    "dependency `_SMOKER3` -> `_RFSMOK3` (share 1.0000, 4 values): consider transaction_exclude",
+    "dependency `WEIGHT2` -> `WTKG3` (share 1.0000, 522 values): consider transaction_exclude",
+    "dependency `HEIGHT3` -> `HTIN4` (share 1.0000, 54 values): consider transaction_exclude",
+    "dependency `HEIGHT3` -> `HTM4` (share 1.0000, 54 values): consider transaction_exclude",
+    "dependency `WTKG3` -> `WEIGHT2` (share 0.9999, 521 values): consider transaction_exclude",
+    "dependency `HTIN4` -> `HEIGHT3` (share 1.0000, 54 values): consider transaction_exclude",
+    "dependency `HTIN4` -> `HTM4` (share 1.0000, 54 values): consider transaction_exclude",
+    "dependency `HTM4` -> `HEIGHT3` (share 1.0000, 54 values): consider transaction_exclude",
+    "dependency `HTM4` -> `HTIN4` (share 1.0000, 54 values): consider transaction_exclude",
+    "dependency `_BMI5` -> `_BMI5CAT` (share 1.0000, 3539 values): consider transaction_exclude",
+    "dependency `_BMI5` -> `_RFBMI5` (share 1.0000, 3539 values): consider transaction_exclude",
+    "dependency `_BMI5CAT` -> `_RFBMI5` (share 1.0000, 4 values): consider transaction_exclude",
+    "`_AGE65YR` is determined by the other columns (accuracy 1.0000): consider transaction_exclude",
+    "`EXERANY2` is determined by the other columns (accuracy 1.0000): consider transaction_exclude",
+    "`_TOTINDA` is determined by the other columns (accuracy 1.0000): consider transaction_exclude",
+    "`SMOKE100` is determined by the other columns (accuracy 1.0000): consider transaction_exclude",
+    "`_RFSMOK3` is determined by the other columns (accuracy 1.0000): consider transaction_exclude",
+    "`HEIGHT3` is determined by the other columns (R2 1.0000): consider transaction_exclude",
+    "`WTKG3` is determined by the other columns (R2 0.9991): consider transaction_exclude",
+    "`HTIN4` is determined by the other columns (R2 0.9999): consider transaction_exclude",
+    "`HTM4` is determined by the other columns (R2 1.0000): consider transaction_exclude",
+    "`_BMI5CAT` is determined by the other columns (accuracy 1.0000): consider transaction_exclude",
+    "`_RFBMI5` is determined by the other columns (accuracy 1.0000): consider transaction_exclude",
+    "`_RFHLTH` is determined by the other columns (accuracy 1.0000): consider transaction_exclude",
+    "SMOTE (without_text_codes) invents values in `SEXVAR`: 0.244 of SMOTE rows carry a value no training row has, e.g. ['1.0414973255099063', '1.440255338666325', '1.93016520286255']; consider text_codes",
+    "SMOTE (without_text_codes) invents values in `_AGE_G`: 0.714 of SMOTE rows carry a value no training row has, e.g. ['4.29997806970054', '5.823731138046617', '4.639231172474956']; consider text_codes",
+    "SMOTE (without_text_codes) invents values in `_AGEG5YR`: 0.907 of SMOTE rows carry a value no training row has, e.g. ['6.939960525460971', '11.559327845116542', '8.917693517424867']; consider text_codes",
+    "SMOTE (without_text_codes) invents values in `_AGE65YR`: 0.461 of SMOTE rows carry a value no training row has, e.g. ['1.659995613940108', '1.9118655690233086', '1.3196155862374779']; consider text_codes",
+    "SMOTE (without_text_codes) invents values in `GENHLTH`: 0.723 of SMOTE rows carry a value no training row has, e.g. ['3.319991227880216', '3.319615586237478', '2.330999549327311']; consider text_codes",
+    "SMOTE (without_text_codes) invents values in `CVDINFR4`: 0.135 of SMOTE rows carry a value no training row has, e.g. ['1.6721160059817415', '1.3821329088259877', '1.0867703137207294']; consider text_codes",
+    "SMOTE (without_text_codes) invents values in `CVDCRHD4`: 0.137 of SMOTE rows carry a value no training row has, e.g. ['1.0881344309766914', '1.3196155862374779', '4.086569267227086']; consider text_codes",
+    "SMOTE (without_text_codes) invents values in `CVDSTRK3`: 0.088 of SMOTE rows carry a value no training row has, e.g. ['1.06983479713745', '1.8786970019944658', '1.1745898512471864']; consider text_codes",
+    "SMOTE (without_text_codes) invents values in `ASTHMA3`: 0.282 of SMOTE rows carry a value no training row has, e.g. ['1.340004386059892', '1.8345002253363445', '1.5353477680616567']; consider text_codes",
+    "SMOTE (without_text_codes) invents values in `EXERANY2`: 0.345 of SMOTE rows carry a value no training row has, e.g. ['1.659995613940108', '1.0881344309766914', '1.5353477680616567']; consider text_codes",
+    "SMOTE (without_text_codes) invents values in `_TOTINDA`: 0.345 of SMOTE rows carry a value no training row has, e.g. ['1.659995613940108', '1.0881344309766914', '1.5353477680616567']; consider text_codes",
+    "SMOTE (without_text_codes) invents values in `SMOKE100`: 0.490 of SMOTE rows carry a value no training row has, e.g. ['1.0881344309766914', '1.5353477680616567', '1.8035130330437887']; consider text_codes",
+    "SMOTE (without_text_codes) invents values in `_SMOKER3`: 0.575 of SMOTE rows carry a value no training row has, e.g. ['3.0881344309766914', '3.0706955361233135', '3.4105390991313667']; consider text_codes",
+    "SMOTE (without_text_codes) invents values in `_RFSMOK3`: 0.199 of SMOTE rows carry a value no training row has, e.g. ['1.4646522319383433', '1.1964869669562113', '1.4897858679882408']; consider text_codes",
+    "SMOTE (without_text_codes) invents values in `_BMI5CAT`: 0.081 of SMOTE rows carry a value no training row has, e.g. ['2.4822740000815435', '3.8024440943215216', '3.9150337101105337']; consider text_codes",
+    "SMOTE (without_text_codes) invents values in `_RFBMI5`: 0.037 of SMOTE rows carry a value no training row has, e.g. ['1.4822740000815435', '1.5768079196382558', '1.4051485536784067']; consider text_codes",
+    "SMOTE (without_text_codes) invents values in `_RFHLTH`: 0.287 of SMOTE rows carry a value no training row has, e.g. ['1.659995613940108', '1.3196155862374779', '1.1654997746636555']; consider text_codes"
+  ]
+}

@@ -1,0 +1,4766 @@
+{
+  "dataset": "diabetes_UCI",
+  "card": {
+    "path": "/u/student/2023/es23btech11010/ReTabSyn/configs/ar/datasets/diabetes_UCI.yaml",
+    "status": "DRAFT",
+    "sha256": "ba2e974b776443e75be7ed11c8ec9591cc137c9e77bb6655fa5183a6ecd457d0",
+    "role": "study"
+  },
+  "label": "PROFILE (flags only; the profiler decides nothing)",
+  "thresholds": {
+    "type_distinct_min": 15,
+    "near_constant_share": 0.99,
+    "dependency_share": 0.99,
+    "dependency_rows_per_value": 5,
+    "determination_score": 0.999,
+    "leakage_score": 0.99,
+    "leakage_bins": 20,
+    "feature_distinct_max": 500
+  },
+  "part_a": {
+    "rows": 101101,
+    "columns": {
+      "gender": {
+        "dtype": "object",
+        "distinct": 3,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "Female",
+            "count": 54398,
+            "share": 0.538056003402538
+          },
+          {
+            "value": "Male",
+            "count": 46700,
+            "share": 0.4619143233004619
+          },
+          {
+            "value": "Unknown/Invalid",
+            "count": 3,
+            "share": 2.9673297000029674e-05
+          }
+        ]
+      },
+      "age": {
+        "dtype": "object",
+        "distinct": 10,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "[70-80)",
+            "count": 25894,
+            "share": 0.25612011750625613
+          },
+          {
+            "value": "[60-70)",
+            "count": 22321,
+            "share": 0.22077922077922077
+          },
+          {
+            "value": "[50-60)",
+            "count": 17162,
+            "share": 0.16975104103816976
+          },
+          {
+            "value": "[80-90)",
+            "count": 17061,
+            "share": 0.16875204003916874
+          },
+          {
+            "value": "[40-50)",
+            "count": 9624,
+            "share": 0.09519193677609519
+          },
+          {
+            "value": "[30-40)",
+            "count": 3763,
+            "share": 0.03722020553703722
+          },
+          {
+            "value": "[90-100)",
+            "count": 2768,
+            "share": 0.02737856203202738
+          },
+          {
+            "value": "[20-30)",
+            "count": 1656,
+            "share": 0.01637965994401638
+          },
+          {
+            "value": "[10-20)",
+            "count": 691,
+            "share": 0.006834749409006835
+          },
+          {
+            "value": "[0-10)",
+            "count": 161,
+            "share": 0.0015924669390015925
+          }
+        ]
+      },
+      "time_in_hospital": {
+        "dtype": "int64",
+        "distinct": 14,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 3,
+            "count": 17681,
+            "share": 0.17488452141917488
+          },
+          {
+            "value": 2,
+            "count": 17168,
+            "share": 0.16981038763216982
+          },
+          {
+            "value": 1,
+            "count": 14174,
+            "share": 0.1401964372261402
+          },
+          {
+            "value": 4,
+            "count": 13840,
+            "share": 0.13689281016013688
+          },
+          {
+            "value": 5,
+            "count": 9891,
+            "share": 0.09783286020909783
+          },
+          {
+            "value": 6,
+            "count": 7468,
+            "share": 0.07386672733207386
+          },
+          {
+            "value": 7,
+            "count": 5793,
+            "share": 0.0572991365070573
+          },
+          {
+            "value": 8,
+            "count": 4333,
+            "share": 0.042858131967042856
+          },
+          {
+            "value": 9,
+            "count": 2967,
+            "share": 0.029346890733029346
+          },
+          {
+            "value": 10,
+            "count": 2312,
+            "share": 0.02286822088802287
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1,
+          "largest_values": [
+            14,
+            13,
+            12,
+            11,
+            10
+          ]
+        }
+      },
+      "num_lab_procedures": {
+        "dtype": "int64",
+        "distinct": 118,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 1,
+            "count": 3183,
+            "share": 0.031483368117031486
+          },
+          {
+            "value": 43,
+            "count": 2792,
+            "share": 0.027615948408027616
+          },
+          {
+            "value": 44,
+            "count": 2481,
+            "share": 0.02453981661902454
+          },
+          {
+            "value": 45,
+            "count": 2361,
+            "share": 0.023352884739023354
+          },
+          {
+            "value": 38,
+            "count": 2202,
+            "share": 0.02178019999802178
+          },
+          {
+            "value": 40,
+            "count": 2187,
+            "share": 0.021631833513021632
+          },
+          {
+            "value": 46,
+            "count": 2178,
+            "share": 0.021542813622021543
+          },
+          {
+            "value": 42,
+            "count": 2101,
+            "share": 0.02078119899902078
+          },
+          {
+            "value": 41,
+            "count": 2098,
+            "share": 0.02075152570202075
+          },
+          {
+            "value": 47,
+            "count": 2096,
+            "share": 0.020731743504020732
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1,
+          "largest_values": [
+            132,
+            129,
+            126,
+            121,
+            120
+          ]
+        }
+      },
+      "num_procedures": {
+        "dtype": "int64",
+        "distinct": 7,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 0,
+            "count": 46340,
+            "share": 0.45835352766045834
+          },
+          {
+            "value": 1,
+            "count": 20618,
+            "share": 0.20393467918220393
+          },
+          {
+            "value": 2,
+            "count": 12648,
+            "share": 0.12510262015212512
+          },
+          {
+            "value": 3,
+            "count": 9385,
+            "share": 0.09282796411509282
+          },
+          {
+            "value": 6,
+            "count": 4903,
+            "share": 0.04849605839704849
+          },
+          {
+            "value": 4,
+            "count": 4145,
+            "share": 0.040998605355041
+          },
+          {
+            "value": 5,
+            "count": 3062,
+            "share": 0.030286545138030287
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 0,
+          "largest_values": [
+            6,
+            5,
+            4,
+            3,
+            2
+          ]
+        }
+      },
+      "num_medications": {
+        "dtype": "int64",
+        "distinct": 75,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 13,
+            "count": 6044,
+            "share": 0.05978180235605978
+          },
+          {
+            "value": 12,
+            "count": 5977,
+            "share": 0.05911909872305912
+          },
+          {
+            "value": 11,
+            "count": 5771,
+            "share": 0.057081532329057084
+          },
+          {
+            "value": 15,
+            "count": 5742,
+            "share": 0.056794690458056796
+          },
+          {
+            "value": 14,
+            "count": 5677,
+            "share": 0.05615176902305615
+          },
+          {
+            "value": 16,
+            "count": 5390,
+            "share": 0.053313023610053314
+          },
+          {
+            "value": 10,
+            "count": 5325,
+            "share": 0.05267010217505267
+          },
+          {
+            "value": 9,
+            "count": 4900,
+            "share": 0.04846638510004846
+          },
+          {
+            "value": 17,
+            "count": 4884,
+            "share": 0.04830812751604831
+          },
+          {
+            "value": 18,
+            "count": 4493,
+            "share": 0.04444070780704444
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1,
+          "largest_values": [
+            81,
+            79,
+            75,
+            74,
+            72
+          ]
+        }
+      },
+      "number_outpatient": {
+        "dtype": "int64",
+        "distinct": 39,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 0,
+            "count": 84456,
+            "share": 0.8353626571448354
+          },
+          {
+            "value": 1,
+            "count": 8507,
+            "share": 0.08414357919308414
+          },
+          {
+            "value": 2,
+            "count": 3573,
+            "share": 0.03534089672703534
+          },
+          {
+            "value": 3,
+            "count": 2028,
+            "share": 0.020059148772020058
+          },
+          {
+            "value": 4,
+            "count": 1090,
+            "share": 0.01078129791001078
+          },
+          {
+            "value": 5,
+            "count": 529,
+            "share": 0.005232391371005232
+          },
+          {
+            "value": 6,
+            "count": 301,
+            "share": 0.002977220799002977
+          },
+          {
+            "value": 7,
+            "count": 155,
+            "share": 0.0015331203450015332
+          },
+          {
+            "value": 8,
+            "count": 98,
+            "share": 0.0009693277020009694
+          },
+          {
+            "value": 9,
+            "count": 83,
+            "share": 0.000820961217000821
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 0,
+          "largest_values": [
+            42,
+            40,
+            39,
+            38,
+            37
+          ]
+        }
+      },
+      "number_emergency": {
+        "dtype": "int64",
+        "distinct": 33,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 0,
+            "count": 89799,
+            "share": 0.8882107991018882
+          },
+          {
+            "value": 1,
+            "count": 7623,
+            "share": 0.0753998476770754
+          },
+          {
+            "value": 2,
+            "count": 2028,
+            "share": 0.020059148772020058
+          },
+          {
+            "value": 3,
+            "count": 721,
+            "share": 0.007131482379007132
+          },
+          {
+            "value": 4,
+            "count": 369,
+            "share": 0.0036498155310036497
+          },
+          {
+            "value": 5,
+            "count": 190,
+            "share": 0.0018793088100018793
+          },
+          {
+            "value": 6,
+            "count": 93,
+            "share": 0.0009198722070009198
+          },
+          {
+            "value": 7,
+            "count": 73,
+            "share": 0.000722050227000722
+          },
+          {
+            "value": 8,
+            "count": 50,
+            "share": 0.0004945549500004945
+          },
+          {
+            "value": 10,
+            "count": 34,
+            "share": 0.0003362973660003363
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 0,
+          "largest_values": [
+            76,
+            64,
+            63,
+            54,
+            46
+          ]
+        }
+      },
+      "number_inpatient": {
+        "dtype": "int64",
+        "distinct": 21,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 0,
+            "count": 67186,
+            "share": 0.6645433774146645
+          },
+          {
+            "value": 1,
+            "count": 19375,
+            "share": 0.19164004312519164
+          },
+          {
+            "value": 2,
+            "count": 7527,
+            "share": 0.07445030217307445
+          },
+          {
+            "value": 3,
+            "count": 3392,
+            "share": 0.03355060780803355
+          },
+          {
+            "value": 4,
+            "count": 1611,
+            "share": 0.015934560489015936
+          },
+          {
+            "value": 5,
+            "count": 809,
+            "share": 0.008001899091008001
+          },
+          {
+            "value": 6,
+            "count": 478,
+            "share": 0.004727945322004728
+          },
+          {
+            "value": 7,
+            "count": 267,
+            "share": 0.002640923433002641
+          },
+          {
+            "value": 8,
+            "count": 151,
+            "share": 0.0014935559490014936
+          },
+          {
+            "value": 9,
+            "count": 111,
+            "share": 0.0010979119890010978
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 0,
+          "largest_values": [
+            21,
+            19,
+            18,
+            17,
+            16
+          ]
+        }
+      },
+      "number_diagnoses": {
+        "dtype": "int64",
+        "distinct": 16,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 9,
+            "count": 49103,
+            "share": 0.4856826341974857
+          },
+          {
+            "value": 5,
+            "count": 11337,
+            "share": 0.11213538936311214
+          },
+          {
+            "value": 8,
+            "count": 10545,
+            "share": 0.1043016389551043
+          },
+          {
+            "value": 7,
+            "count": 10341,
+            "share": 0.10228385475910229
+          },
+          {
+            "value": 6,
+            "count": 10097,
+            "share": 0.09987042660309987
+          },
+          {
+            "value": 4,
+            "count": 5495,
+            "share": 0.05435158900505435
+          },
+          {
+            "value": 3,
+            "count": 2826,
+            "share": 0.027952245774027953
+          },
+          {
+            "value": 2,
+            "count": 1023,
+            "share": 0.010118594277010118
+          },
+          {
+            "value": 1,
+            "count": 219,
+            "share": 0.002166150681002166
+          },
+          {
+            "value": 16,
+            "count": 45,
+            "share": 0.0004450994550004451
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1,
+          "largest_values": [
+            16,
+            15,
+            14,
+            13,
+            12
+          ]
+        }
+      },
+      "metformin": {
+        "dtype": "object",
+        "distinct": 4,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "No",
+            "count": 81325,
+            "share": 0.8043936261758043
+          },
+          {
+            "value": "Steady",
+            "count": 18175,
+            "share": 0.17977072432517976
+          },
+          {
+            "value": "Up",
+            "count": 1038,
+            "share": 0.010266960762010268
+          },
+          {
+            "value": "Down",
+            "count": 563,
+            "share": 0.005568688737005569
+          }
+        ]
+      },
+      "repaglinide": {
+        "dtype": "object",
+        "distinct": 4,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "No",
+            "count": 99817,
+            "share": 0.9872998288839873
+          },
+          {
+            "value": "Steady",
+            "count": 1151,
+            "share": 0.011384654949011384
+          },
+          {
+            "value": "Up",
+            "count": 92,
+            "share": 0.00090998110800091
+          },
+          {
+            "value": "Down",
+            "count": 41,
+            "share": 0.0004055350590004055
+          }
+        ]
+      },
+      "nateglinide": {
+        "dtype": "object",
+        "distinct": 4,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "No",
+            "count": 100412,
+            "share": 0.9931850327889932
+          },
+          {
+            "value": "Steady",
+            "count": 655,
+            "share": 0.006478669845006478
+          },
+          {
+            "value": "Up",
+            "count": 23,
+            "share": 0.0002274952770002275
+          },
+          {
+            "value": "Down",
+            "count": 11,
+            "share": 0.0001088020890001088
+          }
+        ]
+      },
+      "chlorpropamide": {
+        "dtype": "object",
+        "distinct": 4,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "No",
+            "count": 101015,
+            "share": 0.9991493654859992
+          },
+          {
+            "value": "Steady",
+            "count": 79,
+            "share": 0.0007813968210007814
+          },
+          {
+            "value": "Up",
+            "count": 6,
+            "share": 5.934659400005935e-05
+          },
+          {
+            "value": "Down",
+            "count": 1,
+            "share": 9.891099000009891e-06
+          }
+        ]
+      },
+      "glimepiride": {
+        "dtype": "object",
+        "distinct": 4,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "No",
+            "count": 96130,
+            "share": 0.9508313468709508
+          },
+          {
+            "value": "Steady",
+            "count": 4473,
+            "share": 0.04424288582704424
+          },
+          {
+            "value": "Up",
+            "count": 312,
+            "share": 0.003086022888003086
+          },
+          {
+            "value": "Down",
+            "count": 186,
+            "share": 0.0018397444140018397
+          }
+        ]
+      },
+      "acetohexamide": {
+        "dtype": "object",
+        "distinct": 2,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "No",
+            "count": 101100,
+            "share": 0.999990108901
+          },
+          {
+            "value": "Steady",
+            "count": 1,
+            "share": 9.891099000009891e-06
+          }
+        ]
+      },
+      "glipizide": {
+        "dtype": "object",
+        "distinct": 4,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "No",
+            "count": 88859,
+            "share": 0.878913166041879
+          },
+          {
+            "value": "Steady",
+            "count": 10978,
+            "share": 0.10858448482210858
+          },
+          {
+            "value": "Up",
+            "count": 728,
+            "share": 0.0072007200720072
+          },
+          {
+            "value": "Down",
+            "count": 536,
+            "share": 0.0053016290640053015
+          }
+        ]
+      },
+      "glyburide": {
+        "dtype": "object",
+        "distinct": 4,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "No",
+            "count": 90790,
+            "share": 0.898012878210898
+          },
+          {
+            "value": "Steady",
+            "count": 8980,
+            "share": 0.08882206902008882
+          },
+          {
+            "value": "Up",
+            "count": 782,
+            "share": 0.007734839418007735
+          },
+          {
+            "value": "Down",
+            "count": 549,
+            "share": 0.00543021335100543
+          }
+        ]
+      },
+      "tolbutamide": {
+        "dtype": "object",
+        "distinct": 2,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "No",
+            "count": 101078,
+            "share": 0.9997725047229997
+          },
+          {
+            "value": "Steady",
+            "count": 23,
+            "share": 0.0002274952770002275
+          }
+        ]
+      },
+      "pioglitazone": {
+        "dtype": "object",
+        "distinct": 4,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "No",
+            "count": 93903,
+            "share": 0.9288038693979288
+          },
+          {
+            "value": "Steady",
+            "count": 6861,
+            "share": 0.06786283023906786
+          },
+          {
+            "value": "Up",
+            "count": 222,
+            "share": 0.0021958239780021957
+          },
+          {
+            "value": "Down",
+            "count": 115,
+            "share": 0.0011374763850011374
+          }
+        ]
+      },
+      "rosiglitazone": {
+        "dtype": "object",
+        "distinct": 4,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "No",
+            "count": 94844,
+            "share": 0.9381113935569381
+          },
+          {
+            "value": "Steady",
+            "count": 5994,
+            "share": 0.059287247406059285
+          },
+          {
+            "value": "Up",
+            "count": 176,
+            "share": 0.0017408334240017408
+          },
+          {
+            "value": "Down",
+            "count": 87,
+            "share": 0.0008605256130008605
+          }
+        ]
+      },
+      "acarbose": {
+        "dtype": "object",
+        "distinct": 4,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "No",
+            "count": 100800,
+            "share": 0.997022779200997
+          },
+          {
+            "value": "Steady",
+            "count": 290,
+            "share": 0.0028684187100028683
+          },
+          {
+            "value": "Up",
+            "count": 8,
+            "share": 7.912879200007913e-05
+          },
+          {
+            "value": "Down",
+            "count": 3,
+            "share": 2.9673297000029674e-05
+          }
+        ]
+      },
+      "miglitol": {
+        "dtype": "object",
+        "distinct": 4,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "No",
+            "count": 101066,
+            "share": 0.9996538115349997
+          },
+          {
+            "value": "Steady",
+            "count": 28,
+            "share": 0.00027695077200027695
+          },
+          {
+            "value": "Down",
+            "count": 5,
+            "share": 4.9455495000049454e-05
+          },
+          {
+            "value": "Up",
+            "count": 2,
+            "share": 1.9782198000019783e-05
+          }
+        ]
+      },
+      "troglitazone": {
+        "dtype": "object",
+        "distinct": 2,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "No",
+            "count": 101098,
+            "share": 0.999970326703
+          },
+          {
+            "value": "Steady",
+            "count": 3,
+            "share": 2.9673297000029674e-05
+          }
+        ]
+      },
+      "tolazamide": {
+        "dtype": "object",
+        "distinct": 3,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "No",
+            "count": 101062,
+            "share": 0.9996142471389996
+          },
+          {
+            "value": "Steady",
+            "count": 38,
+            "share": 0.00037586176200037584
+          },
+          {
+            "value": "Up",
+            "count": 1,
+            "share": 9.891099000009891e-06
+          }
+        ]
+      },
+      "insulin": {
+        "dtype": "object",
+        "distinct": 4,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "No",
+            "count": 47148,
+            "share": 0.46634553565246634
+          },
+          {
+            "value": "Steady",
+            "count": 30641,
+            "share": 0.30307316445930305
+          },
+          {
+            "value": "Down",
+            "count": 12105,
+            "share": 0.11973175339511972
+          },
+          {
+            "value": "Up",
+            "count": 11207,
+            "share": 0.11084954649311085
+          }
+        ]
+      },
+      "glyburide-metformin": {
+        "dtype": "object",
+        "distinct": 4,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "No",
+            "count": 100397,
+            "share": 0.993036666303993
+          },
+          {
+            "value": "Steady",
+            "count": 690,
+            "share": 0.0068248583100068245
+          },
+          {
+            "value": "Up",
+            "count": 8,
+            "share": 7.912879200007913e-05
+          },
+          {
+            "value": "Down",
+            "count": 6,
+            "share": 5.934659400005935e-05
+          }
+        ]
+      },
+      "glipizide-metformin": {
+        "dtype": "object",
+        "distinct": 2,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "No",
+            "count": 101088,
+            "share": 0.9998714157129999
+          },
+          {
+            "value": "Steady",
+            "count": 13,
+            "share": 0.00012858428700012858
+          }
+        ]
+      },
+      "glimepiride-pioglitazone": {
+        "dtype": "object",
+        "distinct": 2,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "No",
+            "count": 101100,
+            "share": 0.999990108901
+          },
+          {
+            "value": "Steady",
+            "count": 1,
+            "share": 9.891099000009891e-06
+          }
+        ]
+      },
+      "metformin-rosiglitazone": {
+        "dtype": "object",
+        "distinct": 2,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "No",
+            "count": 101099,
+            "share": 0.999980217802
+          },
+          {
+            "value": "Steady",
+            "count": 2,
+            "share": 1.9782198000019783e-05
+          }
+        ]
+      },
+      "metformin-pioglitazone": {
+        "dtype": "object",
+        "distinct": 2,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "No",
+            "count": 101100,
+            "share": 0.999990108901
+          },
+          {
+            "value": "Steady",
+            "count": 1,
+            "share": 9.891099000009891e-06
+          }
+        ]
+      },
+      "change": {
+        "dtype": "object",
+        "distinct": 2,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "No",
+            "count": 54755,
+            "share": 0.5415871257455416
+          },
+          {
+            "value": "Ch",
+            "count": 46346,
+            "share": 0.4584128742544584
+          }
+        ]
+      },
+      "diabetesMed": {
+        "dtype": "object",
+        "distinct": 2,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "Yes",
+            "count": 77698,
+            "share": 0.7685186101027686
+          },
+          {
+            "value": "No",
+            "count": 23403,
+            "share": 0.2314813898972315
+          }
+        ]
+      },
+      "readmitted": {
+        "dtype": "object",
+        "distinct": 3,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "NO",
+            "count": 54530,
+            "share": 0.5393616284705394
+          },
+          {
+            "value": ">30",
+            "count": 35290,
+            "share": 0.34905688371034904
+          },
+          {
+            "value": "<30",
+            "count": 11281,
+            "share": 0.11158148781911158
+          }
+        ]
+      }
+    },
+    "target": "readmitted",
+    "target_counts": {
+      "NO": 54530,
+      ">30": 35290,
+      "<30": 11281
+    },
+    "note": "whole source file, before cleaning; the only step besides data preparation that sees rows which fall in the test split"
+  },
+  "part_b": {
+    "counts": {
+      "raw_rows": 101101,
+      "rows_with_na": 0,
+      "rows_dropped_by_target_classes": 0,
+      "clean_rows": 101101,
+      "class_counts": {
+        "NO": 54530,
+        ">30": 35290,
+        "<30": 11281
+      },
+      "pool_rows": 80880,
+      "test_rows": 20221
+    },
+    "types": {
+      "gender": {
+        "dtype": "object",
+        "distinct": 3,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "age": {
+        "dtype": "object",
+        "distinct": 10,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "time_in_hospital": {
+        "dtype": "int64",
+        "distinct": 14,
+        "proposed": "categorical",
+        "card": "numeric",
+        "agrees": false
+      },
+      "num_lab_procedures": {
+        "dtype": "int64",
+        "distinct": 116,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "num_procedures": {
+        "dtype": "int64",
+        "distinct": 7,
+        "proposed": "categorical",
+        "card": "numeric",
+        "agrees": false
+      },
+      "num_medications": {
+        "dtype": "int64",
+        "distinct": 74,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "number_outpatient": {
+        "dtype": "int64",
+        "distinct": 37,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "number_emergency": {
+        "dtype": "int64",
+        "distinct": 31,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "number_inpatient": {
+        "dtype": "int64",
+        "distinct": 20,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "number_diagnoses": {
+        "dtype": "int64",
+        "distinct": 16,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "metformin": {
+        "dtype": "object",
+        "distinct": 4,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "repaglinide": {
+        "dtype": "object",
+        "distinct": 4,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "nateglinide": {
+        "dtype": "object",
+        "distinct": 4,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "chlorpropamide": {
+        "dtype": "object",
+        "distinct": 4,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "glimepiride": {
+        "dtype": "object",
+        "distinct": 4,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "acetohexamide": {
+        "dtype": "object",
+        "distinct": 2,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "glipizide": {
+        "dtype": "object",
+        "distinct": 4,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "glyburide": {
+        "dtype": "object",
+        "distinct": 4,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "tolbutamide": {
+        "dtype": "object",
+        "distinct": 2,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "pioglitazone": {
+        "dtype": "object",
+        "distinct": 4,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "rosiglitazone": {
+        "dtype": "object",
+        "distinct": 4,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "acarbose": {
+        "dtype": "object",
+        "distinct": 4,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "miglitol": {
+        "dtype": "object",
+        "distinct": 4,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "troglitazone": {
+        "dtype": "object",
+        "distinct": 2,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "tolazamide": {
+        "dtype": "object",
+        "distinct": 3,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "insulin": {
+        "dtype": "object",
+        "distinct": 4,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "glyburide-metformin": {
+        "dtype": "object",
+        "distinct": 4,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "glipizide-metformin": {
+        "dtype": "object",
+        "distinct": 2,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "glimepiride-pioglitazone": {
+        "dtype": "object",
+        "distinct": 2,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "metformin-rosiglitazone": {
+        "dtype": "object",
+        "distinct": 2,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "metformin-pioglitazone": {
+        "dtype": "object",
+        "distinct": 2,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "change": {
+        "dtype": "object",
+        "distinct": 2,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "diabetesMed": {
+        "dtype": "object",
+        "distinct": 2,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "readmitted": {
+        "dtype": "object",
+        "distinct": 3,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      }
+    },
+    "top_value_shares": {
+      "gender": {
+        "share": 0.5376978239366963,
+        "value": "Female",
+        "flag": false
+      },
+      "age": {
+        "share": 0.2561078140454995,
+        "value": "[70-80)",
+        "flag": false
+      },
+      "time_in_hospital": {
+        "share": 0.17626112759643917,
+        "value": 3,
+        "flag": false
+      },
+      "num_lab_procedures": {
+        "share": 0.03130563798219584,
+        "value": 1,
+        "flag": false
+      },
+      "num_procedures": {
+        "share": 0.45748021760633034,
+        "value": 0,
+        "flag": false
+      },
+      "num_medications": {
+        "share": 0.060187932739861526,
+        "value": 13,
+        "flag": false
+      },
+      "number_outpatient": {
+        "share": 0.8356206726013847,
+        "value": 0,
+        "flag": false
+      },
+      "number_emergency": {
+        "share": 0.8887858555885262,
+        "value": 0,
+        "flag": false
+      },
+      "number_inpatient": {
+        "share": 0.6644411473788329,
+        "value": 0,
+        "flag": false
+      },
+      "number_diagnoses": {
+        "share": 0.48564540059347183,
+        "value": 9,
+        "flag": false
+      },
+      "metformin": {
+        "share": 0.8042532146389714,
+        "value": "No",
+        "flag": false
+      },
+      "repaglinide": {
+        "share": 0.9873021760633036,
+        "value": "No",
+        "flag": false
+      },
+      "nateglinide": {
+        "share": 0.993286350148368,
+        "value": "No",
+        "flag": true
+      },
+      "chlorpropamide": {
+        "share": 0.99912215628091,
+        "value": "No",
+        "flag": true
+      },
+      "glimepiride": {
+        "share": 0.9509767556874382,
+        "value": "No",
+        "flag": false
+      },
+      "acetohexamide": {
+        "share": 0.9999876360039565,
+        "value": "No",
+        "flag": true
+      },
+      "glipizide": {
+        "share": 0.879080118694362,
+        "value": "No",
+        "flag": false
+      },
+      "glyburide": {
+        "share": 0.8977744807121661,
+        "value": "No",
+        "flag": false
+      },
+      "tolbutamide": {
+        "share": 0.9997527200791295,
+        "value": "No",
+        "flag": true
+      },
+      "pioglitazone": {
+        "share": 0.9283382789317507,
+        "value": "No",
+        "flag": false
+      },
+      "rosiglitazone": {
+        "share": 0.9384520276953512,
+        "value": "No",
+        "flag": false
+      },
+      "acarbose": {
+        "share": 0.9969955489614243,
+        "value": "No",
+        "flag": true
+      },
+      "miglitol": {
+        "share": 0.9996538081107814,
+        "value": "No",
+        "flag": true
+      },
+      "troglitazone": {
+        "share": 0.9999629080118695,
+        "value": "No",
+        "flag": true
+      },
+      "tolazamide": {
+        "share": 0.9996290801186943,
+        "value": "No",
+        "flag": true
+      },
+      "insulin": {
+        "share": 0.4673219584569733,
+        "value": "No",
+        "flag": false
+      },
+      "glyburide-metformin": {
+        "share": 0.9929525222551929,
+        "value": "No",
+        "flag": true
+      },
+      "glipizide-metformin": {
+        "share": 0.9999134520276953,
+        "value": "No",
+        "flag": true
+      },
+      "glimepiride-pioglitazone": {
+        "share": 0.9999876360039565,
+        "value": "No",
+        "flag": true
+      },
+      "metformin-rosiglitazone": {
+        "share": 0.9999876360039565,
+        "value": "No",
+        "flag": true
+      },
+      "metformin-pioglitazone": {
+        "share": 0.9999876360039565,
+        "value": "No",
+        "flag": true
+      },
+      "change": {
+        "share": 0.5418150346191889,
+        "value": "No",
+        "flag": false
+      },
+      "diabetesMed": {
+        "share": 0.7679648862512364,
+        "value": "Yes",
+        "flag": false
+      },
+      "readmitted": {
+        "share": 0.5403560830860534,
+        "value": "NO",
+        "flag": false
+      }
+    },
+    "dependencies": [
+      {
+        "determines": "gender",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 3
+      },
+      {
+        "determines": "gender",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 3
+      },
+      {
+        "determines": "gender",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 3
+      },
+      {
+        "determines": "gender",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 3
+      },
+      {
+        "determines": "gender",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 3
+      },
+      {
+        "determines": "gender",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 3
+      },
+      {
+        "determines": "gender",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 3
+      },
+      {
+        "determines": "gender",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 3
+      },
+      {
+        "determines": "gender",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 3
+      },
+      {
+        "determines": "gender",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 3
+      },
+      {
+        "determines": "gender",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 3
+      },
+      {
+        "determines": "gender",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 3
+      },
+      {
+        "determines": "gender",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 3
+      },
+      {
+        "determines": "age",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 10
+      },
+      {
+        "determines": "age",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 10
+      },
+      {
+        "determines": "age",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 10
+      },
+      {
+        "determines": "age",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 10
+      },
+      {
+        "determines": "age",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 10
+      },
+      {
+        "determines": "age",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 10
+      },
+      {
+        "determines": "age",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 10
+      },
+      {
+        "determines": "age",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 10
+      },
+      {
+        "determines": "age",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 10
+      },
+      {
+        "determines": "age",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 10
+      },
+      {
+        "determines": "age",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 10
+      },
+      {
+        "determines": "age",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 10
+      },
+      {
+        "determines": "age",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 10
+      },
+      {
+        "determines": "time_in_hospital",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 14
+      },
+      {
+        "determines": "time_in_hospital",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 14
+      },
+      {
+        "determines": "time_in_hospital",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 14
+      },
+      {
+        "determines": "time_in_hospital",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 14
+      },
+      {
+        "determines": "time_in_hospital",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 14
+      },
+      {
+        "determines": "time_in_hospital",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 14
+      },
+      {
+        "determines": "time_in_hospital",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 14
+      },
+      {
+        "determines": "time_in_hospital",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 14
+      },
+      {
+        "determines": "time_in_hospital",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 14
+      },
+      {
+        "determines": "time_in_hospital",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 14
+      },
+      {
+        "determines": "time_in_hospital",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 14
+      },
+      {
+        "determines": "time_in_hospital",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 14
+      },
+      {
+        "determines": "time_in_hospital",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 14
+      },
+      {
+        "determines": "num_lab_procedures",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 116
+      },
+      {
+        "determines": "num_lab_procedures",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 116
+      },
+      {
+        "determines": "num_lab_procedures",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 116
+      },
+      {
+        "determines": "num_lab_procedures",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 116
+      },
+      {
+        "determines": "num_lab_procedures",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 116
+      },
+      {
+        "determines": "num_lab_procedures",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 116
+      },
+      {
+        "determines": "num_lab_procedures",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 116
+      },
+      {
+        "determines": "num_lab_procedures",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 116
+      },
+      {
+        "determines": "num_lab_procedures",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 116
+      },
+      {
+        "determines": "num_lab_procedures",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 116
+      },
+      {
+        "determines": "num_lab_procedures",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 116
+      },
+      {
+        "determines": "num_lab_procedures",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 116
+      },
+      {
+        "determines": "num_lab_procedures",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 116
+      },
+      {
+        "determines": "num_procedures",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 7
+      },
+      {
+        "determines": "num_procedures",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 7
+      },
+      {
+        "determines": "num_procedures",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 7
+      },
+      {
+        "determines": "num_procedures",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 7
+      },
+      {
+        "determines": "num_procedures",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 7
+      },
+      {
+        "determines": "num_procedures",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 7
+      },
+      {
+        "determines": "num_procedures",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 7
+      },
+      {
+        "determines": "num_procedures",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 7
+      },
+      {
+        "determines": "num_procedures",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 7
+      },
+      {
+        "determines": "num_procedures",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 7
+      },
+      {
+        "determines": "num_procedures",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 7
+      },
+      {
+        "determines": "num_procedures",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 7
+      },
+      {
+        "determines": "num_procedures",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 7
+      },
+      {
+        "determines": "num_medications",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 74
+      },
+      {
+        "determines": "num_medications",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 74
+      },
+      {
+        "determines": "num_medications",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 74
+      },
+      {
+        "determines": "num_medications",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 74
+      },
+      {
+        "determines": "num_medications",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 74
+      },
+      {
+        "determines": "num_medications",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 74
+      },
+      {
+        "determines": "num_medications",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 74
+      },
+      {
+        "determines": "num_medications",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 74
+      },
+      {
+        "determines": "num_medications",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 74
+      },
+      {
+        "determines": "num_medications",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 74
+      },
+      {
+        "determines": "num_medications",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 74
+      },
+      {
+        "determines": "num_medications",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 74
+      },
+      {
+        "determines": "num_medications",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 74
+      },
+      {
+        "determines": "number_outpatient",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 37
+      },
+      {
+        "determines": "number_outpatient",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 37
+      },
+      {
+        "determines": "number_outpatient",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 37
+      },
+      {
+        "determines": "number_outpatient",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 37
+      },
+      {
+        "determines": "number_outpatient",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 37
+      },
+      {
+        "determines": "number_outpatient",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 37
+      },
+      {
+        "determines": "number_outpatient",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 37
+      },
+      {
+        "determines": "number_outpatient",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 37
+      },
+      {
+        "determines": "number_outpatient",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 37
+      },
+      {
+        "determines": "number_outpatient",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 37
+      },
+      {
+        "determines": "number_outpatient",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 37
+      },
+      {
+        "determines": "number_outpatient",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 37
+      },
+      {
+        "determines": "number_outpatient",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 37
+      },
+      {
+        "determines": "number_emergency",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 31
+      },
+      {
+        "determines": "number_emergency",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 31
+      },
+      {
+        "determines": "number_emergency",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 31
+      },
+      {
+        "determines": "number_emergency",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 31
+      },
+      {
+        "determines": "number_emergency",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 31
+      },
+      {
+        "determines": "number_emergency",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 31
+      },
+      {
+        "determines": "number_emergency",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 31
+      },
+      {
+        "determines": "number_emergency",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 31
+      },
+      {
+        "determines": "number_emergency",
+        "determined": "glyburide-metformin",
+        "share": 0.9929648862512364,
+        "x_values": 31
+      },
+      {
+        "determines": "number_emergency",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 31
+      },
+      {
+        "determines": "number_emergency",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 31
+      },
+      {
+        "determines": "number_emergency",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 31
+      },
+      {
+        "determines": "number_emergency",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 31
+      },
+      {
+        "determines": "number_inpatient",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 20
+      },
+      {
+        "determines": "number_inpatient",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 20
+      },
+      {
+        "determines": "number_inpatient",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 20
+      },
+      {
+        "determines": "number_inpatient",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 20
+      },
+      {
+        "determines": "number_inpatient",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 20
+      },
+      {
+        "determines": "number_inpatient",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 20
+      },
+      {
+        "determines": "number_inpatient",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 20
+      },
+      {
+        "determines": "number_inpatient",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 20
+      },
+      {
+        "determines": "number_inpatient",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 20
+      },
+      {
+        "determines": "number_inpatient",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 20
+      },
+      {
+        "determines": "number_inpatient",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 20
+      },
+      {
+        "determines": "number_inpatient",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 20
+      },
+      {
+        "determines": "number_inpatient",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 20
+      },
+      {
+        "determines": "number_diagnoses",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 16
+      },
+      {
+        "determines": "number_diagnoses",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 16
+      },
+      {
+        "determines": "number_diagnoses",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 16
+      },
+      {
+        "determines": "number_diagnoses",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 16
+      },
+      {
+        "determines": "number_diagnoses",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 16
+      },
+      {
+        "determines": "number_diagnoses",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 16
+      },
+      {
+        "determines": "number_diagnoses",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 16
+      },
+      {
+        "determines": "number_diagnoses",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 16
+      },
+      {
+        "determines": "number_diagnoses",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 16
+      },
+      {
+        "determines": "number_diagnoses",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 16
+      },
+      {
+        "determines": "number_diagnoses",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 16
+      },
+      {
+        "determines": "number_diagnoses",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 16
+      },
+      {
+        "determines": "number_diagnoses",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 16
+      },
+      {
+        "determines": "metformin",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 4
+      },
+      {
+        "determines": "metformin",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 4
+      },
+      {
+        "determines": "metformin",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "metformin",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 4
+      },
+      {
+        "determines": "metformin",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 4
+      },
+      {
+        "determines": "metformin",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 4
+      },
+      {
+        "determines": "metformin",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 4
+      },
+      {
+        "determines": "metformin",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 4
+      },
+      {
+        "determines": "metformin",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 4
+      },
+      {
+        "determines": "metformin",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 4
+      },
+      {
+        "determines": "metformin",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "metformin",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "metformin",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "repaglinide",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 4
+      },
+      {
+        "determines": "repaglinide",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 4
+      },
+      {
+        "determines": "repaglinide",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "repaglinide",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 4
+      },
+      {
+        "determines": "repaglinide",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 4
+      },
+      {
+        "determines": "repaglinide",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 4
+      },
+      {
+        "determines": "repaglinide",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 4
+      },
+      {
+        "determines": "repaglinide",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 4
+      },
+      {
+        "determines": "repaglinide",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 4
+      },
+      {
+        "determines": "repaglinide",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 4
+      },
+      {
+        "determines": "repaglinide",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "repaglinide",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "repaglinide",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "nateglinide",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 4
+      },
+      {
+        "determines": "nateglinide",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "nateglinide",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 4
+      },
+      {
+        "determines": "nateglinide",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 4
+      },
+      {
+        "determines": "nateglinide",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 4
+      },
+      {
+        "determines": "nateglinide",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 4
+      },
+      {
+        "determines": "nateglinide",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 4
+      },
+      {
+        "determines": "nateglinide",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 4
+      },
+      {
+        "determines": "nateglinide",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 4
+      },
+      {
+        "determines": "nateglinide",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "nateglinide",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "nateglinide",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "chlorpropamide",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 4
+      },
+      {
+        "determines": "chlorpropamide",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "chlorpropamide",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 4
+      },
+      {
+        "determines": "chlorpropamide",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 4
+      },
+      {
+        "determines": "chlorpropamide",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 4
+      },
+      {
+        "determines": "chlorpropamide",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 4
+      },
+      {
+        "determines": "chlorpropamide",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 4
+      },
+      {
+        "determines": "chlorpropamide",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 4
+      },
+      {
+        "determines": "chlorpropamide",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 4
+      },
+      {
+        "determines": "chlorpropamide",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "chlorpropamide",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "chlorpropamide",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "glimepiride",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 4
+      },
+      {
+        "determines": "glimepiride",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 4
+      },
+      {
+        "determines": "glimepiride",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "glimepiride",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 4
+      },
+      {
+        "determines": "glimepiride",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 4
+      },
+      {
+        "determines": "glimepiride",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 4
+      },
+      {
+        "determines": "glimepiride",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 4
+      },
+      {
+        "determines": "glimepiride",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 4
+      },
+      {
+        "determines": "glimepiride",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 4
+      },
+      {
+        "determines": "glimepiride",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 4
+      },
+      {
+        "determines": "glimepiride",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "glimepiride",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "glimepiride",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "acetohexamide",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 2
+      },
+      {
+        "determines": "acetohexamide",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 2
+      },
+      {
+        "determines": "acetohexamide",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 2
+      },
+      {
+        "determines": "acetohexamide",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 2
+      },
+      {
+        "determines": "acetohexamide",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 2
+      },
+      {
+        "determines": "acetohexamide",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 2
+      },
+      {
+        "determines": "acetohexamide",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 2
+      },
+      {
+        "determines": "acetohexamide",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 2
+      },
+      {
+        "determines": "acetohexamide",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 2
+      },
+      {
+        "determines": "acetohexamide",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "acetohexamide",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "acetohexamide",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "glipizide",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 4
+      },
+      {
+        "determines": "glipizide",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 4
+      },
+      {
+        "determines": "glipizide",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "glipizide",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 4
+      },
+      {
+        "determines": "glipizide",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 4
+      },
+      {
+        "determines": "glipizide",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 4
+      },
+      {
+        "determines": "glipizide",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 4
+      },
+      {
+        "determines": "glipizide",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 4
+      },
+      {
+        "determines": "glipizide",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 4
+      },
+      {
+        "determines": "glipizide",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 4
+      },
+      {
+        "determines": "glipizide",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "glipizide",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "glipizide",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "glyburide",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 4
+      },
+      {
+        "determines": "glyburide",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 4
+      },
+      {
+        "determines": "glyburide",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "glyburide",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 4
+      },
+      {
+        "determines": "glyburide",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 4
+      },
+      {
+        "determines": "glyburide",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 4
+      },
+      {
+        "determines": "glyburide",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 4
+      },
+      {
+        "determines": "glyburide",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 4
+      },
+      {
+        "determines": "glyburide",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 4
+      },
+      {
+        "determines": "glyburide",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 4
+      },
+      {
+        "determines": "glyburide",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "glyburide",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "glyburide",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "tolbutamide",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 2
+      },
+      {
+        "determines": "tolbutamide",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 2
+      },
+      {
+        "determines": "tolbutamide",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "tolbutamide",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 2
+      },
+      {
+        "determines": "tolbutamide",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 2
+      },
+      {
+        "determines": "tolbutamide",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 2
+      },
+      {
+        "determines": "tolbutamide",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 2
+      },
+      {
+        "determines": "tolbutamide",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 2
+      },
+      {
+        "determines": "tolbutamide",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 2
+      },
+      {
+        "determines": "tolbutamide",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "tolbutamide",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "tolbutamide",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "pioglitazone",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 4
+      },
+      {
+        "determines": "pioglitazone",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 4
+      },
+      {
+        "determines": "pioglitazone",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "pioglitazone",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 4
+      },
+      {
+        "determines": "pioglitazone",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 4
+      },
+      {
+        "determines": "pioglitazone",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 4
+      },
+      {
+        "determines": "pioglitazone",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 4
+      },
+      {
+        "determines": "pioglitazone",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 4
+      },
+      {
+        "determines": "pioglitazone",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 4
+      },
+      {
+        "determines": "pioglitazone",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 4
+      },
+      {
+        "determines": "pioglitazone",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "pioglitazone",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "pioglitazone",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "rosiglitazone",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 4
+      },
+      {
+        "determines": "rosiglitazone",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 4
+      },
+      {
+        "determines": "rosiglitazone",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "rosiglitazone",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 4
+      },
+      {
+        "determines": "rosiglitazone",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 4
+      },
+      {
+        "determines": "rosiglitazone",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 4
+      },
+      {
+        "determines": "rosiglitazone",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 4
+      },
+      {
+        "determines": "rosiglitazone",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 4
+      },
+      {
+        "determines": "rosiglitazone",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 4
+      },
+      {
+        "determines": "rosiglitazone",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 4
+      },
+      {
+        "determines": "rosiglitazone",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "rosiglitazone",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "rosiglitazone",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "acarbose",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 4
+      },
+      {
+        "determines": "acarbose",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 4
+      },
+      {
+        "determines": "acarbose",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "acarbose",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 4
+      },
+      {
+        "determines": "acarbose",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 4
+      },
+      {
+        "determines": "acarbose",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 4
+      },
+      {
+        "determines": "acarbose",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 4
+      },
+      {
+        "determines": "acarbose",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 4
+      },
+      {
+        "determines": "acarbose",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 4
+      },
+      {
+        "determines": "acarbose",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "acarbose",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "acarbose",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "miglitol",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 4
+      },
+      {
+        "determines": "miglitol",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 4
+      },
+      {
+        "determines": "miglitol",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "miglitol",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 4
+      },
+      {
+        "determines": "miglitol",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 4
+      },
+      {
+        "determines": "miglitol",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 4
+      },
+      {
+        "determines": "miglitol",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 4
+      },
+      {
+        "determines": "miglitol",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 4
+      },
+      {
+        "determines": "miglitol",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 4
+      },
+      {
+        "determines": "miglitol",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "miglitol",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "miglitol",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "troglitazone",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 2
+      },
+      {
+        "determines": "troglitazone",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 2
+      },
+      {
+        "determines": "troglitazone",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "troglitazone",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 2
+      },
+      {
+        "determines": "troglitazone",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 2
+      },
+      {
+        "determines": "troglitazone",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 2
+      },
+      {
+        "determines": "troglitazone",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 2
+      },
+      {
+        "determines": "troglitazone",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 2
+      },
+      {
+        "determines": "troglitazone",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 2
+      },
+      {
+        "determines": "troglitazone",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "troglitazone",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "troglitazone",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "tolazamide",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 3
+      },
+      {
+        "determines": "tolazamide",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 3
+      },
+      {
+        "determines": "tolazamide",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 3
+      },
+      {
+        "determines": "tolazamide",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 3
+      },
+      {
+        "determines": "tolazamide",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 3
+      },
+      {
+        "determines": "tolazamide",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 3
+      },
+      {
+        "determines": "tolazamide",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 3
+      },
+      {
+        "determines": "tolazamide",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 3
+      },
+      {
+        "determines": "tolazamide",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 3
+      },
+      {
+        "determines": "tolazamide",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 3
+      },
+      {
+        "determines": "tolazamide",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 3
+      },
+      {
+        "determines": "tolazamide",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 3
+      },
+      {
+        "determines": "insulin",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 4
+      },
+      {
+        "determines": "insulin",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 4
+      },
+      {
+        "determines": "insulin",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "insulin",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 4
+      },
+      {
+        "determines": "insulin",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 4
+      },
+      {
+        "determines": "insulin",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 4
+      },
+      {
+        "determines": "insulin",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 4
+      },
+      {
+        "determines": "insulin",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 4
+      },
+      {
+        "determines": "insulin",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 4
+      },
+      {
+        "determines": "insulin",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 4
+      },
+      {
+        "determines": "insulin",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "insulin",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "insulin",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "glyburide-metformin",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 4
+      },
+      {
+        "determines": "glyburide-metformin",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 4
+      },
+      {
+        "determines": "glyburide-metformin",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "glyburide-metformin",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 4
+      },
+      {
+        "determines": "glyburide-metformin",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 4
+      },
+      {
+        "determines": "glyburide-metformin",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 4
+      },
+      {
+        "determines": "glyburide-metformin",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 4
+      },
+      {
+        "determines": "glyburide-metformin",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 4
+      },
+      {
+        "determines": "glyburide-metformin",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 4
+      },
+      {
+        "determines": "glyburide-metformin",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "glyburide-metformin",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "glyburide-metformin",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 4
+      },
+      {
+        "determines": "glipizide-metformin",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 2
+      },
+      {
+        "determines": "glipizide-metformin",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 2
+      },
+      {
+        "determines": "glipizide-metformin",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "glipizide-metformin",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 2
+      },
+      {
+        "determines": "glipizide-metformin",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 2
+      },
+      {
+        "determines": "glipizide-metformin",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 2
+      },
+      {
+        "determines": "glipizide-metformin",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 2
+      },
+      {
+        "determines": "glipizide-metformin",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 2
+      },
+      {
+        "determines": "glipizide-metformin",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 2
+      },
+      {
+        "determines": "glipizide-metformin",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "glipizide-metformin",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "glipizide-metformin",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "glimepiride-pioglitazone",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 2
+      },
+      {
+        "determines": "glimepiride-pioglitazone",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 2
+      },
+      {
+        "determines": "glimepiride-pioglitazone",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "glimepiride-pioglitazone",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 2
+      },
+      {
+        "determines": "glimepiride-pioglitazone",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 2
+      },
+      {
+        "determines": "glimepiride-pioglitazone",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 2
+      },
+      {
+        "determines": "glimepiride-pioglitazone",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 2
+      },
+      {
+        "determines": "glimepiride-pioglitazone",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 2
+      },
+      {
+        "determines": "glimepiride-pioglitazone",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 2
+      },
+      {
+        "determines": "glimepiride-pioglitazone",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 2
+      },
+      {
+        "determines": "glimepiride-pioglitazone",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "glimepiride-pioglitazone",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "metformin-rosiglitazone",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 2
+      },
+      {
+        "determines": "metformin-rosiglitazone",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 2
+      },
+      {
+        "determines": "metformin-rosiglitazone",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "metformin-rosiglitazone",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 2
+      },
+      {
+        "determines": "metformin-rosiglitazone",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 2
+      },
+      {
+        "determines": "metformin-rosiglitazone",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 2
+      },
+      {
+        "determines": "metformin-rosiglitazone",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 2
+      },
+      {
+        "determines": "metformin-rosiglitazone",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 2
+      },
+      {
+        "determines": "metformin-rosiglitazone",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 2
+      },
+      {
+        "determines": "metformin-rosiglitazone",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 2
+      },
+      {
+        "determines": "metformin-rosiglitazone",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "metformin-rosiglitazone",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "metformin-pioglitazone",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 2
+      },
+      {
+        "determines": "metformin-pioglitazone",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 2
+      },
+      {
+        "determines": "metformin-pioglitazone",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "metformin-pioglitazone",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 2
+      },
+      {
+        "determines": "metformin-pioglitazone",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 2
+      },
+      {
+        "determines": "metformin-pioglitazone",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 2
+      },
+      {
+        "determines": "metformin-pioglitazone",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 2
+      },
+      {
+        "determines": "metformin-pioglitazone",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 2
+      },
+      {
+        "determines": "metformin-pioglitazone",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 2
+      },
+      {
+        "determines": "metformin-pioglitazone",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 2
+      },
+      {
+        "determines": "metformin-pioglitazone",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "metformin-pioglitazone",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "change",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 2
+      },
+      {
+        "determines": "change",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 2
+      },
+      {
+        "determines": "change",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "change",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 2
+      },
+      {
+        "determines": "change",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 2
+      },
+      {
+        "determines": "change",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 2
+      },
+      {
+        "determines": "change",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 2
+      },
+      {
+        "determines": "change",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 2
+      },
+      {
+        "determines": "change",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 2
+      },
+      {
+        "determines": "change",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 2
+      },
+      {
+        "determines": "change",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "change",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "change",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "diabetesMed",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 2
+      },
+      {
+        "determines": "diabetesMed",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 2
+      },
+      {
+        "determines": "diabetesMed",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "diabetesMed",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 2
+      },
+      {
+        "determines": "diabetesMed",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 2
+      },
+      {
+        "determines": "diabetesMed",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 2
+      },
+      {
+        "determines": "diabetesMed",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 2
+      },
+      {
+        "determines": "diabetesMed",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 2
+      },
+      {
+        "determines": "diabetesMed",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 2
+      },
+      {
+        "determines": "diabetesMed",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 2
+      },
+      {
+        "determines": "diabetesMed",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "diabetesMed",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "diabetesMed",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 2
+      },
+      {
+        "determines": "readmitted",
+        "determined": "nateglinide",
+        "share": 0.993286350148368,
+        "x_values": 3
+      },
+      {
+        "determines": "readmitted",
+        "determined": "chlorpropamide",
+        "share": 0.99912215628091,
+        "x_values": 3
+      },
+      {
+        "determines": "readmitted",
+        "determined": "acetohexamide",
+        "share": 0.9999876360039565,
+        "x_values": 3
+      },
+      {
+        "determines": "readmitted",
+        "determined": "tolbutamide",
+        "share": 0.9997527200791295,
+        "x_values": 3
+      },
+      {
+        "determines": "readmitted",
+        "determined": "acarbose",
+        "share": 0.9969955489614243,
+        "x_values": 3
+      },
+      {
+        "determines": "readmitted",
+        "determined": "miglitol",
+        "share": 0.9996538081107814,
+        "x_values": 3
+      },
+      {
+        "determines": "readmitted",
+        "determined": "troglitazone",
+        "share": 0.9999629080118695,
+        "x_values": 3
+      },
+      {
+        "determines": "readmitted",
+        "determined": "tolazamide",
+        "share": 0.9996290801186943,
+        "x_values": 3
+      },
+      {
+        "determines": "readmitted",
+        "determined": "glyburide-metformin",
+        "share": 0.9929525222551929,
+        "x_values": 3
+      },
+      {
+        "determines": "readmitted",
+        "determined": "glipizide-metformin",
+        "share": 0.9999134520276953,
+        "x_values": 3
+      },
+      {
+        "determines": "readmitted",
+        "determined": "glimepiride-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 3
+      },
+      {
+        "determines": "readmitted",
+        "determined": "metformin-rosiglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 3
+      },
+      {
+        "determines": "readmitted",
+        "determined": "metformin-pioglitazone",
+        "share": 0.9999876360039565,
+        "x_values": 3
+      }
+    ],
+    "determination": {
+      "gender": {
+        "metric": "accuracy",
+        "score": 0.5240108803165183,
+        "flag": false,
+        "features_skipped": []
+      },
+      "age": {
+        "metric": "accuracy",
+        "score": 0.2201780415430267,
+        "flag": false,
+        "features_skipped": []
+      },
+      "time_in_hospital": {
+        "metric": "R2",
+        "score": 0.028507924397905726,
+        "flag": false,
+        "features_skipped": []
+      },
+      "num_lab_procedures": {
+        "metric": "R2",
+        "score": -0.14151627178258064,
+        "flag": false,
+        "features_skipped": []
+      },
+      "num_procedures": {
+        "metric": "R2",
+        "score": -0.10136465814919982,
+        "flag": false,
+        "features_skipped": []
+      },
+      "num_medications": {
+        "metric": "R2",
+        "score": 0.2314145984915703,
+        "flag": false,
+        "features_skipped": []
+      },
+      "number_outpatient": {
+        "metric": "R2",
+        "score": -0.22848425397408434,
+        "flag": false,
+        "features_skipped": []
+      },
+      "number_emergency": {
+        "metric": "R2",
+        "score": -0.11067326280102785,
+        "flag": false,
+        "features_skipped": []
+      },
+      "number_inpatient": {
+        "metric": "R2",
+        "score": -0.12039308913321056,
+        "flag": false,
+        "features_skipped": []
+      },
+      "number_diagnoses": {
+        "metric": "R2",
+        "score": -0.09865789912565393,
+        "flag": false,
+        "features_skipped": []
+      },
+      "metformin": {
+        "metric": "accuracy",
+        "score": 0.8836547972304649,
+        "flag": false,
+        "features_skipped": []
+      },
+      "repaglinide": {
+        "metric": "accuracy",
+        "score": 0.9923095944609298,
+        "flag": false,
+        "features_skipped": []
+      },
+      "nateglinide": {
+        "metric": "accuracy",
+        "score": 0.995375865479723,
+        "flag": false,
+        "features_skipped": []
+      },
+      "chlorpropamide": {
+        "metric": "accuracy",
+        "score": 0.9992581602373887,
+        "flag": true,
+        "features_skipped": []
+      },
+      "glimepiride": {
+        "metric": "accuracy",
+        "score": 0.972106824925816,
+        "flag": false,
+        "features_skipped": []
+      },
+      "acetohexamide": {
+        "metric": "accuracy",
+        "score": 1.0,
+        "flag": true,
+        "features_skipped": []
+      },
+      "glipizide": {
+        "metric": "accuracy",
+        "score": 0.9392185954500495,
+        "flag": false,
+        "features_skipped": []
+      },
+      "glyburide": {
+        "metric": "accuracy",
+        "score": 0.9480959446092977,
+        "flag": false,
+        "features_skipped": []
+      },
+      "tolbutamide": {
+        "metric": "accuracy",
+        "score": 0.9996785361028685,
+        "flag": true,
+        "features_skipped": []
+      },
+      "pioglitazone": {
+        "metric": "accuracy",
+        "score": 0.951162215628091,
+        "flag": false,
+        "features_skipped": []
+      },
+      "rosiglitazone": {
+        "metric": "accuracy",
+        "score": 0.9523986152324432,
+        "flag": false,
+        "features_skipped": []
+      },
+      "acarbose": {
+        "metric": "accuracy",
+        "score": 0.9969337289812067,
+        "flag": false,
+        "features_skipped": []
+      },
+      "miglitol": {
+        "metric": "accuracy",
+        "score": 0.9996538081107814,
+        "flag": true,
+        "features_skipped": []
+      },
+      "troglitazone": {
+        "metric": "accuracy",
+        "score": 0.999950544015826,
+        "flag": true,
+        "features_skipped": []
+      },
+      "tolazamide": {
+        "metric": "accuracy",
+        "score": 0.9996043521266074,
+        "flag": true,
+        "features_skipped": []
+      },
+      "insulin": {
+        "metric": "accuracy",
+        "score": 0.7619683481701286,
+        "flag": false,
+        "features_skipped": []
+      },
+      "glyburide-metformin": {
+        "metric": "accuracy",
+        "score": 0.9954253214638972,
+        "flag": false,
+        "features_skipped": []
+      },
+      "glipizide-metformin": {
+        "metric": "accuracy",
+        "score": 0.9999010880316518,
+        "flag": true,
+        "features_skipped": []
+      },
+      "glimepiride-pioglitazone": {
+        "metric": "accuracy",
+        "score": 0.9999752720079129,
+        "flag": true,
+        "features_skipped": []
+      },
+      "metformin-rosiglitazone": {
+        "metric": "accuracy",
+        "score": 1.0,
+        "flag": true,
+        "features_skipped": []
+      },
+      "metformin-pioglitazone": {
+        "metric": "accuracy",
+        "score": 0.9999752720079129,
+        "flag": true,
+        "features_skipped": []
+      },
+      "change": {
+        "metric": "accuracy",
+        "score": 0.9983926805143423,
+        "flag": false,
+        "features_skipped": []
+      },
+      "diabetesMed": {
+        "metric": "accuracy",
+        "score": 0.9996290801186943,
+        "flag": true,
+        "features_skipped": []
+      },
+      "readmitted": {
+        "metric": "accuracy",
+        "score": 0.47542037586547975,
+        "flag": false,
+        "features_skipped": []
+      }
+    },
+    "leakage": {
+      "gender": {
+        "metric": "macro AUROC",
+        "score": 0.5059802888760812,
+        "flag": false
+      },
+      "age": {
+        "metric": "macro AUROC",
+        "score": 0.5234684036343847,
+        "flag": false
+      },
+      "time_in_hospital": {
+        "metric": "macro AUROC",
+        "score": 0.5318839447895352,
+        "flag": false
+      },
+      "num_lab_procedures": {
+        "metric": "macro AUROC",
+        "score": 0.5243562740243581,
+        "flag": false
+      },
+      "num_procedures": {
+        "metric": "macro AUROC",
+        "score": 0.5174534479295131,
+        "flag": false
+      },
+      "num_medications": {
+        "metric": "macro AUROC",
+        "score": 0.543589908712205,
+        "flag": false
+      },
+      "number_outpatient": {
+        "metric": "macro AUROC",
+        "score": 0.5165631081458816,
+        "flag": false
+      },
+      "number_emergency": {
+        "metric": "macro AUROC",
+        "score": 0.5169679600810901,
+        "flag": false
+      },
+      "number_inpatient": {
+        "metric": "macro AUROC",
+        "score": 0.5628678161238446,
+        "flag": false
+      },
+      "number_diagnoses": {
+        "metric": "macro AUROC",
+        "score": 0.5499284605423309,
+        "flag": false
+      },
+      "metformin": {
+        "metric": "macro AUROC",
+        "score": 0.5101954469839077,
+        "flag": false
+      },
+      "repaglinide": {
+        "metric": "macro AUROC",
+        "score": 0.5020412443756438,
+        "flag": false
+      },
+      "nateglinide": {
+        "metric": "macro AUROC",
+        "score": 0.5002996935623066,
+        "flag": false
+      },
+      "chlorpropamide": {
+        "metric": "macro AUROC",
+        "score": 0.5001512777368813,
+        "flag": false
+      },
+      "glimepiride": {
+        "metric": "macro AUROC",
+        "score": 0.5020867100777625,
+        "flag": false
+      },
+      "acetohexamide": {
+        "metric": "macro AUROC",
+        "score": 0.5000127340505527,
+        "flag": false
+      },
+      "glipizide": {
+        "metric": "macro AUROC",
+        "score": 0.504766528885875,
+        "flag": false
+      },
+      "glyburide": {
+        "metric": "macro AUROC",
+        "score": 0.5019736471568841,
+        "flag": false
+      },
+      "tolbutamide": {
+        "metric": "macro AUROC",
+        "score": 0.5000360731754955,
+        "flag": false
+      },
+      "pioglitazone": {
+        "metric": "macro AUROC",
+        "score": 0.5037646179367002,
+        "flag": false
+      },
+      "rosiglitazone": {
+        "metric": "macro AUROC",
+        "score": 0.5031417530541515,
+        "flag": false
+      },
+      "acarbose": {
+        "metric": "macro AUROC",
+        "score": 0.5007313887707051,
+        "flag": false
+      },
+      "miglitol": {
+        "metric": "macro AUROC",
+        "score": 0.5001401798309101,
+        "flag": false
+      },
+      "troglitazone": {
+        "metric": "macro AUROC",
+        "score": 0.5000208173863623,
+        "flag": false
+      },
+      "tolazamide": {
+        "metric": "macro AUROC",
+        "score": 0.5001025354025231,
+        "flag": false
+      },
+      "insulin": {
+        "metric": "macro AUROC",
+        "score": 0.5295387294911188,
+        "flag": false
+      },
+      "glyburide-metformin": {
+        "metric": "macro AUROC",
+        "score": 0.5006136940773857,
+        "flag": false
+      },
+      "glipizide-metformin": {
+        "metric": "macro AUROC",
+        "score": 0.5000334841540558,
+        "flag": false
+      },
+      "glimepiride-pioglitazone": {
+        "metric": "macro AUROC",
+        "score": 0.5000127340505527,
+        "flag": false
+      },
+      "metformin-rosiglitazone": {
+        "metric": "macro AUROC",
+        "score": 0.5000092925937757,
+        "flag": false
+      },
+      "metformin-pioglitazone": {
+        "metric": "macro AUROC",
+        "score": 0.5000092925937757,
+        "flag": false
+      },
+      "change": {
+        "metric": "macro AUROC",
+        "score": 0.5191804964784273,
+        "flag": false
+      },
+      "diabetesMed": {
+        "metric": "macro AUROC",
+        "score": 0.5210383094205492,
+        "flag": false
+      }
+    },
+    "smote": {
+      "as_carded": {
+        "seed": 0,
+        "train_rows": 1000,
+        "smote_rows": 5000,
+        "augmented_rows": 6000,
+        "text_codes_applied": false,
+        "integer_columns": [
+          "time_in_hospital",
+          "num_lab_procedures",
+          "num_procedures",
+          "num_medications",
+          "number_outpatient",
+          "number_emergency",
+          "number_inpatient",
+          "number_diagnoses"
+        ],
+        "per_column": {
+          "gender": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "age": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "metformin": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "repaglinide": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "nateglinide": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "chlorpropamide": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "glimepiride": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "acetohexamide": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "glipizide": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "glyburide": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "tolbutamide": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "pioglitazone": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "rosiglitazone": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "acarbose": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "miglitol": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "troglitazone": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "tolazamide": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "insulin": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "glyburide-metformin": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "glipizide-metformin": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "glimepiride-pioglitazone": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "metformin-rosiglitazone": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "metformin-pioglitazone": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "change": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "diabetesMed": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "readmitted": {
+            "unseen_share": 0.0,
+            "examples": []
+          }
+        },
+        "worst": [
+          "gender",
+          0.0
+        ]
+      }
+    },
+    "note": "the pool only; the test rows are never read here",
+    "tokens": {
+      "rows": 6000,
+      "longest_row_tokens": 256,
+      "median_row_tokens": 252.0,
+      "max_length": 333,
+      "gpt2_context": 1024,
+      "fits_context": true,
+      "longest_row_index": 760
+    }
+  },
+  "recommendations": [
+    "type of `time_in_hospital`: the card says numeric, S15 proposes categorical (dtype int64, 14 distinct values in the pool)",
+    "type of `num_procedures`: the card says numeric, S15 proposes categorical (dtype int64, 7 distinct values in the pool)",
+    "near-constant column `nateglinide`: top value 'No' covers 0.993 of the pool; S14 drops it from the transaction view",
+    "near-constant column `chlorpropamide`: top value 'No' covers 0.999 of the pool; S14 drops it from the transaction view",
+    "near-constant column `acetohexamide`: top value 'No' covers 1.000 of the pool; S14 drops it from the transaction view",
+    "near-constant column `tolbutamide`: top value 'No' covers 1.000 of the pool; S14 drops it from the transaction view",
+    "near-constant column `acarbose`: top value 'No' covers 0.997 of the pool; S14 drops it from the transaction view",
+    "near-constant column `miglitol`: top value 'No' covers 1.000 of the pool; S14 drops it from the transaction view",
+    "near-constant column `troglitazone`: top value 'No' covers 1.000 of the pool; S14 drops it from the transaction view",
+    "near-constant column `tolazamide`: top value 'No' covers 1.000 of the pool; S14 drops it from the transaction view",
+    "near-constant column `glyburide-metformin`: top value 'No' covers 0.993 of the pool; S14 drops it from the transaction view",
+    "near-constant column `glipizide-metformin`: top value 'No' covers 1.000 of the pool; S14 drops it from the transaction view",
+    "near-constant column `glimepiride-pioglitazone`: top value 'No' covers 1.000 of the pool; S14 drops it from the transaction view",
+    "near-constant column `metformin-rosiglitazone`: top value 'No' covers 1.000 of the pool; S14 drops it from the transaction view",
+    "near-constant column `metformin-pioglitazone`: top value 'No' covers 1.000 of the pool; S14 drops it from the transaction view",
+    "429 further dependency flags are trivial: their right-hand column is near-constant, so almost any column \"determines\" it (`acarbose`, `acetohexamide`, `chlorpropamide`, `glimepiride-pioglitazone`, `glipizide-metformin`, `glyburide-metformin`, `metformin-pioglitazone`, `metformin-rosiglitazone`, `miglitol`, `nateglinide`, `tolazamide`, `tolbutamide`, `troglitazone`). S14 drops such a column from the transaction view by itself; the full list is in profile.json",
+    "`chlorpropamide` is determined by the other columns (accuracy 0.9993): consider transaction_exclude",
+    "`acetohexamide` is determined by the other columns (accuracy 1.0000): consider transaction_exclude",
+    "`tolbutamide` is determined by the other columns (accuracy 0.9997): consider transaction_exclude",
+    "`miglitol` is determined by the other columns (accuracy 0.9997): consider transaction_exclude",
+    "`troglitazone` is determined by the other columns (accuracy 1.0000): consider transaction_exclude",
+    "`tolazamide` is determined by the other columns (accuracy 0.9996): consider transaction_exclude",
+    "`glipizide-metformin` is determined by the other columns (accuracy 0.9999): consider transaction_exclude",
+    "`glimepiride-pioglitazone` is determined by the other columns (accuracy 1.0000): consider transaction_exclude",
+    "`metformin-rosiglitazone` is determined by the other columns (accuracy 1.0000): consider transaction_exclude",
+    "`metformin-pioglitazone` is determined by the other columns (accuracy 1.0000): consider transaction_exclude",
+    "`diabetesMed` is determined by the other columns (accuracy 0.9996): consider transaction_exclude"
+  ]
+}

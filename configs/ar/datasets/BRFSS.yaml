@@ -1,0 +1,60 @@
+# Dataset card: BRFSS -- study dataset (datasets.md §2.3, §3).
+#
+# DRAFT: the proposed values from datasets.md §2.3. Its four open decisions
+# (target, special codes, text_codes, derived groups) are settled with the user
+# in Prompt 3 on the profiler's evidence (results/ar/BRFSS/profile.md), then
+# this card becomes CONFIRMED.
+name: BRFSS
+role: study
+status: DRAFT
+
+source:
+  files:
+    - path: datasets/BRFSS/source/BRFSS.csv
+      sha256: 84c3058941597a36e7ccc7b612b044a0405807e890e05556f3448fb28f02b4df
+  reader:
+    header: 0
+  na_values: []          # proposed: keep the special codes as values (decision 2)
+  value_fixes: []
+
+# Source order with the target moved last (datasets.md §2.3).
+columns: [SEXVAR, _AGE_G, _AGEG5YR, _AGE65YR, GENHLTH, PHYSHLTH, MENTHLTH,
+          CVDINFR4, CVDCRHD4, CVDSTRK3, ASTHMA3, EXERANY2, _TOTINDA,
+          SMOKE100, _SMOKER3, _RFSMOK3, WEIGHT2, HEIGHT3, WTKG3, HTIN4, HTM4,
+          _BMI5, _BMI5CAT, _RFBMI5, _RFHLTH, DIABETE4]
+
+types:
+  numeric: [PHYSHLTH, MENTHLTH, WEIGHT2, HEIGHT3, WTKG3, HTIN4, HTM4, _BMI5]
+  categorical: [SEXVAR, _AGE_G, _AGEG5YR, _AGE65YR, GENHLTH,
+                CVDINFR4, CVDCRHD4, CVDSTRK3, ASTHMA3, EXERANY2, _TOTINDA,
+                SMOKE100, _SMOKER3, _RFSMOK3, _BMI5CAT, _RFBMI5, _RFHLTH, DIABETE4]
+
+target_type: binary
+positive_class: "yes"
+# 1 = yes; 3 = no; 4 = no, pre-diabetes. 2 (pregnancy only) and 7 (don't know)
+# are not listed, so their rows are dropped (datasets.md §1).
+target_classes: {1.0: "yes", 3.0: "no", 4.0: "no"}
+drop_columns: []
+
+# Proposed: keep one column per derived group, exclude the rest from the
+# transaction view only (the generator table keeps them all, as vanilla would).
+transaction_exclude: [_AGE_G, _AGE65YR,
+                      _BMI5, _RFBMI5, WEIGHT2, HEIGHT3, WTKG3, HTIN4, HTM4,
+                      _RFHLTH, SMOKE100, _RFSMOK3, _TOTINDA]
+
+# Proposed: every categorical column except the target, so SMOTE and the DPO
+# pairs keep real codes, as they do on the reference dataset (S17, §13 G2).
+text_codes: [SEXVAR, _AGE_G, _AGEG5YR, _AGE65YR, GENHLTH,
+             CVDINFR4, CVDCRHD4, CVDSTRK3, ASTHMA3, EXERANY2, _TOTINDA,
+             SMOKE100, _SMOKER3, _RFSMOK3, _BMI5CAT, _RFBMI5, _RFHLTH]
+
+split: {test_size: 0.2, random_state: 42, n_train: 1000}
+
+expected:
+  raw_rows: 349333
+  rows_with_na: 0
+  rows_dropped_by_target_classes: 2971     # 2,476 class 2 + 495 class 7
+  clean_rows: 346362
+  class_counts: {"no": 297466, "yes": 48896}
+  pool_rows: 277089
+  test_rows: 69273

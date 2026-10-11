@@ -9,7 +9,7 @@
 #SBATCH --error=slurm/ar_env_check-%j.err
 #
 # Tiny vanilla A+B run to check the locked environment (roadmap B1).
-# The dataset is an argument, so this file names no dataset (§13 G1):
+# The dataset is an argument, so this file carries nothing dataset-specific (§13 G1):
 #
 #   sbatch slurm/ar/env_check.sbatch <dataset> [rows]
 

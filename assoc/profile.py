@@ -45,6 +45,7 @@ LARGEST_VALUES = 5              # Part A: largest distinct numeric values
 LEAKAGE_BINS = 20               # G5: numeric columns in at most 20 quantile bins
 FEATURE_DISTINCT_MAX = 500      # a column with more distinct values is not one-hot encoded
 PROFILE_SEED = 0                # the seed whose training rows feed the SMOTE and token checks
+MD_TRIVIAL_ROWS = 20            # trivial dependency rows printed in profile.md (all are in the json)
 
 
 # ------------------------------------------------------------------- part A
@@ -307,6 +308,14 @@ def part_b(
 
 
 # --------------------------------------------------------------- reporting
+def _split_dependencies(b: dict) -> tuple[list[dict], list[dict]]:
+    """Separate dependency flags whose right-hand column is near-constant (trivial)."""
+    shares = b["top_value_shares"]
+    trivial = [d for d in b["dependencies"] if shares[d["determined"]]["flag"]]
+    real = [d for d in b["dependencies"] if not shares[d["determined"]]["flag"]]
+    return trivial, real
+
+
 def recommendations(card: Card, b: dict) -> list[str]:
     """What the flags suggest. The user decides (§13 G5)."""
     lines: list[str] = []
@@ -323,10 +332,19 @@ def recommendations(card: Card, b: dict) -> list[str]:
                 f"near-constant column `{col}`: top value {v['value']!r} covers "
                 f"{v['share']:.3f} of the pool; S14 drops it from the transaction view"
             )
-    for dep in b["dependencies"]:
+    trivial, real = _split_dependencies(b)
+    for dep in real:
         lines.append(
             f"dependency `{dep['determines']}` -> `{dep['determined']}` "
             f"(share {dep['share']:.4f}, {dep['x_values']} values): consider transaction_exclude"
+        )
+    if trivial:
+        determined = sorted({d["determined"] for d in trivial})
+        lines.append(
+            f"{len(trivial)} further dependency flags are trivial: their right-hand column is "
+            f"near-constant, so almost any column \"determines\" it "
+            f"({', '.join('`%s`' % c for c in determined)}). S14 drops such a column from the "
+            f"transaction view by itself; the full list is in profile.json"
         )
     for col, v in b["determination"].items():
         if v["flag"]:
@@ -411,12 +429,20 @@ def to_markdown(card: Card, a: dict, b: dict, recs: list[str]) -> str:
 
     L.append("### Single-column dependencies (share ≥ 0.99)")
     L.append("")
+    trivial, real = _split_dependencies(b)
     if b["dependencies"]:
-        L.append("| X | Y | share | values of X |")
-        L.append("|---|---|---|---|")
-        for dep in b["dependencies"]:
+        L.append(f"{len(real)} flags with a right-hand column that is not near-constant, "
+                 f"{len(trivial)} trivial ones (a near-constant Y is \"determined\" by almost "
+                 f"any X; S14 drops it anyway). The complete list is in `profile.json`.")
+        L.append("")
+        L.append("| X | Y | share | values of X | trivial |")
+        L.append("|---|---|---|---|---|")
+        for dep in real + trivial[:MD_TRIVIAL_ROWS]:
+            mark = "trivial" if b["top_value_shares"][dep["determined"]]["flag"] else ""
             L.append(f"| `{dep['determines']}` | `{dep['determined']}` | {dep['share']:.4f} "
-                     f"| {dep['x_values']} |")
+                     f"| {dep['x_values']} | {mark} |")
+        if len(trivial) > MD_TRIVIAL_ROWS:
+            L.append(f"| … | … | … | … | {len(trivial) - MD_TRIVIAL_ROWS} more trivial flags |")
     else:
         L.append("None.")
     L.append("")
