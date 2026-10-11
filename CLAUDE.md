@@ -9,7 +9,7 @@ Do not restart the research, redo the repository audit, or change the method. Im
 3. `docs/ar/protocol.md`: exact procedures. Its settings table (§1, IDs S01–S82) is the single source of truth for every setting; §13 gives the generic rules for all datasets.
 4. `docs/ar/datasets.md`: the dataset card format, and each dataset's facts and open decisions.
 5. `docs/ar/research_spec.md`: objective, hypotheses, method and its math. Read the parts your task touches.
-6. Repository and cluster facts: `markdowns/retabsyn_repo_audit.md` (git-ignored, read-only). Use it; do not redo it.
+6. Repository and cluster facts: `markdowns/main_repo_audit.md` (git-ignored, read-only). Use it; do not redo it.
 
 ## Research integrity (non-negotiable)
 - Never fabricate, estimate or "fill in" a number. Every number you report comes from a file you produced; cite its path.

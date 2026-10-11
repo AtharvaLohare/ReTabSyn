@@ -2,7 +2,7 @@
 
 The code is dataset-agnostic. It reads everything dataset-specific from a **dataset card**, `configs/ar/datasets/<name>.yaml` (protocol S09). This file defines what a card holds and gives each dataset's facts, proposed values and open decisions. The generic rules every dataset follows are in `protocol.md` §13.
 
-Facts below come from `markdowns/retabsyn_repo_audit.md` §3–§4 unless marked otherwise. "Proposed" values are suggestions. Each dataset's open decisions are settled with the user in Prompt 3 (later datasets: Prompt 7; Adult's in Prompt 1).
+Facts below come from `markdowns/main_repo_audit.md` §3–§4 unless marked otherwise. "Proposed" values are suggestions. Each dataset's open decisions are settled with the user in Prompt 3 (later datasets: Prompt 7; Adult's in Prompt 1).
 
 ## 1. What a dataset card contains
 
@@ -27,7 +27,7 @@ Facts below come from `markdowns/retabsyn_repo_audit.md` §3–§4 unless marked
 ```yaml
 name: adult
 role: reference
-status: DRAFT            # CONFIRMED after Prompt 1
+status: DRAFT            # written as CONFIRMED in Prompt 2: the values below were confirmed by the user on 2026-10-11
 source:
   files:
     - path: datasets/adult/data/adult.zip
@@ -72,6 +72,7 @@ DRAFT cards may be used only for profiling and smoke tests.
 ## 2. Cards
 
 ### 2.1 adult: reference dataset (fully specified)
+- **Status:** the values below were **confirmed by the user on 2026-10-11** (Prompt 1; `status.md` §6 Q1, §7). They are binding. The card file `configs/ar/datasets/adult.yaml` is written with `status: CONFIRMED` in Prompt 2 (roadmap B1).
 - **Values:** the YAML above (protocol S01–S08 and S10).
 - **REFERENCE checks:** the exact regression targets in protocol §4.8, `status.md` §2.1 and the profiler check in protocol §13 G5. They prove the generic code is correct, and they must keep passing after every change.
 - **Open decisions:** none beyond Prompt 1's confirmation list.
@@ -167,13 +168,17 @@ DRAFT cards may be used only for profiling and smoke tests.
 
 **Use:** a CPU smoke test of the generic data, profiler and rule code (Prompt 3), not a study dataset. All features are numeric, so every item is a bin, and the test split (968 rows) is small. Card: `role: pipeline-check`, binary, positive class "all other land cover".
 
-## 3. Suggested order
-1. adult: the reference, through Gate 2.
-2. diabetes_UCI.
-3. BRFSS.
-4. Optionally business_licenses, then university.
+## 3. Datasets chosen for this build
 
-wilt is used only as a pipeline check. Phase 2 runs for every dataset whose Gate 2 says GO.
+Decided by the user on 2026-10-11 (Prompt 1; `status.md` §6 Q10, §7). Order:
+1. **adult** — the reference dataset, through Gate 2 and Phase 2. Card values already confirmed (§2.1); card file written in Prompt 2.
+2. **diabetes_UCI** — study dataset. DRAFT card and profile in Prompt 3; its open decisions (§2.2) settled there with profiler evidence, then CONFIRMED.
+3. **BRFSS** — study dataset. Same route in Prompt 3; its four open decisions (§2.3) need the profiler's Part A special-code evidence and the SMOTE check.
+4. **wilt** — **pipeline check only** (`role: pipeline-check`, DRAFT card). A CPU smoke test of the generic data, profiler and rule code. Never a study result, and it gets no prereg tag.
+
+`business_licenses` and `university` are **not** in this build. They stay optional and would be added later through Prompt 7 (roadmap BD).
+
+Phase 2 runs for every chosen study dataset whose Gate 2 says GO.
 
 ## 4. A dataset not listed here
 Put its CSV at `datasets/<name>/source/<name>.csv` (git-ignored, like the others) and run Prompt 7 with that name (or list it in Prompt 1, before the build), naming the target column. Claude Code drafts the card from the profiler, adds a section here, and asks about every field. It works if the data is one table with one target column (binary, multiclass or numeric), has well over 1,000 rows, and a serialized row fits GPT-2's 1,024-token context (S46). Dates, free text and ID columns need a decision (usually `drop_columns`); a need for a new card field is a stop-and-ask.

@@ -190,7 +190,7 @@ C has two stages:
    - m = [log π(c) − log π(r)] − [log π_ref(c) − log π_ref(r)].
    - λ_reg = 0.1.
    - With q = 1 this is exactly ReTabSyn's DPO-Positive loss.
-7. **Re-measure** on a fresh model-setting sample. Optionally run one more round (S75 is not specified yet).
+7. **Re-measure** on a fresh model-setting sample. One round only: no second round of pair building or training (S75, user, 2026-10-11).
 
 **Worked example (REFERENCE numbers).** Rule {marital-status=Married-civ-spouse} → {sex=Male}, with target t = 399/460 = 0.8674.
 

@@ -26,14 +26,14 @@ S01–S08 and S10 are written with the Adult card's values. For every other data
 
 | ID | Setting | Value | Status |
 |---|---|---|---|
-| S01 | Reference dataset | UCI Adult, all 15 columns in UCI order (`age` first, `income` last). It runs first, and its REFERENCE checks (§4.8, `status.md` §2.1) prove the generic code | DEFAULT |
-| S02 | Raw source | `datasets/adult/data/adult.zip` (sha256 `7537312dd56c2b98035880805ce99e68183a30ee468aa5329d6df0fbb3cc21bb`): `adult.data`, then `adult.test` | DEFAULT |
+| S01 | Reference dataset | UCI Adult, all 15 columns in UCI order (`age` first, `income` last). It runs first, and its REFERENCE checks (§4.8, `status.md` §2.1) prove the generic code | CONFIRMED |
+| S02 | Raw source | `datasets/adult/data/adult.zip` (sha256 `7537312dd56c2b98035880805ce99e68183a30ee468aa5329d6df0fbb3cc21bb`): `adult.data`, then `adult.test` | CONFIRMED |
 | S03 | Cleaning | Skip `adult.test`'s first line (`\|1x3 Cross validator`). Strip whitespace around values. Strip the trailing "." from `adult.test` labels. Drop every row containing "?" | DECIDED |
 | S04 | Test split | `train_test_split(clean, test_size=0.2, random_state=42)` on the 45,222 clean rows (not stratified). Identical for all seeds | DECIDED |
 | S05 | Training rows | `pool.sample(n=1000, random_state=s).reset_index(drop=True)` | DECIDED |
 | S06 | Mining / validation | `mine, val = train_test_split(train, test_size=0.5, random_state=s)`. The first output is mining (500 rows), the second is validation (500 rows) | DECIDED |
 | S07 | Seeds | s ∈ {0, 1, 2} | DECIDED |
-| S08 | Generator input | Per seed, a CSV of the 1,000 training rows with `SOURCE_LABEL="train"` and no test rows. Test rows go in a separate file | DEFAULT |
+| S08 | Generator input | Per seed, a CSV of the 1,000 training rows with `SOURCE_LABEL="train"` and no test rows. Test rows go in a separate file | CONFIRMED |
 | S09 | Dataset cards | Every dataset-specific value lives in `configs/ar/datasets/<d>.yaml` (fields in `datasets.md` §1). The code reads nothing dataset-specific from anywhere else, and supports binary, multiclass and regression targets (§13) | DECIDED (user, 2026-10-11) |
 
 ### Transaction view and rules
@@ -44,10 +44,10 @@ S01–S08 and S10 are written with the Adult card's values. For every other data
 | S11 | Numeric bins | See §4.1. Fitted on the 1,000 training rows, then frozen | DECIDED |
 | S12 | Item labels | See §4.1 | DECIDED |
 | S13 | Unseen values | Excluded from scoring and counted | DECIDED |
-| S14 | Near-constant columns | A column whose most frequent value covers ≥ 99% of the 1,000 training rows is left out of the transaction view for that seed and listed in `bins.json`. No Adult column qualifies (REFERENCE: highest share 0.963), so Adult is unaffected | DEFAULT |
-| S15 | Column types | A CONFIRMED card lists every column as numeric or categorical; the code never infers types at run time. To draft a card, the profiler proposes numeric for a numeric-dtype column with more than 15 distinct values in the pool, and categorical otherwise (REFERENCE: this gives Adult's 6 numeric columns) | DEFAULT |
-| S16 | Profiler | `assoc/profile.py` (§13 G5): flags for drafting a card. It decides nothing by itself | DEFAULT |
-| S17 | Value representation | Numeric columns whose values are all whole numbers are stored as integers (as Adult's are). Categorical columns listed in the card's `text_codes` are stored as text codes (§13 G2). Everything else is stored as in the cleaned source. No effect on Adult | DEFAULT |
+| S14 | Near-constant columns | A column whose most frequent value covers ≥ 99% of the 1,000 training rows is left out of the transaction view for that seed and listed in `bins.json`. No Adult column qualifies (REFERENCE: highest share 0.963), so Adult is unaffected | CONFIRMED |
+| S15 | Column types | A CONFIRMED card lists every column as numeric or categorical; the code never infers types at run time. To draft a card, the profiler proposes numeric for a numeric-dtype column with more than 15 distinct values in the pool, and categorical otherwise (REFERENCE: this gives Adult's 6 numeric columns) | CONFIRMED |
+| S16 | Profiler | `assoc/profile.py` (§13 G5): flags for drafting a card. It decides nothing by itself | CONFIRMED |
+| S17 | Value representation | Numeric columns whose values are all whole numbers are stored as integers (as Adult's are). Categorical columns listed in the card's `text_codes` are stored as text codes (§13 G2). Everything else is stored as in the cleaned source. No effect on Adult | CONFIRMED |
 | S20 | Miner | FP-growth (mlxtend 0.25.0). Itemsets of at most 3 items (so LHS ≤ 2). Minimum support 0.02 on the mining half | DECIDED |
 | S21 | Rule shape | RHS is one item whose column is not the target (Adult: `income`). The target may appear in the LHS. LHS and RHS columns differ | DECIDED |
 | S22 | Mining filters (mining half) | See §4.2 | DECIDED |
@@ -63,27 +63,27 @@ S01–S08 and S10 are written with the Adult card's values. For every other data
 
 | ID | Setting | Value | Status |
 |---|---|---|---|
-| S30 | Vanilla | `main` at `59f4898` as is, quirks included (`status.md` §4.3) | DEFAULT |
-| S31 | Backbone | `gpt2` (already cached) | DEFAULT |
-| S32 | Model A (GReaT) | `pretrain.py`: 50 epochs, batch 64, fp16 as coded, `--shuffle_data`, `--split_label`, `--efficient_finetuning ""` | DEFAULT |
-| S33 | SMOTE | `--N_aug -114514` in both scripts (5,000 rows at N = 1,000; the paper's M(N) = 5). `--test_idx s` | DEFAULT |
-| S34 | Model B (ReTabSyn DPO) | `DPOFeatureAndTarget.py`: β 0.1, λ_reg 0.1, 3 epochs, learning rate 1e-4, per-device batch 64, `--perturb_target_prob 0.5`, `--shuffle 1`, `--dpo_data 0`, `--max_seq_len 512` (required but unused). Every other argument at its default | DEFAULT |
-| S35 | Training seed | `--seed s` for A and B | DEFAULT |
-| S36 | DPO checkpoints | `--save_strategy no`. The final model is still saved | DEFAULT |
-| S37 | DPO pair train/eval split | `--pair_split_seed s` | DEFAULT |
-| S38 | Optional B_lib | B with the learning rate and batch size left unset (library values 1e-6 and 8). Seed 0, model setting only. Informational; not used by any gate | DEFAULT (optional) |
+| S30 | Vanilla | `main` at `59f4898` as is, quirks included (`status.md` §4.3) | CONFIRMED |
+| S31 | Backbone | `gpt2` (already cached) | CONFIRMED |
+| S32 | Model A (GReaT) | `pretrain.py`: 50 epochs, batch 64, fp16 as coded, `--shuffle_data`, `--split_label`, `--efficient_finetuning ""` | CONFIRMED |
+| S33 | SMOTE | `--N_aug -114514` in both scripts (5,000 rows at N = 1,000; the paper's M(N) = 5). `--test_idx s` | CONFIRMED |
+| S34 | Model B (ReTabSyn DPO) | `DPOFeatureAndTarget.py`: β 0.1, λ_reg 0.1, 3 epochs, learning rate 1e-4, per-device batch 64, `--perturb_target_prob 0.5`, `--shuffle 1`, `--dpo_data 0`, `--max_seq_len 512` (required but unused). Every other argument at its default | CONFIRMED |
+| S35 | Training seed | `--seed s` for A and B | CONFIRMED |
+| S36 | DPO checkpoints | `--save_strategy no`. The final model is still saved | CONFIRMED |
+| S37 | DPO pair train/eval split | `--pair_split_seed s` | CONFIRMED |
+| S38 | Optional B_lib | B with the learning rate and batch size left unset (library values 1e-6 and 8). Seed 0, model setting only. Informational; not used by any gate | CONFIRMED (optional) |
 
 ### Sampling
 
 | ID | Setting | Value | Status |
 |---|---|---|---|
-| S40 | Sampling settings | **model**: temperature 1.0, `top_k` 0 (off), `top_p` 1.0. **default**: temperature 0.7, `top_k` 50, `top_p` 1.0 (the vanilla sampler) | DEFAULT |
+| S40 | Sampling settings | **model**: temperature 1.0, `top_k` 0 (off), `top_p` 1.0. **default**: temperature 0.7, `top_k` 50, `top_p` 1.0 (the vanilla sampler) | CONFIRMED |
 | S41 | Start column | First column of the card's order (Adult: `age`). Start values drawn from the SMOTE-augmented training frame, exactly as vanilla does | DECIDED |
-| S42 | `max_length` | ceil(1.3 × the largest GPT-2 token count over the serialized augmented training rows) | DEFAULT |
-| S43 | Generation batch | 100 sequences per `generate` call | DEFAULT |
+| S42 | `max_length` | ceil(1.3 × the largest GPT-2 token count over the serialized augmented training rows) | CONFIRMED |
+| S43 | Generation batch | 100 sequences per `generate` call | CONFIRMED |
 | S44 | Sample sizes | 10,000 parsed rows per evaluation table. 30,000 per pool | DECIDED |
-| S45 | Sampling seed | A fixed integer per (seed, model, setting), recorded in the manifest | DEFAULT |
-| S46 | Context limit | If S42's `max_length` exceeds 1,024 tokens (GPT-2's context), stop before any GPU job and ask | DEFAULT |
+| S45 | Sampling seed | A fixed integer per (seed, model, setting), recorded in the manifest | CONFIRMED |
+| S46 | Context limit | If S42's `max_length` exceeds 1,024 tokens (GPT-2's context), stop before any GPU job and ask | CONFIRMED |
 
 ### Metrics and gates
 
@@ -91,16 +91,16 @@ S01–S08 and S10 are written with the Adult card's values. For every other data
 |---|---|---|---|
 | S50 | Association metrics | §7.1, computed separately for target, held-out and hard rules | DECIDED |
 | S51 | Retention window and hardening threshold | Window: 0.70 ≤ c ≤ 0.97. Hardening threshold: 0.99 | DECIDED |
-| S52 | Utility, binary targets (Adult) | Classifiers DECIDED: logistic regression, Gaussian NB, decision tree, random forest, XGBoost, CatBoost. Each is trained on a synthetic table and tested on the test split; report AUROC. ECE and Brier for logistic regression and XGBoost. Preprocessing and settings in §7.3 are DEFAULT | DECIDED / DEFAULT |
-| S53 | Privacy | DCR and exact-copy share (§7.4) | DEFAULT |
-| S54 | Fidelity | Shape and Corr (§7.7), implemented in-house, after the Gate 2 essentials. α-precision/β-recall and MIA: not yet decided | DEFAULT / NOT SPECIFIED |
-| S55 | Parse-failure precondition | Each evaluation table must have a parse-failure rate below 5% before gating | DEFAULT |
-| S56 | Utility, multiclass targets | The same six classifiers; macro one-vs-rest AUROC; top-label ECE (15 bins) and multiclass Brier for logistic regression and XGBoost (§7.3) | DEFAULT |
-| S57 | Utility, regression targets | Linear regression, decision tree, random forest, XGBoost and CatBoost regressors; R² and RMSE (§7.3) | DEFAULT |
-| S58 | Primary utility | Mean AUROC (binary), mean macro AUROC (multiclass) or mean R² (regression) over the models. Every utility rule in §9–§11 uses it, with the tolerances written there | DEFAULT |
-| S60 | Gate 2 | §9. The floor-relative reading of the exaggeration condition is an open question (Q2) and must be settled before the first prereg tag (`phase1-prereg-adult`) | DECIDED (with Q2–Q3 open) |
-| S61 | Go / no-go | §11. The operational readings marked there are DEFAULT (open question Q4) | DECIDED / DEFAULT |
-| S62 | Gates per dataset | Gate 1, the Gate 2 preconditions, Gate 2 and the go/no-go are applied to each dataset separately, with the same thresholds and the same Q2–Q5 answers. A dataset that fails Gate 1 is reported and stopped; thresholds are never changed for a dataset | DEFAULT |
+| S52 | Utility, binary targets (Adult) | Classifiers DECIDED: logistic regression, Gaussian NB, decision tree, random forest, XGBoost, CatBoost. Each is trained on a synthetic table and tested on the test split; report AUROC. ECE and Brier for logistic regression and XGBoost. The preprocessing and settings in §7.3 are CONFIRMED (user, 2026-10-11) | DECIDED / CONFIRMED |
+| S53 | Privacy | DCR and exact-copy share (§7.4) | CONFIRMED |
+| S54 | Fidelity | Shape and Corr (§7.7), implemented in-house, after the Gate 2 essentials. α-precision/β-recall and MIA: still NOT SPECIFIED (Q8, due in Prompt 8) | CONFIRMED / NOT SPECIFIED |
+| S55 | Parse-failure precondition | Each evaluation table must have a parse-failure rate below 5% before gating | CONFIRMED |
+| S56 | Utility, multiclass targets | The same six classifiers; macro one-vs-rest AUROC; top-label ECE (15 bins) and multiclass Brier for logistic regression and XGBoost (§7.3) | CONFIRMED |
+| S57 | Utility, regression targets | Linear regression, decision tree, random forest, XGBoost and CatBoost regressors; R² and RMSE (§7.3) | CONFIRMED |
+| S58 | Primary utility | Mean AUROC (binary), mean macro AUROC (multiclass) or mean R² (regression) over the models. Every utility rule in §9–§11 uses it, with the tolerances written there | CONFIRMED |
+| S60 | Gate 2 | §9. Exaggeration is measured relative to the floor, and condition (c) applies in every seed (Q2 and Q3, settled by the user on 2026-10-11) | DECIDED |
+| S61 | Go / no-go | §11. The operational readings marked there are CONFIRMED as written (Q4, user, 2026-10-11) | DECIDED / CONFIRMED |
+| S62 | Gates per dataset | Gate 1, the Gate 2 preconditions, Gate 2 and the go/no-go are applied to each dataset separately, with the same thresholds and the same Q2–Q5 answers. A dataset that fails Gate 1 is reported and stopped; thresholds are never changed for a dataset | CONFIRMED |
 
 ### Phase 2 (method C)
 
@@ -110,18 +110,18 @@ S01–S08 and S10 are written with the Adult card's values. For every other data
 | S71 | C: λ and pairs | λ comes from raking a 30,000-row model-setting pool of B on the target rules (at most 200 sweeps, tolerance 1e-4). Per-row sum; clip to ±3; skip \|λ\| < 0.05; at most 400 pairs per consequent item; real rows only | DECIDED |
 | S72 | C: loss | Soft-label DPO plus the DPO-Positive penalty. β 1.0, λ_reg 0.1 | DECIDED |
 | S73 | C: serialization | Prompt ends with ","; completion is " col is value" | DECIDED |
-| S74 | C: learning rate, epochs, batch | Propose a small grid on seed 0, selected on training-side targets only (§10.7). Ask before running it | NOT SPECIFIED |
-| S75 | C: second-round threshold | — | NOT SPECIFIED |
-| S76 | C: noise gate | Suggested: skip rules whose current confidence lies inside the target's Wilson interval | NOT SPECIFIED |
-| S77 | E (extra SFT) | Optional | NOT SPECIFIED |
+| S74 | C: learning rate, epochs, batch | A small grid on seed 0, selected on training-side targets only (§10.7). Claude Code proposes the grid in Prompt 5; the user approves it once; the same grid then serves every dataset and is written to `configs/ar/phase2.yaml` | CONFIRMED |
+| S75 | C: second-round threshold | One round only: measure, build pairs, train, re-measure, then stop. No second round, and no threshold to compute | CONFIRMED |
+| S76 | C: noise gate | Skip a target rule whose current confidence on B's pool lies inside that rule's Wilson 95% interval (S24), so C does not chase sampling noise in the 1,000 rows. Record every skipped rule | CONFIRMED |
+| S77 | E (extra SFT) | No E. It is not in the run matrix (§10.9); adding it later would be a new decision | CONFIRMED |
 
 ### Environment
 
 | ID | Setting | Value | Status |
 |---|---|---|---|
-| S80 | Environment | Clone `retabsyn` into `retabsyn_ar`. Add `mlxtend==0.25.0`, `statsmodels`, `pytest` and nothing else. Lock to `env/requirements.lock.txt`. Fallback if the env check fails inside TRL or datasets: rebuild from `environment.x86_64.yml` plus the same three packages, then re-check | DEFAULT |
-| S81 | Offline mode | `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1` in every job (gpt2 is already cached under `~/.cache/huggingface`) | DEFAULT |
-| S82 | Disk | `runs/` lives on the home NFS volume (200 GB in total). DPO checkpoints off | DEFAULT |
+| S80 | Environment | Clone `retabsyn` into `retabsyn_ar`. Add `mlxtend==0.25.0`, `statsmodels`, `pytest` and nothing else. Lock to `env/requirements.lock.txt`. Fallback if the env check fails inside TRL or datasets: rebuild from `environment.x86_64.yml` plus the same three packages, then re-check | CONFIRMED |
+| S81 | Offline mode | `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1` in every job (gpt2 is already cached under `~/.cache/huggingface`) | CONFIRMED |
+| S82 | Disk | `runs/` lives on the home NFS volume (200 GB in total). DPO checkpoints off | CONFIRMED |
 
 ## 2. Layout and run conventions
 
@@ -154,7 +154,7 @@ runs/<d>/phase1/s{s}/B/                       DPOFeatureAndTarget.py outputs for
 runs/<d>/phase1/s{s}/samples/{A|B}_{model|default}/   samples.csv, order.csv, sample_stats.json
 runs/<d>/phase1/s0/samples/Blib_model/        optional (S38)
 runs/<d>/phase1/scores/                       per-table metric files
-runs/<d>/phase2/s{s}/{pool,D1,D2,D3,C,E}/     Phase 2
+runs/<d>/phase2/s{s}/{pool,D1,D2,D3,C}/       Phase 2 (no E: S77)
 ```
 
 ### 2.3 Manifest fields
@@ -359,7 +359,8 @@ Record the training wall time.
 
 1. **Rebuild the augmented frame** exactly as `DPOFeatureAndTarget.py` does:
    - the training CSV without `SOURCE_LABEL`;
-   - plus `smote.generate_smote_synthetic(train, n_samples=5000, integer_columns=<int64 columns>, random_state=42+s)`, concatenated.
+   - plus `smote.generate_smote_synthetic(train, n_samples=5000, integer_columns=<integer columns>, random_state=42+s)`, concatenated.
+     `<integer columns>` is built exactly as the vanilla scripts build it: every column whose dtype is one of `int64`, `int32`, `int16`, `int8` (`pretrain.py:88-92`, `DPOFeatureAndTarget.py:366-369`). Do not pass `None`: `smote.py:41-42` then rounds nothing, despite what its docstring says.
 
    Hash it with an order-invariant hash: sort the rows canonically before hashing. `pretrain.py` also shuffles rows, but the shuffle does not change the start distribution. For A and B, the hash must match the one the training wrapper recorded with the same helper.
 2. **Build the model:**
@@ -551,15 +552,15 @@ Apply these mechanically to **target rules, model setting**. Report the default 
 
 | Outcome | Condition |
 |---|---|
-| GO | Any of: (a) B's wMAE ≥ floor_s + 0.02 for every seed s; (b) B's exaggeration has the same sign in every seed, with magnitude ≥ 0.01 in every seed; (c) B's median exception retention is outside [0.8, 1.25] in every seed |
+| GO | Any of: (a) B's wMAE ≥ floor_s + 0.02 for every seed s; (b) B's **floor-relative** exaggeration (B's exaggeration − floor_s's exaggeration) has the same sign in every seed, with magnitude ≥ 0.01 in every seed; (c) B's median exception retention is outside [0.8, 1.25] in every seed |
 | GO, strongest case (flag it) | B's wMAE ≥ A's wMAE + 0.02 in every seed: ReTabSyn's DPO itself distorts association strength |
-| STOP: no problem | For both A and B, in every seed: wMAE ≤ floor_s + 0.01, \|exaggeration\| < 0.01, retention within [0.8, 1.25] |
+| STOP: no problem | For both A and B, in every seed: wMAE ≤ floor_s + 0.01, \|exaggeration − floor_s's exaggeration\| < 0.01, retention within [0.8, 1.25] |
 | STOP: sampler only | No GO condition holds in the model setting, but one holds in the default setting. Report the sampler effect; the method is not needed |
 | Mixed | Anything else. Report it and ask the user |
 
-**Open questions to settle before the first prereg tag (`phase1-prereg-adult`):**
-- Q2: condition (b), and the exaggeration test in the "STOP: no problem" row, ignore the floor's own exaggeration (REFERENCE seed 0: +0.012 for target rules). The proposed amendment measures exaggeration relative to the floor (model's exaggeration − the floor's exaggeration) in both places.
-- Q3: confirm the "every seed" reading of condition (c).
+**Settled by the user on 2026-10-11 (Q2, Q3; `status.md` §6, §7). Both readings are now binding and are fixed before any result:**
+- **Q2, floor-relative exaggeration.** Condition (b) and the exaggeration test in the "STOP: no problem" row both subtract the floor's own exaggeration (REFERENCE seed 0: +0.012 for target rules), because the floor's exaggeration is selection bias, not a model defect. A model that merely copies the 1,000 training rows therefore cannot trigger GO on condition (b). The per-seed floor exaggeration is reported next to every value.
+- **Q3, every seed.** Condition (c) requires the median exception retention to be outside [0.8, 1.25] in **every** seed, matching conditions (a) and (b).
 
 Write `docs/ar/<d>/gate2.md`:
 - the inputs, with artifact paths;
@@ -621,10 +622,12 @@ Accumulate λ_k += log(a_1 / a_0), where a_1 and a_0 are those two multipliers. 
 2. **Selection rule:** the lowest target-rule wMAE, measured on a fresh 10,000-row model-setting sample against the **1,000-row targets t_k**.
 3. **Guard:** the primary utility (S58) must not drop by more than 0.01. Measure this guard by training on the synthetic table and testing on the **1,000 real training rows**.
 4. Never use the test split or held-out rules for tuning.
-5. Ask the user to approve the grid once, then run it.
+5. Claude Code proposes the grid in Prompt 5 (roadmap B4); the user approves it once; the approved grid goes into `configs/ar/phase2.yaml` and then serves every dataset unchanged (S74, user, 2026-10-11).
+6. **One round only (S75).** After the fresh measurement in step 2 there is no second round of pair building or training.
+7. **Noise gate (S76).** Before building pairs, drop every target rule whose confidence on B's pool lies inside that rule's Wilson 95% interval (S24), and record the dropped rules in the run outputs.
 
-### 10.8 E (optional, S77)
-Extra likelihood training on real rows from the target-rule regions. Only if the user decides it.
+### 10.8 E (extra SFT): not run (S77)
+Extra likelihood training on real rows from the target-rule regions was considered and **dropped** (user, 2026-10-11). It is not part of the run matrix. Adding it later would be a new decision, recorded in `status.md` §7.
 
 ### 10.9 Run matrix (per seed)
 
@@ -634,14 +637,13 @@ Extra likelihood training on real rows from the target-rule regions. Only if the
 | D1, D2, D3 | 1 each (CPU) |
 | C training | 1 |
 | C samples (model, default) | 2 |
-| Optional E | 1 training + 2 samples |
 | Scoring | 1 |
 
-Seed 0 also runs the tuning grid first.
+Seed 0 also runs the tuning grid first. There is no E and no second round (S75, S77).
 
 ## 11. Go / no-go after Phase 2
 
-Apply mechanically to the model setting, per dataset (S62). The operational readings marked † are DEFAULT (open question Q4).
+Apply mechanically to the model setting, per dataset (S62). The operational readings marked † were confirmed by the user on 2026-10-11 as written here (Q4; `status.md` §6, §7), so they are binding and fixed before any result.
 
 | Verdict | Condition |
 |---|---|

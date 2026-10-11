@@ -1,19 +1,19 @@
 # Status, evidence and decision log
 
-Last updated: 2026-10-11, at the handoff from the Claude web conversation.
+Last updated: 2026-10-11, after Prompt 1 (roadmap B0): intake verified and every decision recorded.
 Update this file at the end of every Claude Code session: the snapshot, the checklist and the decision log.
 
 ## 1. Snapshot
 
 | Item | State |
 |---|---|
-| Branch | `exp/ar-mining` = `main` (`59f4898`) + one `.gitignore` commit (`d7eeeb3`) |
+| Branch | `exp/ar-mining` = `main` (`59f4898`) + the `.gitignore` commit (`d7eeeb3`) + the handoff commits (`602e3d4`, `7994d5f`) + this decision commit. No vanilla `.py` file is changed: `git diff --name-only main..HEAD -- '*.py'` lists only `reference/ar/*.py` |
 | Experiment code in the repo | None yet: no `assoc/`, no tests, no job scripts, no evaluation code |
 | Handoff files | `CLAUDE.md`, `docs/ar/*` (including `datasets.md`), `reference/ar/*` |
-| Datasets | The code must be general to all datasets (user, 2026-10-11): everything dataset-specific lives in dataset cards (`datasets.md`, protocol §13). Adult is the reference and runs first. No card is CONFIRMED yet |
+| Datasets | The code must be general to all datasets (user, 2026-10-11): everything dataset-specific lives in dataset cards (`datasets.md`, protocol §13). Chosen for this build (user, 2026-10-11): `adult` (reference), `diabetes_UCI` and `BRFSS` (study), plus `wilt` as a pipeline check only. The Adult card's values are confirmed; the card file itself is written in Prompt 2, so no card file is CONFIRMED on disk yet |
 | Model runs (A, B, C) | NOT RUN |
 | Rule pipeline on real Adult data | REFERENCE only (Claude web sandbox, seeds 0–2) |
-| Current phase | B0, intake (`roadmap.md`) |
+| Current phase | B0 complete (2026-10-11): repo state and hashes verified, code facts spot-checked, every decision recorded. Next: B1 (Prompt 2) |
 | Superseded document | The web spec doc "Association-Rule Calibration for ReTabSyn: Reproducible Experiment Specification" (claude.ai/code/artifact/143e617a-aec5-4e0b-a970-05e18fc315a7). Where it differs from `docs/ar/*`, `docs/ar` wins. Main differences: data built from `adult.zip` (same rows); the definition of vanilla; the two sampling settings; the environment; the flags; open questions Q2–Q5 |
 
 ## 2. Evidence register
@@ -198,7 +198,7 @@ Source: `reference/ar/toy_dpo_9010.py`.
 - Raking reached the floor on target rules and improved held-out rules (0.074 → 0.049), but only at about 8% acceptance or with 18% duplicates.
 
 ### 2.4 Code facts that shape the protocol (CODE)
-Summarised from `markdowns/retabsyn_repo_audit.md`. Section numbers refer to that audit.
+Summarised from `markdowns/main_repo_audit.md`. Section numbers refer to that audit.
 
 - **Origin of `main`.** `main` = public `80bfe73` + 8 local commits (§1.4).
   - The DPO stage is byte-identical to the public code.
@@ -322,7 +322,7 @@ Seeding the pair split with `--pair_split_seed` is allowed: it adds no new behav
 | Only one GPU node; no partition time limit | `--time` set from the timing run |
 | No scratch space; 200 GB NFS home | Keep `runs/` small |
 | Vanilla scripts hard-code `HOME` and conda paths | New scripts take paths only from `slurm/ar/common.sh` |
-| Stale `__pycache__/` and `.pytest_cache/` in the working tree | Delete them in B1 |
+| Stale `__pycache__/` in the working tree (`scripts/__pycache__`, `tests/__pycache__`; no `.pytest_cache/` exists, verified 2026-10-11 with `find`) | Delete them in B1 |
 | Wilt labels look swapped | Irrelevant: wilt is a pipeline check only (`datasets.md` §2.6) |
 | Categories stored as numbers (BRFSS, parts of business_licenses and university) are interpolated by SMOTE into codes that do not exist (by reading the audit; not measured) | The profiler's SMOTE check measures it; the card's `text_codes` field prevents it (protocol S17, §13 G2) |
 
@@ -331,7 +331,7 @@ Seeding the pair split with `--pair_split_seed` is allowed: it adds no new behav
 Mirrors `roadmap.md`. Tick each item with the date and the artifact path.
 
 **Build (Claude Code):**
-- [ ] B0: handoff read, repo state verified; DEFAULT settings, the Adult card, Q2–Q5, S74–S77 and the dataset list decided; decisions recorded
+- [x] **B0 (2026-10-11):** handoff read; repo state and all 8 sha256 values verified; the code facts spot-checked with file:line; all 33 DEFAULT settings CONFIRMED as recommended; the Adult card values confirmed; Q2–Q5 answered; S74–S77 decided; the dataset list recorded. Artifacts: `docs/ar/protocol.md` §1/§9/§10.7–§10.9/§11, this file §6 and §7
 - [ ] B1: `retabsyn_ar` env locked; `slurm/ar/common.sh`; run and manifest utilities; Adult card CONFIRMED; generic loader; Adult data with exact counts; G1 test passes; env-check job passed
 - [ ] B2: rules and metrics ported, dataset-agnostic; Adult regression exact for seeds 0–2; Adult Gate 1 passed; profiler matches its Adult REFERENCE output; wilt smoke; every chosen dataset's card CONFIRMED, with data, rules and Gate 1 recorded
 - [ ] B3: flags added (diff limited to the flags); vanilla path unchanged; sampler; scorer for all three target types; floors and real-data references for every CONFIRMED dataset; Gate 2 evaluator tested; GPU checks passed
@@ -352,19 +352,21 @@ Add a row for any other dataset when its card is drafted.
 
 ## 6. Open questions
 
-| # | Question | Recommended answer | Needed by |
-|---|---|---|---|
-| Q1 | Confirm or override every DEFAULT setting in `protocol.md` §1 (including the generality settings S14–S17, S46, S56–S58, S62) and the Adult card | As written | Prompt 1 |
-| Q2 | Gate 2 condition (b) and the "STOP: no problem" row: the floor's own exaggeration is +0.012 for target rules at seed 0 (REFERENCE), so a model that copies the training rows could trigger GO. Should exaggeration be measured relative to the floor in both places? | Yes: use (the model's exaggeration − the floor's exaggeration) | Before `phase1-prereg-adult` |
-| Q3 | Gate 2 condition (c): require retention outside [0.8, 1.25] in every seed, matching conditions (a) and (b)? | Yes | Before `phase1-prereg-adult` |
-| Q4 | Operational readings in the go/no-go (§11 †): what "privacy not worse" and "beats on cost or on held-out rules" mean | As written in §11 | Before `phase1-prereg-adult` |
-| Q5 | Parse-failure precondition of 5% (S55) | 5% | Before `phase1-prereg-adult` |
-| Q6 | C tuning grid (S74) | Claude Code proposes it in Prompt 5; the user approves it once; the same grid serves every dataset | Prompt 5 |
-| Q7 | Second round (S75), noise gate (S76), E (S77) | One round only; the suggested Wilson-interval noise gate; no E | Prompt 1 (the batch pipeline needs them before any result) |
-| Q8 | α-precision/β-recall and MIA: implement or skip | Decide before the report | Prompt 8 |
-| Q9 | Add CGM-relax (closest prior work) as an extra baseline | Only if Phase 2 is promising | After the Phase-2 runs |
-| Q10 | Which further datasets to build cards for, and in what order | diabetes_UCI, then BRFSS; business_licenses and university optional; wilt only as a pipeline check (`datasets.md` §3). Supersedes the earlier answer "only if Phase 2 is promising" (decision log, 2026-10-11) | Prompt 1 |
-| Q11 | Each chosen dataset's open card decisions (`datasets.md` §2) | Settled with profiler evidence in Prompt 3 (later datasets: Prompt 7) | Before that dataset's prereg tag |
+Answered on 2026-10-11 (Prompt 1), in one message from the user: "Confirm everything as recommended, including Q2–Q5 and S74–S77. Datasets: adult, diabetes_UCI, BRFSS (wilt only as a pipeline check)." The answers below are binding and were fixed before any result exists.
+
+| # | Question | Recommended answer | Needed by | Answer (2026-10-11) |
+|---|---|---|---|---|
+| Q1 | Confirm or override every DEFAULT setting in `protocol.md` §1 (including the generality settings S14–S17, S46, S56–S58, S62) and the Adult card | As written | Prompt 1 | **CONFIRMED as written.** All 33 DEFAULT settings (S01, S02, S08, S14–S17, S30–S38, S40, S42, S43, S45, S46, S52 preprocessing, S53, S54 Shape/Corr, S55–S58, S61 † readings, S62, S80–S82) are now CONFIRMED in `protocol.md` §1, as are the Adult card values |
+| Q2 | Gate 2 condition (b) and the "STOP: no problem" row: the floor's own exaggeration is +0.012 for target rules at seed 0 (REFERENCE), so a model that copies the training rows could trigger GO. Should exaggeration be measured relative to the floor in both places? | Yes: use (the model's exaggeration − the floor's exaggeration) | Before `phase1-prereg-adult` | **Yes.** Exaggeration is measured relative to the floor (model − floor) in Gate 2 condition (b) and in the "STOP: no problem" row. Written into `protocol.md` §9.2; S60 no longer carries an open question |
+| Q3 | Gate 2 condition (c): require retention outside [0.8, 1.25] in every seed, matching conditions (a) and (b)? | Yes | Before `phase1-prereg-adult` | **Yes.** Condition (c) requires retention outside [0.8, 1.25] in every seed. Written into `protocol.md` §9.2 |
+| Q4 | Operational readings in the go/no-go (§11 †): what "privacy not worse" and "beats on cost or on held-out rules" mean | As written in §11 | Before `phase1-prereg-adult` | **As written in §11.** Privacy not worse = C's exact-copy share ≤ B's + 0.01 and C's median DCR ≥ 0.95 × B's; "beats D2/D3" = cost (C's target wMAE ≤ D2's + 0.01 while D2 acceptance < 30% and D3 duplicates > 5%) or held-out (C's held-out wMAE below both, every seed). The † readings are binding (`protocol.md` §11) |
+| Q5 | Parse-failure precondition of 5% (S55) | 5% | Before `phase1-prereg-adult` | **5%** (S55, CONFIRMED). Applied as a Gate 2 precondition per table (`protocol.md` §9.1) |
+| Q6 | C tuning grid (S74) | Claude Code proposes it in Prompt 5; the user approves it once; the same grid serves every dataset | Prompt 5 | **As recommended.** Claude Code proposes the grid in Prompt 5; the user approves it once; one grid serves every dataset, written to `configs/ar/phase2.yaml` (S74 CONFIRMED, `protocol.md` §10.7) |
+| Q7 | Second round (S75), noise gate (S76), E (S77) | One round only; the suggested Wilson-interval noise gate; no E | Prompt 1 (the batch pipeline needs them before any result) | **One round only** (S75), **the Wilson-interval noise gate** (S76: skip a target rule whose confidence on B's pool lies inside its Wilson 95% interval), **no E** (S77: dropped from the run matrix). All three CONFIRMED; `protocol.md` §10.7–§10.9 |
+| Q8 | α-precision/β-recall and MIA: implement or skip | Decide before the report | Prompt 8 | Still open, by design. Decide before the report (Prompt 8). S54 keeps the status CONFIRMED / NOT SPECIFIED: Shape and Corr are confirmed, α-precision/β-recall and MIA are not |
+| Q9 | Add CGM-relax (closest prior work) as an extra baseline | Only if Phase 2 is promising | After the Phase-2 runs | Still open, by design. Revisit only if Phase 2 is promising |
+| Q10 | Which further datasets to build cards for, and in what order | diabetes_UCI, then BRFSS; business_licenses and university optional; wilt only as a pipeline check (`datasets.md` §3). Supersedes the earlier answer "only if Phase 2 is promising" (decision log, 2026-10-11) | Prompt 1 | **adult, diabetes_UCI, BRFSS**, with **wilt as a pipeline check only**. business_licenses and university stay optional for Prompt 7 (BD) |
+| Q11 | Each chosen dataset's open card decisions (`datasets.md` §2) | Settled with profiler evidence in Prompt 3 (later datasets: Prompt 7) | Before that dataset's prereg tag | Still open, by design. Settled with profiler evidence in Prompt 3 (later datasets: Prompt 7), before that dataset's prereg tag |
 
 ## 7. Decision log
 
@@ -385,3 +387,17 @@ Append entries; never edit past ones.
 | 2026-10-11 | The code must be general to all datasets. Everything dataset-specific lives in dataset cards (S09); Adult is the reference dataset and runs first; the other datasets on disk are in scope, one at a time | User | `protocol.md` §13, `datasets.md` |
 | 2026-10-11 | Generality rules adopted as DEFAULT, pending confirmation: S14–S17, S46, S56–S58, S62 | Claude (web) | Q1 |
 | 2026-10-11 | Build everything first, then run the experiments as SLURM batches. Prompts 1–6 implement and smoke-test the whole pipeline, including the Phase-2 code, for every chosen dataset; the user launches full runs from `docs/ar/RUNBOOK.md`; Phase 2 still runs only after a GO. S74–S77 are therefore decided before any result | User | `roadmap.md`, `prompts.md` |
+| 2026-10-11 | **Prompt 1 (B0) intake verified.** Branch `exp/ar-mining`, `main` at `59f4898`, clean tree, no `assoc/` code, handoff committed (`7994d5f`). All 7 `reference/ar/` sha256 values match §2.5 and `adult.zip` matches S02 (`sha256sum`). No vanilla `.py` file differs from `main` | Claude Code | §1, §2.5 |
+| 2026-10-11 | **Q1: all 33 DEFAULT settings CONFIRMED as recommended, with no override** — S01, S02, S08, S14–S17, S30–S38, S40, S42, S43, S45, S46, S52 (preprocessing), S53, S54 (Shape and Corr), S55–S58, S61 (the † readings), S62, S80–S82. They are now binding like DECIDED settings | User | `protocol.md` §1 |
+| 2026-10-11 | **Adult card values confirmed** (`datasets.md` §1 YAML: source, columns, types, binary target with positive class `>50K`, no drops, `transaction_exclude` = `fnlwgt` + `education-num`, no `text_codes`, split 0.2/42/1000, the `expected` counts). The card file `configs/ar/datasets/adult.yaml` is written with `status: CONFIRMED` in Prompt 2 | User | `datasets.md` §1, §2.1 |
+| 2026-10-11 | **Q2: exaggeration is measured relative to the floor** (model − floor) in Gate 2 condition (b) and in the "STOP: no problem" row, because the floor's own +0.012 is selection bias, not a model defect. A training-row copy can no longer trigger GO on (b) | User | `protocol.md` §9.2; S60 |
+| 2026-10-11 | **Q3: Gate 2 condition (c) applies in every seed**, matching (a) and (b) | User | `protocol.md` §9.2 |
+| 2026-10-11 | **Q4: the go/no-go operational readings stand as written in §11** (privacy: exact-copy share ≤ B + 0.01 and median DCR ≥ 0.95 × B; beats D2/D3 on cost or on held-out rules, with the stated thresholds) | User | `protocol.md` §11; S61 |
+| 2026-10-11 | **Q5: the parse-failure precondition is 5%** per evaluation table | User | S55; `protocol.md` §9.1 |
+| 2026-10-11 | **S74 (Q6): Claude Code proposes the C tuning grid in Prompt 5, the user approves it once, and that one grid serves every dataset**, written to `configs/ar/phase2.yaml`. Selection and the utility guard stay as in §10.7 | User | S74; `protocol.md` §10.7 |
+| 2026-10-11 | **S75 (Q7): one round only.** Measure, build pairs, train, re-measure, stop. No second round and no threshold to compute | User | S75; `protocol.md` §10.7 |
+| 2026-10-11 | **S76 (Q7): the Wilson-interval noise gate is adopted.** C skips a target rule whose confidence on B's pool lies inside that rule's Wilson 95% interval (S24); skipped rules are recorded | User | S76; `protocol.md` §10.7 |
+| 2026-10-11 | **S77 (Q7): no E.** Extra SFT is dropped from the run matrix. Adding it later would be a new decision | User | S77; `protocol.md` §10.8, §10.9 |
+| 2026-10-11 | **Q10: datasets for this build are `adult` (reference), `diabetes_UCI` and `BRFSS` (study), with `wilt` as a pipeline check only.** business_licenses and university stay optional for Prompt 7 (BD). Their card decisions come in Prompt 3 with profiler evidence (Q11) | User | `datasets.md` §3; `roadmap.md` B2 |
+| 2026-10-11 | Protocol §6 step 1 made exact: the augmented frame's `integer_columns` is every `int64/int32/int16/int8` column, as both vanilla scripts build it (`pretrain.py:88-92`, `DPOFeatureAndTarget.py:366-369`); passing `None` rounds nothing (`smote.py:41-42`, whose docstring claims otherwise). Wording only, so the port reproduces vanilla exactly | Claude Code | Prompt 1 report (b) |
+| 2026-10-11 | Audit filename corrected in the docs: the file on disk is `markdowns/main_repo_audit.md`, not the `retabsyn_repo_audit.md` name the handoff used. References fixed in `CLAUDE.md`, `status.md` §2.4 and `datasets.md`. Documentation only; no effect on the research design | Claude Code | Prompt 1 report (b) |

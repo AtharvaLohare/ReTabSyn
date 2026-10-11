@@ -23,7 +23,7 @@ Objective: take over this research project from the handoff files, confirm you a
 Scope: read-only, with two exceptions: (a) if the handoff files are not committed yet, commit them; (b) after my answers, update the settings statuses and the decision log. No code, no installs, no jobs.
 
 Do:
-1. Read CLAUDE.md, docs/ar/status.md, docs/ar/roadmap.md, docs/ar/protocol.md and docs/ar/datasets.md in full. Read docs/ar/research_spec.md §3–§6 and markdowns/retabsyn_repo_audit.md §3, §4 and §8.
+1. Read CLAUDE.md, docs/ar/status.md, docs/ar/roadmap.md, docs/ar/protocol.md and docs/ar/datasets.md in full. Read docs/ar/research_spec.md §3–§6 and markdowns/main_repo_audit.md §3, §4 and §8.
 2. Verify the repo state against status.md §1:
    - branch exp/ar-mining; main at 59f4898;
    - no assoc/ code yet; handoff files present.
