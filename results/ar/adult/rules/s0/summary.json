@@ -1,0 +1,106 @@
+{
+  "dataset": "adult",
+  "seed": 0,
+  "card_status": "CONFIRMED",
+  "card_sha256": "3b348862e661b136d1e4b5086a84c4c1ea14f1fdb3a1cf3ec07f5f3c44872dff",
+  "rows": {
+    "train": 1000,
+    "mining": 500,
+    "validation": 500
+  },
+  "transaction_columns": [
+    "age",
+    "workclass",
+    "education",
+    "marital-status",
+    "occupation",
+    "relationship",
+    "race",
+    "sex",
+    "capital-gain",
+    "capital-loss",
+    "hours-per-week",
+    "native-country",
+    "income"
+  ],
+  "near_constant_excluded": {},
+  "vocabulary_size": 112,
+  "counts": {
+    "candidates": 457,
+    "validated": 137,
+    "hard": 10,
+    "soft": 127,
+    "soft_after_duplicate_removal": 108,
+    "target": 67,
+    "heldout": 41,
+    "forbidden": 11
+  },
+  "consequent_columns": {
+    "target": {
+      "relationship": 44,
+      "sex": 21,
+      "workclass": 2
+    },
+    "heldout": {
+      "age": 12,
+      "marital-status": 29
+    }
+  },
+  "soft_target_range": [
+    0.4756944444444444,
+    0.9726027397260274
+  ],
+  "gate1": {
+    "count": 103,
+    "min_rules": 20,
+    "target_range": [
+      0.6,
+      0.97
+    ],
+    "passes": true
+  },
+  "settings": {
+    "itemizer": {
+      "n_bins": 5,
+      "point_mass_share": 0.2,
+      "near_constant_share": 0.99
+    },
+    "mining": {
+      "min_support": 0.02,
+      "max_lhs": 2,
+      "min_conf": 0.5,
+      "min_lift": 1.2,
+      "min_improvement": 0.02,
+      "explore_alpha": 0.05
+    },
+    "validation": {
+      "alpha": 0.05,
+      "method": "holm"
+    },
+    "groups": {
+      "hard_threshold": 0.98,
+      "max_jaccard": 0.8,
+      "frac_target": 0.6
+    },
+    "forbidden": {
+      "min_expected": 5.0,
+      "alpha": 0.05
+    },
+    "gate1": {
+      "min_rules": 20,
+      "target_range": [
+        0.6,
+        0.97
+      ]
+    },
+    "metrics": {
+      "soft_max": 0.97,
+      "high_min": 0.7,
+      "hardening_threshold": 0.99
+    },
+    "rake": {
+      "iters": 200,
+      "tol": 0.0001
+    }
+  }
+}

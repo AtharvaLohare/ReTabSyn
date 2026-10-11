@@ -1,0 +1,3866 @@
+{
+  "dataset": "adult",
+  "seed": 0,
+  "vocabulary": [
+    "age=<26",
+    "age=>=49.2",
+    "age=[26,33)",
+    "age=[33,41)",
+    "age=[41,49.2)",
+    "capital-gain=0",
+    "capital-gain=<4064",
+    "capital-gain=>=9812",
+    "capital-gain=[4064,7298)",
+    "capital-gain=[7298,9812)",
+    "capital-loss=0",
+    "capital-loss=<1740",
+    "capital-loss=>=1977",
+    "capital-loss=[1740,1887)",
+    "capital-loss=[1887,1977)",
+    "education=10th",
+    "education=11th",
+    "education=12th",
+    "education=1st-4th",
+    "education=5th-6th",
+    "education=7th-8th",
+    "education=9th",
+    "education=Assoc-acdm",
+    "education=Assoc-voc",
+    "education=Bachelors",
+    "education=Doctorate",
+    "education=HS-grad",
+    "education=Masters",
+    "education=Preschool",
+    "education=Prof-school",
+    "education=Some-college",
+    "hours-per-week=40",
+    "hours-per-week=<30",
+    "hours-per-week=>=50",
+    "hours-per-week=[30,45)",
+    "hours-per-week=[45,50)",
+    "income=<=50K",
+    "income=>50K",
+    "marital-status=Divorced",
+    "marital-status=Married-AF-spouse",
+    "marital-status=Married-civ-spouse",
+    "marital-status=Married-spouse-absent",
+    "marital-status=Never-married",
+    "marital-status=Separated",
+    "marital-status=Widowed",
+    "native-country=Cambodia",
+    "native-country=Canada",
+    "native-country=China",
+    "native-country=Columbia",
+    "native-country=Cuba",
+    "native-country=Dominican-Republic",
+    "native-country=El-Salvador",
+    "native-country=England",
+    "native-country=France",
+    "native-country=Germany",
+    "native-country=Greece",
+    "native-country=Guatemala",
+    "native-country=Haiti",
+    "native-country=Honduras",
+    "native-country=India",
+    "native-country=Iran",
+    "native-country=Ireland",
+    "native-country=Italy",
+    "native-country=Jamaica",
+    "native-country=Japan",
+    "native-country=Laos",
+    "native-country=Mexico",
+    "native-country=Nicaragua",
+    "native-country=Outlying-US(Guam-USVI-etc)",
+    "native-country=Peru",
+    "native-country=Philippines",
+    "native-country=Poland",
+    "native-country=Puerto-Rico",
+    "native-country=Scotland",
+    "native-country=South",
+    "native-country=Taiwan",
+    "native-country=Trinadad&Tobago",
+    "native-country=United-States",
+    "native-country=Vietnam",
+    "occupation=Adm-clerical",
+    "occupation=Armed-Forces",
+    "occupation=Craft-repair",
+    "occupation=Exec-managerial",
+    "occupation=Farming-fishing",
+    "occupation=Handlers-cleaners",
+    "occupation=Machine-op-inspct",
+    "occupation=Other-service",
+    "occupation=Priv-house-serv",
+    "occupation=Prof-specialty",
+    "occupation=Protective-serv",
+    "occupation=Sales",
+    "occupation=Tech-support",
+    "occupation=Transport-moving",
+    "race=Amer-Indian-Eskimo",
+    "race=Asian-Pac-Islander",
+    "race=Black",
+    "race=Other",
+    "race=White",
+    "relationship=Husband",
+    "relationship=Not-in-family",
+    "relationship=Other-relative",
+    "relationship=Own-child",
+    "relationship=Unmarried",
+    "relationship=Wife",
+    "sex=Female",
+    "sex=Male",
+    "workclass=Federal-gov",
+    "workclass=Local-gov",
+    "workclass=Private",
+    "workclass=Self-emp-inc",
+    "workclass=Self-emp-not-inc",
+    "workclass=State-gov"
+  ],
+  "rules": [
+    {
+      "name": "{marital-status=Never-married} -> {age=<26}",
+      "lhs": [
+        "marital-status=Never-married"
+      ],
+      "rhs": "age=<26",
+      "rhs_column": "age",
+      "stats": {
+        "conf_mine": 0.5029585798816568,
+        "lift_mine": 2.619575936883629,
+        "supp_mine": 0.17,
+        "p_mine": 7.150202122202431e-36,
+        "nA_val": 155,
+        "conf_val": 0.5096774193548387,
+        "p_val": 4.684091954148512e-31,
+        "nA_train": 324,
+        "nAb_train": 164,
+        "nb_train": 193,
+        "target": 0.5061728395061729,
+        "target_lo": 0.45198006516452743,
+        "target_hi": 0.5602209489837685,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{age=<26} -> {marital-status=Never-married}",
+      "lhs": [
+        "age=<26"
+      ],
+      "rhs": "marital-status=Never-married",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.8854166666666667,
+        "lift_mine": 2.619575936883629,
+        "supp_mine": 0.17,
+        "p_mine": 7.150202122202431e-36,
+        "nA_val": 97,
+        "conf_val": 0.8144329896907216,
+        "p_val": 4.684091954148512e-31,
+        "nA_train": 193,
+        "nAb_train": 164,
+        "nb_train": 324,
+        "target": 0.8497409326424871,
+        "target_lo": 0.7925323614664728,
+        "target_hi": 0.8932982759597623,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{income=<=50K, marital-status=Never-married} -> {age=<26}",
+      "lhs": [
+        "income=<=50K",
+        "marital-status=Never-married"
+      ],
+      "rhs": "age=<26",
+      "rhs_column": "age",
+      "stats": {
+        "conf_mine": 0.5279503105590062,
+        "lift_mine": 2.7497412008281574,
+        "supp_mine": 0.17,
+        "p_mine": 2.9060796333203457e-38,
+        "nA_val": 146,
+        "conf_val": 0.541095890410959,
+        "p_val": 9.482265970252815e-34,
+        "nA_train": 307,
+        "nAb_train": 164,
+        "nb_train": 193,
+        "target": 0.5342019543973942,
+        "target_lo": 0.4783229885296834,
+        "target_hi": 0.5892355364553893,
+        "kind": "soft"
+      }
+    },
+    {
+      "name": "{marital-status=Never-married, workclass=Private} -> {age=<26}",
+      "lhs": [
+        "marital-status=Never-married",
+        "workclass=Private"
+      ],
+      "rhs": "age=<26",
+      "rhs_column": "age",
+      "stats": {
+        "conf_mine": 0.5390070921985816,
+        "lift_mine": 2.8073286052009454,
+        "supp_mine": 0.152,
+        "p_mine": 5.317033998069704e-32,
+        "nA_val": 129,
+        "conf_val": 0.5426356589147286,
+        "p_val": 8.635504765183612e-28,
+        "nA_train": 270,
+        "nAb_train": 146,
+        "nb_train": 193,
+        "target": 0.5407407407407407,
+        "target_lo": 0.4811422733908589,
+        "target_hi": 0.5991961412254742,
+        "kind": "soft"
+      }
+    },
+    {
+      "name": "{marital-status=Never-married, race=White} -> {age=<26}",
+      "lhs": [
+        "marital-status=Never-married",
+        "race=White"
+      ],
+      "rhs": "age=<26",
+      "rhs_column": "age",
+      "stats": {
+        "conf_mine": 0.5294117647058822,
+        "lift_mine": 2.75735294117647,
+        "supp_mine": 0.144,
+        "p_mine": 1.4894200026503275e-28,
+        "nA_val": 128,
+        "conf_val": 0.546875,
+        "p_val": 4.252867825654818e-28,
+        "nA_train": 264,
+        "nAb_train": 142,
+        "nb_train": 193,
+        "target": 0.5378787878787878,
+        "target_lo": 0.47762438300694987,
+        "target_hi": 0.5970466165689189,
+        "kind": "soft"
+      }
+    },
+    {
+      "name": "{education=Some-college, marital-status=Never-married} -> {age=<26}",
+      "lhs": [
+        "education=Some-college",
+        "marital-status=Never-married"
+      ],
+      "rhs": "age=<26",
+      "rhs_column": "age",
+      "stats": {
+        "conf_mine": 0.6842105263157895,
+        "lift_mine": 3.56359649122807,
+        "supp_mine": 0.052,
+        "p_mine": 4.534265686339712e-12,
+        "nA_val": 47,
+        "conf_val": 0.8297872340425532,
+        "p_val": 1.1281153697440793e-23,
+        "nA_train": 85,
+        "nAb_train": 65,
+        "nb_train": 193,
+        "target": 0.7647058823529411,
+        "target_lo": 0.6643136684446008,
+        "target_hi": 0.8422057999125651,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{age=<26, sex=Female} -> {workclass=Private}",
+      "lhs": [
+        "age=<26",
+        "sex=Female"
+      ],
+      "rhs": "workclass=Private",
+      "rhs_column": "workclass",
+      "stats": {
+        "conf_mine": 0.9111111111111112,
+        "lift_mine": 1.2083701738874153,
+        "supp_mine": 0.082,
+        "p_mine": 0.005202113419945986,
+        "nA_val": 50,
+        "conf_val": 0.92,
+        "p_val": 0.00012996010741379401,
+        "nA_train": 95,
+        "nAb_train": 87,
+        "nb_train": 730,
+        "target": 0.9157894736842105,
+        "target_lo": 0.8425462090047543,
+        "target_hi": 0.9567124027538575,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{marital-status=Never-married, sex=Female} -> {age=<26}",
+      "lhs": [
+        "marital-status=Never-married",
+        "sex=Female"
+      ],
+      "rhs": "age=<26",
+      "rhs_column": "age",
+      "stats": {
+        "conf_mine": 0.5479452054794521,
+        "lift_mine": 2.8538812785388132,
+        "supp_mine": 0.08,
+        "p_mine": 6.368942671725088e-14,
+        "nA_val": 68,
+        "conf_val": 0.5735294117647058,
+        "p_val": 2.8270556781763426e-14,
+        "nA_train": 141,
+        "nAb_train": 79,
+        "nb_train": 193,
+        "target": 0.5602836879432624,
+        "target_lo": 0.4778339400634833,
+        "target_hi": 0.6395356554118499,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{age=<26, relationship=Not-in-family} -> {marital-status=Never-married}",
+      "lhs": [
+        "age=<26",
+        "relationship=Not-in-family"
+      ],
+      "rhs": "marital-status=Never-married",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.9310344827586207,
+        "lift_mine": 2.754539889818404,
+        "supp_mine": 0.054,
+        "p_mine": 8.898896806248654e-12,
+        "nA_val": 28,
+        "conf_val": 0.8571428571428571,
+        "p_val": 9.943306441988043e-10,
+        "nA_train": 57,
+        "nAb_train": 51,
+        "nb_train": 324,
+        "target": 0.8947368421052632,
+        "target_lo": 0.7887695089206027,
+        "target_hi": 0.9508560104608731,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{relationship=Own-child} -> {marital-status=Never-married}",
+      "lhs": [
+        "relationship=Own-child"
+      ],
+      "rhs": "marital-status=Never-married",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.8999999999999999,
+        "lift_mine": 2.6627218934911236,
+        "supp_mine": 0.126,
+        "p_mine": 3.5548943309869117e-26,
+        "nA_val": 78,
+        "conf_val": 0.8974358974358975,
+        "p_val": 1.303235044570582e-32,
+        "nA_train": 148,
+        "nAb_train": 133,
+        "nb_train": 324,
+        "target": 0.8986486486486487,
+        "target_lo": 0.8395114813296267,
+        "target_hi": 0.9376141548596655,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{relationship=Own-child} -> {age=<26}",
+      "lhs": [
+        "relationship=Own-child"
+      ],
+      "rhs": "age=<26",
+      "rhs_column": "age",
+      "stats": {
+        "conf_mine": 0.6714285714285714,
+        "lift_mine": 3.4970238095238093,
+        "supp_mine": 0.094,
+        "p_mine": 2.734114838188468e-22,
+        "nA_val": 78,
+        "conf_val": 0.6794871794871795,
+        "p_val": 7.119386103338768e-26,
+        "nA_train": 148,
+        "nAb_train": 100,
+        "nb_train": 193,
+        "target": 0.6756756756756757,
+        "target_lo": 0.5966391278235424,
+        "target_hi": 0.7458230169378405,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{relationship=Own-child, workclass=Private} -> {marital-status=Never-married}",
+      "lhs": [
+        "relationship=Own-child",
+        "workclass=Private"
+      ],
+      "rhs": "marital-status=Never-married",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.9322033898305085,
+        "lift_mine": 2.757998194764818,
+        "supp_mine": 0.11,
+        "p_mine": 1.8784994384328433e-24,
+        "nA_val": 66,
+        "conf_val": 0.9242424242424242,
+        "p_val": 1.2574290631101864e-29,
+        "nA_train": 125,
+        "nAb_train": 116,
+        "nb_train": 324,
+        "target": 0.928,
+        "target_lo": 0.8688158161825682,
+        "target_hi": 0.9616612967995742,
+        "kind": "soft"
+      }
+    },
+    {
+      "name": "{marital-status=Never-married, relationship=Own-child} -> {age=<26}",
+      "lhs": [
+        "marital-status=Never-married",
+        "relationship=Own-child"
+      ],
+      "rhs": "age=<26",
+      "rhs_column": "age",
+      "stats": {
+        "conf_mine": 0.7301587301587301,
+        "lift_mine": 3.8029100529100526,
+        "supp_mine": 0.092,
+        "p_mine": 2.73199683016694e-24,
+        "nA_val": 70,
+        "conf_val": 0.7285714285714285,
+        "p_val": 4.492416706090803e-27,
+        "nA_train": 133,
+        "nAb_train": 97,
+        "nb_train": 193,
+        "target": 0.7293233082706767,
+        "target_lo": 0.6481631113881594,
+        "target_hi": 0.7976077653043083,
+        "kind": "soft"
+      }
+    },
+    {
+      "name": "{age=<26, marital-status=Never-married} -> {relationship=Own-child}",
+      "lhs": [
+        "age=<26",
+        "marital-status=Never-married"
+      ],
+      "rhs": "relationship=Own-child",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.5411764705882353,
+        "lift_mine": 3.8655462184873945,
+        "supp_mine": 0.092,
+        "p_mine": 3.318198921034374e-24,
+        "nA_val": 79,
+        "conf_val": 0.6455696202531646,
+        "p_val": 1.073500001124037e-29,
+        "nA_train": 164,
+        "nAb_train": 97,
+        "nb_train": 148,
+        "target": 0.5914634146341463,
+        "target_lo": 0.5149725895781713,
+        "target_hi": 0.6637673652363681,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{age=<26, relationship=Own-child} -> {marital-status=Never-married}",
+      "lhs": [
+        "age=<26",
+        "relationship=Own-child"
+      ],
+      "rhs": "marital-status=Never-married",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.9787234042553191,
+        "lift_mine": 2.895631373536447,
+        "supp_mine": 0.092,
+        "p_mine": 7.229871428036995e-23,
+        "nA_val": 53,
+        "conf_val": 0.9622641509433962,
+        "p_val": 1.2074892176321564e-26,
+        "nA_train": 100,
+        "nAb_train": 97,
+        "nb_train": 324,
+        "target": 0.97,
+        "target_lo": 0.915479219195973,
+        "target_hi": 0.9897456617765851,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{relationship=Own-child, workclass=Private} -> {age=<26}",
+      "lhs": [
+        "relationship=Own-child",
+        "workclass=Private"
+      ],
+      "rhs": "age=<26",
+      "rhs_column": "age",
+      "stats": {
+        "conf_mine": 0.7288135593220338,
+        "lift_mine": 3.7959039548022595,
+        "supp_mine": 0.086,
+        "p_mine": 2.0305219554051247e-22,
+        "nA_val": 66,
+        "conf_val": 0.7121212121212122,
+        "p_val": 7.813769471189562e-24,
+        "nA_train": 125,
+        "nAb_train": 90,
+        "nb_train": 193,
+        "target": 0.72,
+        "target_lo": 0.6356327557701335,
+        "target_hi": 0.791248003239379,
+        "kind": "soft"
+      }
+    },
+    {
+      "name": "{age=<26, sex=Male} -> {relationship=Own-child}",
+      "lhs": [
+        "age=<26",
+        "sex=Male"
+      ],
+      "rhs": "relationship=Own-child",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.5294117647058824,
+        "lift_mine": 3.7815126050420167,
+        "supp_mine": 0.054,
+        "p_mine": 1.3108801508574689e-12,
+        "nA_val": 47,
+        "conf_val": 0.5531914893617021,
+        "p_val": 2.095734077272591e-11,
+        "nA_train": 98,
+        "nAb_train": 53,
+        "nb_train": 148,
+        "target": 0.5408163265306123,
+        "target_lo": 0.4424786494488038,
+        "target_hi": 0.6360747118495262,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{hours-per-week=40, relationship=Own-child} -> {marital-status=Never-married}",
+      "lhs": [
+        "hours-per-week=40",
+        "relationship=Own-child"
+      ],
+      "rhs": "marital-status=Never-married",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.9230769230769231,
+        "lift_mine": 2.7309968138370504,
+        "supp_mine": 0.048,
+        "p_mine": 2.5358377502567546e-10,
+        "nA_val": 32,
+        "conf_val": 0.875,
+        "p_val": 9.918297545885682e-12,
+        "nA_train": 58,
+        "nAb_train": 52,
+        "nb_train": 324,
+        "target": 0.896551724137931,
+        "target_lo": 0.7921166146899103,
+        "target_hi": 0.9517192498414084,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{education=Some-college, marital-status=Never-married} -> {relationship=Own-child}",
+      "lhs": [
+        "education=Some-college",
+        "marital-status=Never-married"
+      ],
+      "rhs": "relationship=Own-child",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.5263157894736842,
+        "lift_mine": 3.759398496240601,
+        "supp_mine": 0.04,
+        "p_mine": 3.017790684429582e-09,
+        "nA_val": 47,
+        "conf_val": 0.6595744680851063,
+        "p_val": 6.94827205552087e-17,
+        "nA_train": 85,
+        "nAb_train": 51,
+        "nb_train": 148,
+        "target": 0.6,
+        "target_lo": 0.49371248037407567,
+        "target_hi": 0.697639318783076,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{education=Some-college, relationship=Own-child} -> {marital-status=Never-married}",
+      "lhs": [
+        "education=Some-college",
+        "relationship=Own-child"
+      ],
+      "rhs": "marital-status=Never-married",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.9523809523809523,
+        "lift_mine": 2.817695125387433,
+        "supp_mine": 0.04,
+        "p_mine": 2.5548656995536473e-09,
+        "nA_val": 35,
+        "conf_val": 0.8857142857142857,
+        "p_val": 2.8192937883354995e-13,
+        "nA_train": 56,
+        "nAb_train": 51,
+        "nb_train": 324,
+        "target": 0.9107142857142857,
+        "target_lo": 0.807437601433565,
+        "target_hi": 0.9612584227369118,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{education=Some-college, relationship=Own-child} -> {age=<26}",
+      "lhs": [
+        "education=Some-college",
+        "relationship=Own-child"
+      ],
+      "rhs": "age=<26",
+      "rhs_column": "age",
+      "stats": {
+        "conf_mine": 0.8095238095238095,
+        "lift_mine": 4.216269841269841,
+        "supp_mine": 0.034,
+        "p_mine": 5.84265035488468e-10,
+        "nA_val": 35,
+        "conf_val": 0.8857142857142857,
+        "p_val": 2.8521655935538857e-20,
+        "nA_train": 56,
+        "nAb_train": 48,
+        "nb_train": 193,
+        "target": 0.8571428571428571,
+        "target_lo": 0.7426383257914846,
+        "target_hi": 0.9257929995741472,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{age=<26, education=Some-college} -> {relationship=Own-child}",
+      "lhs": [
+        "age=<26",
+        "education=Some-college"
+      ],
+      "rhs": "relationship=Own-child",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.5862068965517242,
+        "lift_mine": 4.187192118226601,
+        "supp_mine": 0.034,
+        "p_mine": 6.669870973864527e-09,
+        "nA_val": 45,
+        "conf_val": 0.6888888888888889,
+        "p_val": 9.520362316651521e-18,
+        "nA_train": 74,
+        "nAb_train": 48,
+        "nb_train": 148,
+        "target": 0.6486486486486487,
+        "target_lo": 0.5350055040184238,
+        "target_hi": 0.7476197246510794,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{occupation=Other-service} -> {sex=Female}",
+      "lhs": [
+        "occupation=Other-service"
+      ],
+      "rhs": "sex=Female",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 0.5172413793103448,
+        "lift_mine": 1.5212981744421903,
+        "supp_mine": 0.06,
+        "p_mine": 0.002378291832494881,
+        "nA_val": 55,
+        "conf_val": 0.6181818181818182,
+        "p_val": 5.16418744232044e-06,
+        "nA_train": 113,
+        "nAb_train": 64,
+        "nb_train": 338,
+        "target": 0.5663716814159292,
+        "target_lo": 0.4743028716056536,
+        "target_hi": 0.6540760619248699,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{age=<26, occupation=Other-service} -> {marital-status=Never-married}",
+      "lhs": [
+        "age=<26",
+        "occupation=Other-service"
+      ],
+      "rhs": "marital-status=Never-married",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.9583333333333333,
+        "lift_mine": 2.835305719921104,
+        "supp_mine": 0.046,
+        "p_mine": 8.640557767945714e-11,
+        "nA_val": 17,
+        "conf_val": 0.7647058823529411,
+        "p_val": 0.00011469022406111697,
+        "nA_train": 41,
+        "nAb_train": 36,
+        "nb_train": 324,
+        "target": 0.8780487804878049,
+        "target_lo": 0.7445549235115514,
+        "target_hi": 0.9467674200265919,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{marital-status=Never-married, occupation=Other-service} -> {relationship=Own-child}",
+      "lhs": [
+        "marital-status=Never-married",
+        "occupation=Other-service"
+      ],
+      "rhs": "relationship=Own-child",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.5151515151515151,
+        "lift_mine": 3.679653679653679,
+        "supp_mine": 0.034,
+        "p_mine": 9.585500801908949e-08,
+        "nA_val": 29,
+        "conf_val": 0.5172413793103449,
+        "p_val": 2.8641663919847984e-06,
+        "nA_train": 62,
+        "nAb_train": 32,
+        "nb_train": 148,
+        "target": 0.5161290322580645,
+        "target_lo": 0.39447247460618196,
+        "target_hi": 0.6359034579349471,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{occupation=Other-service, relationship=Own-child} -> {age=<26}",
+      "lhs": [
+        "occupation=Other-service",
+        "relationship=Own-child"
+      ],
+      "rhs": "age=<26",
+      "rhs_column": "age",
+      "stats": {
+        "conf_mine": 0.736842105263158,
+        "lift_mine": 3.8377192982456143,
+        "supp_mine": 0.028,
+        "p_mine": 2.023431525069442e-07,
+        "nA_val": 17,
+        "conf_val": 0.7058823529411765,
+        "p_val": 4.1097098020823456e-06,
+        "nA_train": 36,
+        "nAb_train": 26,
+        "nb_train": 193,
+        "target": 0.7222222222222222,
+        "target_lo": 0.5600719978365485,
+        "target_hi": 0.841518299741862,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{age=<26, occupation=Other-service} -> {relationship=Own-child}",
+      "lhs": [
+        "age=<26",
+        "occupation=Other-service"
+      ],
+      "rhs": "relationship=Own-child",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.5833333333333334,
+        "lift_mine": 4.166666666666667,
+        "supp_mine": 0.028,
+        "p_mine": 2.069721999769145e-07,
+        "nA_val": 17,
+        "conf_val": 0.7058823529411765,
+        "p_val": 3.087587863195267e-07,
+        "nA_train": 41,
+        "nAb_train": 26,
+        "nb_train": 148,
+        "target": 0.6341463414634146,
+        "target_lo": 0.4812042325216125,
+        "target_hi": 0.7641036958306319,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{sex=Male} -> {marital-status=Married-civ-spouse}",
+      "lhs": [
+        "sex=Male"
+      ],
+      "rhs": "marital-status=Married-civ-spouse",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.5787878787878787,
+        "lift_mine": 1.3336126239352044,
+        "supp_mine": 0.382,
+        "p_mine": 3.962254994447353e-21,
+        "nA_val": 332,
+        "conf_val": 0.6265060240963856,
+        "p_val": 1.7288354347680521e-19,
+        "nA_train": 662,
+        "nAb_train": 399,
+        "nb_train": 460,
+        "target": 0.6027190332326284,
+        "target_lo": 0.5649530040095775,
+        "target_hi": 0.6392997792349661,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{marital-status=Married-civ-spouse} -> {sex=Male}",
+      "lhs": [
+        "marital-status=Married-civ-spouse"
+      ],
+      "rhs": "sex=Male",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 0.8801843317972351,
+        "lift_mine": 1.3336126239352046,
+        "supp_mine": 0.382,
+        "p_mine": 3.962254994447353e-21,
+        "nA_val": 243,
+        "conf_val": 0.8559670781893004,
+        "p_val": 1.7288354347680521e-19,
+        "nA_train": 460,
+        "nAb_train": 399,
+        "nb_train": 662,
+        "target": 0.8673913043478261,
+        "target_lo": 0.833334004948154,
+        "target_hi": 0.895363033006182,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{hours-per-week=40, marital-status=Married-civ-spouse} -> {sex=Male}",
+      "lhs": [
+        "hours-per-week=40",
+        "marital-status=Married-civ-spouse"
+      ],
+      "rhs": "sex=Male",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 0.9306930693069306,
+        "lift_mine": 1.41014101410141,
+        "supp_mine": 0.188,
+        "p_mine": 2.0485495646751695e-12,
+        "nA_val": 114,
+        "conf_val": 0.8596491228070176,
+        "p_val": 1.1026593105929614e-07,
+        "nA_train": 215,
+        "nAb_train": 192,
+        "nb_train": 662,
+        "target": 0.8930232558139535,
+        "target_lo": 0.8445956693649461,
+        "target_hi": 0.927652385849419,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{relationship=Husband} -> {marital-status=Married-civ-spouse}",
+      "lhs": [
+        "relationship=Husband"
+      ],
+      "rhs": "marital-status=Married-civ-spouse",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 1.0,
+        "lift_mine": 2.3041474654377883,
+        "supp_mine": 0.372,
+        "p_mine": 4.47742317818999e-105,
+        "nA_val": 208,
+        "conf_val": 1.0,
+        "p_val": 2.3435564223471402e-104,
+        "nA_train": 394,
+        "nAb_train": 394,
+        "nb_train": 460,
+        "target": 1.0,
+        "target_lo": 0.9903438956609868,
+        "target_hi": 1.0,
+        "kind": "hard",
+        "group": "hard"
+      }
+    },
+    {
+      "name": "{marital-status=Married-civ-spouse} -> {relationship=Husband}",
+      "lhs": [
+        "marital-status=Married-civ-spouse"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.8571428571428571,
+        "lift_mine": 2.304147465437788,
+        "supp_mine": 0.372,
+        "p_mine": 4.47742317818999e-105,
+        "nA_val": 243,
+        "conf_val": 0.8559670781893004,
+        "p_val": 2.3435564223471402e-104,
+        "nA_train": 460,
+        "nAb_train": 394,
+        "nb_train": 394,
+        "target": 0.8565217391304348,
+        "target_lo": 0.8215294804874735,
+        "target_hi": 0.8856084735037166,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{relationship=Husband} -> {sex=Male}",
+      "lhs": [
+        "relationship=Husband"
+      ],
+      "rhs": "sex=Male",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 1.0,
+        "lift_mine": 1.5151515151515151,
+        "supp_mine": 0.372,
+        "p_mine": 8.615200512199014e-46,
+        "nA_val": 208,
+        "conf_val": 1.0,
+        "p_val": 8.655230000032115e-53,
+        "nA_train": 394,
+        "nAb_train": 394,
+        "nb_train": 662,
+        "target": 1.0,
+        "target_lo": 0.9903438956609868,
+        "target_hi": 1.0,
+        "kind": "hard",
+        "group": "hard"
+      }
+    },
+    {
+      "name": "{sex=Male} -> {relationship=Husband}",
+      "lhs": [
+        "sex=Male"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.5636363636363636,
+        "lift_mine": 1.5151515151515151,
+        "supp_mine": 0.372,
+        "p_mine": 8.615200512199014e-46,
+        "nA_val": 332,
+        "conf_val": 0.6265060240963856,
+        "p_val": 8.655230000032115e-53,
+        "nA_train": 662,
+        "nAb_train": 394,
+        "nb_train": 394,
+        "target": 0.595166163141994,
+        "target_lo": 0.5573285723145106,
+        "target_hi": 0.6319056239267576,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{marital-status=Married-civ-spouse, sex=Male} -> {relationship=Husband}",
+      "lhs": [
+        "marital-status=Married-civ-spouse",
+        "sex=Male"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.9738219895287958,
+        "lift_mine": 2.6178010471204187,
+        "supp_mine": 0.372,
+        "p_mine": 2.608829004092863e-133,
+        "nA_val": 208,
+        "conf_val": 1.0,
+        "p_val": 1.0127860446303631e-146,
+        "nA_train": 399,
+        "nAb_train": 394,
+        "nb_train": 394,
+        "target": 0.9874686716791979,
+        "target_lo": 0.9710042038673364,
+        "target_hi": 0.9946358889135481,
+        "kind": "hard",
+        "group": "hard"
+      }
+    },
+    {
+      "name": "{hours-per-week=40, marital-status=Married-civ-spouse} -> {relationship=Husband}",
+      "lhs": [
+        "hours-per-week=40",
+        "marital-status=Married-civ-spouse"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.9108910891089108,
+        "lift_mine": 2.4486319599701902,
+        "supp_mine": 0.184,
+        "p_mine": 5.262769609520763e-37,
+        "nA_val": 114,
+        "conf_val": 0.8596491228070176,
+        "p_val": 9.46008101866297e-29,
+        "nA_train": 215,
+        "nAb_train": 190,
+        "nb_train": 394,
+        "target": 0.8837209302325582,
+        "target_lo": 0.8339824778180136,
+        "target_hi": 0.919987516917905,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{education=Some-college, income=>50K} -> {marital-status=Married-civ-spouse}",
+      "lhs": [
+        "education=Some-college",
+        "income=>50K"
+      ],
+      "rhs": "marital-status=Married-civ-spouse",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 1.0,
+        "lift_mine": 2.3041474654377883,
+        "supp_mine": 0.04,
+        "p_mine": 3.34831198941922e-08,
+        "nA_val": 18,
+        "conf_val": 1.0,
+        "p_val": 1.635570826328355e-06,
+        "nA_train": 38,
+        "nAb_train": 38,
+        "nb_train": 460,
+        "target": 1.0,
+        "target_lo": 0.90818706741616,
+        "target_hi": 0.9999999999999999,
+        "kind": "hard",
+        "group": "hard"
+      }
+    },
+    {
+      "name": "{age=[26,33), relationship=Not-in-family} -> {marital-status=Never-married}",
+      "lhs": [
+        "age=[26,33)",
+        "relationship=Not-in-family"
+      ],
+      "rhs": "marital-status=Never-married",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.75,
+        "lift_mine": 2.2189349112426036,
+        "supp_mine": 0.048,
+        "p_mine": 1.0152320759460156e-06,
+        "nA_val": 22,
+        "conf_val": 0.8181818181818182,
+        "p_val": 7.105070083109594e-07,
+        "nA_train": 54,
+        "nAb_train": 42,
+        "nb_train": 324,
+        "target": 0.7777777777777778,
+        "target_lo": 0.6506107316841219,
+        "target_hi": 0.8680471201042104,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{age=[26,33), marital-status=Never-married} -> {relationship=Not-in-family}",
+      "lhs": [
+        "age=[26,33)",
+        "marital-status=Never-married"
+      ],
+      "rhs": "relationship=Not-in-family",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.5217391304347826,
+        "lift_mine": 1.7746228926353151,
+        "supp_mine": 0.048,
+        "p_mine": 0.0005612178170607998,
+        "nA_val": 33,
+        "conf_val": 0.5454545454545454,
+        "p_val": 6.770989689539851e-05,
+        "nA_train": 79,
+        "nAb_train": 42,
+        "nb_train": 265,
+        "target": 0.5316455696202531,
+        "target_lo": 0.42271215907094595,
+        "target_hi": 0.6376439904964211,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{occupation=Machine-op-inspct} -> {workclass=Private}",
+      "lhs": [
+        "occupation=Machine-op-inspct"
+      ],
+      "rhs": "workclass=Private",
+      "rhs_column": "workclass",
+      "stats": {
+        "conf_mine": 0.9655172413793103,
+        "lift_mine": 1.2805268453306502,
+        "supp_mine": 0.056,
+        "p_mine": 0.0023625305952463854,
+        "nA_val": 35,
+        "conf_val": 1.0,
+        "p_val": 3.02118419199838e-06,
+        "nA_train": 64,
+        "nAb_train": 63,
+        "nb_train": 730,
+        "target": 0.984375,
+        "target_lo": 0.9166570109970937,
+        "target_hi": 0.9972365292495986,
+        "kind": "hard",
+        "group": "hard"
+      }
+    },
+    {
+      "name": "{occupation=Machine-op-inspct, race=White} -> {workclass=Private}",
+      "lhs": [
+        "occupation=Machine-op-inspct",
+        "race=White"
+      ],
+      "rhs": "workclass=Private",
+      "rhs_column": "workclass",
+      "stats": {
+        "conf_mine": 1.0,
+        "lift_mine": 1.3262599469496021,
+        "supp_mine": 0.048,
+        "p_mine": 0.0009456365981785533,
+        "nA_val": 26,
+        "conf_val": 1.0,
+        "p_val": 8.836924226097263e-05,
+        "nA_train": 50,
+        "nAb_train": 50,
+        "nb_train": 730,
+        "target": 1.0,
+        "target_lo": 0.9286499658256813,
+        "target_hi": 1.0,
+        "kind": "hard",
+        "group": "hard"
+      }
+    },
+    {
+      "name": "{age=[41,49.2)} -> {marital-status=Married-civ-spouse}",
+      "lhs": [
+        "age=[41,49.2)"
+      ],
+      "rhs": "marital-status=Married-civ-spouse",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.6203703703703705,
+        "lift_mine": 1.429424816521591,
+        "supp_mine": 0.134,
+        "p_mine": 8.82878930555349e-06,
+        "nA_val": 108,
+        "conf_val": 0.6574074074074074,
+        "p_val": 4.1423461228024665e-05,
+        "nA_train": 216,
+        "nAb_train": 138,
+        "nb_train": 460,
+        "target": 0.6388888888888888,
+        "target_lo": 0.5729212960893411,
+        "target_hi": 0.7000024817579817,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{age=[41,49.2)} -> {relationship=Husband}",
+      "lhs": [
+        "age=[41,49.2)"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.5462962962962963,
+        "lift_mine": 1.4685384309040224,
+        "supp_mine": 0.118,
+        "p_mine": 2.371654245001e-05,
+        "nA_val": 108,
+        "conf_val": 0.5740740740740741,
+        "p_val": 0.0001400808871461922,
+        "nA_train": 216,
+        "nAb_train": 121,
+        "nb_train": 394,
+        "target": 0.5601851851851852,
+        "target_lo": 0.4935102480664803,
+        "target_hi": 0.6247567223340262,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{age=[41,49.2), sex=Male} -> {marital-status=Married-civ-spouse}",
+      "lhs": [
+        "age=[41,49.2)",
+        "sex=Male"
+      ],
+      "rhs": "marital-status=Married-civ-spouse",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.7894736842105263,
+        "lift_mine": 1.8190637885035168,
+        "supp_mine": 0.12,
+        "p_mine": 8.010210087000293e-12,
+        "nA_val": 80,
+        "conf_val": 0.775,
+        "p_val": 8.978191684879591e-09,
+        "nA_train": 156,
+        "nAb_train": 122,
+        "nb_train": 460,
+        "target": 0.782051282051282,
+        "target_lo": 0.7109107190398481,
+        "target_hi": 0.8396343205493452,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{age=[41,49.2), race=White} -> {marital-status=Married-civ-spouse}",
+      "lhs": [
+        "age=[41,49.2)",
+        "race=White"
+      ],
+      "rhs": "marital-status=Married-civ-spouse",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.6595744680851063,
+        "lift_mine": 1.519756838905775,
+        "supp_mine": 0.124,
+        "p_mine": 9.006824371210259e-07,
+        "nA_val": 92,
+        "conf_val": 0.6956521739130435,
+        "p_val": 6.057384546817396e-06,
+        "nA_train": 186,
+        "nAb_train": 126,
+        "nb_train": 460,
+        "target": 0.6774193548387096,
+        "target_lo": 0.6072343199924284,
+        "target_hi": 0.7404239382607678,
+        "kind": "soft"
+      }
+    },
+    {
+      "name": "{age=[41,49.2), marital-status=Married-civ-spouse} -> {relationship=Husband}",
+      "lhs": [
+        "age=[41,49.2)",
+        "marital-status=Married-civ-spouse"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.880597014925373,
+        "lift_mine": 2.3671962766811103,
+        "supp_mine": 0.118,
+        "p_mine": 2.2999057048147132e-20,
+        "nA_val": 71,
+        "conf_val": 0.8732394366197183,
+        "p_val": 9.821319889910068e-18,
+        "nA_train": 138,
+        "nAb_train": 121,
+        "nb_train": 394,
+        "target": 0.8768115942028986,
+        "target_lo": 0.8115648056280408,
+        "target_hi": 0.9216474536809348,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{age=[41,49.2), sex=Male} -> {relationship=Husband}",
+      "lhs": [
+        "age=[41,49.2)",
+        "sex=Male"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.7763157894736842,
+        "lift_mine": 2.086870401810979,
+        "supp_mine": 0.118,
+        "p_mine": 6.1419259823949524e-15,
+        "nA_val": 80,
+        "conf_val": 0.775,
+        "p_val": 1.1563929732861153e-12,
+        "nA_train": 156,
+        "nAb_train": 121,
+        "nb_train": 394,
+        "target": 0.7756410256410257,
+        "target_lo": 0.7040063573247152,
+        "target_hi": 0.8340262950010874,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{age=[41,49.2), race=White} -> {relationship=Husband}",
+      "lhs": [
+        "age=[41,49.2)",
+        "race=White"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.5744680851063829,
+        "lift_mine": 1.5442690459849002,
+        "supp_mine": 0.108,
+        "p_mine": 7.640900072243664e-06,
+        "nA_val": 92,
+        "conf_val": 0.6304347826086957,
+        "p_val": 3.7991344097613072e-06,
+        "nA_train": 186,
+        "nAb_train": 112,
+        "nb_train": 394,
+        "target": 0.6021505376344086,
+        "target_lo": 0.5304266222877904,
+        "target_hi": 0.6697402536761713,
+        "kind": "soft"
+      }
+    },
+    {
+      "name": "{age=[41,49.2), income=>50K} -> {marital-status=Married-civ-spouse}",
+      "lhs": [
+        "age=[41,49.2)",
+        "income=>50K"
+      ],
+      "rhs": "marital-status=Married-civ-spouse",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.8837209302325582,
+        "lift_mine": 2.036223341549673,
+        "supp_mine": 0.076,
+        "p_mine": 2.0181882338372028e-10,
+        "nA_val": 42,
+        "conf_val": 0.9761904761904762,
+        "p_val": 5.120536005712515e-13,
+        "nA_train": 85,
+        "nAb_train": 79,
+        "nb_train": 460,
+        "target": 0.9294117647058824,
+        "target_lo": 0.8544376544343328,
+        "target_hi": 0.9672494831228478,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{age=[41,49.2), income=>50K} -> {relationship=Husband}",
+      "lhs": [
+        "age=[41,49.2)",
+        "income=>50K"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.8604651162790697,
+        "lift_mine": 2.313078269567392,
+        "supp_mine": 0.074,
+        "p_mine": 6.844455918681667e-12,
+        "nA_val": 42,
+        "conf_val": 0.8333333333333334,
+        "p_val": 8.667198454762863e-09,
+        "nA_train": 85,
+        "nAb_train": 72,
+        "nb_train": 394,
+        "target": 0.8470588235294118,
+        "target_lo": 0.7557162416738262,
+        "target_hi": 0.908387061283347,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{income=>50K, workclass=Local-gov} -> {marital-status=Married-civ-spouse}",
+      "lhs": [
+        "income=>50K",
+        "workclass=Local-gov"
+      ],
+      "rhs": "marital-status=Married-civ-spouse",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 1.0,
+        "lift_mine": 2.3041474654377883,
+        "supp_mine": 0.022,
+        "p_mine": 8.883890546311141e-05,
+        "nA_val": 16,
+        "conf_val": 0.9375,
+        "p_val": 0.00014186734267242025,
+        "nA_train": 27,
+        "nAb_train": 26,
+        "nb_train": 460,
+        "target": 0.9629629629629629,
+        "target_lo": 0.8171614606584348,
+        "target_hi": 0.9934320234669025,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{relationship=Not-in-family} -> {marital-status=Never-married}",
+      "lhs": [
+        "relationship=Not-in-family"
+      ],
+      "rhs": "marital-status=Never-married",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.5510204081632654,
+        "lift_mine": 1.6302378939741577,
+        "supp_mine": 0.162,
+        "p_mine": 1.4636295998797672e-10,
+        "nA_val": 118,
+        "conf_val": 0.576271186440678,
+        "p_val": 3.740980451163272e-12,
+        "nA_train": 265,
+        "nAb_train": 149,
+        "nb_train": 324,
+        "target": 0.5622641509433962,
+        "target_lo": 0.5020637422911842,
+        "target_hi": 0.6206851180042463,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{marital-status=Never-married, native-country=United-States} -> {relationship=Not-in-family}",
+      "lhs": [
+        "marital-status=Never-married",
+        "native-country=United-States"
+      ],
+      "rhs": "relationship=Not-in-family",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.5066666666666667,
+        "lift_mine": 1.723356009070295,
+        "supp_mine": 0.152,
+        "p_mine": 2.2324394937680963e-11,
+        "nA_val": 138,
+        "conf_val": 0.4420289855072464,
+        "p_val": 1.0540968127722767e-10,
+        "nA_train": 288,
+        "nAb_train": 137,
+        "nb_train": 265,
+        "target": 0.4756944444444444,
+        "target_lo": 0.4187155877792952,
+        "target_hi": 0.5333131839927895,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{relationship=Not-in-family, sex=Male} -> {marital-status=Never-married}",
+      "lhs": [
+        "relationship=Not-in-family",
+        "sex=Male"
+      ],
+      "rhs": "marital-status=Never-married",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.5949367088607594,
+        "lift_mine": 1.7601677776945543,
+        "supp_mine": 0.094,
+        "p_mine": 2.885404658264293e-07,
+        "nA_val": 63,
+        "conf_val": 0.6190476190476191,
+        "p_val": 5.45485032574715e-08,
+        "nA_train": 142,
+        "nAb_train": 86,
+        "nb_train": 324,
+        "target": 0.6056338028169014,
+        "target_lo": 0.5234847961256698,
+        "target_hi": 0.6822178291883695,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{relationship=Not-in-family, workclass=Private} -> {sex=Female}",
+      "lhs": [
+        "relationship=Not-in-family",
+        "workclass=Private"
+      ],
+      "rhs": "sex=Female",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 0.5043478260869565,
+        "lift_mine": 1.4833759590792837,
+        "supp_mine": 0.116,
+        "p_mine": 2.4616758463003635e-05,
+        "nA_val": 88,
+        "conf_val": 0.5113636363636364,
+        "p_val": 0.0001380441444957041,
+        "nA_train": 203,
+        "nAb_train": 103,
+        "nb_train": 338,
+        "target": 0.5073891625615764,
+        "target_lo": 0.43911844440268266,
+        "target_hi": 0.575385407820468,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{age=[33,41), marital-status=Never-married} -> {relationship=Not-in-family}",
+      "lhs": [
+        "age=[33,41)",
+        "marital-status=Never-married"
+      ],
+      "rhs": "relationship=Not-in-family",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.7619047619047619,
+        "lift_mine": 2.5915127955944284,
+        "supp_mine": 0.032,
+        "p_mine": 7.94823854198072e-06,
+        "nA_val": 22,
+        "conf_val": 0.6818181818181818,
+        "p_val": 6.875975866706281e-06,
+        "nA_train": 43,
+        "nAb_train": 31,
+        "nb_train": 265,
+        "target": 0.7209302325581395,
+        "target_lo": 0.5730868709987059,
+        "target_hi": 0.8325354817817284,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{age=[33,41), sex=Male} -> {marital-status=Married-civ-spouse}",
+      "lhs": [
+        "age=[33,41)",
+        "sex=Male"
+      ],
+      "rhs": "marital-status=Married-civ-spouse",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.6142857142857142,
+        "lift_mine": 1.4154048716260696,
+        "supp_mine": 0.086,
+        "p_mine": 0.0008447499352859652,
+        "nA_val": 82,
+        "conf_val": 0.7073170731707317,
+        "p_val": 8.288769687963766e-06,
+        "nA_train": 152,
+        "nAb_train": 101,
+        "nb_train": 460,
+        "target": 0.6644736842105263,
+        "target_lo": 0.586174662226727,
+        "target_hi": 0.7346639328595659,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{age=[33,41), sex=Male} -> {relationship=Husband}",
+      "lhs": [
+        "age=[33,41)",
+        "sex=Male"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.6,
+        "lift_mine": 1.6129032258064515,
+        "supp_mine": 0.084,
+        "p_mine": 2.5243416462399182e-05,
+        "nA_val": 82,
+        "conf_val": 0.7073170731707317,
+        "p_val": 5.432389986895057e-09,
+        "nA_train": 152,
+        "nAb_train": 100,
+        "nb_train": 394,
+        "target": 0.6578947368421053,
+        "target_lo": 0.5794152788817886,
+        "target_hi": 0.7285897724010526,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{hours-per-week=[30,45), marital-status=Never-married} -> {age=<26}",
+      "lhs": [
+        "hours-per-week=[30,45)",
+        "marital-status=Never-married"
+      ],
+      "rhs": "age=<26",
+      "rhs_column": "age",
+      "stats": {
+        "conf_mine": 0.6206896551724137,
+        "lift_mine": 3.232758620689655,
+        "supp_mine": 0.036,
+        "p_mine": 1.7108206543464963e-07,
+        "nA_val": 30,
+        "conf_val": 0.6,
+        "p_val": 4.3113764146300245e-07,
+        "nA_train": 59,
+        "nAb_train": 36,
+        "nb_train": 193,
+        "target": 0.6101694915254238,
+        "target_lo": 0.4826610956186712,
+        "target_hi": 0.724208239344156,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{age=<26, hours-per-week=[30,45)} -> {marital-status=Never-married}",
+      "lhs": [
+        "age=<26",
+        "hours-per-week=[30,45)"
+      ],
+      "rhs": "marital-status=Never-married",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 1.0,
+        "lift_mine": 2.9585798816568047,
+        "supp_mine": 0.036,
+        "p_mine": 1.7679699237486548e-09,
+        "nA_val": 22,
+        "conf_val": 0.8181818181818182,
+        "p_val": 7.105070083109594e-07,
+        "nA_train": 40,
+        "nAb_train": 36,
+        "nb_train": 324,
+        "target": 0.9,
+        "target_lo": 0.7694792561952611,
+        "target_hi": 0.9604211124044252,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{hours-per-week=[30,45), marital-status=Married-civ-spouse} -> {relationship=Husband}",
+      "lhs": [
+        "hours-per-week=[30,45)",
+        "marital-status=Married-civ-spouse"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.9285714285714285,
+        "lift_mine": 2.49615975422427,
+        "supp_mine": 0.026,
+        "p_mine": 1.8677817751729556e-05,
+        "nA_val": 27,
+        "conf_val": 0.7777777777777778,
+        "p_val": 9.688281937699765e-05,
+        "nA_train": 41,
+        "nAb_train": 34,
+        "nb_train": 394,
+        "target": 0.8292682926829268,
+        "target_lo": 0.6873709004537024,
+        "target_hi": 0.914748560047261,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{hours-per-week=<30} -> {sex=Female}",
+      "lhs": [
+        "hours-per-week=<30"
+      ],
+      "rhs": "sex=Female",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 0.5942028985507246,
+        "lift_mine": 1.7476555839727193,
+        "supp_mine": 0.082,
+        "p_mine": 2.784672201672646e-06,
+        "nA_val": 59,
+        "conf_val": 0.5932203389830508,
+        "p_val": 1.4225796369248932e-05,
+        "nA_train": 128,
+        "nAb_train": 76,
+        "nb_train": 338,
+        "target": 0.59375,
+        "target_lo": 0.5071382471838718,
+        "target_hi": 0.674898378585233,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{hours-per-week=<30, native-country=United-States} -> {sex=Female}",
+      "lhs": [
+        "hours-per-week=<30",
+        "native-country=United-States"
+      ],
+      "rhs": "sex=Female",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 0.6349206349206349,
+        "lift_mine": 1.8674136321195143,
+        "supp_mine": 0.08,
+        "p_mine": 2.87939251617685e-07,
+        "nA_val": 54,
+        "conf_val": 0.6111111111111112,
+        "p_val": 1.067391255298471e-05,
+        "nA_train": 117,
+        "nAb_train": 73,
+        "nb_train": 338,
+        "target": 0.6239316239316239,
+        "target_lo": 0.533534595801553,
+        "target_hi": 0.7064489860113327,
+        "kind": "soft"
+      }
+    },
+    {
+      "name": "{hours-per-week=<30, race=White} -> {sex=Female}",
+      "lhs": [
+        "hours-per-week=<30",
+        "race=White"
+      ],
+      "rhs": "sex=Female",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 0.6229508196721312,
+        "lift_mine": 1.8322082931533268,
+        "supp_mine": 0.076,
+        "p_mine": 1.3043595459453246e-06,
+        "nA_val": 52,
+        "conf_val": 0.5769230769230769,
+        "p_val": 0.00014297330455058168,
+        "nA_train": 113,
+        "nAb_train": 68,
+        "nb_train": 338,
+        "target": 0.6017699115044248,
+        "target_lo": 0.5095962472638719,
+        "target_hi": 0.687251450816264,
+        "kind": "soft"
+      }
+    },
+    {
+      "name": "{hours-per-week=<30, workclass=Private} -> {sex=Female}",
+      "lhs": [
+        "hours-per-week=<30",
+        "workclass=Private"
+      ],
+      "rhs": "sex=Female",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 0.6428571428571428,
+        "lift_mine": 1.8907563025210081,
+        "supp_mine": 0.072,
+        "p_mine": 8.539032447178239e-07,
+        "nA_val": 43,
+        "conf_val": 0.6976744186046512,
+        "p_val": 4.298896616582524e-07,
+        "nA_train": 99,
+        "nAb_train": 66,
+        "nb_train": 338,
+        "target": 0.6666666666666666,
+        "target_lo": 0.5691185836060462,
+        "target_hi": 0.7517632385359663,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{hours-per-week=<30, marital-status=Never-married} -> {age=<26}",
+      "lhs": [
+        "hours-per-week=<30",
+        "marital-status=Never-married"
+      ],
+      "rhs": "age=<26",
+      "rhs_column": "age",
+      "stats": {
+        "conf_mine": 0.7878787878787878,
+        "lift_mine": 4.103535353535353,
+        "supp_mine": 0.052,
+        "p_mine": 1.5614900328293655e-14,
+        "nA_val": 29,
+        "conf_val": 0.7931034482758621,
+        "p_val": 7.34120498964344e-13,
+        "nA_train": 62,
+        "nAb_train": 49,
+        "nb_train": 193,
+        "target": 0.7903225806451613,
+        "target_lo": 0.6736054886034556,
+        "target_hi": 0.8731612971368666,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{hours-per-week=<30, relationship=Own-child} -> {age=<26}",
+      "lhs": [
+        "hours-per-week=<30",
+        "relationship=Own-child"
+      ],
+      "rhs": "age=<26",
+      "rhs_column": "age",
+      "stats": {
+        "conf_mine": 0.9565217391304347,
+        "lift_mine": 4.981884057971014,
+        "supp_mine": 0.044,
+        "p_mine": 3.9372205056449106e-16,
+        "nA_val": 23,
+        "conf_val": 0.9130434782608695,
+        "p_val": 2.982937597505256e-14,
+        "nA_train": 46,
+        "nAb_train": 43,
+        "nb_train": 193,
+        "target": 0.9347826086956522,
+        "target_lo": 0.8249699089621865,
+        "target_hi": 0.9775725455336564,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{age=<26, hours-per-week=<30} -> {relationship=Own-child}",
+      "lhs": [
+        "age=<26",
+        "hours-per-week=<30"
+      ],
+      "rhs": "relationship=Own-child",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.7586206896551724,
+        "lift_mine": 5.418719211822659,
+        "supp_mine": 0.044,
+        "p_mine": 4.9583202217577584e-15,
+        "nA_val": 27,
+        "conf_val": 0.7777777777777778,
+        "p_val": 1.2838724252483795e-13,
+        "nA_train": 56,
+        "nAb_train": 43,
+        "nb_train": 148,
+        "target": 0.7678571428571429,
+        "target_lo": 0.6423159664807568,
+        "target_hi": 0.8590075275434671,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{hours-per-week=<30, marital-status=Never-married} -> {relationship=Own-child}",
+      "lhs": [
+        "hours-per-week=<30",
+        "marital-status=Never-married"
+      ],
+      "rhs": "relationship=Own-child",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.6666666666666666,
+        "lift_mine": 4.761904761904761,
+        "supp_mine": 0.044,
+        "p_mine": 4.078335969248205e-13,
+        "nA_val": 29,
+        "conf_val": 0.7241379310344828,
+        "p_val": 1.4585081010568613e-12,
+        "nA_train": 62,
+        "nAb_train": 43,
+        "nb_train": 148,
+        "target": 0.6935483870967742,
+        "target_lo": 0.5703254906920545,
+        "target_hi": 0.7941856998014938,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{hours-per-week=<30, relationship=Own-child} -> {marital-status=Never-married}",
+      "lhs": [
+        "hours-per-week=<30",
+        "relationship=Own-child"
+      ],
+      "rhs": "marital-status=Never-married",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.9565217391304347,
+        "lift_mine": 2.8299459737586825,
+        "supp_mine": 0.044,
+        "p_mine": 2.6894038486420973e-10,
+        "nA_val": 23,
+        "conf_val": 0.9130434782608695,
+        "p_val": 1.0481866409260248e-09,
+        "nA_train": 46,
+        "nAb_train": 43,
+        "nb_train": 324,
+        "target": 0.9347826086956522,
+        "target_lo": 0.8249699089621865,
+        "target_hi": 0.9775725455336564,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{occupation=Transport-moving} -> {sex=Male}",
+      "lhs": [
+        "occupation=Transport-moving"
+      ],
+      "rhs": "sex=Male",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 0.8787878787878788,
+        "lift_mine": 1.3314967860422404,
+        "supp_mine": 0.058,
+        "p_mine": 0.0032896905742982887,
+        "nA_val": 23,
+        "conf_val": 1.0,
+        "p_val": 6.22726929892883e-05,
+        "nA_train": 56,
+        "nAb_train": 52,
+        "nb_train": 662,
+        "target": 0.9285714285714286,
+        "target_lo": 0.830243171685138,
+        "target_hi": 0.9718744187536204,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{capital-loss=0, occupation=Transport-moving} -> {sex=Male}",
+      "lhs": [
+        "capital-loss=0",
+        "occupation=Transport-moving"
+      ],
+      "rhs": "sex=Male",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 0.9,
+        "lift_mine": 1.3636363636363635,
+        "supp_mine": 0.054,
+        "p_mine": 0.00208657964331713,
+        "nA_val": 22,
+        "conf_val": 1.0,
+        "p_val": 9.602047499638648e-05,
+        "nA_train": 52,
+        "nAb_train": 49,
+        "nb_train": 662,
+        "target": 0.9423076923076923,
+        "target_lo": 0.8435724442484082,
+        "target_hi": 0.9801861873094267,
+        "kind": "soft"
+      }
+    },
+    {
+      "name": "{capital-gain=0, occupation=Transport-moving} -> {sex=Male}",
+      "lhs": [
+        "capital-gain=0",
+        "occupation=Transport-moving"
+      ],
+      "rhs": "sex=Male",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 0.9,
+        "lift_mine": 1.3636363636363635,
+        "supp_mine": 0.054,
+        "p_mine": 0.00208657964331713,
+        "nA_val": 22,
+        "conf_val": 1.0,
+        "p_val": 9.602047499638648e-05,
+        "nA_train": 52,
+        "nAb_train": 49,
+        "nb_train": 662,
+        "target": 0.9423076923076923,
+        "target_lo": 0.8435724442484082,
+        "target_hi": 0.9801861873094267,
+        "kind": "soft"
+      }
+    },
+    {
+      "name": "{marital-status=Married-civ-spouse, occupation=Transport-moving} -> {relationship=Husband}",
+      "lhs": [
+        "marital-status=Married-civ-spouse",
+        "occupation=Transport-moving"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.8999999999999999,
+        "lift_mine": 2.419354838709677,
+        "supp_mine": 0.036,
+        "p_mine": 9.241926805317098e-07,
+        "nA_val": 14,
+        "conf_val": 1.0,
+        "p_val": 3.571216857240924e-06,
+        "nA_train": 34,
+        "nAb_train": 32,
+        "nb_train": 394,
+        "target": 0.9411764705882353,
+        "target_lo": 0.8090606311053629,
+        "target_hi": 0.9837176869361576,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{relationship=Wife} -> {sex=Female}",
+      "lhs": [
+        "relationship=Wife"
+      ],
+      "rhs": "sex=Female",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 1.0,
+        "lift_mine": 2.941176470588235,
+        "supp_mine": 0.046,
+        "p_mine": 5.891735235427275e-12,
+        "nA_val": 35,
+        "conf_val": 1.0,
+        "p_val": 1.973472412531287e-18,
+        "nA_train": 58,
+        "nAb_train": 58,
+        "nb_train": 338,
+        "target": 1.0,
+        "target_lo": 0.9378800031047062,
+        "target_hi": 0.9999999999999999,
+        "kind": "hard",
+        "group": "hard"
+      }
+    },
+    {
+      "name": "{relationship=Wife} -> {marital-status=Married-civ-spouse}",
+      "lhs": [
+        "relationship=Wife"
+      ],
+      "rhs": "marital-status=Married-civ-spouse",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 1.0,
+        "lift_mine": 2.3041474654377883,
+        "supp_mine": 0.046,
+        "p_mine": 2.2939195327184667e-09,
+        "nA_val": 35,
+        "conf_val": 0.9714285714285714,
+        "p_val": 1.2234758250429894e-10,
+        "nA_train": 58,
+        "nAb_train": 57,
+        "nb_train": 460,
+        "target": 0.9827586206896551,
+        "target_lo": 0.9085892732270167,
+        "target_hi": 0.9969500401154581,
+        "kind": "hard",
+        "group": "hard"
+      }
+    },
+    {
+      "name": "{marital-status=Married-civ-spouse, sex=Female} -> {relationship=Wife}",
+      "lhs": [
+        "marital-status=Married-civ-spouse",
+        "sex=Female"
+      ],
+      "rhs": "relationship=Wife",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.8846153846153847,
+        "lift_mine": 19.230769230769234,
+        "supp_mine": 0.046,
+        "p_mine": 9.425039344088449e-37,
+        "nA_val": 35,
+        "conf_val": 0.9714285714285714,
+        "p_val": 1.954137164466894e-50,
+        "nA_train": 61,
+        "nAb_train": 57,
+        "nb_train": 58,
+        "target": 0.9344262295081968,
+        "target_lo": 0.8431697859953278,
+        "target_hi": 0.9742067130423271,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{hours-per-week=<30, marital-status=Married-civ-spouse} -> {relationship=Wife}",
+      "lhs": [
+        "hours-per-week=<30",
+        "marital-status=Married-civ-spouse"
+      ],
+      "rhs": "relationship=Wife",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.6,
+        "lift_mine": 13.043478260869565,
+        "supp_mine": 0.024,
+        "p_mine": 3.2227111887955246e-13,
+        "nA_val": 21,
+        "conf_val": 0.47619047619047616,
+        "p_val": 1.5562180284841743e-07,
+        "nA_train": 41,
+        "nAb_train": 22,
+        "nb_train": 58,
+        "target": 0.5365853658536586,
+        "target_lo": 0.38746215345974366,
+        "target_hi": 0.6794400088181413,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{income=>50K, sex=Female} -> {relationship=Wife}",
+      "lhs": [
+        "income=>50K",
+        "sex=Female"
+      ],
+      "rhs": "relationship=Wife",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.5238095238095237,
+        "lift_mine": 11.387163561076603,
+        "supp_mine": 0.022,
+        "p_mine": 3.462826000297365e-11,
+        "nA_val": 20,
+        "conf_val": 0.8,
+        "p_val": 2.955664354938585e-17,
+        "nA_train": 41,
+        "nAb_train": 27,
+        "nb_train": 58,
+        "target": 0.6585365853658537,
+        "target_lo": 0.5054955435372689,
+        "target_hi": 0.7844138263335655,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{occupation=Exec-managerial, sex=Male} -> {marital-status=Married-civ-spouse}",
+      "lhs": [
+        "occupation=Exec-managerial",
+        "sex=Male"
+      ],
+      "rhs": "marital-status=Married-civ-spouse",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.738095238095238,
+        "lift_mine": 1.7006802721088434,
+        "supp_mine": 0.062,
+        "p_mine": 3.1070890659825005e-05,
+        "nA_val": 58,
+        "conf_val": 0.8103448275862069,
+        "p_val": 7.346570734707407e-08,
+        "nA_train": 100,
+        "nAb_train": 78,
+        "nb_train": 460,
+        "target": 0.78,
+        "target_lo": 0.6892946528499969,
+        "target_hi": 0.849988254963442,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{occupation=Exec-managerial, sex=Male} -> {relationship=Husband}",
+      "lhs": [
+        "occupation=Exec-managerial",
+        "sex=Male"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.6666666666666666,
+        "lift_mine": 1.7921146953405016,
+        "supp_mine": 0.056,
+        "p_mine": 5.05641238043559e-05,
+        "nA_val": 58,
+        "conf_val": 0.8103448275862069,
+        "p_val": 8.117825916336864e-11,
+        "nA_train": 100,
+        "nAb_train": 75,
+        "nb_train": 394,
+        "target": 0.75,
+        "target_lo": 0.6569535362992417,
+        "target_hi": 0.8245490599627573,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{income=>50K} -> {marital-status=Married-civ-spouse}",
+      "lhs": [
+        "income=>50K"
+      ],
+      "rhs": "marital-status=Married-civ-spouse",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.8303571428571428,
+        "lift_mine": 1.913265306122449,
+        "supp_mine": 0.186,
+        "p_mine": 1.7086661442614992e-22,
+        "nA_val": 119,
+        "conf_val": 0.8739495798319328,
+        "p_val": 7.397080366584486e-24,
+        "nA_train": 231,
+        "nAb_train": 197,
+        "nb_train": 460,
+        "target": 0.8528138528138528,
+        "target_lo": 0.8013627085170386,
+        "target_hi": 0.8927221554934263,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{income=>50K} -> {sex=Male}",
+      "lhs": [
+        "income=>50K"
+      ],
+      "rhs": "sex=Male",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 0.8125,
+        "lift_mine": 1.231060606060606,
+        "supp_mine": 0.182,
+        "p_mine": 5.168290751178028e-05,
+        "nA_val": 119,
+        "conf_val": 0.8319327731092437,
+        "p_val": 3.2900430452313328e-06,
+        "nA_train": 231,
+        "nAb_train": 190,
+        "nb_train": 662,
+        "target": 0.8225108225108225,
+        "target_lo": 0.7680830695827625,
+        "target_hi": 0.8663871435310981,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{income=>50K} -> {relationship=Husband}",
+      "lhs": [
+        "income=>50K"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.7053571428571429,
+        "lift_mine": 1.8961213517665132,
+        "supp_mine": 0.158,
+        "p_mine": 3.0459453564776027e-16,
+        "nA_val": 119,
+        "conf_val": 0.7394957983193278,
+        "p_val": 2.364106021193766e-16,
+        "nA_train": 231,
+        "nAb_train": 167,
+        "nb_train": 394,
+        "target": 0.7229437229437229,
+        "target_lo": 0.6619400076737685,
+        "target_hi": 0.7766534953512492,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{income=>50K, sex=Male} -> {marital-status=Married-civ-spouse}",
+      "lhs": [
+        "income=>50K",
+        "sex=Male"
+      ],
+      "rhs": "marital-status=Married-civ-spouse",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.8791208791208792,
+        "lift_mine": 2.025624145439814,
+        "supp_mine": 0.16,
+        "p_mine": 2.5939190997847767e-22,
+        "nA_val": 99,
+        "conf_val": 0.8888888888888888,
+        "p_val": 8.995069631449757e-21,
+        "nA_train": 190,
+        "nAb_train": 168,
+        "nb_train": 460,
+        "target": 0.8842105263157894,
+        "target_lo": 0.8309122836392367,
+        "target_hi": 0.9222800135766344,
+        "kind": "soft"
+      }
+    },
+    {
+      "name": "{income=>50K, sex=Male} -> {relationship=Husband}",
+      "lhs": [
+        "income=>50K",
+        "sex=Male"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.8681318681318682,
+        "lift_mine": 2.3336878175587854,
+        "supp_mine": 0.158,
+        "p_mine": 2.378232274477187e-27,
+        "nA_val": 99,
+        "conf_val": 0.8888888888888888,
+        "p_val": 1.0970976784358895e-27,
+        "nA_train": 190,
+        "nAb_train": 167,
+        "nb_train": 394,
+        "target": 0.8789473684210526,
+        "target_lo": 0.8249073036834219,
+        "target_hi": 0.9179672908308617,
+        "kind": "soft"
+      }
+    },
+    {
+      "name": "{hours-per-week=40, income=>50K} -> {relationship=Husband}",
+      "lhs": [
+        "hours-per-week=40",
+        "income=>50K"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.7555555555555556,
+        "lift_mine": 2.0310633213859024,
+        "supp_mine": 0.068,
+        "p_mine": 4.6578514250661574e-08,
+        "nA_val": 50,
+        "conf_val": 0.74,
+        "p_val": 1.0519566947165584e-06,
+        "nA_train": 95,
+        "nAb_train": 71,
+        "nb_train": 394,
+        "target": 0.7473684210526316,
+        "target_lo": 0.6515525060749564,
+        "target_hi": 0.8239557819333315,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{marital-status=Married-civ-spouse, occupation=Craft-repair} -> {sex=Male}",
+      "lhs": [
+        "marital-status=Married-civ-spouse",
+        "occupation=Craft-repair"
+      ],
+      "rhs": "sex=Male",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 1.0,
+        "lift_mine": 1.5151515151515151,
+        "supp_mine": 0.084,
+        "p_mine": 1.0149614558679664e-08,
+        "nA_val": 31,
+        "conf_val": 0.967741935483871,
+        "p_val": 3.411262247520331e-05,
+        "nA_train": 73,
+        "nAb_train": 72,
+        "nb_train": 662,
+        "target": 0.9863013698630136,
+        "target_lo": 0.9264008673087267,
+        "target_hi": 0.9975778109072393,
+        "kind": "hard",
+        "group": "hard"
+      }
+    },
+    {
+      "name": "{marital-status=Married-civ-spouse, occupation=Craft-repair} -> {relationship=Husband}",
+      "lhs": [
+        "marital-status=Married-civ-spouse",
+        "occupation=Craft-repair"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.9761904761904762,
+        "lift_mine": 2.624167946748592,
+        "supp_mine": 0.082,
+        "p_mine": 3.2857025650845904e-18,
+        "nA_val": 31,
+        "conf_val": 0.967741935483871,
+        "p_val": 1.980929658477329e-11,
+        "nA_train": 73,
+        "nAb_train": 71,
+        "nb_train": 394,
+        "target": 0.9726027397260274,
+        "target_lo": 0.9054967102680322,
+        "target_hi": 0.9924543995474844,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{hours-per-week=[45,50), marital-status=Married-civ-spouse} -> {relationship=Husband}",
+      "lhs": [
+        "hours-per-week=[45,50)",
+        "marital-status=Married-civ-spouse"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.8823529411764705,
+        "lift_mine": 2.371916508538899,
+        "supp_mine": 0.03,
+        "p_mine": 1.5256038115871883e-05,
+        "nA_val": 17,
+        "conf_val": 0.9411764705882353,
+        "p_val": 6.043169854054521e-06,
+        "nA_train": 34,
+        "nAb_train": 31,
+        "nb_train": 394,
+        "target": 0.9117647058823529,
+        "target_lo": 0.7703918204763959,
+        "target_hi": 0.9695346096956899,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{hours-per-week=>=50} -> {relationship=Husband}",
+      "lhs": [
+        "hours-per-week=>=50"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.59,
+        "lift_mine": 1.586021505376344,
+        "supp_mine": 0.118,
+        "p_mine": 5.999042272757384e-07,
+        "nA_val": 99,
+        "conf_val": 0.6262626262626263,
+        "p_val": 2.114160648799738e-06,
+        "nA_train": 199,
+        "nAb_train": 121,
+        "nb_train": 394,
+        "target": 0.6080402010050251,
+        "target_lo": 0.5387790997027552,
+        "target_hi": 0.6732089737496333,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{hours-per-week=>=50, sex=Male} -> {marital-status=Married-civ-spouse}",
+      "lhs": [
+        "hours-per-week=>=50",
+        "sex=Male"
+      ],
+      "rhs": "marital-status=Married-civ-spouse",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.7721518987341772,
+        "lift_mine": 1.77915184040133,
+        "supp_mine": 0.122,
+        "p_mine": 3.058303176863386e-11,
+        "nA_val": 89,
+        "conf_val": 0.6966292134831461,
+        "p_val": 8.351145525864407e-06,
+        "nA_train": 168,
+        "nAb_train": 123,
+        "nb_train": 460,
+        "target": 0.7321428571428571,
+        "target_lo": 0.6605374031753811,
+        "target_hi": 0.7933689850332947,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{hours-per-week=>=50, marital-status=Married-civ-spouse} -> {sex=Male}",
+      "lhs": [
+        "hours-per-week=>=50",
+        "marital-status=Married-civ-spouse"
+      ],
+      "rhs": "sex=Male",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 0.9384615384615385,
+        "lift_mine": 1.421911421911422,
+        "supp_mine": 0.122,
+        "p_mine": 1.9885204412929172e-08,
+        "nA_val": 64,
+        "conf_val": 0.96875,
+        "p_val": 3.4612929715430147e-10,
+        "nA_train": 129,
+        "nAb_train": 123,
+        "nb_train": 662,
+        "target": 0.9534883720930233,
+        "target_lo": 0.9022364923854131,
+        "target_hi": 0.9785117069738238,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{hours-per-week=>=50, marital-status=Married-civ-spouse} -> {relationship=Husband}",
+      "lhs": [
+        "hours-per-week=>=50",
+        "marital-status=Married-civ-spouse"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.9076923076923076,
+        "lift_mine": 2.4400330851943752,
+        "supp_mine": 0.118,
+        "p_mine": 5.730902254481939e-22,
+        "nA_val": 64,
+        "conf_val": 0.96875,
+        "p_val": 4.4574348117201505e-24,
+        "nA_train": 129,
+        "nAb_train": 121,
+        "nb_train": 394,
+        "target": 0.937984496124031,
+        "target_lo": 0.8823929248324613,
+        "target_hi": 0.9682442249760324,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{hours-per-week=>=50, sex=Male} -> {relationship=Husband}",
+      "lhs": [
+        "hours-per-week=>=50",
+        "sex=Male"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.7468354430379747,
+        "lift_mine": 2.007622158704233,
+        "supp_mine": 0.118,
+        "p_mine": 1.4978773709499017e-13,
+        "nA_val": 89,
+        "conf_val": 0.6966292134831461,
+        "p_val": 3.543651565065979e-09,
+        "nA_train": 168,
+        "nAb_train": 121,
+        "nb_train": 394,
+        "target": 0.7202380952380952,
+        "target_lo": 0.6480184997243192,
+        "target_hi": 0.7826106378069886,
+        "kind": "soft"
+      }
+    },
+    {
+      "name": "{hours-per-week=>=50, income=>50K} -> {sex=Male}",
+      "lhs": [
+        "hours-per-week=>=50",
+        "income=>50K"
+      ],
+      "rhs": "sex=Male",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 0.8541666666666666,
+        "lift_mine": 1.2941919191919191,
+        "supp_mine": 0.082,
+        "p_mine": 0.0014484146919052803,
+        "nA_val": 42,
+        "conf_val": 0.9285714285714286,
+        "p_val": 3.2698646912025106e-05,
+        "nA_train": 90,
+        "nAb_train": 80,
+        "nb_train": 662,
+        "target": 0.8888888888888888,
+        "target_lo": 0.8074203653741283,
+        "target_hi": 0.9385174702978976,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{hours-per-week=>=50, income=>50K} -> {relationship=Husband}",
+      "lhs": [
+        "hours-per-week=>=50",
+        "income=>50K"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.7291666666666667,
+        "lift_mine": 1.960125448028674,
+        "supp_mine": 0.07,
+        "p_mine": 1.3522022744073982e-07,
+        "nA_val": 42,
+        "conf_val": 0.7857142857142857,
+        "p_val": 4.00600727904614e-07,
+        "nA_train": 90,
+        "nAb_train": 68,
+        "nb_train": 394,
+        "target": 0.7555555555555555,
+        "target_lo": 0.6575143545381369,
+        "target_hi": 0.8326733660463373,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{hours-per-week=>=50, marital-status=Never-married} -> {relationship=Not-in-family}",
+      "lhs": [
+        "hours-per-week=>=50",
+        "marital-status=Never-married"
+      ],
+      "rhs": "relationship=Not-in-family",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.7777777777777779,
+        "lift_mine": 2.645502645502646,
+        "supp_mine": 0.028,
+        "p_mine": 2.1490308209328125e-05,
+        "nA_val": 21,
+        "conf_val": 0.7619047619047619,
+        "p_val": 2.7346447056887255e-07,
+        "nA_train": 39,
+        "nAb_train": 30,
+        "nb_train": 265,
+        "target": 0.7692307692307693,
+        "target_lo": 0.6166343954261704,
+        "target_hi": 0.8735433757121625,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{marital-status=Married-civ-spouse, workclass=Self-emp-not-inc} -> {sex=Male}",
+      "lhs": [
+        "marital-status=Married-civ-spouse",
+        "workclass=Self-emp-not-inc"
+      ],
+      "rhs": "sex=Male",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 0.9130434782608696,
+        "lift_mine": 1.383399209486166,
+        "supp_mine": 0.042,
+        "p_mine": 0.0048575397889219826,
+        "nA_val": 39,
+        "conf_val": 0.9487179487179487,
+        "p_val": 1.3683144834600972e-05,
+        "nA_train": 62,
+        "nAb_train": 58,
+        "nb_train": 662,
+        "target": 0.9354838709677419,
+        "target_lo": 0.8455226734181273,
+        "target_hi": 0.974627505192356,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{sex=Male, workclass=Self-emp-not-inc} -> {relationship=Husband}",
+      "lhs": [
+        "sex=Male",
+        "workclass=Self-emp-not-inc"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.625,
+        "lift_mine": 1.6801075268817205,
+        "supp_mine": 0.04,
+        "p_mine": 0.002403885761383051,
+        "nA_val": 53,
+        "conf_val": 0.6981132075471698,
+        "p_val": 1.1124513706365236e-05,
+        "nA_train": 85,
+        "nAb_train": 57,
+        "nb_train": 394,
+        "target": 0.6705882352941176,
+        "target_lo": 0.5651999200134196,
+        "target_hi": 0.7612237373723095,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{capital-gain=[7298,9812)} -> {marital-status=Married-civ-spouse}",
+      "lhs": [
+        "capital-gain=[7298,9812)"
+      ],
+      "rhs": "marital-status=Married-civ-spouse",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.9166666666666666,
+        "lift_mine": 2.1121351766513055,
+        "supp_mine": 0.022,
+        "p_mine": 0.0006543921011822642,
+        "nA_val": 14,
+        "conf_val": 1.0,
+        "p_val": 3.364613863251986e-05,
+        "nA_train": 26,
+        "nAb_train": 25,
+        "nb_train": 460,
+        "target": 0.9615384615384616,
+        "target_lo": 0.811068230080416,
+        "target_hi": 0.9931781910230102,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{capital-gain=[7298,9812)} -> {relationship=Husband}",
+      "lhs": [
+        "capital-gain=[7298,9812)"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.8333333333333334,
+        "lift_mine": 2.240143369175627,
+        "supp_mine": 0.02,
+        "p_mine": 0.001301707235771921,
+        "nA_val": 14,
+        "conf_val": 1.0,
+        "p_val": 3.571216857240924e-06,
+        "nA_train": 26,
+        "nAb_train": 24,
+        "nb_train": 394,
+        "target": 0.9230769230769231,
+        "target_lo": 0.7585805251948495,
+        "target_hi": 0.9786453608166245,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{capital-gain=[7298,9812), marital-status=Married-civ-spouse} -> {relationship=Husband}",
+      "lhs": [
+        "capital-gain=[7298,9812)",
+        "marital-status=Married-civ-spouse"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.9090909090909092,
+        "lift_mine": 2.4437927663734116,
+        "supp_mine": 0.02,
+        "p_mine": 0.0003217875802514092,
+        "nA_val": 14,
+        "conf_val": 1.0,
+        "p_val": 3.571216857240924e-06,
+        "nA_train": 25,
+        "nAb_train": 24,
+        "nb_train": 394,
+        "target": 0.96,
+        "target_lo": 0.8045552759497747,
+        "target_hi": 0.9929039496133008,
+        "kind": "soft"
+      }
+    },
+    {
+      "name": "{occupation=Adm-clerical} -> {sex=Female}",
+      "lhs": [
+        "occupation=Adm-clerical"
+      ],
+      "rhs": "sex=Female",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 0.6792452830188679,
+        "lift_mine": 1.9977802441731407,
+        "supp_mine": 0.072,
+        "p_mine": 9.807995129802376e-08,
+        "nA_val": 64,
+        "conf_val": 0.625,
+        "p_val": 3.685879245602477e-07,
+        "nA_train": 117,
+        "nAb_train": 76,
+        "nb_train": 338,
+        "target": 0.6495726495726496,
+        "target_lo": 0.5596179700003421,
+        "target_hi": 0.7300173873600371,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{age=<26, occupation=Adm-clerical} -> {marital-status=Never-married}",
+      "lhs": [
+        "age=<26",
+        "occupation=Adm-clerical"
+      ],
+      "rhs": "marital-status=Never-married",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.9090909090909092,
+        "lift_mine": 2.6896180742334588,
+        "supp_mine": 0.02,
+        "p_mine": 0.00012595653706925846,
+        "nA_val": 27,
+        "conf_val": 0.8888888888888888,
+        "p_val": 1.9334413706546597e-10,
+        "nA_train": 38,
+        "nAb_train": 34,
+        "nb_train": 324,
+        "target": 0.8947368421052632,
+        "target_lo": 0.7586916879980553,
+        "target_hi": 0.9582981020673341,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{hours-per-week=40, occupation=Adm-clerical} -> {sex=Female}",
+      "lhs": [
+        "hours-per-week=40",
+        "occupation=Adm-clerical"
+      ],
+      "rhs": "sex=Female",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 0.7916666666666666,
+        "lift_mine": 2.3284313725490193,
+        "supp_mine": 0.038,
+        "p_mine": 4.495153423206981e-06,
+        "nA_val": 32,
+        "conf_val": 0.6875,
+        "p_val": 2.8755174778226297e-05,
+        "nA_train": 56,
+        "nAb_train": 41,
+        "nb_train": 338,
+        "target": 0.7321428571428571,
+        "target_lo": 0.6040519481066103,
+        "target_hi": 0.8304284133810503,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{age=>=49.2, sex=Male} -> {marital-status=Married-civ-spouse}",
+      "lhs": [
+        "age=>=49.2",
+        "sex=Male"
+      ],
+      "rhs": "marital-status=Married-civ-spouse",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.78125,
+        "lift_mine": 1.8001152073732718,
+        "supp_mine": 0.1,
+        "p_mine": 1.5797141405864946e-09,
+        "nA_val": 74,
+        "conf_val": 0.7972972972972973,
+        "p_val": 3.003309290987565e-09,
+        "nA_train": 138,
+        "nAb_train": 109,
+        "nb_train": 460,
+        "target": 0.7898550724637681,
+        "target_lo": 0.7144984530140154,
+        "target_hi": 0.8495109772236581,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{age=>=49.2, marital-status=Married-civ-spouse} -> {sex=Male}",
+      "lhs": [
+        "age=>=49.2",
+        "marital-status=Married-civ-spouse"
+      ],
+      "rhs": "sex=Male",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 0.9090909090909092,
+        "lift_mine": 1.3774104683195594,
+        "supp_mine": 0.1,
+        "p_mine": 7.3344506372304965e-06,
+        "nA_val": 65,
+        "conf_val": 0.9076923076923077,
+        "p_val": 1.3411614866331065e-06,
+        "nA_train": 120,
+        "nAb_train": 109,
+        "nb_train": 662,
+        "target": 0.9083333333333333,
+        "target_lo": 0.843290092093749,
+        "target_hi": 0.9480433532105753,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{age=>=49.2, marital-status=Married-civ-spouse} -> {relationship=Husband}",
+      "lhs": [
+        "age=>=49.2",
+        "marital-status=Married-civ-spouse"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.890909090909091,
+        "lift_mine": 2.3949169110459434,
+        "supp_mine": 0.098,
+        "p_mine": 3.3661217525789987e-17,
+        "nA_val": 65,
+        "conf_val": 0.9076923076923077,
+        "p_val": 9.287202106758565e-19,
+        "nA_train": 120,
+        "nAb_train": 108,
+        "nb_train": 394,
+        "target": 0.9,
+        "target_lo": 0.8333168001483641,
+        "target_hi": 0.9418669830068925,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{age=>=49.2, sex=Male} -> {relationship=Husband}",
+      "lhs": [
+        "age=>=49.2",
+        "sex=Male"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.765625,
+        "lift_mine": 2.0581317204301075,
+        "supp_mine": 0.098,
+        "p_mine": 7.12931649415063e-12,
+        "nA_val": 74,
+        "conf_val": 0.7972972972972973,
+        "p_val": 4.925401360114768e-13,
+        "nA_train": 138,
+        "nAb_train": 108,
+        "nb_train": 394,
+        "target": 0.782608695652174,
+        "target_lo": 0.7066435171434168,
+        "target_hi": 0.843265677338315,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{age=>=49.2, hours-per-week=>=50} -> {marital-status=Married-civ-spouse}",
+      "lhs": [
+        "age=>=49.2",
+        "hours-per-week=>=50"
+      ],
+      "rhs": "marital-status=Married-civ-spouse",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.7333333333333333,
+        "lift_mine": 1.6897081413210444,
+        "supp_mine": 0.022,
+        "p_mine": 0.017404705976345695,
+        "nA_val": 20,
+        "conf_val": 0.9,
+        "p_val": 9.670116214230709e-05,
+        "nA_train": 35,
+        "nAb_train": 29,
+        "nb_train": 460,
+        "target": 0.8285714285714286,
+        "target_lo": 0.6731739236041119,
+        "target_hi": 0.9189747005514328,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{age=>=49.2, hours-per-week=>=50} -> {relationship=Husband}",
+      "lhs": [
+        "age=>=49.2",
+        "hours-per-week=>=50"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.6666666666666667,
+        "lift_mine": 1.792114695340502,
+        "supp_mine": 0.02,
+        "p_mine": 0.01829819940756491,
+        "nA_val": 20,
+        "conf_val": 0.85,
+        "p_val": 6.309034093424189e-05,
+        "nA_train": 35,
+        "nAb_train": 27,
+        "nb_train": 394,
+        "target": 0.7714285714285715,
+        "target_lo": 0.6098236221989801,
+        "target_hi": 0.879342632538209,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{occupation=Farming-fishing} -> {workclass=Self-emp-not-inc}",
+      "lhs": [
+        "occupation=Farming-fishing"
+      ],
+      "rhs": "workclass=Self-emp-not-inc",
+      "rhs_column": "workclass",
+      "stats": {
+        "conf_mine": 0.6,
+        "lift_mine": 7.894736842105263,
+        "supp_mine": 0.024,
+        "p_mine": 5.094274130871457e-10,
+        "nA_val": 27,
+        "conf_val": 0.5925925925925926,
+        "p_val": 2.883216430652872e-09,
+        "nA_train": 47,
+        "nAb_train": 28,
+        "nb_train": 101,
+        "target": 0.5957446808510638,
+        "target_lo": 0.45341868236312644,
+        "target_hi": 0.7236017103861182,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{marital-status=Married-civ-spouse, occupation=Farming-fishing} -> {relationship=Husband}",
+      "lhs": [
+        "marital-status=Married-civ-spouse",
+        "occupation=Farming-fishing"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 1.0,
+        "lift_mine": 2.6881720430107525,
+        "supp_mine": 0.02,
+        "p_mine": 4.3436890998124086e-05,
+        "nA_val": 17,
+        "conf_val": 1.0,
+        "p_val": 2.2503658106642117e-07,
+        "nA_train": 27,
+        "nAb_train": 27,
+        "nb_train": 394,
+        "target": 1.0,
+        "target_lo": 0.8754409628553641,
+        "target_hi": 1.0,
+        "kind": "hard",
+        "group": "hard"
+      }
+    },
+    {
+      "name": "{native-country=United-States, occupation=Farming-fishing} -> {workclass=Self-emp-not-inc}",
+      "lhs": [
+        "native-country=United-States",
+        "occupation=Farming-fishing"
+      ],
+      "rhs": "workclass=Self-emp-not-inc",
+      "rhs_column": "workclass",
+      "stats": {
+        "conf_mine": 0.6666666666666667,
+        "lift_mine": 8.771929824561404,
+        "supp_mine": 0.024,
+        "p_mine": 8.312975829557883e-11,
+        "nA_val": 23,
+        "conf_val": 0.6521739130434783,
+        "p_val": 1.4492278972364387e-09,
+        "nA_train": 41,
+        "nAb_train": 27,
+        "nb_train": 101,
+        "target": 0.6585365853658537,
+        "target_lo": 0.5054955435372689,
+        "target_hi": 0.7844138263335655,
+        "kind": "soft"
+      }
+    },
+    {
+      "name": "{occupation=Farming-fishing, sex=Male} -> {workclass=Self-emp-not-inc}",
+      "lhs": [
+        "occupation=Farming-fishing",
+        "sex=Male"
+      ],
+      "rhs": "workclass=Self-emp-not-inc",
+      "rhs_column": "workclass",
+      "stats": {
+        "conf_mine": 0.6315789473684211,
+        "lift_mine": 8.310249307479225,
+        "supp_mine": 0.024,
+        "p_mine": 2.144347591470917e-10,
+        "nA_val": 26,
+        "conf_val": 0.6153846153846154,
+        "p_val": 1.294873039131625e-09,
+        "nA_train": 45,
+        "nAb_train": 28,
+        "nb_train": 101,
+        "target": 0.6222222222222222,
+        "target_lo": 0.4762967000646754,
+        "target_hi": 0.7489211470165014,
+        "kind": "soft"
+      }
+    },
+    {
+      "name": "{marital-status=Married-civ-spouse, occupation=Sales} -> {relationship=Husband}",
+      "lhs": [
+        "marital-status=Married-civ-spouse",
+        "occupation=Sales"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.8965517241379309,
+        "lift_mine": 2.4100852799406747,
+        "supp_mine": 0.052,
+        "p_mine": 2.371160794827824e-09,
+        "nA_val": 24,
+        "conf_val": 0.9583333333333334,
+        "p_val": 1.2366935107764536e-08,
+        "nA_train": 53,
+        "nAb_train": 49,
+        "nb_train": 394,
+        "target": 0.9245283018867925,
+        "target_lo": 0.8214127773651575,
+        "target_hi": 0.9702609264010981,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{marital-status=Never-married, occupation=Sales} -> {age=<26}",
+      "lhs": [
+        "marital-status=Never-married",
+        "occupation=Sales"
+      ],
+      "rhs": "age=<26",
+      "rhs_column": "age",
+      "stats": {
+        "conf_mine": 0.6818181818181819,
+        "lift_mine": 3.5511363636363638,
+        "supp_mine": 0.03,
+        "p_mine": 3.5719232550960313e-07,
+        "nA_val": 23,
+        "conf_val": 0.5652173913043478,
+        "p_val": 5.517394362620342e-05,
+        "nA_train": 45,
+        "nAb_train": 28,
+        "nb_train": 193,
+        "target": 0.6222222222222222,
+        "target_lo": 0.4762967000646754,
+        "target_hi": 0.7489211470165014,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{occupation=Prof-specialty, sex=Male} -> {relationship=Husband}",
+      "lhs": [
+        "occupation=Prof-specialty",
+        "sex=Male"
+      ],
+      "rhs": "relationship=Husband",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.7586206896551724,
+        "lift_mine": 2.039302929180571,
+        "supp_mine": 0.044,
+        "p_mine": 1.492423985586483e-05,
+        "nA_val": 36,
+        "conf_val": 0.75,
+        "p_val": 2.6492790013623872e-05,
+        "nA_train": 65,
+        "nAb_train": 49,
+        "nb_train": 394,
+        "target": 0.7538461538461538,
+        "target_lo": 0.6369398600835174,
+        "target_hi": 0.842421456329814,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{relationship=Unmarried} -> {sex=Female}",
+      "lhs": [
+        "relationship=Unmarried"
+      ],
+      "rhs": "sex=Female",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 0.8076923076923078,
+        "lift_mine": 2.3755656108597285,
+        "supp_mine": 0.084,
+        "p_mine": 3.0753055445539195e-13,
+        "nA_val": 51,
+        "conf_val": 0.7450980392156863,
+        "p_val": 3.1798196825562876e-10,
+        "nA_train": 103,
+        "nAb_train": 80,
+        "nb_train": 338,
+        "target": 0.7766990291262136,
+        "target_lo": 0.6871566118886148,
+        "target_hi": 0.8463434480131464,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{native-country=United-States, relationship=Unmarried} -> {marital-status=Divorced}",
+      "lhs": [
+        "native-country=United-States",
+        "relationship=Unmarried"
+      ],
+      "rhs": "marital-status=Divorced",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.5111111111111111,
+        "lift_mine": 3.4074074074074074,
+        "supp_mine": 0.046,
+        "p_mine": 1.4915948486759017e-09,
+        "nA_val": 45,
+        "conf_val": 0.4666666666666667,
+        "p_val": 1.4190095266983141e-08,
+        "nA_train": 90,
+        "nAb_train": 44,
+        "nb_train": 144,
+        "target": 0.4888888888888889,
+        "target_lo": 0.3882031497910542,
+        "target_hi": 0.5904843406183163,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{race=White, relationship=Unmarried} -> {marital-status=Divorced}",
+      "lhs": [
+        "race=White",
+        "relationship=Unmarried"
+      ],
+      "rhs": "marital-status=Divorced",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.5121951219512195,
+        "lift_mine": 3.414634146341464,
+        "supp_mine": 0.042,
+        "p_mine": 9.15086898626109e-09,
+        "nA_val": 36,
+        "conf_val": 0.5277777777777778,
+        "p_val": 5.968535359720478e-09,
+        "nA_train": 77,
+        "nAb_train": 40,
+        "nb_train": 144,
+        "target": 0.5194805194805194,
+        "target_lo": 0.40963811196379796,
+        "target_hi": 0.6274714949712452,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{education=Some-college, relationship=Unmarried} -> {sex=Female}",
+      "lhs": [
+        "education=Some-college",
+        "relationship=Unmarried"
+      ],
+      "rhs": "sex=Female",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 0.9090909090909092,
+        "lift_mine": 2.6737967914438503,
+        "supp_mine": 0.02,
+        "p_mine": 0.00013347663952914998,
+        "nA_val": 18,
+        "conf_val": 0.8888888888888888,
+        "p_val": 1.2212798716730246e-06,
+        "nA_train": 29,
+        "nAb_train": 26,
+        "nb_train": 338,
+        "target": 0.896551724137931,
+        "target_lo": 0.7361455275293085,
+        "target_hi": 0.9641857596186989,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{age=[33,41), relationship=Unmarried} -> {sex=Female}",
+      "lhs": [
+        "age=[33,41)",
+        "relationship=Unmarried"
+      ],
+      "rhs": "sex=Female",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 1.0,
+        "lift_mine": 2.941176470588235,
+        "supp_mine": 0.02,
+        "p_mine": 1.725687423991649e-05,
+        "nA_val": 14,
+        "conf_val": 0.8571428571428571,
+        "p_val": 7.155376200131781e-05,
+        "nA_train": 24,
+        "nAb_train": 22,
+        "nb_train": 338,
+        "target": 0.9166666666666666,
+        "target_lo": 0.741507847985494,
+        "target_hi": 0.9768416721570266,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{marital-status=Divorced} -> {sex=Female}",
+      "lhs": [
+        "marital-status=Divorced"
+      ],
+      "rhs": "sex=Female",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 0.64,
+        "lift_mine": 1.8823529411764706,
+        "supp_mine": 0.096,
+        "p_mine": 7.558739285810979e-09,
+        "nA_val": 69,
+        "conf_val": 0.6086956521739131,
+        "p_val": 5.129974434190075e-07,
+        "nA_train": 144,
+        "nAb_train": 90,
+        "nb_train": 338,
+        "target": 0.625,
+        "target_lo": 0.5436450605221834,
+        "target_hi": 0.6998587976611697,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{marital-status=Divorced} -> {relationship=Not-in-family}",
+      "lhs": [
+        "marital-status=Divorced"
+      ],
+      "rhs": "relationship=Not-in-family",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.6266666666666667,
+        "lift_mine": 2.1315192743764175,
+        "supp_mine": 0.094,
+        "p_mine": 6.708337267554788e-11,
+        "nA_val": 69,
+        "conf_val": 0.5507246376811594,
+        "p_val": 8.132870636540568e-10,
+        "nA_train": 144,
+        "nAb_train": 85,
+        "nb_train": 265,
+        "target": 0.5902777777777778,
+        "target_lo": 0.5086232575743579,
+        "target_hi": 0.6672406400025082,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{marital-status=Divorced, workclass=Private} -> {sex=Female}",
+      "lhs": [
+        "marital-status=Divorced",
+        "workclass=Private"
+      ],
+      "rhs": "sex=Female",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 0.6842105263157895,
+        "lift_mine": 2.0123839009287923,
+        "supp_mine": 0.078,
+        "p_mine": 1.74547013585227e-08,
+        "nA_val": 48,
+        "conf_val": 0.6458333333333334,
+        "p_val": 3.8074855147251997e-06,
+        "nA_train": 105,
+        "nAb_train": 70,
+        "nb_train": 338,
+        "target": 0.6666666666666666,
+        "target_lo": 0.5720259532944062,
+        "target_hi": 0.7495422706199794,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{capital-gain=0, marital-status=Divorced} -> {relationship=Not-in-family}",
+      "lhs": [
+        "capital-gain=0",
+        "marital-status=Divorced"
+      ],
+      "rhs": "relationship=Not-in-family",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.647887323943662,
+        "lift_mine": 2.203698380760755,
+        "supp_mine": 0.092,
+        "p_mine": 1.972565589717818e-11,
+        "nA_val": 66,
+        "conf_val": 0.5303030303030303,
+        "p_val": 1.9802482119719523e-08,
+        "nA_train": 137,
+        "nAb_train": 81,
+        "nb_train": 265,
+        "target": 0.5912408759124088,
+        "target_lo": 0.5075233039118283,
+        "target_hi": 0.6699810697959401,
+        "kind": "soft"
+      }
+    },
+    {
+      "name": "{marital-status=Divorced, workclass=Private} -> {relationship=Not-in-family}",
+      "lhs": [
+        "marital-status=Divorced",
+        "workclass=Private"
+      ],
+      "rhs": "relationship=Not-in-family",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.6491228070175438,
+        "lift_mine": 2.2079007041413052,
+        "supp_mine": 0.074,
+        "p_mine": 3.2969630346988216e-09,
+        "nA_val": 48,
+        "conf_val": 0.5833333333333334,
+        "p_val": 4.8467616520077685e-08,
+        "nA_train": 105,
+        "nAb_train": 65,
+        "nb_train": 265,
+        "target": 0.6190476190476191,
+        "target_lo": 0.5235152399012015,
+        "target_hi": 0.706176348609074,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{age=>=49.2, relationship=Not-in-family} -> {marital-status=Divorced}",
+      "lhs": [
+        "age=>=49.2",
+        "relationship=Not-in-family"
+      ],
+      "rhs": "marital-status=Divorced",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.6206896551724137,
+        "lift_mine": 4.137931034482758,
+        "supp_mine": 0.036,
+        "p_mine": 2.025054762727707e-09,
+        "nA_val": 27,
+        "conf_val": 0.5925925925925926,
+        "p_val": 1.3048462040813969e-08,
+        "nA_train": 56,
+        "nAb_train": 34,
+        "nb_train": 144,
+        "target": 0.6071428571428571,
+        "target_lo": 0.476331653784818,
+        "target_hi": 0.7241977438248716,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{age=>=49.2, marital-status=Divorced} -> {relationship=Not-in-family}",
+      "lhs": [
+        "age=>=49.2",
+        "marital-status=Divorced"
+      ],
+      "rhs": "relationship=Not-in-family",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.7499999999999999,
+        "lift_mine": 2.5510204081632653,
+        "supp_mine": 0.036,
+        "p_mine": 2.8744859154448664e-06,
+        "nA_val": 19,
+        "conf_val": 0.8421052631578947,
+        "p_val": 2.029957072625758e-08,
+        "nA_train": 43,
+        "nAb_train": 34,
+        "nb_train": 265,
+        "target": 0.7906976744186046,
+        "target_lo": 0.6479406820576336,
+        "target_hi": 0.8857729400218853,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{age=>=49.2, sex=Female} -> {marital-status=Divorced}",
+      "lhs": [
+        "age=>=49.2",
+        "sex=Female"
+      ],
+      "rhs": "marital-status=Divorced",
+      "rhs_column": "marital-status",
+      "stats": {
+        "conf_mine": 0.53125,
+        "lift_mine": 3.541666666666667,
+        "supp_mine": 0.034,
+        "p_mine": 1.658907733122112e-07,
+        "nA_val": 30,
+        "conf_val": 0.43333333333333335,
+        "p_val": 3.9720470823150255e-05,
+        "nA_train": 62,
+        "nAb_train": 30,
+        "nb_train": 144,
+        "target": 0.4838709677419355,
+        "target_lo": 0.36409654206505293,
+        "target_hi": 0.605527525393818,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{education=Some-college, marital-status=Divorced} -> {sex=Female}",
+      "lhs": [
+        "education=Some-college",
+        "marital-status=Divorced"
+      ],
+      "rhs": "sex=Female",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 0.736842105263158,
+        "lift_mine": 2.1671826625387,
+        "supp_mine": 0.028,
+        "p_mine": 0.0003750791988365131,
+        "nA_val": 23,
+        "conf_val": 0.782608695652174,
+        "p_val": 9.241168533830568e-06,
+        "nA_train": 42,
+        "nAb_train": 32,
+        "nb_train": 338,
+        "target": 0.7619047619047619,
+        "target_lo": 0.6147216491768113,
+        "target_hi": 0.8651917918898182,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{marital-status=Divorced, sex=Male} -> {relationship=Not-in-family}",
+      "lhs": [
+        "marital-status=Divorced",
+        "sex=Male"
+      ],
+      "rhs": "relationship=Not-in-family",
+      "rhs_column": "relationship",
+      "stats": {
+        "conf_mine": 0.7407407407407408,
+        "lift_mine": 2.519526329050139,
+        "supp_mine": 0.04,
+        "p_mine": 1.0197363422729285e-06,
+        "nA_val": 27,
+        "conf_val": 0.6296296296296297,
+        "p_val": 7.917069535614106e-06,
+        "nA_train": 54,
+        "nAb_train": 37,
+        "nb_train": 265,
+        "target": 0.6851851851851852,
+        "target_lo": 0.5525630440832037,
+        "target_hi": 0.7932088571090179,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{marital-status=Never-married, occupation=Handlers-cleaners} -> {age=<26}",
+      "lhs": [
+        "marital-status=Never-married",
+        "occupation=Handlers-cleaners"
+      ],
+      "rhs": "age=<26",
+      "rhs_column": "age",
+      "stats": {
+        "conf_mine": 0.7142857142857143,
+        "lift_mine": 3.7202380952380953,
+        "supp_mine": 0.02,
+        "p_mine": 2.2912254742467924e-05,
+        "nA_val": 9,
+        "conf_val": 0.8888888888888888,
+        "p_val": 1.1919078534276503e-05,
+        "nA_train": 23,
+        "nAb_train": 18,
+        "nb_train": 193,
+        "target": 0.782608695652174,
+        "target_lo": 0.5809611981726508,
+        "target_hi": 0.9033616439828094,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{marital-status=Widowed} -> {age=>=49.2}",
+      "lhs": [
+        "marital-status=Widowed"
+      ],
+      "rhs": "age=>=49.2",
+      "rhs_column": "age",
+      "stats": {
+        "conf_mine": 0.7857142857142857,
+        "lift_mine": 4.092261904761904,
+        "supp_mine": 0.022,
+        "p_mine": 1.741181574148045e-06,
+        "nA_val": 15,
+        "conf_val": 0.6666666666666666,
+        "p_val": 0.00012230934159348483,
+        "nA_train": 29,
+        "nAb_train": 21,
+        "nb_train": 200,
+        "target": 0.7241379310344828,
+        "target_lo": 0.5428252365556403,
+        "target_hi": 0.8530141866149725,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{marital-status=Widowed, workclass=Private} -> {sex=Female}",
+      "lhs": [
+        "marital-status=Widowed",
+        "workclass=Private"
+      ],
+      "rhs": "sex=Female",
+      "rhs_column": "sex",
+      "stats": {
+        "conf_mine": 0.8333333333333334,
+        "lift_mine": 2.4509803921568625,
+        "supp_mine": 0.02,
+        "p_mine": 0.000563537304745649,
+        "nA_val": 11,
+        "conf_val": 0.9090909090909091,
+        "p_val": 0.00011881533882152922,
+        "nA_train": 23,
+        "nAb_train": 20,
+        "nb_train": 338,
+        "target": 0.8695652173913043,
+        "target_lo": 0.678721020269818,
+        "target_hi": 0.954624234856553,
+        "kind": "soft",
+        "group": "target"
+      }
+    }
+  ],
+  "soft_after_duplicate_removal": [
+    "{sex=Male} -> {marital-status=Married-civ-spouse}",
+    "{sex=Male} -> {relationship=Husband}",
+    "{marital-status=Married-civ-spouse} -> {sex=Male}",
+    "{marital-status=Married-civ-spouse} -> {relationship=Husband}",
+    "{marital-status=Never-married} -> {age=<26}",
+    "{relationship=Not-in-family} -> {marital-status=Never-married}",
+    "{income=>50K} -> {marital-status=Married-civ-spouse}",
+    "{income=>50K} -> {sex=Male}",
+    "{income=>50K} -> {relationship=Husband}",
+    "{age=[41,49.2)} -> {marital-status=Married-civ-spouse}",
+    "{age=[41,49.2)} -> {relationship=Husband}",
+    "{hours-per-week=>=50} -> {relationship=Husband}",
+    "{age=<26} -> {marital-status=Never-married}",
+    "{relationship=Own-child} -> {marital-status=Never-married}",
+    "{relationship=Own-child} -> {age=<26}",
+    "{marital-status=Divorced} -> {sex=Female}",
+    "{marital-status=Divorced} -> {relationship=Not-in-family}",
+    "{hours-per-week=<30} -> {sex=Female}",
+    "{occupation=Adm-clerical} -> {sex=Female}",
+    "{occupation=Other-service} -> {sex=Female}",
+    "{relationship=Unmarried} -> {sex=Female}",
+    "{occupation=Transport-moving} -> {sex=Male}",
+    "{occupation=Farming-fishing} -> {workclass=Self-emp-not-inc}",
+    "{marital-status=Widowed} -> {age=>=49.2}",
+    "{capital-gain=[7298,9812)} -> {marital-status=Married-civ-spouse}",
+    "{capital-gain=[7298,9812)} -> {relationship=Husband}",
+    "{marital-status=Never-married, native-country=United-States} -> {relationship=Not-in-family}",
+    "{hours-per-week=40, marital-status=Married-civ-spouse} -> {sex=Male}",
+    "{hours-per-week=40, marital-status=Married-civ-spouse} -> {relationship=Husband}",
+    "{relationship=Not-in-family, workclass=Private} -> {sex=Female}",
+    "{hours-per-week=>=50, sex=Male} -> {marital-status=Married-civ-spouse}",
+    "{age=<26, marital-status=Never-married} -> {relationship=Own-child}",
+    "{age=[41,49.2), sex=Male} -> {marital-status=Married-civ-spouse}",
+    "{age=[41,49.2), sex=Male} -> {relationship=Husband}",
+    "{age=[33,41), sex=Male} -> {marital-status=Married-civ-spouse}",
+    "{age=[33,41), sex=Male} -> {relationship=Husband}",
+    "{relationship=Not-in-family, sex=Male} -> {marital-status=Never-married}",
+    "{marital-status=Never-married, sex=Female} -> {age=<26}",
+    "{age=[41,49.2), marital-status=Married-civ-spouse} -> {relationship=Husband}",
+    "{age=>=49.2, sex=Male} -> {marital-status=Married-civ-spouse}",
+    "{age=>=49.2, sex=Male} -> {relationship=Husband}",
+    "{hours-per-week=>=50, marital-status=Married-civ-spouse} -> {sex=Male}",
+    "{hours-per-week=>=50, marital-status=Married-civ-spouse} -> {relationship=Husband}",
+    "{age=>=49.2, marital-status=Married-civ-spouse} -> {sex=Male}",
+    "{age=>=49.2, marital-status=Married-civ-spouse} -> {relationship=Husband}",
+    "{marital-status=Divorced, workclass=Private} -> {sex=Female}",
+    "{marital-status=Divorced, workclass=Private} -> {relationship=Not-in-family}",
+    "{age=<26, relationship=Own-child} -> {marital-status=Never-married}",
+    "{occupation=Exec-managerial, sex=Male} -> {marital-status=Married-civ-spouse}",
+    "{occupation=Exec-managerial, sex=Male} -> {relationship=Husband}",
+    "{hours-per-week=<30, workclass=Private} -> {sex=Female}",
+    "{age=<26, sex=Male} -> {relationship=Own-child}",
+    "{age=<26, sex=Female} -> {workclass=Private}",
+    "{hours-per-week=40, income=>50K} -> {relationship=Husband}",
+    "{hours-per-week=>=50, income=>50K} -> {sex=Male}",
+    "{hours-per-week=>=50, income=>50K} -> {relationship=Husband}",
+    "{native-country=United-States, relationship=Unmarried} -> {marital-status=Divorced}",
+    "{education=Some-college, marital-status=Never-married} -> {age=<26}",
+    "{education=Some-college, marital-status=Never-married} -> {relationship=Own-child}",
+    "{age=[41,49.2), income=>50K} -> {marital-status=Married-civ-spouse}",
+    "{age=[41,49.2), income=>50K} -> {relationship=Husband}",
+    "{sex=Male, workclass=Self-emp-not-inc} -> {relationship=Husband}",
+    "{age=[26,33), marital-status=Never-married} -> {relationship=Not-in-family}",
+    "{race=White, relationship=Unmarried} -> {marital-status=Divorced}",
+    "{age=<26, education=Some-college} -> {relationship=Own-child}",
+    "{marital-status=Married-civ-spouse, occupation=Craft-repair} -> {relationship=Husband}",
+    "{occupation=Prof-specialty, sex=Male} -> {relationship=Husband}",
+    "{marital-status=Never-married, occupation=Other-service} -> {relationship=Own-child}",
+    "{hours-per-week=<30, marital-status=Never-married} -> {age=<26}",
+    "{hours-per-week=<30, marital-status=Never-married} -> {relationship=Own-child}",
+    "{marital-status=Married-civ-spouse, workclass=Self-emp-not-inc} -> {sex=Male}",
+    "{age=>=49.2, sex=Female} -> {marital-status=Divorced}",
+    "{marital-status=Married-civ-spouse, sex=Female} -> {relationship=Wife}",
+    "{hours-per-week=[30,45), marital-status=Never-married} -> {age=<26}",
+    "{hours-per-week=40, relationship=Own-child} -> {marital-status=Never-married}",
+    "{age=<26, relationship=Not-in-family} -> {marital-status=Never-married}",
+    "{education=Some-college, relationship=Own-child} -> {marital-status=Never-married}",
+    "{education=Some-college, relationship=Own-child} -> {age=<26}",
+    "{age=<26, hours-per-week=<30} -> {relationship=Own-child}",
+    "{hours-per-week=40, occupation=Adm-clerical} -> {sex=Female}",
+    "{age=>=49.2, relationship=Not-in-family} -> {marital-status=Divorced}",
+    "{age=[26,33), relationship=Not-in-family} -> {marital-status=Never-married}",
+    "{marital-status=Divorced, sex=Male} -> {relationship=Not-in-family}",
+    "{marital-status=Married-civ-spouse, occupation=Sales} -> {relationship=Husband}",
+    "{hours-per-week=<30, relationship=Own-child} -> {age=<26}",
+    "{hours-per-week=<30, relationship=Own-child} -> {marital-status=Never-married}",
+    "{marital-status=Never-married, occupation=Sales} -> {age=<26}",
+    "{age=[33,41), marital-status=Never-married} -> {relationship=Not-in-family}",
+    "{age=>=49.2, marital-status=Divorced} -> {relationship=Not-in-family}",
+    "{education=Some-college, marital-status=Divorced} -> {sex=Female}",
+    "{age=<26, occupation=Other-service} -> {marital-status=Never-married}",
+    "{age=<26, occupation=Other-service} -> {relationship=Own-child}",
+    "{hours-per-week=[30,45), marital-status=Married-civ-spouse} -> {relationship=Husband}",
+    "{hours-per-week=<30, marital-status=Married-civ-spouse} -> {relationship=Wife}",
+    "{income=>50K, sex=Female} -> {relationship=Wife}",
+    "{age=<26, hours-per-week=[30,45)} -> {marital-status=Never-married}",
+    "{hours-per-week=>=50, marital-status=Never-married} -> {relationship=Not-in-family}",
+    "{age=<26, occupation=Adm-clerical} -> {marital-status=Never-married}",
+    "{occupation=Other-service, relationship=Own-child} -> {age=<26}",
+    "{age=>=49.2, hours-per-week=>=50} -> {marital-status=Married-civ-spouse}",
+    "{age=>=49.2, hours-per-week=>=50} -> {relationship=Husband}",
+    "{marital-status=Married-civ-spouse, occupation=Transport-moving} -> {relationship=Husband}",
+    "{hours-per-week=[45,50), marital-status=Married-civ-spouse} -> {relationship=Husband}",
+    "{education=Some-college, relationship=Unmarried} -> {sex=Female}",
+    "{income=>50K, workclass=Local-gov} -> {marital-status=Married-civ-spouse}",
+    "{age=[33,41), relationship=Unmarried} -> {sex=Female}",
+    "{marital-status=Never-married, occupation=Handlers-cleaners} -> {age=<26}",
+    "{marital-status=Widowed, workclass=Private} -> {sex=Female}"
+  ],
+  "target": [
+    "{sex=Male} -> {relationship=Husband}",
+    "{marital-status=Married-civ-spouse} -> {sex=Male}",
+    "{marital-status=Married-civ-spouse} -> {relationship=Husband}",
+    "{income=>50K} -> {sex=Male}",
+    "{income=>50K} -> {relationship=Husband}",
+    "{age=[41,49.2)} -> {relationship=Husband}",
+    "{hours-per-week=>=50} -> {relationship=Husband}",
+    "{marital-status=Divorced} -> {sex=Female}",
+    "{marital-status=Divorced} -> {relationship=Not-in-family}",
+    "{hours-per-week=<30} -> {sex=Female}",
+    "{occupation=Adm-clerical} -> {sex=Female}",
+    "{occupation=Other-service} -> {sex=Female}",
+    "{relationship=Unmarried} -> {sex=Female}",
+    "{occupation=Transport-moving} -> {sex=Male}",
+    "{occupation=Farming-fishing} -> {workclass=Self-emp-not-inc}",
+    "{capital-gain=[7298,9812)} -> {relationship=Husband}",
+    "{marital-status=Never-married, native-country=United-States} -> {relationship=Not-in-family}",
+    "{hours-per-week=40, marital-status=Married-civ-spouse} -> {sex=Male}",
+    "{hours-per-week=40, marital-status=Married-civ-spouse} -> {relationship=Husband}",
+    "{relationship=Not-in-family, workclass=Private} -> {sex=Female}",
+    "{age=<26, marital-status=Never-married} -> {relationship=Own-child}",
+    "{age=[41,49.2), sex=Male} -> {relationship=Husband}",
+    "{age=[33,41), sex=Male} -> {relationship=Husband}",
+    "{age=[41,49.2), marital-status=Married-civ-spouse} -> {relationship=Husband}",
+    "{age=>=49.2, sex=Male} -> {relationship=Husband}",
+    "{hours-per-week=>=50, marital-status=Married-civ-spouse} -> {sex=Male}",
+    "{hours-per-week=>=50, marital-status=Married-civ-spouse} -> {relationship=Husband}",
+    "{age=>=49.2, marital-status=Married-civ-spouse} -> {sex=Male}",
+    "{age=>=49.2, marital-status=Married-civ-spouse} -> {relationship=Husband}",
+    "{marital-status=Divorced, workclass=Private} -> {sex=Female}",
+    "{marital-status=Divorced, workclass=Private} -> {relationship=Not-in-family}",
+    "{occupation=Exec-managerial, sex=Male} -> {relationship=Husband}",
+    "{hours-per-week=<30, workclass=Private} -> {sex=Female}",
+    "{age=<26, sex=Male} -> {relationship=Own-child}",
+    "{age=<26, sex=Female} -> {workclass=Private}",
+    "{hours-per-week=40, income=>50K} -> {relationship=Husband}",
+    "{hours-per-week=>=50, income=>50K} -> {sex=Male}",
+    "{hours-per-week=>=50, income=>50K} -> {relationship=Husband}",
+    "{education=Some-college, marital-status=Never-married} -> {relationship=Own-child}",
+    "{age=[41,49.2), income=>50K} -> {relationship=Husband}",
+    "{sex=Male, workclass=Self-emp-not-inc} -> {relationship=Husband}",
+    "{age=[26,33), marital-status=Never-married} -> {relationship=Not-in-family}",
+    "{age=<26, education=Some-college} -> {relationship=Own-child}",
+    "{marital-status=Married-civ-spouse, occupation=Craft-repair} -> {relationship=Husband}",
+    "{occupation=Prof-specialty, sex=Male} -> {relationship=Husband}",
+    "{marital-status=Never-married, occupation=Other-service} -> {relationship=Own-child}",
+    "{hours-per-week=<30, marital-status=Never-married} -> {relationship=Own-child}",
+    "{marital-status=Married-civ-spouse, workclass=Self-emp-not-inc} -> {sex=Male}",
+    "{marital-status=Married-civ-spouse, sex=Female} -> {relationship=Wife}",
+    "{age=<26, hours-per-week=<30} -> {relationship=Own-child}",
+    "{hours-per-week=40, occupation=Adm-clerical} -> {sex=Female}",
+    "{marital-status=Divorced, sex=Male} -> {relationship=Not-in-family}",
+    "{marital-status=Married-civ-spouse, occupation=Sales} -> {relationship=Husband}",
+    "{age=[33,41), marital-status=Never-married} -> {relationship=Not-in-family}",
+    "{age=>=49.2, marital-status=Divorced} -> {relationship=Not-in-family}",
+    "{education=Some-college, marital-status=Divorced} -> {sex=Female}",
+    "{age=<26, occupation=Other-service} -> {relationship=Own-child}",
+    "{hours-per-week=[30,45), marital-status=Married-civ-spouse} -> {relationship=Husband}",
+    "{hours-per-week=<30, marital-status=Married-civ-spouse} -> {relationship=Wife}",
+    "{income=>50K, sex=Female} -> {relationship=Wife}",
+    "{hours-per-week=>=50, marital-status=Never-married} -> {relationship=Not-in-family}",
+    "{age=>=49.2, hours-per-week=>=50} -> {relationship=Husband}",
+    "{marital-status=Married-civ-spouse, occupation=Transport-moving} -> {relationship=Husband}",
+    "{hours-per-week=[45,50), marital-status=Married-civ-spouse} -> {relationship=Husband}",
+    "{education=Some-college, relationship=Unmarried} -> {sex=Female}",
+    "{age=[33,41), relationship=Unmarried} -> {sex=Female}",
+    "{marital-status=Widowed, workclass=Private} -> {sex=Female}"
+  ],
+  "heldout": [
+    "{sex=Male} -> {marital-status=Married-civ-spouse}",
+    "{marital-status=Never-married} -> {age=<26}",
+    "{relationship=Not-in-family} -> {marital-status=Never-married}",
+    "{income=>50K} -> {marital-status=Married-civ-spouse}",
+    "{age=[41,49.2)} -> {marital-status=Married-civ-spouse}",
+    "{age=<26} -> {marital-status=Never-married}",
+    "{relationship=Own-child} -> {marital-status=Never-married}",
+    "{relationship=Own-child} -> {age=<26}",
+    "{marital-status=Widowed} -> {age=>=49.2}",
+    "{capital-gain=[7298,9812)} -> {marital-status=Married-civ-spouse}",
+    "{hours-per-week=>=50, sex=Male} -> {marital-status=Married-civ-spouse}",
+    "{age=[41,49.2), sex=Male} -> {marital-status=Married-civ-spouse}",
+    "{age=[33,41), sex=Male} -> {marital-status=Married-civ-spouse}",
+    "{relationship=Not-in-family, sex=Male} -> {marital-status=Never-married}",
+    "{marital-status=Never-married, sex=Female} -> {age=<26}",
+    "{age=>=49.2, sex=Male} -> {marital-status=Married-civ-spouse}",
+    "{age=<26, relationship=Own-child} -> {marital-status=Never-married}",
+    "{occupation=Exec-managerial, sex=Male} -> {marital-status=Married-civ-spouse}",
+    "{native-country=United-States, relationship=Unmarried} -> {marital-status=Divorced}",
+    "{education=Some-college, marital-status=Never-married} -> {age=<26}",
+    "{age=[41,49.2), income=>50K} -> {marital-status=Married-civ-spouse}",
+    "{race=White, relationship=Unmarried} -> {marital-status=Divorced}",
+    "{hours-per-week=<30, marital-status=Never-married} -> {age=<26}",
+    "{age=>=49.2, sex=Female} -> {marital-status=Divorced}",
+    "{hours-per-week=[30,45), marital-status=Never-married} -> {age=<26}",
+    "{hours-per-week=40, relationship=Own-child} -> {marital-status=Never-married}",
+    "{age=<26, relationship=Not-in-family} -> {marital-status=Never-married}",
+    "{education=Some-college, relationship=Own-child} -> {marital-status=Never-married}",
+    "{education=Some-college, relationship=Own-child} -> {age=<26}",
+    "{age=>=49.2, relationship=Not-in-family} -> {marital-status=Divorced}",
+    "{age=[26,33), relationship=Not-in-family} -> {marital-status=Never-married}",
+    "{hours-per-week=<30, relationship=Own-child} -> {age=<26}",
+    "{hours-per-week=<30, relationship=Own-child} -> {marital-status=Never-married}",
+    "{marital-status=Never-married, occupation=Sales} -> {age=<26}",
+    "{age=<26, occupation=Other-service} -> {marital-status=Never-married}",
+    "{age=<26, hours-per-week=[30,45)} -> {marital-status=Never-married}",
+    "{age=<26, occupation=Adm-clerical} -> {marital-status=Never-married}",
+    "{occupation=Other-service, relationship=Own-child} -> {age=<26}",
+    "{age=>=49.2, hours-per-week=>=50} -> {marital-status=Married-civ-spouse}",
+    "{income=>50K, workclass=Local-gov} -> {marital-status=Married-civ-spouse}",
+    "{marital-status=Never-married, occupation=Handlers-cleaners} -> {age=<26}"
+  ],
+  "hard": [
+    "{relationship=Husband} -> {marital-status=Married-civ-spouse}",
+    "{relationship=Husband} -> {sex=Male}",
+    "{marital-status=Married-civ-spouse, sex=Male} -> {relationship=Husband}",
+    "{education=Some-college, income=>50K} -> {marital-status=Married-civ-spouse}",
+    "{occupation=Machine-op-inspct} -> {workclass=Private}",
+    "{occupation=Machine-op-inspct, race=White} -> {workclass=Private}",
+    "{relationship=Wife} -> {sex=Female}",
+    "{relationship=Wife} -> {marital-status=Married-civ-spouse}",
+    "{marital-status=Married-civ-spouse, occupation=Craft-repair} -> {sex=Male}",
+    "{marital-status=Married-civ-spouse, occupation=Farming-fishing} -> {relationship=Husband}"
+  ]
+}

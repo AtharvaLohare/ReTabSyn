@@ -225,6 +225,24 @@ def clean_frame(card: Card, repo: Path = REPO, *, verify_sha256: bool = True) ->
     return df, counts
 
 
+def read_table(path: str | Path, card: Card) -> pd.DataFrame:
+    """Read a prepared CSV with the card's types, so values never change on a round trip.
+
+    Categorical columns are read as text (a categorical column stored as digits
+    must not become an integer), numeric columns are left to pandas and then
+    coerced by S17. ``SOURCE_LABEL`` is dropped (S08).
+    """
+    present = pd.read_csv(path, nrows=0).columns
+    dtypes = {c: "string" for c in card.categorical if c in present}
+    df = pd.read_csv(path, dtype=dtypes)
+    if SOURCE_LABEL in df.columns:
+        df = df.drop(columns=[SOURCE_LABEL])
+    for col in card.categorical:
+        if col in df.columns:
+            df[col] = df[col].astype(object)
+    return df
+
+
 # -------------------------------------------------------------------- splitting
 def pool_and_test(clean: pd.DataFrame, card: Card) -> tuple[pd.DataFrame, pd.DataFrame]:
     """S04: one split for every seed, so the test rows never move."""

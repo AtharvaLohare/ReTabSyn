@@ -1,0 +1,95 @@
+{
+  "numeric_columns": [
+    "age",
+    "fnlwgt",
+    "education-num",
+    "capital-gain",
+    "capital-loss",
+    "hours-per-week"
+  ],
+  "transaction_exclude": [
+    "education-num",
+    "fnlwgt"
+  ],
+  "near_constant_excluded": {},
+  "columns": [
+    "age",
+    "workclass",
+    "education",
+    "marital-status",
+    "occupation",
+    "relationship",
+    "race",
+    "sex",
+    "capital-gain",
+    "capital-loss",
+    "hours-per-week",
+    "native-country",
+    "income"
+  ],
+  "settings": {
+    "n_bins": 5,
+    "point_mass_share": 0.2,
+    "near_constant_share": 0.99
+  },
+  "bins": {
+    "age": {
+      "mode": null,
+      "inner_edges": [
+        26.0,
+        34.0,
+        41.40000000000009,
+        51.0
+      ],
+      "labels": [
+        "age=<26",
+        "age=[26,34)",
+        "age=[34,41.4)",
+        "age=[41.4,51)",
+        "age=>=51"
+      ]
+    },
+    "capital-gain": {
+      "mode": 0.0,
+      "inner_edges": [
+        3791.0,
+        7688.0,
+        15024.0
+      ],
+      "labels": [
+        "capital-gain=<3791",
+        "capital-gain=[3791,7688)",
+        "capital-gain=[7688,15024)",
+        "capital-gain=>=15024"
+      ]
+    },
+    "capital-loss": {
+      "mode": 0.0,
+      "inner_edges": [
+        1669.0,
+        1887.0,
+        1979.25
+      ],
+      "labels": [
+        "capital-loss=<1669",
+        "capital-loss=[1669,1887)",
+        "capital-loss=[1887,1979.25)",
+        "capital-loss=>=1979.25"
+      ]
+    },
+    "hours-per-week": {
+      "mode": 40.0,
+      "inner_edges": [
+        30.0,
+        45.0,
+        50.0
+      ],
+      "labels": [
+        "hours-per-week=<30",
+        "hours-per-week=[30,45)",
+        "hours-per-week=[45,50)",
+        "hours-per-week=>=50"
+      ]
+    }
+  }
+}

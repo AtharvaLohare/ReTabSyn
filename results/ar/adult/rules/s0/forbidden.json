@@ -1,0 +1,103 @@
+{
+  "pairs": [
+    {
+      "pair": [
+        "age=<26",
+        "education=Masters"
+      ],
+      "E_mine": 5.568,
+      "E_val": 6.014,
+      "p": 0.002444291434246919
+    },
+    {
+      "pair": [
+        "age=>=49.2",
+        "relationship=Own-child"
+      ],
+      "E_mine": 13.440000000000003,
+      "E_val": 16.224,
+      "p": 8.995106830200456e-08
+    },
+    {
+      "pair": [
+        "capital-gain=>=9812",
+        "income=<=50K"
+      ],
+      "E_mine": 5.432,
+      "E_val": 9.906,
+      "p": 4.987453530453286e-05
+    },
+    {
+      "pair": [
+        "capital-gain=[7298,9812)",
+        "income=<=50K"
+      ],
+      "E_mine": 9.312000000000001,
+      "E_val": 10.668000000000001,
+      "p": 2.3278043051408612e-05
+    },
+    {
+      "pair": [
+        "marital-status=Divorced",
+        "relationship=Husband"
+      ],
+      "E_mine": 27.9,
+      "E_val": 28.704,
+      "p": 3.4198825518571546e-13
+    },
+    {
+      "pair": [
+        "marital-status=Married-civ-spouse",
+        "relationship=Unmarried"
+      ],
+      "E_mine": 22.567999999999998,
+      "E_val": 24.785999999999998,
+      "p": 1.7201921899644213e-11
+    },
+    {
+      "pair": [
+        "marital-status=Never-married",
+        "relationship=Husband"
+      ],
+      "E_mine": 62.86800000000001,
+      "E_val": 64.47999999999999,
+      "p": 9.924115426693236e-29
+    },
+    {
+      "pair": [
+        "marital-status=Never-married",
+        "relationship=Wife"
+      ],
+      "E_mine": 7.774000000000001,
+      "E_val": 10.85,
+      "p": 1.940460788990944e-05
+    },
+    {
+      "pair": [
+        "marital-status=Widowed",
+        "relationship=Husband"
+      ],
+      "E_mine": 5.208,
+      "E_val": 6.24,
+      "p": 0.0019498555228451206
+    },
+    {
+      "pair": [
+        "relationship=Husband",
+        "sex=Female"
+      ],
+      "E_mine": 63.24,
+      "E_val": 69.888,
+      "p": 4.446591656461747e-31
+    },
+    {
+      "pair": [
+        "relationship=Wife",
+        "sex=Male"
+      ],
+      "E_mine": 15.180000000000001,
+      "E_val": 23.240000000000002,
+      "p": 8.072280425208073e-11
+    }
+  ]
+}

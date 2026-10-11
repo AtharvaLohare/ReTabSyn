@@ -1,0 +1,94 @@
+{
+  "pairs": [
+    {
+      "pair": [
+        "capital-gain=>=15024",
+        "income=<=50K"
+      ],
+      "E_mine": 8.47,
+      "E_val": 8.228,
+      "p": 0.00026706993634134353
+    },
+    {
+      "pair": [
+        "marital-status=Divorced",
+        "relationship=Husband"
+      ],
+      "E_mine": 24.92,
+      "E_val": 34.272,
+      "p": 1.3057484416880847e-15
+    },
+    {
+      "pair": [
+        "marital-status=Married-civ-spouse",
+        "relationship=Not-in-family"
+      ],
+      "E_mine": 55.60000000000001,
+      "E_val": 58.56600000000001,
+      "p": 3.673748086322772e-26
+    },
+    {
+      "pair": [
+        "marital-status=Married-civ-spouse",
+        "relationship=Unmarried"
+      ],
+      "E_mine": 20.8,
+      "E_val": 26.332,
+      "p": 3.665706608970162e-12
+    },
+    {
+      "pair": [
+        "marital-status=Never-married",
+        "relationship=Husband"
+      ],
+      "E_mine": 65.148,
+      "E_val": 64.056,
+      "p": 1.51646596358097e-28
+    },
+    {
+      "pair": [
+        "marital-status=Never-married",
+        "relationship=Wife"
+      ],
+      "E_mine": 7.686,
+      "E_val": 5.024,
+      "p": 0.00657816136831333
+    },
+    {
+      "pair": [
+        "marital-status=Separated",
+        "relationship=Husband"
+      ],
+      "E_mine": 6.763999999999999,
+      "E_val": 4.896,
+      "p": 0.007476429055382319
+    },
+    {
+      "pair": [
+        "marital-status=Widowed",
+        "relationship=Husband"
+      ],
+      "E_mine": 5.696,
+      "E_val": 4.4879999999999995,
+      "p": 0.01124310755346423
+    },
+    {
+      "pair": [
+        "relationship=Husband",
+        "sex=Female"
+      ],
+      "E_mine": 61.23199999999999,
+      "E_val": 65.27999999999999,
+      "p": 4.459192504455823e-29
+    },
+    {
+      "pair": [
+        "relationship=Wife",
+        "sex=Male"
+      ],
+      "E_mine": 13.776000000000002,
+      "E_val": 10.88,
+      "p": 1.8831115057022737e-05
+    }
+  ]
+}
