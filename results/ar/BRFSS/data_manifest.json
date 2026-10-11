@@ -1,0 +1,228 @@
+{
+  "dataset": "BRFSS",
+  "card_sha256": "7d7c52854852aa34c95255f7b7a7c8a3c799583f86ad750b0794da06bacd2a57",
+  "card_status": "CONFIRMED",
+  "git": {
+    "commit": "8dbd385797337cb86b8d47b95cec7da751af4839",
+    "dirty": true,
+    "branch": "exp/ar-mining"
+  },
+  "command": [
+    "/home/student/2023/es23btech11010/.conda/envs/retabsyn_ar/bin/python",
+    "/u/student/2023/es23btech11010/ReTabSyn/assoc/prepare_data.py",
+    "--dataset",
+    "BRFSS"
+  ],
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "smoke": false,
+    "card": "/u/student/2023/es23btech11010/ReTabSyn/configs/ar/datasets/BRFSS.yaml",
+    "split": {
+      "test_size": 0.2,
+      "random_state": 42,
+      "n_train": 1000
+    },
+    "verify_sha256": true
+  },
+  "inputs": {
+    "datasets/BRFSS/source/BRFSS.csv": "84c3058941597a36e7ccc7b612b044a0405807e890e05556f3448fb28f02b4df"
+  },
+  "env_lock_sha256": "a5a42cb62820e3cb5b910b45bac72dde8e4d39ab81ae1506a904039aeef9b672",
+  "versions": {
+    "python": "3.10.21",
+    "platform": "Linux-5.15.0-168-generic-x86_64-with-glibc2.35",
+    "torch": "2.6.0+cu118",
+    "transformers": "4.48.0",
+    "trl": "0.13.0",
+    "be-great": "0.0.9",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  },
+  "slurm": {
+    "job_id": null,
+    "array_task_id": null,
+    "node": "slurm-login00",
+    "gpu": null
+  },
+  "seeds": {
+    "seed_all": {
+      "python": 0,
+      "pythonhashseed": 0,
+      "numpy": 0,
+      "torch": 0
+    },
+    "data_seeds": [
+      0,
+      1,
+      2
+    ],
+    "split_random_state": 42
+  },
+  "started": "2026-10-12T02:12:50+0530",
+  "finished": "2026-10-12T02:13:03+0530",
+  "duration_s": 12.35,
+  "outputs": [
+    {
+      "path": "runs/BRFSS/data/clean.csv",
+      "sha256": "2524af2cde9df3e827abbd789c1a577dde0a6488443678ba653d498b4ecf03a9",
+      "rows": 337967,
+      "bytes": 28422672
+    },
+    {
+      "path": "runs/BRFSS/data/test.csv",
+      "sha256": "cd3267df94782912b17725eae9b7a9a60469c14d7502ee447283297d6ac2efab",
+      "rows": 67594,
+      "bytes": 5684607
+    },
+    {
+      "path": "runs/BRFSS/data/s0/BRFSS_n1000_s0.csv",
+      "sha256": "2ac941127032a158031461ccdb72ea2d2218661ea16b647aa33eaa676dfaa217",
+      "rows": 1000,
+      "bytes": 90332
+    },
+    {
+      "path": "runs/BRFSS/data/s0/mine_idx.json",
+      "sha256": "01875fdb79cecb35e99718b2b8922b76ba8870424627a3d4bd8b2059d4752f39",
+      "rows": 500,
+      "bytes": 3447
+    },
+    {
+      "path": "runs/BRFSS/data/s0/val_idx.json",
+      "sha256": "ff34c52300e4dcd140fdb19278c6947f2666d1894404818d75e0e8dbe6340a79",
+      "rows": 500,
+      "bytes": 3449
+    },
+    {
+      "path": "runs/BRFSS/data/s1/BRFSS_n1000_s1.csv",
+      "sha256": "d9d6d32dbd6d0ce9a7b7055b3c9ba0a8941ecb50b191a597b992b36a0198a716",
+      "rows": 1000,
+      "bytes": 90342
+    },
+    {
+      "path": "runs/BRFSS/data/s1/mine_idx.json",
+      "sha256": "41d0004d5da53a5fb9730f64425429440f2dbd709afe7f75f18f8ede8f8c2d79",
+      "rows": 500,
+      "bytes": 3456
+    },
+    {
+      "path": "runs/BRFSS/data/s1/val_idx.json",
+      "sha256": "4d5d2928493290ea504eae45ef9629dea9a7561569b5db51520184c841efb398",
+      "rows": 500,
+      "bytes": 3440
+    },
+    {
+      "path": "runs/BRFSS/data/s2/BRFSS_n1000_s2.csv",
+      "sha256": "db6a90c532fe61d3580d68f08a44a28b22b83f9db02cb039d56655708077750a",
+      "rows": 1000,
+      "bytes": 90320
+    },
+    {
+      "path": "runs/BRFSS/data/s2/mine_idx.json",
+      "sha256": "882b5aaa2fbd1b8b6311a3cd81cec8453c290d6aea50bd6ccd8e8e22fc48a019",
+      "rows": 500,
+      "bytes": 3440
+    },
+    {
+      "path": "runs/BRFSS/data/s2/val_idx.json",
+      "sha256": "3c2906f070a67a9bc36b0f5f4d9254023e276c5da1c6ab2b6deefe89567d30b0",
+      "rows": 500,
+      "bytes": 3456
+    }
+  ],
+  "data": {
+    "counts": {
+      "raw_rows": 349333,
+      "rows_with_na": 8503,
+      "rows_dropped_by_target_classes": 2863,
+      "clean_rows": 337967,
+      "class_counts": {
+        "No": 290772,
+        "Yes": 47195
+      },
+      "pool_rows": 270373,
+      "test_rows": 67594
+    },
+    "per_seed": {
+      "0": {
+        "train_rows": 1000,
+        "mining_rows": 500,
+        "validation_rows": 500,
+        "train_file": "s0/BRFSS_n1000_s0.csv"
+      },
+      "1": {
+        "train_rows": 1000,
+        "mining_rows": 500,
+        "validation_rows": 500,
+        "train_file": "s1/BRFSS_n1000_s1.csv"
+      },
+      "2": {
+        "train_rows": 1000,
+        "mining_rows": 500,
+        "validation_rows": 500,
+        "train_file": "s2/BRFSS_n1000_s2.csv"
+      }
+    },
+    "columns": [
+      "SEXVAR",
+      "_AGE_G",
+      "_AGEG5YR",
+      "_AGE65YR",
+      "GENHLTH",
+      "PHYSHLTH",
+      "MENTHLTH",
+      "CVDINFR4",
+      "CVDCRHD4",
+      "CVDSTRK3",
+      "ASTHMA3",
+      "EXERANY2",
+      "_TOTINDA",
+      "SMOKE100",
+      "_SMOKER3",
+      "_RFSMOK3",
+      "WEIGHT2",
+      "HEIGHT3",
+      "WTKG3",
+      "HTIN4",
+      "HTM4",
+      "_BMI5",
+      "_BMI5CAT",
+      "_RFBMI5",
+      "_RFHLTH",
+      "DIABETE4"
+    ],
+    "dtypes": {
+      "SEXVAR": "object",
+      "_AGE_G": "object",
+      "_AGEG5YR": "object",
+      "_AGE65YR": "object",
+      "GENHLTH": "object",
+      "PHYSHLTH": "int64",
+      "MENTHLTH": "int64",
+      "CVDINFR4": "object",
+      "CVDCRHD4": "object",
+      "CVDSTRK3": "object",
+      "ASTHMA3": "object",
+      "EXERANY2": "object",
+      "_TOTINDA": "object",
+      "SMOKE100": "object",
+      "_SMOKER3": "object",
+      "_RFSMOK3": "object",
+      "WEIGHT2": "int64",
+      "HEIGHT3": "int64",
+      "WTKG3": "int64",
+      "HTIN4": "int64",
+      "HTM4": "int64",
+      "_BMI5": "int64",
+      "_BMI5CAT": "object",
+      "_RFBMI5": "object",
+      "_RFHLTH": "object",
+      "DIABETE4": "object"
+    },
+    "label": "ACTUAL (data preparation)"
+  }
+}

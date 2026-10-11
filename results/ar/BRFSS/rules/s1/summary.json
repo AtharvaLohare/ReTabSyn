@@ -1,0 +1,108 @@
+{
+  "dataset": "BRFSS",
+  "seed": 1,
+  "card_status": "CONFIRMED",
+  "card_sha256": "7d7c52854852aa34c95255f7b7a7c8a3c799583f86ad750b0794da06bacd2a57",
+  "rows": {
+    "train": 1000,
+    "mining": 500,
+    "validation": 500
+  },
+  "transaction_columns": [
+    "SEXVAR",
+    "_AGEG5YR",
+    "GENHLTH",
+    "PHYSHLTH",
+    "MENTHLTH",
+    "CVDINFR4",
+    "CVDCRHD4",
+    "CVDSTRK3",
+    "ASTHMA3",
+    "EXERANY2",
+    "_SMOKER3",
+    "_BMI5CAT",
+    "DIABETE4"
+  ],
+  "near_constant_excluded": {},
+  "vocabulary_size": 54,
+  "counts": {
+    "candidates": 224,
+    "validated": 35,
+    "hard": 0,
+    "soft": 35,
+    "soft_after_duplicate_removal": 32,
+    "target": 24,
+    "heldout": 8,
+    "forbidden": 2
+  },
+  "consequent_columns": {
+    "target": {
+      "CVDCRHD4": 4,
+      "CVDINFR4": 2,
+      "MENTHLTH": 6,
+      "PHYSHLTH": 12
+    },
+    "heldout": {
+      "EXERANY2": 3,
+      "GENHLTH": 4,
+      "_SMOKER3": 1
+    }
+  },
+  "soft_target_range": [
+    0.4423076923076923,
+    0.9166666666666666
+  ],
+  "gate1": {
+    "count": 24,
+    "min_rules": 20,
+    "target_range": [
+      0.6,
+      0.97
+    ],
+    "passes": true
+  },
+  "settings": {
+    "itemizer": {
+      "n_bins": 5,
+      "point_mass_share": 0.2,
+      "near_constant_share": 0.99
+    },
+    "mining": {
+      "min_support": 0.02,
+      "max_lhs": 2,
+      "min_conf": 0.5,
+      "min_lift": 1.2,
+      "min_improvement": 0.02,
+      "explore_alpha": 0.05
+    },
+    "validation": {
+      "alpha": 0.05,
+      "method": "holm"
+    },
+    "groups": {
+      "hard_threshold": 0.98,
+      "max_jaccard": 0.8,
+      "frac_target": 0.6
+    },
+    "forbidden": {
+      "min_expected": 5.0,
+      "alpha": 0.05
+    },
+    "gate1": {
+      "min_rules": 20,
+      "target_range": [
+        0.6,
+        0.97
+      ]
+    },
+    "metrics": {
+      "soft_max": 0.97,
+      "high_min": 0.7,
+      "hardening_threshold": 0.99
+    },
+    "rake": {
+      "iters": 200,
+      "tol": 0.0001
+    }
+  }
+}

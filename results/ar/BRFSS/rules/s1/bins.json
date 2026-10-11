@@ -1,0 +1,78 @@
+{
+  "numeric_columns": [
+    "PHYSHLTH",
+    "MENTHLTH",
+    "WEIGHT2",
+    "HEIGHT3",
+    "WTKG3",
+    "HTIN4",
+    "HTM4",
+    "_BMI5"
+  ],
+  "transaction_exclude": [
+    "HEIGHT3",
+    "HTIN4",
+    "HTM4",
+    "SMOKE100",
+    "WEIGHT2",
+    "WTKG3",
+    "_AGE65YR",
+    "_AGE_G",
+    "_BMI5",
+    "_RFBMI5",
+    "_RFHLTH",
+    "_RFSMOK3",
+    "_TOTINDA"
+  ],
+  "near_constant_excluded": {},
+  "columns": [
+    "SEXVAR",
+    "_AGEG5YR",
+    "GENHLTH",
+    "PHYSHLTH",
+    "MENTHLTH",
+    "CVDINFR4",
+    "CVDCRHD4",
+    "CVDSTRK3",
+    "ASTHMA3",
+    "EXERANY2",
+    "_SMOKER3",
+    "_BMI5CAT",
+    "DIABETE4"
+  ],
+  "settings": {
+    "n_bins": 5,
+    "point_mass_share": 0.2,
+    "near_constant_share": 0.99
+  },
+  "bins": {
+    "PHYSHLTH": {
+      "mode": 0.0,
+      "inner_edges": [
+        2.0,
+        5.0,
+        20.0
+      ],
+      "labels": [
+        "PHYSHLTH=<2",
+        "PHYSHLTH=[2,5)",
+        "PHYSHLTH=[5,20)",
+        "PHYSHLTH=>=20"
+      ]
+    },
+    "MENTHLTH": {
+      "mode": 0.0,
+      "inner_edges": [
+        3.0,
+        7.0,
+        20.0
+      ],
+      "labels": [
+        "MENTHLTH=<3",
+        "MENTHLTH=[3,7)",
+        "MENTHLTH=[7,20)",
+        "MENTHLTH=>=20"
+      ]
+    }
+  }
+}

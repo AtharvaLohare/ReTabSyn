@@ -1,6 +1,6 @@
 # Status, evidence and decision log
 
-Last updated: 2026-10-12, after Prompt 2 (roadmap B1): environment locked, generic loader and Adult data built and verified.
+Last updated: 2026-10-12, after Prompt 3 (roadmap B2): rule pipeline, metrics, profiler and dataset cards built and verified.
 Update this file at the end of every Claude Code session: the snapshot, the checklist and the decision log.
 
 ## 1. Snapshot
@@ -8,12 +8,12 @@ Update this file at the end of every Claude Code session: the snapshot, the chec
 | Item | State |
 |---|---|
 | Branch | `exp/ar-mining` = `main` (`59f4898`) + the `.gitignore` commit (`d7eeeb3`) + the handoff commits (`602e3d4`, `7994d5f`) + this decision commit. No vanilla `.py` file is changed: `git diff --name-only main..HEAD -- '*.py'` lists only `reference/ar/*.py` |
-| Experiment code in the repo | B1 built: `assoc/` (paths, cards, runs, data, prepare_data, env_check), `configs/ar/datasets/adult.yaml` (CONFIRMED), `slurm/ar/{common.sh,env_check.sbatch}`, `tests/` (75 tests). No rules, metrics, sampler or scorer yet (B2, B3) |
+| Experiment code in the repo | B2 built: `assoc/` (paths, cards, runs, data, prepare_data, env_check, config, itemize, rules, mine_rules, metrics, baselines, augment, profile), `configs/ar/rules.yaml`, four cards in `configs/ar/datasets/` (adult, diabetes_UCI, BRFSS CONFIRMED; wilt DRAFT), `slurm/ar/{common.sh,env_check.sbatch}`, `tests/` (171 tests). No sampler, scorer or Phase-2 code yet (B3, B4) |
 | Handoff files | `CLAUDE.md`, `docs/ar/*` (including `datasets.md`), `reference/ar/*` |
 | Datasets | The code must be general to all datasets (user, 2026-10-11): everything dataset-specific lives in dataset cards (`datasets.md`, protocol §13). Chosen for this build (user, 2026-10-11): `adult` (reference), `diabetes_UCI` and `BRFSS` (study), plus `wilt` as a pipeline check only. The Adult card's values are confirmed; the card file itself is written in Prompt 2, so no card file is CONFIRMED on disk yet |
 | Model runs (A, B, C) | NOT RUN. The only GPU work so far is the B1 environment check (SMOKE): a 50-row, 1-epoch vanilla A + B run, job 41144 on `dgx-v100-01`, `runs/env_check/` |
-| Rule pipeline on real Adult data | REFERENCE only (Claude web sandbox, seeds 0–2) |
-| Current phase | **B1 complete (2026-10-12).** Environment locked including the miner (`mlxtend 0.23.4`, Q12 settled), generic loader built, Adult data exact, 75 tests passing, env check passed. Next: B2 (Prompt 3), CPU only |
+| Rule pipeline on real Adult data | Ported to `assoc/` and reproduced on the cluster for seeds 0–2: every §4.8 count and every §2.1 seed-0 check is exact (§2.7). The REFERENCE numbers (Claude web sandbox) are unchanged |
+| Current phase | **B2 complete (2026-10-12).** Rule pipeline and metrics ported and proven against the reference module and the §4.8 regression; profiler matches its Adult REFERENCE output; wilt smoke end to end; diabetes_UCI and BRFSS cards CONFIRMED with data, rules and recorded Gate 1. **Gate 1 passes only on adult**: diabetes_UCI fails at all three seeds and BRFSS fails at seed 0, so by §13 G9 both are reported and stopped (§2.7). Next: B3 (Prompt 4) |
 | Superseded document | The web spec doc "Association-Rule Calibration for ReTabSyn: Reproducible Experiment Specification" (claude.ai/code/artifact/143e617a-aec5-4e0b-a970-05e18fc315a7). Where it differs from `docs/ar/*`, `docs/ar` wins. Main differences: data built from `adult.zip` (same rows); the definition of vanilla; the two sampling settings; the environment; the flags; open questions Q2–Q5 |
 
 ## 2. Evidence register
@@ -256,6 +256,82 @@ Every cell matches `protocol.md` §4.8. So the whole mining, validation, Holm-co
 
 **What this does and does not show.** It shows that the locked environment reproduces the REFERENCE rule counts, which is what Q12 asked. It does **not** discharge roadmap B2: the §4.8 regression must still pass for the dataset-agnostic `assoc/` port, which is the actual acceptance test for the port, and the seed-0 checks in §2.1 (bin edges, the 112-item vocabulary, the training-side Married -> Male counts) have not been re-measured here.
 
+### 2.7 Rule pipeline in `assoc/` (ACTUAL rule mining, CPU; 2026-10-12, Prompt 3)
+
+The dataset-agnostic port of `reference/ar/assoc_audit.py` is `assoc/{itemize,rules,metrics,baselines}.py`
+with the entry point `python -m assoc.mine_rules --dataset <d>`; the settings come from
+`configs/ar/rules.yaml` (= protocol S11–S29, S51). These are real runs of our own code on the
+prepared data, not REFERENCE numbers; the four committed files per seed are
+`results/ar/<d>/rules/s{s}/{bins,rules,forbidden,summary}.json`.
+
+**Regression (protocol §4.8) — exact for every Adult seed:**
+
+| Seed | Candidates | Validated | Hard | Soft | Soft after duplicate removal | Target | Held-out | Forbidden | Gate 1 |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 457 | 137 | 10 | 127 | 108 | 67 | 41 | 11 | 103 PASS |
+| 1 | 449 | 154 | 6 | 148 | 129 | 88 | 41 | 10 | 105 PASS |
+| 2 | 455 | 157 | 11 | 146 | 120 | 97 | 23 | 10 | 102 PASS |
+
+Also reproduced exactly at seed 0 (§2.1): the frozen bins (`age` 26/33/41/49.2; `capital-gain` 0 +
+4064/7298/9812; `capital-loss` 0 + 1740/1887/1977; `hours-per-week` 40 + 30/45/50), the 112-item
+vocabulary, the 13-label itemization fixture, the training-side Married → Male counts
+(mining 217/191 = 0.880, validation 243/208 = 0.856, all 1,000 rows 460/399 = 0.8674 with Wilson
+0.833–0.895), the soft-target spread (0.476–0.973; 3 below 0.5, 23 below 0.6, 1 above 0.97, all on
+the 127 validated soft rules), the ten hard rules with their targets and region sizes, and the
+eleven forbidden pairs with their E_mine/E_val. The target and held-out consequent columns match
+§2.1 for all three seeds. The floor and the test-side counts are **NOT RUN**: only `assoc/score.py`
+may read the test split (roadmap B3).
+
+**Equivalence with the reference module** (`tests/test_reference_equivalence.py`, which imports
+`reference/ar/assoc_audit.py`): on the Adult seed-0 rows, the itemizer spec, item frame, one-hot
+vocabulary, candidates, validated rules, finalized targets, duplicate removal, target/held-out
+split, forbidden pairs, `confidences`, `calibration_metrics`, `forbidden_violation_rate`, the hard
+filter, raking, rejection, resampling and the residual soft labels all agree.
+
+**Every dataset, same code** (ACTUAL for the CONFIRMED cards, SMOKE for wilt):
+
+| Dataset | Seed | Transaction columns (S14 dropped) | Items | Candidates | Validated | Soft | Target / held-out | Forbidden | Gate 1 (≥ 20) |
+|---|---|---|---|---|---|---|---|---|---|
+| adult | 0/1/2 | 13 (0) | 112/102/104 | 457/449/455 | 137/154/157 | 127/148/146 | 67/41, 88/41, 97/23 | 11/10/10 | 103/105/102 **PASS** |
+| diabetes_UCI | 0 | 19 (13) | 79 | 326 | 13 | 13 | 7 / 6 | 0 | 9 **FAIL** |
+| diabetes_UCI | 1 | 19 (13) | 77 | 362 | 25 | 25 | 20 / 4 | 0 | 13 **FAIL** |
+| diabetes_UCI | 2 | 20 (12) | 81 | 366 | 33 | 33 | 10 / 16 | 0 | 14 **FAIL** |
+| BRFSS | 0 | 13 (0) | 54 | 249 | 22 | 22 | 7 / 13 | 2 | 12 **FAIL** |
+| BRFSS | 1 | 13 (0) | 54 | 224 | 35 | 35 | 24 / 8 | 2 | 24 **PASS** |
+| BRFSS | 2 | 13 (0) | 54 | 245 | 31 | 31 | 19 / 8 | 0 | 28 **PASS** |
+| wilt (SMOKE) | 0 | 6 (0) | 27 | 129 | 97 | 95 | 68 / 19 | 6 | 71 (smoke only) |
+
+**Gate 1 verdicts (S29, §13 G9).** The threshold was fixed before these results and is unchanged.
+- **adult: PASS** at all three seeds (103/105/102).
+- **diabetes_UCI: FAIL** at all three seeds (9/13/14). No hard rules and no forbidden pairs at any
+  seed; the soft targets never exceed 0.781. The 21 medication columns carry almost no pairwise
+  structure at N = 1,000: 12–13 of them are near-constant and S14 drops them per seed, and the
+  rules that survive Holm are all among the six count columns (for example
+  `{num_lab_procedures>=60, num_medications>=21} -> {number_diagnoses=9}`, target 0.740).
+- **BRFSS: FAIL at seed 0** (12), PASS at seeds 1 (24) and 2 (28). Seed 0's 22 validated soft rules
+  include a cluster of heart-disease rules with targets 0.47–0.59, below the Gate 1 window.
+  §13 G9 requires every seed to pass, so BRFSS is stopped as well.
+- Consequence: **only adult is runnable** into Phase 1 as things stand. Both study datasets are
+  marked not runnable in §5; nothing was tuned or re-thresholded in response.
+
+**Profiler** (`python -m assoc.profile --dataset <d>`, protocol §13 G5). On Adult it reproduces the
+REFERENCE output in §2.1 exactly: exactly two dependency flags (`education` ↔ `education-num`,
+share 1.0000, 16 values), determination flags for those two only (accuracy 1.0000 and R² 1.0000;
+next highest `native-country` 0.9106), no near-constant column (highest 0.9533, `capital-loss`), no
+leakage flag (highest AUROC 0.778 `relationship`, then 0.769 `marital-status`), S15's inference
+gives exactly the six numeric columns from the pool distinct counts (73/23,065/16/119/92/96), SMOTE
+invents no value, and S42 `max_length` = 142 ≤ 1,024. Committed per dataset as
+`results/ar/<d>/profile.{md,json}`, each recording its card's status and sha256.
+
+**Context limit (S46):** `max_length` 142 (adult), 333 (diabetes_UCI), 273 (BRFSS), 103 (wilt, SMOKE)
+— all inside GPT-2's 1,024.
+
+**SMOTE check (S17, §13 G2).** On Adult and diabetes_UCI (text categoricals) SMOTE invents nothing.
+On BRFSS the card's `text_codes` are what make that true: without them, the share of SMOTE rows
+carrying a value no training row has is 0.907 (`_AGEG5YR`), 0.701 (`GENHLTH`), 0.714 (`_AGE_G`),
+0.530 (`_SMOKER3`), 0.469 (`SMOKE100`) down to 0.036 (`_RFBMI5`); with them it is 0.000 everywhere
+(`results/ar/BRFSS/profile.md`).
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
@@ -357,7 +433,7 @@ Mirrors `roadmap.md`. Tick each item with the date and the artifact path.
 **Build (Claude Code):**
 - [x] **B0 (2026-10-11):** handoff read; repo state and all 8 sha256 values verified; the code facts spot-checked with file:line; all 33 DEFAULT settings CONFIRMED as recommended; the Adult card values confirmed; Q2–Q5 answered; S74–S77 decided; the dataset list recorded. Artifacts: `docs/ar/protocol.md` §1/§9/§10.7–§10.9/§11, this file §6 and §7
 - [x] **B1 (2026-10-12):** environment cloned and locked (`env/requirements.lock.txt`, sha256 `a5a42cb62820e3cb…`; ten pure additions including `mlxtend 0.23.4`, no core version changed, `pip check` clean); `slurm/ar/common.sh` (activates by prefix, resolves `HF_HOME`, defines `REPO`/`RUNS`/`RESULTS`/`CONFIGS`); run utilities `assoc/runs.py` (seeding, §2.3 manifest, `DONE`, unfinished-folder deletion); `configs/ar/datasets/adult.yaml` CONFIRMED (sha256 `3b348862e661b136…`); generic loader `assoc/{cards,data,prepare_data}.py`; Adult data for seeds 0–2 with the §3.3 counts exact (`runs/adult/data/`, committed `results/ar/adult/data_manifest.json`); G1 literal scan passes over 7 modules and 2 job scripts with an empty allow-list; env-check job 41144 on `dgx-v100-01` passed the CLAUDE.md success rule (`runs/env_check/`, 3:00); pytest 75/75; stale `__pycache__` removed. Also measured, beyond B1's scope: the §4.8 regression reproduces exactly for seeds 0–2 with the locked libraries, via the reference pipeline (§2.6)
-- [ ] B2: rules and metrics ported, dataset-agnostic; Adult regression exact for seeds 0–2; Adult Gate 1 passed; profiler matches its Adult REFERENCE output; wilt smoke; every chosen dataset's card CONFIRMED, with data, rules and Gate 1 recorded
+- [x] **B2 (2026-10-12):** rules, metrics, baselines and the profiler ported into `assoc/`, dataset-agnostic (`itemize`, `rules`, `mine_rules`, `metrics`, `baselines`, `augment`, `profile`, `config`); `configs/ar/rules.yaml` = S11–S29 + S51; the §4.8 regression exact for Adult seeds 0–2 and Adult Gate 1 PASS (103/105/102); every §2.1 seed-0 check exact; function-by-function equivalence with `reference/ar/assoc_audit.py`; the profiler reproduces its Adult REFERENCE output (§13 G5); wilt DRAFT card smoked end to end (`runs/wilt/smoke/`); diabetes_UCI and BRFSS cards CONFIRMED after the user's 13 decisions, with data, rules and Gate 1 recorded. **Gate 1 fails for diabetes_UCI (all seeds) and BRFSS (seed 0), so both are marked not runnable (§13 G9); no threshold was changed.** pytest 171/171. Artifacts: `results/ar/{adult,diabetes_UCI,BRFSS}/` (data manifest, profile, rules), §2.7
 - [ ] B3: flags added (diff limited to the flags); vanilla path unchanged; sampler; scorer for all three target types; floors and real-data references for every CONFIRMED dataset; Gate 2 evaluator tested; GPU checks passed
 - [ ] B4: lever check; D1–D3; C ported with its four tests passing; tuning grid approved and in `configs/ar/phase2.yaml`; go/no-go evaluator tested
 - [ ] B5: batch pipelines with dry-runs; SLURM smoke passed for every CONFIRMED dataset (Phase 1) and Adult (Phase 2); `docs/ar/RUNBOOK.md`; tags `phase1-prereg-<d>`
@@ -366,11 +442,13 @@ Mirrors `roadmap.md`. Tick each item with the date and the artifact path.
 
 | Dataset | Card CONFIRMED | Gate 1 | Prereg tag | Phase 1 run verified | Gate 2 verdict | Phase 2 run | Go/no-go |
 |---|---|---|---|---|---|---|---|
-| adult | yes (2026-10-11, `configs/ar/datasets/adult.yaml`) | | | | | | |
-| diabetes_UCI | | | | | | | |
-| BRFSS | | | | | | | |
+| adult | yes (2026-10-11, `configs/ar/datasets/adult.yaml`) | **PASS** 2026-10-12: 103 / 105 / 102 (seeds 0/1/2) | | | | | |
+| diabetes_UCI | yes (2026-10-12, `configs/ar/datasets/diabetes_UCI.yaml`) | **FAIL** 2026-10-12: 9 / 13 / 14 — **not runnable** (§13 G9) | n/a | n/a | n/a | n/a | n/a |
+| BRFSS | yes (2026-10-12, `configs/ar/datasets/BRFSS.yaml`) | **FAIL** 2026-10-12: 12 / 24 / 28 — seed 0 below 20, so **not runnable** (§13 G9) | n/a | n/a | n/a | n/a | n/a |
+| wilt | no, stays DRAFT by decision (pipeline check only) | 71 at seed 0, SMOKE only — never a result | n/a | n/a | n/a | n/a | n/a |
 
-Add a row for any other dataset when its card is drafted.
+Add a row for any other dataset when its card is drafted. A dataset marked not runnable stays so
+unless the user changes something in its card, which would be a new decision recorded in §7.
 
 - [ ] R: runs verified; evaluators re-run and matching; reproducibility checks; `docs/ar/report.md`; tag `ar-report-v1`
 
@@ -391,7 +469,8 @@ Answered on 2026-10-11 (Prompt 1), in one message from the user: "Confirm everyt
 | Q9 | Add CGM-relax (closest prior work) as an extra baseline | Only if Phase 2 is promising | After the Phase-2 runs | Still open, by design. Revisit only if Phase 2 is promising |
 | Q10 | Which further datasets to build cards for, and in what order | diabetes_UCI, then BRFSS; business_licenses and university optional; wilt only as a pipeline check (`datasets.md` §3). Supersedes the earlier answer "only if Phase 2 is promising" (decision log, 2026-10-11) | Prompt 1 | **adult, diabetes_UCI, BRFSS**, with **wilt as a pipeline check only**. business_licenses and university stay optional for Prompt 7 (BD) |
 | Q12 | **`mlxtend==0.25.0` (S80, S20) cannot be installed:** it requires Python >= 3.11, and `retabsyn_ar` is Python 3.10.21 (cloned from `retabsyn`, which runs vanilla A and B). The newest version available for 3.10 is 0.24.0 | Install `mlxtend==0.24.0`. Between 0.24.0 and 0.25.0 the only `frequent_patterns` changes are an `n_jobs` argument for `apriori` and stricter `min_support` validation for `apriori`/`fpgrowth`/`fpmax`/`hmine`; `association_rules` has no listed changes. The protocol uses `fpgrowth` with `min_support=0.02` (inside the valid `(0, 1]` interval) and `max_len=3`, so neither change affects our path. 0.24.0 also added the scikit-learn 1.8.0 / pandas 2.3.3 compatibility this env needs. The §4.8 regression is the proof: if the seed-0–2 counts do not reproduce exactly, stop and ask. Rebuilding on Python 3.11 is not proposed, because it would change the torch/transformers/trl builds that define vanilla | Prompt 3 (B2), before any mining code runs | **Settled 2026-10-12: use `mlxtend==0.23.4`.** The user confirmed 0.24.0, but 0.24.0 is also uninstallable here (it requires scipy >= 1.16.3, which has no Python 3.10 build); 0.23.4 is the newest that resolves against the pinned stack. Equivalence is measured, not assumed: the §4.8 regression reproduces exactly on all three seeds (§2.6). S20 and S80 updated |
-| Q11 | Each chosen dataset's open card decisions (`datasets.md` §2) | Settled with profiler evidence in Prompt 3 (later datasets: Prompt 7) | Before that dataset's prereg tag | Still open, by design. Settled with profiler evidence in Prompt 3 (later datasets: Prompt 7), before that dataset's prereg tag |
+| Q13 | **Gate 1 fails for both study datasets** (diabetes_UCI 9/13/14; BRFSS 12/24/28, seed 0 below the threshold of 20). By §13 G9 both are reported and stopped, and no threshold may change. Only adult is runnable into Phase 1 | Not Claude Code's call. The options are: (a) accept it — report "no soft-rule headroom at N = 1,000" as a finding and run Phase 1 on adult only; (b) raise `n_train` for those two cards (a card change, so a new decision, and it must be made before their prereg tags; it is adaptive, because it follows a Gate 1 result); (c) choose a different study dataset (business_licenses or university, through Prompt 7). Recommended: (a) now, with (b) or (c) as a separate, explicitly recorded decision | Before any prereg tag for a study dataset | Open (raised 2026-10-12) |
+| Q11 | Each chosen dataset's open card decisions (`datasets.md` §2) | Settled with profiler evidence in Prompt 3 (later datasets: Prompt 7) | Before that dataset's prereg tag | **Answered 2026-10-12 (Prompt 3):** all 13 items of the card decision list as recommended. diabetes_UCI and BRFSS cards are CONFIRMED; wilt stays DRAFT. Details in §7 |
 
 ## 7. Decision log
 
@@ -425,6 +504,12 @@ Append entries; never edit past ones.
 | 2026-10-11 | **S77 (Q7): no E.** Extra SFT is dropped from the run matrix. Adding it later would be a new decision | User | S77; `protocol.md` §10.8, §10.9 |
 | 2026-10-11 | **Q10: datasets for this build are `adult` (reference), `diabetes_UCI` and `BRFSS` (study), with `wilt` as a pipeline check only.** business_licenses and university stay optional for Prompt 7 (BD). Their card decisions come in Prompt 3 with profiler evidence (Q11) | User | `datasets.md` §3; `roadmap.md` B2 |
 | 2026-10-11 | Protocol §6 step 1 made exact: the augmented frame's `integer_columns` is every `int64/int32/int16/int8` column, as both vanilla scripts build it (`pretrain.py:88-92`, `DPOFeatureAndTarget.py:366-369`); passing `None` rounds nothing (`smote.py:41-42`, whose docstring claims otherwise). Wording only, so the port reproduces vanilla exactly | Claude Code | Prompt 1 report (b) |
+| 2026-10-12 | **Prompt 3 card decisions (Q11), all 13 as recommended by Claude Code, answered in one message by the user.** diabetes_UCI: (1) keep the 3 target classes, order NO, >30, <30; (2) `time_in_hospital` and `num_procedures` stay **numeric**, overriding S15's draft proposal of categorical (14 and 7 distinct values), because they are genuine counts and S15's rule is only a card-drafting aid (§13 G3); (3) `transaction_exclude` = `change` + `diabetesMed` (determined at 0.9984 and 0.9996); (4) the 13 near-constant drug columns are left to S14, no card change; (5) `gender` keeps "Unknown/Invalid" (3 of 101,101 rows). BRFSS: (6) binary target, 1 versus {3, 4}, dropping 2 and 7; (7) classes named **"Yes"/"No"** (capitalised, so they cannot collide with ordinary lowercase English in the G1 literal scan); (8) **88 → 0 and 77 → NA** in `PHYSHLTH` and `MENTHLTH` (option c), which drops 8,503 rows; (9) `text_codes` for the 17 coded categorical columns; (10) the derived groups as proposed, 13 transaction columns; (11) the "don't know" codes inside the kept categorical columns stay as values; (12) `WEIGHT2` and `HEIGHT3` stay in the generator table (`drop_columns: []`). wilt: (13) stays DRAFT, pipeline check only | User | §2.7, `configs/ar/datasets/{diabetes_UCI,BRFSS}.yaml`, `results/ar/<d>/profile.md` |
+| 2026-10-12 | Decision 8 is a row-level override, so BRFSS Part B was re-run on the CONFIRMED card (§13 G5). **No column-level recommendation changed:** the same 47 flags, the same 18 dependency pairs, the same 12 determination flags, no near-constant column, no leakage flag, the same type proposals, SMOTE still 0.000 everywhere with text codes. Only third-decimal drift from the 8,503 dropped rows, plus `WTKG3`'s determination R² 0.9991 → 1.0000 (already flagged) | Claude Code | `results/ar/BRFSS/profile.json` |
+| 2026-10-12 | **Gate 1 recorded per dataset (S29, §13 G9), threshold unchanged.** adult PASS (103/105/102); diabetes_UCI FAIL at every seed (9/13/14); BRFSS FAIL at seed 0 (12), PASS at seeds 1 and 2 (24, 28). Both study datasets are therefore marked **not runnable** and stopped, and no threshold was changed for any dataset. Raised as Q13 for the user | Claude Code | §2.7, §5, §6 Q13 |
+| 2026-10-12 | **B2 built (Prompt 3).** The reference rule pipeline ported into dataset-agnostic `assoc/` modules with `configs/ar/rules.yaml`; the §4.8 regression and every §2.1 seed-0 check exact for Adult seeds 0–2; function-by-function equivalence with `reference/ar/assoc_audit.py` in the test suite; the profiler reproduces its Adult REFERENCE output; the wilt DRAFT card smoked end to end; 171 tests passing | Claude Code | §2.7, §5 |
+| 2026-10-12 | Two accidental G1 literal collisions with BRFSS's class names were reworded rather than allow-listed: `'yes'` in `assoc/profile.py` (a table cell, now "trivial") and the word "no" in a comment in `slurm/ar/env_check.sbatch`. The scan's allow-list is still empty | Claude Code | `tests/test_g1_generality.py` |
+| 2026-10-12 | The profiler collapses dependency flags whose right-hand column is near-constant into one summary line (diabetes_UCI produced 429 such flags, and every one of its flags was of that kind). Presentation only: the complete list stays in `profile.json`, and no threshold changed | Claude Code | `assoc/profile.py` |
 | 2026-10-12 | **Q12 settled: the miner is `mlxtend==0.23.4`** (S20, S80 updated). The user confirmed 0.24.0, but 0.24.0 requires scipy >= 1.16.3, which has no Python 3.10 build, so it is uninstallable here too; 0.23.4 is the newest that resolves against the pinned stack and it moved no other package. Accepted because `fpgrowth` is algorithmically unchanged through 0.25.0, the code never calls `association_rules`, and the §4.8 counts reproduce exactly for seeds 0–2 (§2.6) | User + Claude Code | §6 Q12, §2.6 |
 | 2026-10-12 | Correction to the Prompt 2 report: the earlier recommendation of 0.24.0 was wrong. It checked 0.24.0's Python requirement but not its transitive `scipy >= 1.16.3` requirement, which also rules it out on Python 3.10 | Claude Code | §6 Q12 |
 | 2026-10-11 | **B1 built (Prompt 2).** `retabsyn_ar` cloned and locked; `slurm/ar/common.sh`; `assoc/` run, card and data modules; Adult card CONFIRMED on disk; Adult data for seeds 0–2 with the §3.3 counts exact; G1 scan and 75 tests passing; env-check job 41144 passed | Claude Code | §5, §4.2 |

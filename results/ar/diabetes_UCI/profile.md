@@ -1,6 +1,6 @@
 # Profile: diabetes_UCI
 
-- card: `diabetes_UCI.yaml`, status **DRAFT**, sha256 `ba2e974b776443e7…`
+- card: `diabetes_UCI.yaml`, status **CONFIRMED**, sha256 `8501e6b8702de81b…`
 - role: study; target `readmitted` (multiclass)
 - source rows: 101,101; pool 80,880; test 20,221 (never read in Part B)
 - the profiler decides nothing (protocol §13 G5): every line below is a flag.
@@ -123,26 +123,26 @@ Target `readmitted` in the whole source file: NO 54,530, >30 35,290, <30 11,281
 
 | X | Y | share | values of X | trivial |
 |---|---|---|---|---|
-| `gender` | `nateglinide` | 0.9933 | 3 | yes |
-| `gender` | `chlorpropamide` | 0.9991 | 3 | yes |
-| `gender` | `acetohexamide` | 1.0000 | 3 | yes |
-| `gender` | `tolbutamide` | 0.9998 | 3 | yes |
-| `gender` | `acarbose` | 0.9970 | 3 | yes |
-| `gender` | `miglitol` | 0.9997 | 3 | yes |
-| `gender` | `troglitazone` | 1.0000 | 3 | yes |
-| `gender` | `tolazamide` | 0.9996 | 3 | yes |
-| `gender` | `glyburide-metformin` | 0.9930 | 3 | yes |
-| `gender` | `glipizide-metformin` | 0.9999 | 3 | yes |
-| `gender` | `glimepiride-pioglitazone` | 1.0000 | 3 | yes |
-| `gender` | `metformin-rosiglitazone` | 1.0000 | 3 | yes |
-| `gender` | `metformin-pioglitazone` | 1.0000 | 3 | yes |
-| `age` | `nateglinide` | 0.9933 | 10 | yes |
-| `age` | `chlorpropamide` | 0.9991 | 10 | yes |
-| `age` | `acetohexamide` | 1.0000 | 10 | yes |
-| `age` | `tolbutamide` | 0.9998 | 10 | yes |
-| `age` | `acarbose` | 0.9970 | 10 | yes |
-| `age` | `miglitol` | 0.9997 | 10 | yes |
-| `age` | `troglitazone` | 1.0000 | 10 | yes |
+| `gender` | `nateglinide` | 0.9933 | 3 | trivial |
+| `gender` | `chlorpropamide` | 0.9991 | 3 | trivial |
+| `gender` | `acetohexamide` | 1.0000 | 3 | trivial |
+| `gender` | `tolbutamide` | 0.9998 | 3 | trivial |
+| `gender` | `acarbose` | 0.9970 | 3 | trivial |
+| `gender` | `miglitol` | 0.9997 | 3 | trivial |
+| `gender` | `troglitazone` | 1.0000 | 3 | trivial |
+| `gender` | `tolazamide` | 0.9996 | 3 | trivial |
+| `gender` | `glyburide-metformin` | 0.9930 | 3 | trivial |
+| `gender` | `glipizide-metformin` | 0.9999 | 3 | trivial |
+| `gender` | `glimepiride-pioglitazone` | 1.0000 | 3 | trivial |
+| `gender` | `metformin-rosiglitazone` | 1.0000 | 3 | trivial |
+| `gender` | `metformin-pioglitazone` | 1.0000 | 3 | trivial |
+| `age` | `nateglinide` | 0.9933 | 10 | trivial |
+| `age` | `chlorpropamide` | 0.9991 | 10 | trivial |
+| `age` | `acetohexamide` | 1.0000 | 10 | trivial |
+| `age` | `tolbutamide` | 0.9998 | 10 | trivial |
+| `age` | `acarbose` | 0.9970 | 10 | trivial |
+| `age` | `miglitol` | 0.9997 | 10 | trivial |
+| `age` | `troglitazone` | 1.0000 | 10 | trivial |
 | … | … | … | … | 409 more trivial flags |
 
 ### Multi-column determination (flag ≥ 0.999)

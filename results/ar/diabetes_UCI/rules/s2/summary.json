@@ -1,0 +1,126 @@
+{
+  "dataset": "diabetes_UCI",
+  "seed": 2,
+  "card_status": "CONFIRMED",
+  "card_sha256": "8501e6b8702de81bcdf823b6b290f665d72a30f3c1f4b61e7a34748f209e807a",
+  "rows": {
+    "train": 1000,
+    "mining": 500,
+    "validation": 500
+  },
+  "transaction_columns": [
+    "gender",
+    "age",
+    "time_in_hospital",
+    "num_lab_procedures",
+    "num_procedures",
+    "num_medications",
+    "number_outpatient",
+    "number_emergency",
+    "number_inpatient",
+    "number_diagnoses",
+    "metformin",
+    "repaglinide",
+    "glimepiride",
+    "glipizide",
+    "glyburide",
+    "pioglitazone",
+    "rosiglitazone",
+    "insulin",
+    "glyburide-metformin",
+    "readmitted"
+  ],
+  "near_constant_excluded": {
+    "nateglinide": 0.998,
+    "chlorpropamide": 1.0,
+    "acetohexamide": 1.0,
+    "tolbutamide": 0.999,
+    "acarbose": 0.998,
+    "miglitol": 0.999,
+    "troglitazone": 1.0,
+    "tolazamide": 1.0,
+    "glipizide-metformin": 1.0,
+    "glimepiride-pioglitazone": 1.0,
+    "metformin-rosiglitazone": 1.0,
+    "metformin-pioglitazone": 1.0
+  },
+  "vocabulary_size": 81,
+  "counts": {
+    "candidates": 366,
+    "validated": 33,
+    "hard": 0,
+    "soft": 33,
+    "soft_after_duplicate_removal": 26,
+    "target": 10,
+    "heldout": 16,
+    "forbidden": 0
+  },
+  "consequent_columns": {
+    "target": {
+      "number_diagnoses": 1,
+      "number_inpatient": 1,
+      "time_in_hospital": 8
+    },
+    "heldout": {
+      "num_medications": 13,
+      "num_procedures": 3
+    }
+  },
+  "soft_target_range": [
+    0.44776119402985076,
+    0.7096774193548387
+  ],
+  "gate1": {
+    "count": 14,
+    "min_rules": 20,
+    "target_range": [
+      0.6,
+      0.97
+    ],
+    "passes": false
+  },
+  "settings": {
+    "itemizer": {
+      "n_bins": 5,
+      "point_mass_share": 0.2,
+      "near_constant_share": 0.99
+    },
+    "mining": {
+      "min_support": 0.02,
+      "max_lhs": 2,
+      "min_conf": 0.5,
+      "min_lift": 1.2,
+      "min_improvement": 0.02,
+      "explore_alpha": 0.05
+    },
+    "validation": {
+      "alpha": 0.05,
+      "method": "holm"
+    },
+    "groups": {
+      "hard_threshold": 0.98,
+      "max_jaccard": 0.8,
+      "frac_target": 0.6
+    },
+    "forbidden": {
+      "min_expected": 5.0,
+      "alpha": 0.05
+    },
+    "gate1": {
+      "min_rules": 20,
+      "target_range": [
+        0.6,
+        0.97
+      ]
+    },
+    "metrics": {
+      "soft_max": 0.97,
+      "high_min": 0.7,
+      "hardening_threshold": 0.99
+    },
+    "rake": {
+      "iters": 200,
+      "tol": 0.0001
+    }
+  }
+}

@@ -1,11 +1,15 @@
 # Dataset card: diabetes_UCI -- study dataset (datasets.md §2.2, §3).
 #
-# DRAFT: the proposed values from datasets.md §2.2. Its open decisions are
-# settled with the user in Prompt 3 on the profiler's evidence
-# (results/ar/diabetes_UCI/profile.md), then this card becomes CONFIRMED.
+# CONFIRMED by the user on 2026-10-12 (Prompt 3 / roadmap B2), on the profiler's
+# evidence in results/ar/diabetes_UCI/profile.md. Decisions 1-5 of the Prompt 3
+# card list (status.md §7): keep the 3 target classes in the order NO, >30, <30;
+# time_in_hospital and num_procedures stay numeric (S15's draft rule proposed
+# categorical); transaction_exclude = change + diabetesMed; the 13 near-constant
+# drug columns are left to S14; gender keeps "Unknown/Invalid" (3 rows).
+# CONFIRMED card values are binding settings, like protocol.md §1 (§13 G10).
 name: diabetes_UCI
 role: study
-status: DRAFT
+status: CONFIRMED
 
 source:
   files:
@@ -43,7 +47,7 @@ target_type: multiclass
 # so the identity map below fixes it as NO, >30, <30 and keeps all three classes.
 target_classes: {"NO": "NO", ">30": ">30", "<30": "<30"}
 drop_columns: []
-transaction_exclude: [change, diabetesMed]   # proposed: probably determined by the drug columns
+transaction_exclude: [change, diabetesMed]   # decision 3: diabetesMed is determined at 0.9996, change at 0.9984
 text_codes: []                               # the categorical columns are already text
 
 split: {test_size: 0.2, random_state: 42, n_train: 1000}

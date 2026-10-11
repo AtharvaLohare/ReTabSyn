@@ -1,0 +1,171 @@
+{
+  "numeric_columns": [
+    "time_in_hospital",
+    "num_lab_procedures",
+    "num_procedures",
+    "num_medications",
+    "number_outpatient",
+    "number_emergency",
+    "number_inpatient",
+    "number_diagnoses"
+  ],
+  "transaction_exclude": [
+    "change",
+    "diabetesMed"
+  ],
+  "near_constant_excluded": {
+    "nateglinide": 0.998,
+    "chlorpropamide": 1.0,
+    "acetohexamide": 1.0,
+    "tolbutamide": 0.999,
+    "acarbose": 0.998,
+    "miglitol": 0.999,
+    "troglitazone": 1.0,
+    "tolazamide": 1.0,
+    "glipizide-metformin": 1.0,
+    "glimepiride-pioglitazone": 1.0,
+    "metformin-rosiglitazone": 1.0,
+    "metformin-pioglitazone": 1.0
+  },
+  "columns": [
+    "gender",
+    "age",
+    "time_in_hospital",
+    "num_lab_procedures",
+    "num_procedures",
+    "num_medications",
+    "number_outpatient",
+    "number_emergency",
+    "number_inpatient",
+    "number_diagnoses",
+    "metformin",
+    "repaglinide",
+    "glimepiride",
+    "glipizide",
+    "glyburide",
+    "pioglitazone",
+    "rosiglitazone",
+    "insulin",
+    "glyburide-metformin",
+    "readmitted"
+  ],
+  "settings": {
+    "n_bins": 5,
+    "point_mass_share": 0.2,
+    "near_constant_share": 0.99
+  },
+  "bins": {
+    "time_in_hospital": {
+      "mode": null,
+      "inner_edges": [
+        2.0,
+        3.0,
+        4.0,
+        7.0
+      ],
+      "labels": [
+        "time_in_hospital=<2",
+        "time_in_hospital=[2,3)",
+        "time_in_hospital=[3,4)",
+        "time_in_hospital=[4,7)",
+        "time_in_hospital=>=7"
+      ]
+    },
+    "num_lab_procedures": {
+      "mode": null,
+      "inner_edges": [
+        26.0,
+        39.0,
+        49.0,
+        60.0
+      ],
+      "labels": [
+        "num_lab_procedures=<26",
+        "num_lab_procedures=[26,39)",
+        "num_lab_procedures=[39,49)",
+        "num_lab_procedures=[49,60)",
+        "num_lab_procedures=>=60"
+      ]
+    },
+    "num_procedures": {
+      "mode": 0.0,
+      "inner_edges": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "labels": [
+        "num_procedures=<1",
+        "num_procedures=[1,2)",
+        "num_procedures=[2,3)",
+        "num_procedures=>=3"
+      ]
+    },
+    "num_medications": {
+      "mode": null,
+      "inner_edges": [
+        10.0,
+        13.0,
+        17.0,
+        21.0
+      ],
+      "labels": [
+        "num_medications=<10",
+        "num_medications=[10,13)",
+        "num_medications=[13,17)",
+        "num_medications=[17,21)",
+        "num_medications=>=21"
+      ]
+    },
+    "number_outpatient": {
+      "mode": 0.0,
+      "inner_edges": [
+        1.0,
+        3.0
+      ],
+      "labels": [
+        "number_outpatient=<1",
+        "number_outpatient=[1,3)",
+        "number_outpatient=>=3"
+      ]
+    },
+    "number_emergency": {
+      "mode": 0.0,
+      "inner_edges": [
+        1.0,
+        2.0
+      ],
+      "labels": [
+        "number_emergency=<1",
+        "number_emergency=[1,2)",
+        "number_emergency=>=2"
+      ]
+    },
+    "number_inpatient": {
+      "mode": 0.0,
+      "inner_edges": [
+        1.0,
+        2.0
+      ],
+      "labels": [
+        "number_inpatient=<1",
+        "number_inpatient=[1,2)",
+        "number_inpatient=>=2"
+      ]
+    },
+    "number_diagnoses": {
+      "mode": 9.0,
+      "inner_edges": [
+        5.0,
+        6.0,
+        7.0
+      ],
+      "labels": [
+        "number_diagnoses=<5",
+        "number_diagnoses=[5,6)",
+        "number_diagnoses=[6,7)",
+        "number_diagnoses=>=7"
+      ]
+    }
+  }
+}

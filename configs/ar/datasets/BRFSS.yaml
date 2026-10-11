@@ -1,12 +1,18 @@
 # Dataset card: BRFSS -- study dataset (datasets.md §2.3, §3).
 #
-# DRAFT: the proposed values from datasets.md §2.3. Its four open decisions
-# (target, special codes, text_codes, derived groups) are settled with the user
-# in Prompt 3 on the profiler's evidence (results/ar/BRFSS/profile.md), then
-# this card becomes CONFIRMED.
+# CONFIRMED by the user on 2026-10-12 (Prompt 3 / roadmap B2), on the profiler's
+# evidence in results/ar/BRFSS/profile.md. Decisions 6-12 of the Prompt 3 card
+# list (status.md §7): binary target, 1 versus {3, 4}, dropping 2 and 7; the
+# classes are named "Yes" and "No"; 88 ("none") becomes 0 and 77 ("don't know")
+# becomes NA in PHYSHLTH and MENTHLTH (option c, 8,503 rows dropped); text codes
+# for the 17 coded categorical columns (the SMOTE check: 0% invented values with
+# them, up to 90.7% without); the derived groups as proposed; the "don't know"
+# codes inside the kept categorical columns stay as values; WEIGHT2 and HEIGHT3
+# stay in the generator table.
+# CONFIRMED card values are binding settings, like protocol.md §1 (§13 G10).
 name: BRFSS
 role: study
-status: DRAFT
+status: CONFIRMED
 
 source:
   files:
@@ -14,8 +20,14 @@ source:
       sha256: 84c3058941597a36e7ccc7b612b044a0405807e890e05556f3448fb28f02b4df
   reader:
     header: 0
-  na_values: []          # proposed: keep the special codes as values (decision 2)
-  value_fixes: []
+  na_values: []
+  value_fixes:
+    # Decision 8 (option c). 88 = "none" (58.8% / 58.1% of the source rows) is a
+    # real zero, so both columns become honest 0-30 day counts; 77 = "don't know"
+    # (1.66% / 1.05%) becomes NA, so those rows are dropped instead of sharing the
+    # top quantile bin with 30 days.
+    - {column: PHYSHLTH, map: {88.0: 0, 77.0: null}}
+    - {column: MENTHLTH, map: {88.0: 0, 77.0: null}}
 
 # Source order with the target moved last (datasets.md §2.3).
 columns: [SEXVAR, _AGE_G, _AGEG5YR, _AGE65YR, GENHLTH, PHYSHLTH, MENTHLTH,
@@ -30,19 +42,21 @@ types:
                 SMOKE100, _SMOKER3, _RFSMOK3, _BMI5CAT, _RFBMI5, _RFHLTH, DIABETE4]
 
 target_type: binary
-positive_class: "yes"
-# 1 = yes; 3 = no; 4 = no, pre-diabetes. 2 (pregnancy only) and 7 (don't know)
-# are not listed, so their rows are dropped (datasets.md §1).
-target_classes: {1.0: "yes", 3.0: "no", 4.0: "no"}
-drop_columns: []
+positive_class: "Yes"
+# Decision 6 and 7. 1 = yes; 3 = no; 4 = no, pre-diabetes or borderline.
+# 2 (pregnancy only) and 7 (don't know) are not listed, so their rows are
+# dropped (datasets.md §1).
+target_classes: {1.0: "Yes", 3.0: "No", 4.0: "No"}
+drop_columns: []                     # decision 12: WEIGHT2 and HEIGHT3 stay
 
-# Proposed: keep one column per derived group, exclude the rest from the
-# transaction view only (the generator table keeps them all, as vanilla would).
+# Decision 10: keep one column per derived group; the rest leave the transaction
+# view only (the generator table keeps them all, as vanilla would). The pool
+# dependencies that confirm each group are in results/ar/BRFSS/profile.md.
 transaction_exclude: [_AGE_G, _AGE65YR,
                       _BMI5, _RFBMI5, WEIGHT2, HEIGHT3, WTKG3, HTIN4, HTM4,
                       _RFHLTH, SMOKE100, _RFSMOK3, _TOTINDA]
 
-# Proposed: every categorical column except the target, so SMOTE and the DPO
+# Decision 9: every categorical column except the target, so SMOTE and the DPO
 # pairs keep real codes, as they do on the reference dataset (S17, §13 G2).
 text_codes: [SEXVAR, _AGE_G, _AGEG5YR, _AGE65YR, GENHLTH,
              CVDINFR4, CVDCRHD4, CVDSTRK3, ASTHMA3, EXERANY2, _TOTINDA,
@@ -52,9 +66,9 @@ split: {test_size: 0.2, random_state: 42, n_train: 1000}
 
 expected:
   raw_rows: 349333
-  rows_with_na: 0
-  rows_dropped_by_target_classes: 2971     # 2,476 class 2 + 495 class 7
-  clean_rows: 346362
-  class_counts: {"no": 297466, "yes": 48896}
-  pool_rows: 277089
-  test_rows: 69273
+  rows_with_na: 8503                       # 77 in PHYSHLTH or MENTHLTH (decision 8)
+  rows_dropped_by_target_classes: 2863     # classes 2 and 7, among the rows that remain
+  clean_rows: 337967
+  class_counts: {"No": 290772, "Yes": 47195}
+  pool_rows: 270373
+  test_rows: 67594
