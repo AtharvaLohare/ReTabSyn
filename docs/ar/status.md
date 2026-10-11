@@ -13,7 +13,7 @@ Update this file at the end of every Claude Code session: the snapshot, the chec
 | Datasets | The code must be general to all datasets (user, 2026-10-11): everything dataset-specific lives in dataset cards (`datasets.md`, protocol §13). Adult is the reference and runs first. No card is CONFIRMED yet |
 | Model runs (A, B, C) | NOT RUN |
 | Rule pipeline on real Adult data | REFERENCE only (Claude web sandbox, seeds 0–2) |
-| Current phase | R0, intake (`roadmap.md`) |
+| Current phase | B0, intake (`roadmap.md`) |
 | Superseded document | The web spec doc "Association-Rule Calibration for ReTabSyn: Reproducible Experiment Specification" (claude.ai/code/artifact/143e617a-aec5-4e0b-a970-05e18fc315a7). Where it differs from `docs/ar/*`, `docs/ar` wins. Main differences: data built from `adult.zip` (same rows); the definition of vanilla; the two sampling settings; the environment; the flags; open questions Q2–Q5 |
 
 ## 2. Evidence register
@@ -322,7 +322,7 @@ Seeding the pair split with `--pair_split_seed` is allowed: it adds no new behav
 | Only one GPU node; no partition time limit | `--time` set from the timing run |
 | No scratch space; 200 GB NFS home | Keep `runs/` small |
 | Vanilla scripts hard-code `HOME` and conda paths | New scripts take paths only from `slurm/ar/common.sh` |
-| Stale `__pycache__/` and `.pytest_cache/` in the working tree | Delete them in R1 |
+| Stale `__pycache__/` and `.pytest_cache/` in the working tree | Delete them in B1 |
 | Wilt labels look swapped | Irrelevant: wilt is a pipeline check only (`datasets.md` §2.6) |
 | Categories stored as numbers (BRFSS, parts of business_licenses and university) are interpolated by SMOTE into codes that do not exist (by reading the audit; not measured) | The profiler's SMOTE check measures it; the card's `text_codes` field prevents it (protocol S17, §13 G2) |
 
@@ -330,38 +330,41 @@ Seeding the pair split with `--pair_split_seed` is allowed: it adds no new behav
 
 Mirrors `roadmap.md`. Tick each item with the date and the artifact path.
 
-- [ ] R0: handoff read, repo state verified, DEFAULT settings and the Adult card confirmed (Q1), decisions recorded
-- [ ] R1: `retabsyn_ar` env locked; `slurm/ar/common.sh`; run and manifest utilities; Adult card CONFIRMED; generic loader; Adult data prepared with exact counts; G1 test passes; env-check job passed
-- [ ] R2: rules and metrics ported with tests, dataset-agnostic; regression exact for seeds 0–2; Gate 1 passed; Adult rule sets committed; profiler matches its Adult REFERENCE output; generality smoke on the wilt and diabetes_UCI DRAFT cards
-- [ ] R3: flags added (diff limited to the flags); vanilla path unchanged; sampler; scorer (association, utility for all three target types, privacy, diagnostics); job scripts plus dry-run; floor and real-data references committed
-- [ ] R4: smoke test passed; Q2–Q5 settled; tag `phase1-prereg-adult`; seed-0 chain verified; `--time` limits set
-- [ ] R5: seeds 1–2 done; all 12 tables verified; scored; Gate 2 written in `docs/ar/adult/gate2.md`; user decision recorded
-- [ ] R6 (per dataset, only after GO): lever check; pools; D1–D3; C tests; tuning grid approved and run; C for all seeds; go/no-go in `docs/ar/<d>/phase2.md`
-- [ ] R7: claims audited for every dataset run; reproducibility check; `docs/ar/report.md`; tag `ar-report-v1`
+**Build (Claude Code):**
+- [ ] B0: handoff read, repo state verified; DEFAULT settings, the Adult card, Q2–Q5, S74–S77 and the dataset list decided; decisions recorded
+- [ ] B1: `retabsyn_ar` env locked; `slurm/ar/common.sh`; run and manifest utilities; Adult card CONFIRMED; generic loader; Adult data with exact counts; G1 test passes; env-check job passed
+- [ ] B2: rules and metrics ported, dataset-agnostic; Adult regression exact for seeds 0–2; Adult Gate 1 passed; profiler matches its Adult REFERENCE output; wilt smoke; every chosen dataset's card CONFIRMED, with data, rules and Gate 1 recorded
+- [ ] B3: flags added (diff limited to the flags); vanilla path unchanged; sampler; scorer for all three target types; floors and real-data references for every CONFIRMED dataset; Gate 2 evaluator tested; GPU checks passed
+- [ ] B4: lever check; D1–D3; C ported with its four tests passing; tuning grid approved and in `configs/ar/phase2.yaml`; go/no-go evaluator tested
+- [ ] B5: batch pipelines with dry-runs; SLURM smoke passed for every CONFIRMED dataset (Phase 1) and Adult (Phase 2); `docs/ar/RUNBOOK.md`; tags `phase1-prereg-<d>`
 
-**Per dataset.** Tick each cell with the date and the artifact path. Adult's row follows R1–R6; the other rows are filled by RD (Prompt 9) and R6. Add a row before starting RD for any other dataset.
+**Run (user) and report:**
 
-| Dataset | Card CONFIRMED | Data prepared | Rules + Gate 1 | Prereg tag | Phase 1 verified | Gate 2 verdict | Phase 2 |
+| Dataset | Card CONFIRMED | Gate 1 | Prereg tag | Phase 1 run verified | Gate 2 verdict | Phase 2 run | Go/no-go |
 |---|---|---|---|---|---|---|---|
 | adult | | | | | | | |
 | diabetes_UCI | | | | | | | |
 | BRFSS | | | | | | | |
 
+Add a row for any other dataset when its card is drafted.
+
+- [ ] R: runs verified; evaluators re-run and matching; reproducibility checks; `docs/ar/report.md`; tag `ar-report-v1`
+
 ## 6. Open questions
 
 | # | Question | Recommended answer | Needed by |
 |---|---|---|---|
-| Q1 | Confirm or override every DEFAULT setting in `protocol.md` §1 (including the generality settings S14–S17, S46, S56–S58, S62) and the Adult card | As written | Before R1 (Prompt 1) |
+| Q1 | Confirm or override every DEFAULT setting in `protocol.md` §1 (including the generality settings S14–S17, S46, S56–S58, S62) and the Adult card | As written | Prompt 1 |
 | Q2 | Gate 2 condition (b) and the "STOP: no problem" row: the floor's own exaggeration is +0.012 for target rules at seed 0 (REFERENCE), so a model that copies the training rows could trigger GO. Should exaggeration be measured relative to the floor in both places? | Yes: use (the model's exaggeration − the floor's exaggeration) | Before `phase1-prereg-adult` |
 | Q3 | Gate 2 condition (c): require retention outside [0.8, 1.25] in every seed, matching conditions (a) and (b)? | Yes | Before `phase1-prereg-adult` |
 | Q4 | Operational readings in the go/no-go (§11 †): what "privacy not worse" and "beats on cost or on held-out rules" mean | As written in §11 | Before `phase1-prereg-adult` |
 | Q5 | Parse-failure precondition of 5% (S55) | 5% | Before `phase1-prereg-adult` |
-| Q6 | C tuning grid (S74) | Claude Code proposes it in R6 | R6 |
-| Q7 | Second round (S75), noise gate (S76), E (S77) | Decide in R6 | R6 |
-| Q8 | α-precision/β-recall and MIA: implement or skip | Decide before the report | R7 |
-| Q9 | Add CGM-relax (closest prior work) as an extra baseline | Only if Phase 2 is promising | After R6 |
-| Q10 | Which further datasets to run, and in what order | diabetes_UCI, then BRFSS; business_licenses and university optional; wilt only as a pipeline check (`datasets.md` §3). Superseded the earlier answer "only if Phase 2 is promising" (decision log, 2026-10-11) | After Adult's R5 |
-| Q11 | Each further dataset's open card decisions (`datasets.md` §2) | Settled per dataset in Prompt 9, with profiler evidence | Before that dataset's prereg tag |
+| Q6 | C tuning grid (S74) | Claude Code proposes it in Prompt 5; the user approves it once; the same grid serves every dataset | Prompt 5 |
+| Q7 | Second round (S75), noise gate (S76), E (S77) | One round only; the suggested Wilson-interval noise gate; no E | Prompt 1 (the batch pipeline needs them before any result) |
+| Q8 | α-precision/β-recall and MIA: implement or skip | Decide before the report | Prompt 8 |
+| Q9 | Add CGM-relax (closest prior work) as an extra baseline | Only if Phase 2 is promising | After the Phase-2 runs |
+| Q10 | Which further datasets to build cards for, and in what order | diabetes_UCI, then BRFSS; business_licenses and university optional; wilt only as a pipeline check (`datasets.md` §3). Supersedes the earlier answer "only if Phase 2 is promising" (decision log, 2026-10-11) | Prompt 1 |
+| Q11 | Each chosen dataset's open card decisions (`datasets.md` §2) | Settled with profiler evidence in Prompt 3 (later datasets: Prompt 7) | Before that dataset's prereg tag |
 
 ## 7. Decision log
 
@@ -381,3 +384,4 @@ Append entries; never edit past ones.
 | 2026-10-11 | Handoff to Claude Code | User | This file |
 | 2026-10-11 | The code must be general to all datasets. Everything dataset-specific lives in dataset cards (S09); Adult is the reference dataset and runs first; the other datasets on disk are in scope, one at a time | User | `protocol.md` §13, `datasets.md` |
 | 2026-10-11 | Generality rules adopted as DEFAULT, pending confirmation: S14–S17, S46, S56–S58, S62 | Claude (web) | Q1 |
+| 2026-10-11 | Build everything first, then run the experiments as SLURM batches. Prompts 1–6 implement and smoke-test the whole pipeline, including the Phase-2 code, for every chosen dataset; the user launches full runs from `docs/ar/RUNBOOK.md`; Phase 2 still runs only after a GO. S74–S77 are therefore decided before any result | User | `roadmap.md`, `prompts.md` |

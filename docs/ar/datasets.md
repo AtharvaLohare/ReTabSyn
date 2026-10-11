@@ -2,7 +2,7 @@
 
 The code is dataset-agnostic. It reads everything dataset-specific from a **dataset card**, `configs/ar/datasets/<name>.yaml` (protocol S09). This file defines what a card holds and gives each dataset's facts, proposed values and open decisions. The generic rules every dataset follows are in `protocol.md` §13.
 
-Facts below come from `markdowns/retabsyn_repo_audit.md` §3–§4 unless marked otherwise. "Proposed" values are suggestions. Each dataset's open decisions are settled with the user in Prompt 9 (Adult's in Prompt 1).
+Facts below come from `markdowns/retabsyn_repo_audit.md` §3–§4 unless marked otherwise. "Proposed" values are suggestions. Each dataset's open decisions are settled with the user in Prompt 3 (later datasets: Prompt 7; Adult's in Prompt 1).
 
 ## 1. What a dataset card contains
 
@@ -176,4 +176,4 @@ DRAFT cards may be used only for profiling and smoke tests.
 wilt is used only as a pipeline check. Phase 2 runs for every dataset whose Gate 2 says GO.
 
 ## 4. A dataset not listed here
-Put its CSV at `datasets/<name>/source/<name>.csv` (git-ignored, like the others) and run Prompt 9 with that name, naming the target column. Claude Code drafts the card from the profiler, adds a section here, and asks about every field. It works if the data is one table with one target column (binary, multiclass or numeric), has well over 1,000 rows, and a serialized row fits GPT-2's 1,024-token context (S46). Dates, free text and ID columns need a decision (usually `drop_columns`); a need for a new card field is a stop-and-ask.
+Put its CSV at `datasets/<name>/source/<name>.csv` (git-ignored, like the others) and run Prompt 7 with that name (or list it in Prompt 1, before the build), naming the target column. Claude Code drafts the card from the profiler, adds a section here, and asks about every field. It works if the data is one table with one target column (binary, multiclass or numeric), has well over 1,000 rows, and a serialized row fits GPT-2's 1,024-token context (S46). Dates, free text and ID columns need a decision (usually `drop_columns`); a need for a new card field is a stop-and-ask.

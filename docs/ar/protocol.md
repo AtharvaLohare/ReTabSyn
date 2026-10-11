@@ -287,8 +287,8 @@ The port is correct only if it reproduces these counts exactly on Adult. They st
 | 2 | 455 | 157 | 11 | 146 | 120 | 97 | 23 | 10 | 102 |
 
 Further seed-0 checks are in `status.md` §2.1:
-- **Here, in R2:** the bin edges, the 112-item vocabulary, and the training-side Married → Male counts (mining, validation, all training rows).
-- **Later, through `assoc/score.py` in R3:** the floor values and the test-side Married → Male counts, because only the scorer may read the test split.
+- **Here, in B2:** the bin edges, the 112-item vocabulary, and the training-side Married → Male counts (mining, validation, all training rows).
+- **Later, through `assoc/score.py` in B3:** the floor values and the test-side Married → Male counts, because only the scorer may read the test split.
 
 ## 5. Generators A and B
 
@@ -731,7 +731,7 @@ Outputs follow §3.2, under `runs/<d>/data/` and `results/ar/<d>/data_manifest.j
 
 **G10. Card lifecycle.**
 1. A card starts as DRAFT, written from `datasets.md`.
-2. Its open decisions are settled with the user (Adult's in Prompt 1, the others' in Prompt 9) and recorded in `status.md` §7.
+2. Its open decisions are settled with the user (Adult's in Prompt 1, the others' in Prompt 3, later additions in Prompt 7) and recorded in `status.md` §7.
 3. The card is marked CONFIRMED and committed. Its values are then binding, like §1.
 
 A dataset's prereg tag requires its CONFIRMED card to be committed. A DRAFT card may be used only for profiling and smoke tests:
@@ -740,5 +740,5 @@ A dataset's prereg tag requires its CONFIRMED card to be committed. A DRAFT card
 
 **G11. How the generic code is proven.**
 - **Adult:** the §4.8 table, the seed-0 checks in `status.md` §2.1 and the G5 REFERENCE check pass after every change. Tests that need the prepared Adult data fail, rather than skip, when it is missing.
-- **Other cards:** data preparation, the profiler and rule mining run end to end on the wilt and diabetes_UCI DRAFT cards (SMOKE, roadmap R2).
-- **Other target types:** the scorer is tested on tiny hand-made multiclass and regression tables with hand-computed expected values (roadmap R3).
+- **Other cards:** data preparation, the profiler and rule mining run end to end on the wilt DRAFT card (SMOKE) and on every CONFIRMED card (roadmap B2); `run_phase1.sh --smoke` runs on every CONFIRMED card (B5).
+- **Other target types:** the scorer is tested on tiny hand-made multiclass and regression tables with hand-computed expected values (roadmap B3).

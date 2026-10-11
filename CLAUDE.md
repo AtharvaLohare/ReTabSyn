@@ -5,7 +5,7 @@ Do not restart the research, redo the repository audit, or change the method. Im
 
 ## Read first, in this order
 1. `docs/ar/status.md`: where things stand, what is and is not verified, open questions, decision log.
-2. `docs/ar/roadmap.md`: phases R0–R7 and RD (add a dataset), with their completion criteria. Work only on the phase your current prompt names.
+2. `docs/ar/roadmap.md`: build phases B0–B5, BD (add a dataset), the user's batch runs, and R (report), with their completion criteria. Work only on the phase your current prompt names.
 3. `docs/ar/protocol.md`: exact procedures. Its settings table (§1, IDs S01–S82) is the single source of truth for every setting; §13 gives the generic rules for all datasets.
 4. `docs/ar/datasets.md`: the dataset card format, and each dataset's facts and open decisions.
 5. `docs/ar/research_spec.md`: objective, hypotheses, method and its math. Read the parts your task touches.
@@ -31,7 +31,7 @@ Do not restart the research, redo the repository audit, or change the method. Im
 - Outputs are per dataset: `runs/<name>/`, `results/ar/<name>/`, `docs/ar/<name>/`.
 - A dataset is run only after its card is CONFIRMED and committed. CONFIRMED card values are binding settings. DRAFT cards are for profiling and smoke tests only.
 - The code supports exactly the card fields in `datasets.md` §1. A dataset that needs a new field is a stop-and-ask: a new field changes the protocol.
-- One dataset at a time: Adult through Gate 2 first, then the others with Prompt 9.
+- Adult is built and checked first. The other chosen datasets get CONFIRMED cards in Prompt 3 (later ones in Prompt 7).
 
 ## Protect the baseline
 - "Vanilla" = `main` at `59f4898`. Do not change the behaviour of `pretrain.py`, `DPOFeatureAndTarget.py`, `DPOUtils.py`, `feature_correlation.py` or `smote.py`.
@@ -68,7 +68,9 @@ Stop and ask only when:
 - a task fails twice for the same reason, or the fix would change vanilla behaviour, the environment or the method;
 - an action is destructive or outside the plan: deleting anything you did not create, rewriting git history, extra GPUs, runs outside the matrix, new packages.
 
-When blocked (job queue, node down, missing approval), say what is blocked and continue with independent work: first the current phase, then the next phase's CPU-side work. Exception: Phase-2 code is written only after the user confirms GO at Gate 2 for some dataset.
+When blocked (job queue, node down, missing approval), say what is blocked and continue with independent work: first the current phase, then the next phase's CPU-side work.
+
+**Build, then batch.** Prompts 1–6 build and test everything, including the Phase-2 code. During the build, run only tests, checks and `--smoke` pipelines. Full experiments (`run_phase1.sh` / `run_phase2.sh` without `--smoke`) are launched by the user from `docs/ar/RUNBOOK.md`; launch them yourself only if the user asks. Phase 2 for a dataset runs only after its Gate 2 is GO.
 
 ## Working style
 - Small, verifiable steps. After each one: run the tests, then commit with a clear message.
