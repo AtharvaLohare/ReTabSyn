@@ -48,7 +48,7 @@ S01–S08 and S10 are written with the Adult card's values. For every other data
 | S15 | Column types | A CONFIRMED card lists every column as numeric or categorical; the code never infers types at run time. To draft a card, the profiler proposes numeric for a numeric-dtype column with more than 15 distinct values in the pool, and categorical otherwise (REFERENCE: this gives Adult's 6 numeric columns) | CONFIRMED |
 | S16 | Profiler | `assoc/profile.py` (§13 G5): flags for drafting a card. It decides nothing by itself | CONFIRMED |
 | S17 | Value representation | Numeric columns whose values are all whole numbers are stored as integers (as Adult's are). Categorical columns listed in the card's `text_codes` are stored as text codes (§13 G2). Everything else is stored as in the cleaned source. No effect on Adult | CONFIRMED |
-| S20 | Miner | FP-growth (mlxtend 0.25.0). Itemsets of at most 3 items (so LHS ≤ 2). Minimum support 0.02 on the mining half | DECIDED |
+| S20 | Miner | FP-growth (`mlxtend.frequent_patterns.fpgrowth`), **mlxtend 0.23.4** — the newest release installable on this Python 3.10 environment (0.25.0 needs Python ≥ 3.11; 0.24.0 needs scipy ≥ 1.16.3, which has no 3.10 build). Equivalent for this protocol: `fpgrowth` is algorithmically unchanged through 0.25.0 (0.25.0 only added `min_support` validation, and our 0.02 is inside the valid interval), the code never calls `association_rules`, and the §4.8 regression reproduces exactly on all three seeds (verified 2026-10-12). Itemsets of at most 3 items (so LHS ≤ 2). Minimum support 0.02 on the mining half | DECIDED (version revised, user, 2026-10-12) |
 | S21 | Rule shape | RHS is one item whose column is not the target (Adult: `income`). The target may appear in the LHS. LHS and RHS columns differ | DECIDED |
 | S22 | Mining filters (mining half) | See §4.2 | DECIDED |
 | S23 | Validation | One-sided Fisher exact test (`alternative="greater"`) on the validation half. Holm correction over all candidates, α = 0.05 | DECIDED |
@@ -119,7 +119,7 @@ S01–S08 and S10 are written with the Adult card's values. For every other data
 
 | ID | Setting | Value | Status |
 |---|---|---|---|
-| S80 | Environment | Clone `retabsyn` into `retabsyn_ar`. Add `mlxtend==0.25.0`, `statsmodels`, `pytest` and nothing else. Lock to `env/requirements.lock.txt`. Fallback if the env check fails inside TRL or datasets: rebuild from `environment.x86_64.yml` plus the same three packages, then re-check | CONFIRMED |
+| S80 | Environment | Clone `retabsyn` into `retabsyn_ar`. Add `mlxtend==0.23.4` (see S20; 0.25.0 and 0.24.0 cannot be installed on Python 3.10.21), `statsmodels` and `pytest`, and nothing else; install under `env/constraints_before.txt`, which pins every pre-existing package so the additions cannot move the core stack. Lock to `env/requirements.lock.txt`. Fallback if the env check fails inside TRL or datasets: rebuild from `environment.x86_64.yml` plus the same three packages, then re-check | CONFIRMED (mlxtend version revised, user, 2026-10-12) |
 | S81 | Offline mode | `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1` in every job (gpt2 is already cached under `~/.cache/huggingface`) | CONFIRMED |
 | S82 | Disk | `runs/` lives on the home NFS volume (200 GB in total). DPO checkpoints off | CONFIRMED |
 
