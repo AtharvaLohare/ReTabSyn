@@ -1,0 +1,383 @@
+# Status, evidence and decision log
+
+Last updated: 2026-10-11, at the handoff from the Claude web conversation.
+Update this file at the end of every Claude Code session: the snapshot, the checklist and the decision log.
+
+## 1. Snapshot
+
+| Item | State |
+|---|---|
+| Branch | `exp/ar-mining` = `main` (`59f4898`) + one `.gitignore` commit (`d7eeeb3`) |
+| Experiment code in the repo | None yet: no `assoc/`, no tests, no job scripts, no evaluation code |
+| Handoff files | `CLAUDE.md`, `docs/ar/*` (including `datasets.md`), `reference/ar/*` |
+| Datasets | The code must be general to all datasets (user, 2026-10-11): everything dataset-specific lives in dataset cards (`datasets.md`, protocol §13). Adult is the reference and runs first. No card is CONFIRMED yet |
+| Model runs (A, B, C) | NOT RUN |
+| Rule pipeline on real Adult data | REFERENCE only (Claude web sandbox, seeds 0–2) |
+| Current phase | R0, intake (`roadmap.md`) |
+| Superseded document | The web spec doc "Association-Rule Calibration for ReTabSyn: Reproducible Experiment Specification" (claude.ai/code/artifact/143e617a-aec5-4e0b-a970-05e18fc315a7). Where it differs from `docs/ar/*`, `docs/ar` wins. Main differences: data built from `adult.zip` (same rows); the definition of vanilla; the two sampling settings; the environment; the flags; open questions Q2–Q5 |
+
+## 2. Evidence register
+
+None of this is an ACTUAL model result. Labels:
+- **REFERENCE:** computed in the Claude web sandbox with the `reference/ar/` code on `adult-all.csv`. That file was checked to be UCI `adult.data` followed by `adult.test` in file order, with the trailing "." on labels stripped:
+  - row 0 is the first line of `adult.data`;
+  - row 32,561 is the first line of `adult.test`;
+  - row 48,841 is the last line of `adult.test`;
+  - raw label totals are 37,155 / 11,687, and 3,620 rows contain "?".
+
+  `adult.zip` should therefore reproduce every REFERENCE number. Sandbox library versions: pandas 3.0.2, numpy 2.4.4, scipy 1.17.1, scikit-learn 1.8.0, mlxtend 0.25.0, statsmodels 0.15.0.
+- **TOY:** a one-context simulation.
+- **STAND-IN:** a small probability-table generator. It is **not** GReaT.
+- **CODE:** read from code, as confirmed by the repository audit.
+
+### 2.1 Rule pipeline on Adult (REFERENCE)
+
+**Seed 0 counts.** For seeds 1–2 see `protocol.md` §4.8.
+
+| Quantity | Value |
+|---|---|
+| Clean / test / pool / train / mining / validation rows | 45,222 / 9,045 / 36,177 / 1,000 / 500 / 500 |
+| Items seen in the 1,000 rows | 112 |
+| Candidates / validated | 457 / 137 (10 hard + 127 soft) |
+| Soft rules after duplicate removal | 108: 26 with a 1-item LHS, 82 with a 2-item LHS; 10 have `income` in the LHS |
+| Target rules | 67 (consequent columns: relationship 44, sex 21, workclass 2) |
+| Held-out rules | 41 (consequent columns: age, marital-status) |
+| Forbidden pairs | 11 |
+| Soft target range | 0.476–0.973 (3 below 0.5, 23 below 0.6, 1 above 0.97) |
+| Gate 1 count | 103 (passes) |
+
+**Target and held-out columns at seeds 1 and 2:**
+
+| Seed | Target columns | Held-out columns |
+|---|---|---|
+| 1 | age, education, relationship, sex | hours-per-week, marital-status, workclass |
+| 2 | hours-per-week, marital-status, relationship, sex | age, education, occupation |
+
+**Floor, seed 0** (the 1,000 training rows scored against the test split):
+
+| Rules | wMAE | Exaggeration | Exception retention | Hardening | Logit slope |
+|---|---|---|---|---|---|
+| Target (67) | 0.0295 | +0.0119 | 1.015 | 0 | 0.880 |
+| Held-out (41) | 0.0292 | +0.0220 | 0.924 | 0 | 0.956 |
+
+The positive floor exaggeration is selection bias (winner's curse): rules are kept because they look strong in the training rows. This is open question Q2.
+
+**Frozen bins, seed 0:**
+
+| Column | Own item (share) | Interior edges |
+|---|---|---|
+| age | none | 26, 33, 41, 49.2 |
+| capital-gain | 0 (92.2%) | 4064, 7298, 9812 |
+| capital-loss | 0 (95.2%) | 1740, 1887, 1977 |
+| hours-per-week | 40 (47.0%) | 30, 45, 50 |
+
+**Itemization test fixture.** The raw row (42, Self-emp-inc, 204598, Assoc-voc, 11, Married-civ-spouse, Other-service, Husband, White, Male, 3464, 0, 80, United-States, <=50K) becomes these 13 items:
+
+`age=[41,49.2)`, `workclass=Self-emp-inc`, `education=Assoc-voc`, `marital-status=Married-civ-spouse`, `occupation=Other-service`, `relationship=Husband`, `race=White`, `sex=Male`, `capital-gain=<4064`, `capital-loss=0`, `hours-per-week=>=50`, `native-country=United-States`, `income=<=50K`.
+
+**Hard rules, seed 0.** Six have zero exceptions in the 1,000 rows. Three of those six are soft in the test split (marked ⚠).
+
+| Rule | Target (n_A) | Test confidence |
+|---|---|---|
+| {relationship=Husband} → {marital-status=Married-civ-spouse} | 1.000 (394) | 1.0000 |
+| {relationship=Husband} → {sex=Male} | 1.000 (394) | 0.9997 |
+| {marital-status=Married-civ-spouse, sex=Male} → {relationship=Husband} | 0.987 (399) | 0.9905 |
+| {education=Some-college, income=>50K} → {marital-status=Married-civ-spouse} | 1.000 (38) | 0.9074 ⚠ |
+| {occupation=Machine-op-inspct} → {workclass=Private} | 0.984 (64) | 0.9546 |
+| {occupation=Machine-op-inspct, race=White} → {workclass=Private} | 1.000 (50) | 0.9478 ⚠ |
+| {relationship=Wife} → {sex=Female} | 1.000 (58) | 1.0000 |
+| {relationship=Wife} → {marital-status=Married-civ-spouse} | 0.983 (58) | 0.9955 |
+| {marital-status=Married-civ-spouse, occupation=Craft-repair} → {sex=Male} | 0.986 (73) | 0.9849 |
+| {marital-status=Married-civ-spouse, occupation=Farming-fishing} → {relationship=Husband} | 1.000 (27) | 0.9444 ⚠ |
+
+**Forbidden pairs, seed 0.** Together they appear in 0.63% of real test rows and in 0% of training rows.
+
+| Pair | E_mine | E_val | Real test rate |
+|---|---|---|---|
+| relationship=Husband & sex=Female | 63.2 | 69.9 | 0.011% |
+| marital-status=Never-married & relationship=Husband | 62.9 | 64.5 | 0.000% |
+| marital-status=Divorced & relationship=Husband | 27.9 | 28.7 | 0.000% |
+| marital-status=Married-civ-spouse & relationship=Unmarried | 22.6 | 24.8 | 0.000% |
+| relationship=Wife & sex=Male | 15.2 | 23.2 | 0.000% |
+| age=>=49.2 & relationship=Own-child | 13.4 | 16.2 | 0.387% |
+| marital-status=Never-married & relationship=Wife | 7.8 | 10.8 | 0.000% |
+| capital-gain=[7298,9812) & income=<=50K | 9.3 | 10.7 | 0.022% |
+| capital-gain=>=9812 & income=<=50K | 5.4 | 9.9 | 0.055% |
+| marital-status=Widowed & relationship=Husband | 5.2 | 6.2 | 0.000% |
+| age=<26 & education=Masters | 5.6 | 6.0 | 0.155% |
+
+**Worked rule: {marital-status=Married-civ-spouse} → {sex=Male}** (a target rule at seed 0):
+
+| Split | n | n_A | n_Ab | Confidence | Base rate of Male | Lift |
+|---|---|---|---|---|---|---|
+| Mining | 500 | 217 | 191 | 0.880 | 0.660 | 1.334 |
+| Validation | 500 | 243 | 208 | 0.856 (Fisher p 1.7e-19) | 0.664 | 1.289 |
+| All training (target) | 1,000 | 460 | 399 | 0.8674 (Wilson 0.833–0.895) | 0.662 | 1.310 |
+| Test (truth) | 9,045 | 4,149 | 3,683 | 0.8877 | 0.669 | 1.326 |
+
+**Lever diagnostic, seed 0.** Measured on training rows only. A column "fixes" the consequent where P(b | A, Z=z) is ≥ 0.95 or ≤ 0.05, counting only strata with at least 5 rows. For each target rule, take the column that fixes it for the largest share of region rows.
+
+| Share of region rows fixed by one other column | Target rules (of 67) |
+|---|---|
+| ≥ 50% | 31 |
+| ≥ 80% | 30 |
+| ≥ 90% | 27 |
+
+- At ≥ 80%, by consequent column: 48% of relationship rules, 43% of sex rules, 0% of workclass rules.
+- For Married → Male, `relationship` fixes the consequent for 98% of region rows.
+- The count is an upper bound: rules whose whole region is already near 0.95 also count.
+
+**Example calibration pairs** (pair builder run on real rows, seed 0, a single rule with λ supplied by hand):
+- **Lowering the confidence.** λ = −2.0137 (t = 0.8674, s = 0.98), q = 0.8822. This gives 61 pairs, all with chosen " sex is Female" and rejected " sex is Male". Prompt of the first pair:
+  `workclass is Private, capital-loss is 0, capital-gain is 0, marital-status is Married-civ-spouse, hours-per-week is 40, fnlwgt is 200569, education is HS-grad, relationship is Wife, race is White, education-num is 9, age is 46, native-country is United-States, occupation is Sales, income is <=50K,`
+- **Raising the confidence.** λ = +0.4918 (s = 0.80), q = 0.6205. This gives 399 pairs, with chosen " sex is Male" and rejected " sex is Female". Prompt of the first pair:
+  `workclass is Self-emp-inc, capital-loss is 0, capital-gain is 3464, marital-status is Married-civ-spouse, hours-per-week is 80, fnlwgt is 204598, education is Assoc-voc, relationship is Husband, race is White, education-num is 11, age is 42, native-country is United-States, occupation is Other-service, income is <=50K,`
+- With joint raking λ from the stand-in, the builder produced 1,439 pairs over 8 consequent items. 26% preferred exceptions; q ranged from 0.51 to 1.00.
+
+**Generic-rule checks on Adult** (REFERENCE, computed at the handoff with `reference/ar/generality_checks.py`; they check that the generic rules in protocol §13 leave Adult unchanged and give the profiler's expected output):
+
+| Check | Result |
+|---|---|
+| S14, highest top-value share among the 13 transaction columns (1,000 training rows) | Seed 0: 0.952; seed 1: 0.963; seed 2: 0.946 (all `capital-loss`). No column reaches 0.99, so S14 removes nothing |
+| S15, distinct values in the pool (36,177 rows) | `age` 73, `fnlwgt` 23,065, `education-num` 16, `capital-gain` 119, `capital-loss` 92, `hours-per-week` 96. All > 15, so inference gives Adult's 6 numeric columns (every categorical column is text) |
+| Profiler, single-column dependencies (pool) | Exactly 2 flags: `education` → `education-num` and `education-num` → `education`, share 1.0000, 16 values |
+| Profiler, multi-column determination (pool halves) | Flags: `education` (accuracy 1.0000) and `education-num` (R² 1.0000). Next highest: `native-country` 0.9106 |
+| Profiler, top-value share (pool) | Highest 0.953 (`capital-loss`). No near-constant column |
+| Profiler, single-column leakage for `income` (pool) | No flag. Highest AUROC 0.778 (`relationship`), then 0.769 (`marital-status`) |
+
+The profiler thus recovers the `education-num` exclusion on its own. The `fnlwgt` exclusion is a domain decision (a sampling weight) that no profiler check flags.
+
+### 2.2 Toy DPO (TOY)
+Source: `reference/ar/toy_dpo_9010.py`.
+
+**Setup:**
+- One context and two values. The single parameter is u = logit P(b).
+- Loss: ReTabSyn's DPO-Positive with an optional soft label, λ_reg = 0.1.
+- Optimisation: full-batch gradient descent, learning rate 0.5, 200,000 steps, stopping if |u| > 60.
+- No data rows and no neural network.
+
+| Pair construction | Initial p | β | Final p | Pure-DPO prediction | DPO+DPOP prediction |
+|---|---|---|---|---|---|
+| 90/10 hard pairs | 0.70 | 0.1 | 1.000000 | 1.000000 | 1.000000 |
+| 90/10 hard pairs | 0.70 | 1.0 | 0.949939 | 0.954545 | 0.949939 |
+| 90/10 hard pairs | 0.90 | 0.1 | 1.000000 | 1.000000 | 1.000000 |
+| 90/10 hard pairs | 0.90 | 1.0 | 0.986472 | 0.987805 | 0.986472 |
+| All pairs prefer b | 0.70 | 0.1 | 1.000000 (stopped at step 75,111) | none (no finite optimum) | none (no finite optimum) |
+| Residual soft label, q = 0.5337 / 0.7941 | 0.70 | 0.1 / 1.0 | 0.900000 | 0.900000 | 0.900000 |
+| Residual soft label, q = 0.5 / 0.5 | 0.90 | 0.1 / 1.0 | 0.900000 | 0.900000 | 0.900000 |
+| Residual soft label, q = 0.5597 / 0.9167 (b′ chosen) | 0.99 | 0.1 / 1.0 | 0.900000 | 0.900000 | 0.900000 |
+
+- Hard pairs aimed in the direction of the gap: 0.887 at step 50, 0.961 at 100, 0.995 at 200, 1.000 from step 800 on.
+- Temperature arithmetic (exact, binary, one token): sampled at T = 0.7, true values 0.60 / 0.80 / 0.90 / 0.95 become 0.641 / 0.879 / 0.958 / 0.985.
+
+### 2.3 Pipeline test with a stand-in generator (STAND-IN; not GReaT/ReTabSyn)
+**Setup:**
+- Seed-0 rules.
+- The generator is `TinyARGenerator`: a probability table over the itemized columns, each column with at most 2 parents.
+- Three pools of 30,000 rows per temperature (sampling seeds 100–102).
+- Scored against the 9,045 test rows; values are means over the 3 pools.
+
+| Method | Target wMAE | Held-out wMAE | Target exaggeration | Target exception retention | Forbidden-pair rate |
+|---|---|---|---|---|---|
+| Floor (real training rows) | 0.030 | 0.029 | +0.012 | 1.02 | 0.0% |
+| Stand-in, T = 1.0 | 0.050 | 0.048 | −0.040 | 1.33 | 6.9% |
+| Stand-in, T = 0.7 | 0.079 | 0.074 | +0.042 | 0.57 | 2.0% |
+| T = 0.7 + hard filter | 0.081 | 0.077 | +0.048 | 0.48 | 0.0% |
+| T = 0.7 + rake + reject | 0.034 | 0.049 | +0.013 | 0.99 | 1.9% |
+| T = 0.7 + rake + resample | 0.032 | 0.051 | +0.011 | 1.04 | 1.8% |
+
+**Efficiency of the post-hoc baselines:**
+- Rake + reject accepted 2,050 / 2,474 / 2,447 rows of 30,000 (6.8% / 8.2% / 8.2%).
+- Rake + resample produced 18.2% / 17.5% / 18.0% duplicate rows.
+- The effective sample size (ESS) fraction was 0.745 / 0.766 / 0.757.
+- The hard filter kept 97.5% of rows.
+
+**Lessons, as pipeline evidence only:**
+- Temperature alone flipped the sign of the exaggeration.
+- Hard filtering did nothing for soft calibration.
+- Raking reached the floor on target rules and improved held-out rules (0.074 → 0.049), but only at about 8% acceptance or with 18% duplicates.
+
+### 2.4 Code facts that shape the protocol (CODE)
+Summarised from `markdowns/retabsyn_repo_audit.md`. Section numbers refer to that audit.
+
+- **Origin of `main`.** `main` = public `80bfe73` + 8 local commits (§1.4).
+  - The DPO stage is byte-identical to the public code.
+  - Pretraining uses stock `be_great.GReaT`, because `CustomGReaT` was never published and the public commit cannot run.
+  - `--shuffle_data` is a row shuffle with `random_state=42+test_idx`.
+- **`DPOConfig` (§4b).** The code sets only β, `output_dir`, epochs, `logging_steps=10` and `save_steps=100`. Everything else falls back to library defaults:
+  - learning rate 1e-6 (TRL 0.13.0);
+  - batch size 8 and seed 42;
+  - no checkpoint limit;
+  - evaluation never runs.
+- **Train/test split (§4c).** Both scripts split by `SOURCE_LABEL`; `pretrain.py` needs `--split_label` to do so. Without the column, they fall back to different seeds (42 versus 42+test_idx). The DPO pair train/eval split is unseeded.
+- **SMOTE (§4d).**
+  - `-114514` means 5N rows when N ≤ 1,000; `-r` means r·N; the default is −1.
+  - SMOTE rows are concatenated into the training data. DPO pairs are built from real + SMOTE rows.
+  - The number of rows to sample is the pre-SMOTE N.
+  - Rows are bucketed by all categorical columns, so on Adult most SMOTE rows are copies of real rows (not measured).
+- **Sampling (§4e).**
+  - Temperature 0.7. top_k is **50** (the transformers default, never overridden); top_p is 1.0. Generation batch k = 100.
+  - The start column is the first column, with values drawn from the augmented frame.
+  - `max_length` = 1.5 × the token count of row 0, and the two scripts use different rows.
+  - Malformed rows are dropped silently, and `sample()` can return fewer rows without raising an error.
+- **Seeds (§4f).**
+  - The training seed is always 42, and sampling is unseeded.
+  - `import smote` prints an example and reseeds NumPy to 42.
+- **Model (§4g).** Backbone `gpt2`, full fine-tuning, fp16 in pretraining.
+- **Loss (§4j).**
+  - The DPO-Positive penalty is added outside the sigmoid and is not multiplied by β.
+  - Log-probabilities are sums over completion tokens, including EOS.
+
+### 2.5 Reference files (provenance; do not edit)
+
+| File | sha256 | What it is | Executed? |
+|---|---|---|---|
+| `reference/ar/assoc_audit.py` | `ee58ba060fdd2f83512c9dda1cac6d76542bbd9c3c44b97289bb30178594bbea` | Itemizer, mining, validation, targets, forbidden pairs, metrics, raking and filters, stand-in generator, demo | Yes (REFERENCE, STAND-IN) |
+| `reference/ar/retabsyn_calibration.py` | `f6e7ec6df5a9ec395a8cba051f4190615713fefa8dd71ee55e3c35fa2a2c1800` | Calibration pair builder, soft-label collator, soft-label DPO-Positive trainer, sampler with order logging | Pair builder only. The trainer, collator and sampler were syntax-checked but **never run** |
+| `reference/ar/toy_dpo_9010.py` | `1268a3c6a6f885176277eb74fb6c279e3cd4c61329fe3e807d6a47f81ed7bd9d` | Toy fixed-point simulation | Yes (TOY) |
+| `reference/ar/extract_facts.py` | `c301d2aed0cc51010cc4e56ea93d6f1a2b85b7828d35b61c59861fe0cab09a00` | Prints split sizes, bins, rule counts, the hard and forbidden lists, Married → Male | Yes |
+| `reference/ar/extract_facts2.py` | `9e1278614a2f17f024ac8a125dfee109042d5b1cd15549164456139f16e63d11` | Hard-rule test confidences, example pairs, stand-in structure | Yes |
+| `reference/ar/extract_facts3.py` | `0f229d2a3700db97f4ca2cf8da457965a31bbb23661f8a78539bb9703c931f3e` | Lever diagnostic, toy predictions | Yes |
+| `reference/ar/generality_checks.py` | `e5075f2f9c5d4323679a38af2e932dfae0e1d8c22872892d3d1e85acbe73bd80` | Generic-rule checks on Adult: S14, S15 and the profiler's expected output (§2.1) | Yes (REFERENCE) |
+
+These scripts expect `data/adult-all.csv` relative to the working directory (see `protocol.md` §3.4). `generality_checks.py` also imports `assoc_audit.py` from the same folder.
+
+## 3. Failed or abandoned approaches, and corrected mistakes
+
+- **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
+  - an FD is a multi-row property, while DPO pairs act on one row;
+  - errors compound across repeated LHS values;
+  - GReaT is any-order, so the conditional DPO edits may not be the one used at sampling;
+  - small samples produce spurious FDs;
+  - easy random negatives carry little signal.
+
+  The FD branch (`exp/fd`) is out of scope. Do not use or compare with it.
+- **Frequency-matched 90/10 pairs (rejected; TOY).** They overshoot to 0.95–1.00, because DPO counts the reference model's knowledge twice and multiplies it by 1/β.
+- **Hard filtering as calibration (rejected; STAND-IN).** It does not help soft rules (0.079 → 0.081).
+- **Mistakes found and fixed before the handoff:**
+  1. Numeric item labels like `age<26` broke column parsing, which produced same-column "forbidden pairs". All items now use `col=…`.
+  2. Binning `education-num` produced fake soft rules (for example {education-num=[10,13)} → education=Some-college at 0.776). It is now excluded.
+  3. Soft rules were once described as "confidence 0.5–0.98". In fact the 0.5 floor applies only on the mining half; soft means pooled confidence < 0.98.
+  4. The Married → Male target is 0.867 (1,000 training rows), not 0.888 (the test value).
+  5. Held-out rules are not unseen data.
+  6. Gate 2 condition (b) ignores the floor's own positive exaggeration. Found at handoff, and open as Q2.
+
+## 4. Repository and environment facts
+
+### 4.1 Data on disk
+- `datasets/adult/data/adult.zip` is the raw UCI archive (sha256 in `protocol.md` S02). It is the source for this experiment.
+- `datasets/adult/data/adult.csv` and `adult_2k.csv` are **not used**:
+  - their preparation script is not on this branch;
+  - they drop `fnlwgt`, `capital-gain` and `capital-loss`;
+  - their stratified split has an unknown seed.
+- The other datasets on disk (BRFSS, business_licenses, diabetes_UCI, university, wilt) are in scope through dataset cards, one at a time after Adult. Their facts, proposed values and open decisions are in `datasets.md`.
+  - Their `data/` files were made by preparation scripts that are not on this branch. The cards use the `source/` files where they exist and re-split with the generic rule.
+  - Everything under `datasets/` is git-ignored. Only `csv/example/wilt.csv` is tracked.
+
+### 4.2 Environment
+**Current `retabsyn` env:**
+- Python 3.10.21, torch 2.6.0+cu118, transformers 4.48.0.
+- trl 0.13.0 and be-great 0.0.9 are the unmodified wheels.
+- Other versions: datasets 5.0.1, numpy 2.2.6, pandas 2.3.3, scikit-learn 1.7.2, xgboost 3.2.0, catboost 1.2.10, dython 0.7.12.
+- Missing: peft, sdmetrics, mlxtend, statsmodels, pytest.
+
+**Environment files:**
+- `environment.yml` is an aarch64 lock and cannot be created on these nodes.
+- `environment.x86_64.yml` pins torch 2.4 (CUDA 12.1), transformers >= 4.46 and < 4.48, datasets 3.2.0, numpy 1.26, trl 0.13.0 and be-great 0.0.9. It is the S80 fallback.
+
+**Hugging Face cache:**
+- `gpt2` is cached under `~/.cache/huggingface`; `distilgpt2` is not.
+- No HF token is saved.
+- Whether compute nodes have internet access is unknown.
+
+### 4.3 Vanilla quirks that B keeps (do not fix)
+From audit §8.2, numbered as there:
+- **#1** Prompt and completion are joined with no ", ".
+- **#2** A Type II perturbation is lost when the perturbed column is the leftmost one involved.
+- **#3** The correlation matrix is built continuous-then-categorical but indexed by table position.
+- **#4** `--shuffle 1` does not change the strings.
+- **#5** `--split_ratio` is the probability of a second pair, so every Type II pair perturbs two column pairs.
+- **#6** Pairs come from real + SMOTE rows.
+- **#7** EOS is appended to completions, and Type I/II completions always end at the last column.
+- **#8** The Type I chosen value is raw, while the rejected value is reformatted.
+- **#9** The result of `load_from_dir` is discarded.
+- **#10** `--dpo_data` defaults to 2, which crashes; pass 0.
+- **#11** Some arguments are unused (`--max_seq_len`, `--syn_to_train_ratio`, `--model_type`).
+- **#13** `import smote` has side effects.
+- **#15** `max_seq_len` is computed from row 0.
+- **#16** `--minor_to_major_ratio` drift. That flag is not used here.
+
+Seeding the pair split with `--pair_split_seed` is allowed: it adds no new behaviour, only determinism. Quirks #12 and #14 are handled outside the vanilla code (§4.4).
+
+### 4.4 Operational hazards and how the protocol handles them
+
+| Hazard | Handling |
+|---|---|
+| Unlimited DPO checkpoints, about 1.5 GB each | `--save_strategy no` (S36) |
+| be_great writes `trainer_great/` in the working directory | Jobs run with their own run folder as the working directory |
+| Fixed output names in the vanilla run scripts | Do not use `runPretrain.sh` or `runFinetuneFeatureTarget.sh`. Use `slurm/ar/` with per-run folders |
+| Re-running `pretrain.py` on an existing checkpoint folder samples from an untrained GPT-2 (#14) | `DONE` discipline, and unfinished folders are deleted before a retry |
+| Unseeded pair split and sampling (#12) | `--pair_split_seed`, and a seeded sampler |
+| Sampling drops rows silently | `assoc/sample.py` counts every failure |
+| Only one GPU node; no partition time limit | `--time` set from the timing run |
+| No scratch space; 200 GB NFS home | Keep `runs/` small |
+| Vanilla scripts hard-code `HOME` and conda paths | New scripts take paths only from `slurm/ar/common.sh` |
+| Stale `__pycache__/` and `.pytest_cache/` in the working tree | Delete them in R1 |
+| Wilt labels look swapped | Irrelevant: wilt is a pipeline check only (`datasets.md` §2.6) |
+| Categories stored as numbers (BRFSS, parts of business_licenses and university) are interpolated by SMOTE into codes that do not exist (by reading the audit; not measured) | The profiler's SMOTE check measures it; the card's `text_codes` field prevents it (protocol S17, §13 G2) |
+
+## 5. Implementation checklist
+
+Mirrors `roadmap.md`. Tick each item with the date and the artifact path.
+
+- [ ] R0: handoff read, repo state verified, DEFAULT settings and the Adult card confirmed (Q1), decisions recorded
+- [ ] R1: `retabsyn_ar` env locked; `slurm/ar/common.sh`; run and manifest utilities; Adult card CONFIRMED; generic loader; Adult data prepared with exact counts; G1 test passes; env-check job passed
+- [ ] R2: rules and metrics ported with tests, dataset-agnostic; regression exact for seeds 0–2; Gate 1 passed; Adult rule sets committed; profiler matches its Adult REFERENCE output; generality smoke on the wilt and diabetes_UCI DRAFT cards
+- [ ] R3: flags added (diff limited to the flags); vanilla path unchanged; sampler; scorer (association, utility for all three target types, privacy, diagnostics); job scripts plus dry-run; floor and real-data references committed
+- [ ] R4: smoke test passed; Q2–Q5 settled; tag `phase1-prereg-adult`; seed-0 chain verified; `--time` limits set
+- [ ] R5: seeds 1–2 done; all 12 tables verified; scored; Gate 2 written in `docs/ar/adult/gate2.md`; user decision recorded
+- [ ] R6 (per dataset, only after GO): lever check; pools; D1–D3; C tests; tuning grid approved and run; C for all seeds; go/no-go in `docs/ar/<d>/phase2.md`
+- [ ] R7: claims audited for every dataset run; reproducibility check; `docs/ar/report.md`; tag `ar-report-v1`
+
+**Per dataset.** Tick each cell with the date and the artifact path. Adult's row follows R1–R6; the other rows are filled by RD (Prompt 9) and R6. Add a row before starting RD for any other dataset.
+
+| Dataset | Card CONFIRMED | Data prepared | Rules + Gate 1 | Prereg tag | Phase 1 verified | Gate 2 verdict | Phase 2 |
+|---|---|---|---|---|---|---|---|
+| adult | | | | | | | |
+| diabetes_UCI | | | | | | | |
+| BRFSS | | | | | | | |
+
+## 6. Open questions
+
+| # | Question | Recommended answer | Needed by |
+|---|---|---|---|
+| Q1 | Confirm or override every DEFAULT setting in `protocol.md` §1 (including the generality settings S14–S17, S46, S56–S58, S62) and the Adult card | As written | Before R1 (Prompt 1) |
+| Q2 | Gate 2 condition (b) and the "STOP: no problem" row: the floor's own exaggeration is +0.012 for target rules at seed 0 (REFERENCE), so a model that copies the training rows could trigger GO. Should exaggeration be measured relative to the floor in both places? | Yes: use (the model's exaggeration − the floor's exaggeration) | Before `phase1-prereg-adult` |
+| Q3 | Gate 2 condition (c): require retention outside [0.8, 1.25] in every seed, matching conditions (a) and (b)? | Yes | Before `phase1-prereg-adult` |
+| Q4 | Operational readings in the go/no-go (§11 †): what "privacy not worse" and "beats on cost or on held-out rules" mean | As written in §11 | Before `phase1-prereg-adult` |
+| Q5 | Parse-failure precondition of 5% (S55) | 5% | Before `phase1-prereg-adult` |
+| Q6 | C tuning grid (S74) | Claude Code proposes it in R6 | R6 |
+| Q7 | Second round (S75), noise gate (S76), E (S77) | Decide in R6 | R6 |
+| Q8 | α-precision/β-recall and MIA: implement or skip | Decide before the report | R7 |
+| Q9 | Add CGM-relax (closest prior work) as an extra baseline | Only if Phase 2 is promising | After R6 |
+| Q10 | Which further datasets to run, and in what order | diabetes_UCI, then BRFSS; business_licenses and university optional; wilt only as a pipeline check (`datasets.md` §3). Superseded the earlier answer "only if Phase 2 is promising" (decision log, 2026-10-11) | After Adult's R5 |
+| Q11 | Each further dataset's open card decisions (`datasets.md` §2) | Settled per dataset in Prompt 9, with profiler evidence | Before that dataset's prereg tag |
+
+## 7. Decision log
+
+Append entries; never edit past ones.
+
+| Date | Decision | By | Notes |
+|---|---|---|---|
+| Before 2026-10-11 | DPO for functional dependencies abandoned as the main direction | User + Claude (web) | §3 |
+| Before 2026-10-11 | Direction: calibrated preservation of soft association-rule structure. The transaction view is for mining and scoring only; the generator is unchanged | User | `research_spec.md` §1–3 |
+| Before 2026-10-11 | Design: Adult, N = 1,000, 500/500 mining/validation, untouched test split, 3 seeds; FP-growth (support 0.02, LHS ≤ 2, non-label RHS); Fisher + Holm validation; 10,000 rows per table | User | S04–S07, S20–S23, S44 |
+| Before 2026-10-11 | Calibration, not enforcement. Residual soft labels chosen over frequency-matched pairs (TOY evidence). Two-stage C with a frozen-B reference | User + Claude (web) | S70–S73 |
+| Before 2026-10-11 | Baselines must include post-hoc filtering, raking and rejection (D1–D3). Do not assume DPO is better | User | §10, §11 |
+| Before 2026-10-11 | Gates, thresholds and the go/no-go criteria. They are proposed heuristics, fixed before results | Claude (web), accepted by the user | §9, §11 |
+| 2026-10-11 | Start from scratch on `exp/ar-mining`; the FD work is out of scope | User | Audit §5 |
+| 2026-10-11 | Post-audit recommendations adopted as DEFAULT, pending confirmation: S01, S02, S08, S30–S38, S40, S42, S43, S45, S52 preprocessing, S53–S55, S80–S82 | Claude (web) | Q1 |
+| 2026-10-11 | Q2–Q5 raised at handoff | Claude (web) | §6 |
+| 2026-10-11 | Handoff to Claude Code | User | This file |
+| 2026-10-11 | The code must be general to all datasets. Everything dataset-specific lives in dataset cards (S09); Adult is the reference dataset and runs first; the other datasets on disk are in scope, one at a time | User | `protocol.md` §13, `datasets.md` |
+| 2026-10-11 | Generality rules adopted as DEFAULT, pending confirmation: S14–S17, S46, S56–S58, S62 | Claude (web) | Q1 |

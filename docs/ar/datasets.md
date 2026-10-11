@@ -1,0 +1,179 @@
+# Datasets: cards, facts and open decisions
+
+The code is dataset-agnostic. It reads everything dataset-specific from a **dataset card**, `configs/ar/datasets/<name>.yaml` (protocol S09). This file defines what a card holds and gives each dataset's facts, proposed values and open decisions. The generic rules every dataset follows are in `protocol.md` §13.
+
+Facts below come from `markdowns/retabsyn_repo_audit.md` §3–§4 unless marked otherwise. "Proposed" values are suggestions. Each dataset's open decisions are settled with the user in Prompt 9 (Adult's in Prompt 1).
+
+## 1. What a dataset card contains
+
+| Field | Meaning | Adult value |
+|---|---|---|
+| `name` | Used in folder names and tags | `adult` |
+| `role` | `reference`, `study` or `pipeline-check` | `reference` |
+| `status` | `DRAFT` or `CONFIRMED` (protocol §13 G10) | `DRAFT` until Prompt 1 |
+| `source` | File(s) in reading order, sha256, reader options, NA markers (`na_values`, global or per column), value fixes (per column: a value map, or a suffix to strip) | `adult.zip`: `adult.data` then `adult.test`, no header, skip the first line of `adult.test`, `skipinitialspace`, "?" = NA, strip the trailing "." from `income` (protocol S02–S03) |
+| `columns` | Generator column order. The first column is the start column; the last is the target | The 15 UCI columns, `age` first, `income` last |
+| `types` | Every column, numeric or categorical (S15). Explicit in a CONFIRMED card; the profiler drafts it | Numeric: `age`, `fnlwgt`, `education-num`, `capital-gain`, `capital-loss`, `hours-per-week`. The rest categorical |
+| `target_type` | `binary` (with `positive_class`), `multiclass` (with the class order) or `regression` | `binary`, positive class `>50K` |
+| `target_classes` | Optional map that merges, renames or drops target classes | none |
+| `drop_columns` | Columns removed from the dataset entirely (leakage, identifiers) | none |
+| `transaction_exclude` | Columns kept in the generator table but left out of the transaction view (weights, recodings, derived columns) | `fnlwgt`, `education-num` |
+| `text_codes` | Categorical columns stored as numbers that are written as text codes (`c2` for 2.0) in every table, so that the vanilla code treats them as categorical (protocol S17, §13 G2) | none (Adult's categorical columns are already text) |
+| `split` | `test_size`, `random_state`, `n_train` | 0.2, 42, 1,000 |
+| `expected` | Counts checked at data preparation, plus REFERENCE values where they exist | protocol §3.3 and §4.8 |
+
+**Adult card, as YAML** (field names as above; Claude Code may adjust the nesting, but keeps the field names):
+
+```yaml
+name: adult
+role: reference
+status: DRAFT            # CONFIRMED after Prompt 1
+source:
+  files:
+    - path: datasets/adult/data/adult.zip
+      sha256: 7537312dd56c2b98035880805ce99e68183a30ee468aa5329d6df0fbb3cc21bb
+      members: [adult.data, adult.test]        # read in this order
+  reader: {header: none, skipinitialspace: true, skip_first_line: [adult.test]}
+  na_values: ["?"]
+  value_fixes:
+    - {column: income, strip_suffix: "."}
+columns: [age, workclass, fnlwgt, education, education-num, marital-status, occupation,
+          relationship, race, sex, capital-gain, capital-loss, hours-per-week, native-country, income]
+types:
+  numeric: [age, fnlwgt, education-num, capital-gain, capital-loss, hours-per-week]
+  categorical: [workclass, education, marital-status, occupation, relationship, race, sex,
+                native-country, income]
+target_type: binary
+positive_class: ">50K"
+target_classes: null
+drop_columns: []
+transaction_exclude: [fnlwgt, education-num]
+text_codes: []
+split: {test_size: 0.2, random_state: 42, n_train: 1000}
+expected:
+  raw_rows: 48842
+  rows_with_na: 3620
+  clean_rows: 45222
+  class_counts: {"<=50K": 34014, ">50K": 11208}
+  pool_rows: 36177
+  test_rows: 9045
+```
+
+### 1.1 How a card goes from DRAFT to CONFIRMED
+1. Claude Code writes the DRAFT card from this file.
+2. The profiler (protocol §13 G5) reports:
+   - Part A, per-column value counts on the whole source file, for the row-level decisions (NA markers, value fixes, the target definition);
+   - Part B, on the pool only, for the column-level decisions (types, `text_codes`, `drop_columns`, `transaction_exclude`).
+3. Claude Code shows the user one list: each open decision, the profiler evidence, and a recommendation.
+4. The user answers. The card becomes CONFIRMED, is committed, and the answers go in the decision log (`status.md` §7).
+
+DRAFT cards may be used only for profiling and smoke tests.
+
+## 2. Cards
+
+### 2.1 adult: reference dataset (fully specified)
+- **Values:** the YAML above (protocol S01–S08 and S10).
+- **REFERENCE checks:** the exact regression targets in protocol §4.8, `status.md` §2.1 and the profiler check in protocol §13 G5. They prove the generic code is correct, and they must keep passing after every change.
+- **Open decisions:** none beyond Prompt 1's confirmation list.
+
+### 2.2 diabetes_UCI: study dataset (recommended second dataset)
+**Facts**
+- Source: `datasets/diabetes_UCI/source/diabetes_UCI.csv`. 101,101 rows, 34 columns, no `SOURCE_LABEL`, no "?" and no NaN. How it was derived from the UCI original is unknown; record its hash.
+- `datasets/diabetes_UCI/data/diabetes_UCI.csv` has the same row count and target counts, plus a `SOURCE_LABEL` split (90,990 / 10,111). It is not used: the generic split replaces it.
+- Columns, in order:
+  - `gender` and `age` (binned, stored as text);
+  - 8 count columns: `time_in_hospital`, `num_lab_procedures`, `num_procedures`, `num_medications`, `number_outpatient`, `number_emergency`, `number_inpatient`, `number_diagnoses`;
+  - 16 single-drug columns: `metformin`, `repaglinide`, `nateglinide`, `chlorpropamide`, `glimepiride`, `acetohexamide`, `glipizide`, `glyburide`, `tolbutamide`, `pioglitazone`, `rosiglitazone`, `acarbose`, `miglitol`, `troglitazone`, `tolazamide`, `insulin`;
+  - 5 combination-drug columns: `glyburide-metformin`, `glipizide-metformin`, `glimepiride-pioglitazone`, `metformin-rosiglitazone`, `metformin-pioglitazone`;
+  - `change`, `diabetesMed`, and the target `readmitted`.
+- First column: `gender` (3 values). Target `readmitted`: NO 54,530; >30 35,290; <30 11,281.
+
+**Proposed values**
+- Keep the column order as is.
+- Types: the 8 count columns numeric; everything else categorical. The categorical columns are already text, so `text_codes` is empty and SMOTE treats them as it treats Adult's.
+- `transaction_exclude`: `change` and `diabetesMed`, which are probably determined by the medication columns jointly. The profiler's multi-column determination check confirms or rejects this.
+- Near-constant medication columns drop out of the transaction view automatically (S14).
+- Target: multiclass, class order NO, >30, <30.
+- Default split.
+
+**Open decisions**
+1. Target: keep 3 classes (recommended: no recoding), or make it binary ("<30" versus the rest)?
+2. Confirm `transaction_exclude` from the profiler output.
+
+**Risk:** rows are about 3× longer than Adult's, so GPU runs are slower. The profiler reports the token length (S46).
+
+### 2.3 BRFSS: study dataset (more preparation)
+**Facts**
+- Source: `datasets/BRFSS/source/BRFSS.csv`. 349,333 rows, 26 float64 columns, no `SOURCE_LABEL`, no NaN. `DIABETE4` is in position 12 and must be moved last.
+- `datasets/BRFSS/data/BRFSS.csv` has the same row count, with `DIABETE4` last and a `SOURCE_LABEL` split (314,399 / 34,934). It is not used.
+- Columns: `SEXVAR`, `_AGE_G`, `_AGEG5YR`, `_AGE65YR`, `GENHLTH`, `PHYSHLTH`, `MENTHLTH`, `CVDINFR4`, `CVDCRHD4`, `CVDSTRK3`, `ASTHMA3`, `EXERANY2`, `_TOTINDA`, `SMOKE100`, `_SMOKER3`, `_RFSMOK3`, `WEIGHT2`, `HEIGHT3`, `WTKG3`, `HTIN4`, `HTM4`, `_BMI5`, `_BMI5CAT`, `_RFBMI5`, `_RFHLTH`, `DIABETE4`.
+- Target `DIABETE4` counts, as counted in `data/BRFSS.csv` (the audit did not count them in `source/`): 3.0 288,996; 1.0 48,896; 4.0 8,470; 2.0 2,476; 7.0 495.
+- Code meanings (from memory; check them against the BRFSS codebook): 1 = yes; 2 = yes, but only during pregnancy; 3 = no; 4 = no, pre-diabetes or borderline; 7 = don't know.
+- Every column is float64, including the coded answers. By the audit's reading of `smote.py`, SMOTE buckets rows by their non-numeric columns and interpolates numeric ones, rounding only integer-typed columns. With no text columns, every SMOTE row would be an interpolation between two real rows, so a code would become fractional wherever the two rows differ (for example `GENHLTH` 2.37). This is an expectation, not measured; the profiler's SMOTE check measures it.
+
+**Proposed values**
+- First column: `SEXVAR`.
+- Types: numeric for the measurements `PHYSHLTH`, `MENTHLTH`, `WEIGHT2`, `HEIGHT3`, `WTKG3`, `HTIN4`, `HTM4`, `_BMI5`; categorical for the coded answers (all other columns).
+- `text_codes`: every categorical column except the target, so that SMOTE and the DPO pairs keep real codes, as they do on Adult.
+- Target: binary, 1 versus {3, 4}, dropping 2 and 7, renamed through `target_classes` (for example 1 → "yes"; 3 and 4 → "no").
+- `transaction_exclude`: keep one column per derived group (the generator table keeps them all, as vanilla would):
+  - age: keep `_AGEG5YR`; exclude `_AGE_G`, `_AGE65YR`;
+  - body size: keep `_BMI5CAT`; exclude `_BMI5`, `_RFBMI5`, `WEIGHT2`, `HEIGHT3`, `WTKG3`, `HTIN4`, `HTM4`;
+  - general health: keep `GENHLTH`; exclude `_RFHLTH`;
+  - smoking: keep `_SMOKER3`; exclude `SMOKE100`, `_RFSMOK3`;
+  - exercise: keep `EXERANY2`; exclude `_TOTINDA`.
+
+  That leaves 13 transaction columns: `SEXVAR`, `_AGEG5YR`, `GENHLTH`, `PHYSHLTH`, `MENTHLTH`, `CVDINFR4`, `CVDCRHD4`, `CVDSTRK3`, `ASTHMA3`, `EXERANY2`, `_SMOKER3`, `_BMI5CAT`, `DIABETE4`.
+- Default split (the test split is about 69,000 rows).
+
+**Open decisions**
+1. Target: binary as proposed, keep 5 classes, or 3 classes (yes / no / pre-diabetes)?
+2. Special codes (77/88/99-style) in the day and measurement columns: keep them as values (they become their own items), or map them to NA (those rows are then dropped)? In `PHYSHLTH` and `MENTHLTH`, 88 probably means "none" (from memory), which a value fix would map to 0.
+3. `text_codes` for the coded columns: yes (proposed) or keep the floats as vanilla would read them? Decide with the SMOTE check.
+4. Confirm the derived groups from the profiler output.
+
+### 2.4 business_licenses: weak fit (optional)
+**Facts**
+- `source/business_licenses.csv`: 146,435 rows, 19 columns, with `licensestatus` in position 8.
+- `data/business_licenses.csv`: 143,863 rows, with `SOURCE_LABEL`. That is 2,572 fewer rows, for an unknown reason.
+- Target counts (in `data/`): Inactive 132,512; Closed 11,336; Revoked 14; Active 1.
+- Columns: `council_district`, `zip`, `censustract`, `owneroccupied`, `addressed_license`, `licensetype`, `rentalcategory`, `numberofunits`, `legalentitytype`, `lat`, `lng`, `initialissuedate_year`, `mostrecentissuedate_year`, `expirationdate_year`, `inactivedate_year`, `license_duration_days`, `inactive_after_days`, `renewal_to_expiration_days`, `licensestatus`.
+
+**Open decisions**
+1. Which file to use, and why the row counts differ.
+2. Target: binary Inactive versus Closed, dropping Revoked and Active?
+3. Leakage: `inactivedate_year` and `inactive_after_days` probably encode the status. Drop them (`drop_columns`)? The profiler's leakage check gives evidence.
+4. Location columns (`lat`/`lng`, `zip`, `censustract`, `council_district`) and the duration columns are derived from each other. Decide the exclusions from the profiler output.
+5. Numeric-coded categories (`council_district`, `zip`, `censustract`): types and `text_codes`.
+
+**Recommendation:** run only after diabetes_UCI and BRFSS.
+
+### 2.5 university: contrast case (optional)
+**Facts**
+- `data/university.csv`: 15,107 rows, 20 columns including `SOURCE_LABEL` (dropped; the generic split replaces it). There is no source file.
+- Columns: `semester`, `year`, `dept_name`, `credits`, `dept_building`, `budget`, `building`, `room_number`, `capacity`, `days`, `start_hr`, `start_min`, `end_hr`, `end_min`, `instructor_dept`, `instructor_salary`, `student_dept`, `grade`, `tot_cred`.
+- Target: `tot_cred`, int64 with 130 distinct values (a regression target). Vanilla handles it: Type I pairs draw a numeric target from a different quantile bin when the column has more than 15 values (audit §4h).
+
+**Expectation:** this is a joined database schema, so most rules will be exact functional dependencies (hard rules) with little soft structure. Gate 1 may fail; that outcome is itself a finding.
+
+**Open decisions**
+1. Keep the regression target (utility = R² and RMSE, S57), or choose a categorical target such as `grade`?
+2. Numeric-coded categories (`year`, `room_number`, the hour and minute columns): types and `text_codes`.
+
+### 2.6 wilt: pipeline check only
+**Facts**
+- `csv/example/wilt.csv` (tracked, from the public repo): 4,839 rows, 6 columns, no `SOURCE_LABEL`.
+- 5 numeric features (`GLCM_Pan`, `Mean_G`, `Mean_R`, `Mean_NIR`, `SD_Plan`). Target `class`: "Diseased Tree" 4,578; "all other land cover" 261. The labels look swapped relative to UCI (from memory); this does not matter for a pipeline check.
+
+**Use:** a CPU smoke test of the generic data, profiler and rule code (Prompt 3), not a study dataset. All features are numeric, so every item is a bin, and the test split (968 rows) is small. Card: `role: pipeline-check`, binary, positive class "all other land cover".
+
+## 3. Suggested order
+1. adult: the reference, through Gate 2.
+2. diabetes_UCI.
+3. BRFSS.
+4. Optionally business_licenses, then university.
+
+wilt is used only as a pipeline check. Phase 2 runs for every dataset whose Gate 2 says GO.
+
+## 4. A dataset not listed here
+Put its CSV at `datasets/<name>/source/<name>.csv` (git-ignored, like the others) and run Prompt 9 with that name, naming the target column. Claude Code drafts the card from the profiler, adds a section here, and asks about every field. It works if the data is one table with one target column (binary, multiclass or numeric), has well over 1,000 rows, and a serialized row fits GPT-2's 1,024-token context (S46). Dates, free text and ID columns need a decision (usually `drop_columns`); a need for a new card field is a stop-and-ask.
