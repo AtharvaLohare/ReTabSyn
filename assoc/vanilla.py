@@ -68,11 +68,40 @@ def stage_dir(card: Card, seed: int, stage: str, *, smoke: bool = False) -> Path
 
 
 def samples_dir(card: Card, seed: int, stage: str, setting: str, *, smoke: bool = False) -> Path:
+    """Where one stage's sampled table lives. C is Phase 2, so it sits elsewhere (§2.2)."""
+    if stage == STAGE_C:
+        return c_samples_dir(card, seed, setting, smoke=smoke)
     return phase1_dir(card, seed, smoke=smoke) / "samples" / f"{stage}_{setting}"
 
 
 def scores_dir(card: Card, *, smoke: bool = False) -> Path:
     return dataset_root(card, smoke=smoke) / "phase1" / "scores"
+
+
+# ------------------------------------------------------------ Phase 2 (§2.2, §10)
+STAGE_C = "C"
+POOL = "pool"
+D1, D2, D3 = "D1", "D2", "D3"
+PHASE2_TABLES = (D1, D2, D3, STAGE_C)
+
+
+def phase2_dir(card: Card, seed: int, *, smoke: bool = False) -> Path:
+    return dataset_root(card, smoke=smoke) / "phase2" / f"s{int(seed)}"
+
+
+def phase2_table_dir(card: Card, seed: int, name: str, *, smoke: bool = False) -> Path:
+    """One Phase-2 folder: ``pool``, ``D1``, ``D2``, ``D3`` or ``C`` (§2.2)."""
+    return phase2_dir(card, seed, smoke=smoke) / name
+
+
+def c_model_dir(card: Card, seed: int, *, smoke: bool = False) -> Path:
+    """Where C's trained model is saved, and what the sampler loads."""
+    return phase2_table_dir(card, seed, STAGE_C, smoke=smoke) / "model"
+
+
+def c_samples_dir(card: Card, seed: int, setting: str, *, smoke: bool = False) -> Path:
+    """C's two evaluation tables (§10.6 step 4)."""
+    return phase2_table_dir(card, seed, STAGE_C, smoke=smoke) / "samples" / setting
 
 
 def model_dir_for(card: Card, seed: int, stage: str, *, smoke: bool = False,
@@ -89,6 +118,8 @@ def model_dir_for(card: Card, seed: int, stage: str, *, smoke: bool = False,
         return stage_root / checkpoint_names(data_name, int(seed), llm)[1]
     if stage == STAGE_B:
         return stage_root / "model"
+    if stage == STAGE_C:
+        return c_model_dir(card, seed, smoke=smoke)
     raise ValueError(f"no default model folder for stage {stage!r}; pass --model-dir")
 
 

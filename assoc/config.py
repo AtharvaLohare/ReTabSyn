@@ -1,7 +1,8 @@
 """Reading ``configs/ar/*.yaml`` (protocol §2.1).
 
-``rules.yaml`` carries protocol S11-S29 and S51. Unknown keys are an error: a
-setting the code does not know would silently do nothing.
+``rules.yaml`` carries protocol S11-S29 and S51; ``phase2.yaml`` carries
+S70-S77 and §10.1-§10.7. Unknown keys are an error: a setting the code does not
+know would silently do nothing.
 """
 from __future__ import annotations
 
@@ -24,6 +25,19 @@ RULES_SCHEMA = {
     "rake": {"iters", "tol"},
 }
 
+PHASE2_SCHEMA = {
+    "pool": {"rows", "stage", "setting"},
+    "baselines": {"rows"},
+    "lever_check": {
+        "fix_high", "fix_low", "min_stratum_rows", "min_fixed_share", "escalate_gap_share",
+    },
+    "pairs": {"beta", "combine", "lam_cap", "min_abs_lambda", "max_pairs_per_item"},
+    "noise_gate": {"enabled", "z"},
+    "loss": {"beta", "lambda_reg"},
+    "tuning": {"seed", "sample_rows", "utility_guard", "grid"},
+}
+GRID_KEYS = {"learning_rate", "epochs", "batch_size"}
+
 
 class ConfigError(ValueError):
     """A config file does not match the schema."""
@@ -37,21 +51,24 @@ def rules_path() -> Path:
     return configs_dir() / "rules.yaml"
 
 
-def load_rules_config(path: str | Path | None = None) -> dict:
-    """Load and validate the rule settings."""
-    path = Path(path) if path is not None else rules_path()
+def phase2_path() -> Path:
+    return configs_dir() / "phase2.yaml"
+
+
+def _load_checked(path: Path, schema: dict, what: str) -> dict:
+    """Load a YAML config and check it against ``schema`` exactly."""
     if not path.exists():
-        raise ConfigError(f"no rule settings at {path}")
+        raise ConfigError(f"no {what} at {path}")
     cfg = yaml.safe_load(path.read_text()) or {}
     if not isinstance(cfg, dict):
         raise ConfigError(f"{path}: expected a mapping")
-    unknown_sections = sorted(set(cfg) - set(RULES_SCHEMA))
+    unknown_sections = sorted(set(cfg) - set(schema))
     if unknown_sections:
         raise ConfigError(f"{path}: unknown section(s) {unknown_sections}")
-    missing = sorted(set(RULES_SCHEMA) - set(cfg))
+    missing = sorted(set(schema) - set(cfg))
     if missing:
         raise ConfigError(f"{path}: missing section(s) {missing}")
-    for section, allowed in RULES_SCHEMA.items():
+    for section, allowed in schema.items():
         got = cfg[section]
         if not isinstance(got, dict):
             raise ConfigError(f"{path}: section {section!r} must be a mapping")
@@ -61,4 +78,30 @@ def load_rules_config(path: str | Path | None = None) -> dict:
         absent = sorted(allowed - set(got))
         if absent:
             raise ConfigError(f"{path}: section {section!r} is missing {absent}")
+    return cfg
+
+
+def load_rules_config(path: str | Path | None = None) -> dict:
+    """Load and validate the rule settings (protocol S11-S29, S51)."""
+    path = Path(path) if path is not None else rules_path()
+    return _load_checked(path, RULES_SCHEMA, "rule settings")
+
+
+def load_phase2_config(path: str | Path | None = None) -> dict:
+    """Load and validate the Phase-2 settings (protocol §10, S70-S77)."""
+    path = Path(path) if path is not None else phase2_path()
+    cfg = _load_checked(path, PHASE2_SCHEMA, "Phase-2 settings")
+    grid = cfg["tuning"]["grid"]
+    if not isinstance(grid, dict):
+        raise ConfigError(f"{path}: tuning.grid must be a mapping")
+    unknown = sorted(set(grid) - GRID_KEYS)
+    if unknown:
+        raise ConfigError(f"{path}: unknown key(s) {unknown} in tuning.grid")
+    absent = sorted(GRID_KEYS - set(grid))
+    if absent:
+        raise ConfigError(f"{path}: tuning.grid is missing {absent}")
+    for key in sorted(GRID_KEYS):
+        values = grid[key]
+        if not isinstance(values, list) or not values:
+            raise ConfigError(f"{path}: tuning.grid.{key} must be a non-empty list")
     return cfg

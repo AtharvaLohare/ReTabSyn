@@ -1,19 +1,19 @@
 # Status, evidence and decision log
 
-Last updated: 2026-10-12, after Prompt 4 (roadmap B3): the §5.2 flags, the sampler, the scorer and the Gate 2 evaluator built and verified.
+Last updated: 2026-10-12, after Prompt 5 (roadmap B4): the Phase-2 code (lever check, D1-D3, method C, the tuning grid) and the go/no-go evaluator built and verified.
 Update this file at the end of every Claude Code session: the snapshot, the checklist and the decision log.
 
 ## 1. Snapshot
 
 | Item | State |
 |---|---|
-| Branch | `exp/ar-mining` = `main` (`59f4898`) + the `.gitignore`, handoff, B1, B2 and B3 commits. Two vanilla `.py` files now differ from `main`, by the protocol §5.2 flags and nothing else (§2.8): `git diff --name-only main..HEAD -- '*.py'` lists `pretrain.py`, `DPOFeatureAndTarget.py` and `reference/ar/*.py`. `DPOUtils.py`, `feature_correlation.py` and `smote.py` are untouched |
-| Experiment code in the repo | B3 built: `assoc/` (paths, cards, runs, data, prepare_data, env_check, config, itemize, rules, mine_rules, metrics, baselines, augment, profile, **vanilla, train, sample, utility, privacy, score, gate2, b3_checks**), `configs/ar/rules.yaml`, four cards in `configs/ar/datasets/` (adult, diabetes_UCI, BRFSS CONFIRMED; wilt DRAFT), `slurm/ar/{common.sh,env_check.sbatch,b3_gpu_checks.sbatch}`, `tests/` (304 tests). No Phase-2 code and no batch pipelines yet (B4, B5) |
+| Branch | `exp/ar-mining` = `main` (`59f4898`) + the `.gitignore`, handoff, B1, B2, B3 and B4 commits. Two vanilla `.py` files now differ from `main`, by the protocol §5.2 flags and nothing else (§2.8): `git diff --name-only main..HEAD -- '*.py'` lists `pretrain.py`, `DPOFeatureAndTarget.py` and `reference/ar/*.py`. `DPOUtils.py`, `feature_correlation.py` and `smote.py` are untouched |
+| Experiment code in the repo | B4 built: `assoc/` (paths, cards, runs, data, prepare_data, env_check, config, itemize, rules, mine_rules, metrics, baselines, augment, profile, vanilla, train, sample, utility, privacy, score, gate2, b3_checks, **lever_check, posthoc, calibrate, tune, gonogo, b4_checks**), `configs/ar/{rules.yaml,phase2.yaml}`, four cards in `configs/ar/datasets/` (adult, diabetes_UCI, BRFSS CONFIRMED; wilt DRAFT), `slurm/ar/{common.sh,env_check.sbatch,b3_gpu_checks.sbatch,b4_gpu_checks.sbatch}`, `tests/` (418 tests). Phase 1 and Phase 2 are both implemented; the batch pipelines are still missing (B5) |
 | Handoff files | `CLAUDE.md`, `docs/ar/*` (including `datasets.md`), `reference/ar/*` |
 | Datasets | The code must be general to all datasets (user, 2026-10-11): everything dataset-specific lives in dataset cards (`datasets.md`, protocol §13). Chosen for this build (user, 2026-10-11): `adult` (reference), `diabetes_UCI` and `BRFSS` (study), plus `wilt` as a pipeline check only. Cards CONFIRMED on disk for `adult`, `diabetes_UCI` and `BRFSS` (2026-10-12); `wilt` stays DRAFT by decision. **Runnable set after Gate 1: `adult` only** (Q13, option (a)) |
-| Model runs (A, B, C) | NOT RUN. The only GPU work so far is the environment check and the two B3 checks (SMOKE): a 50-row, 1-epoch vanilla A + B run plus 200-row sampling in each setting, jobs 41144 and 41146 on `dgx-v100-01`, `runs/env_check/` |
+| Model runs (A, B, C) | NOT RUN. The only GPU work so far is the environment check, the two B3 checks and the B4 check (all SMOKE): a 50-row, 1-epoch vanilla A + B run, 200-row sampling in each setting, and a 20-pair C overfit, jobs 41144, 41146 and 41262 on `dgx-v100-01`, `runs/env_check/` |
 | Rule pipeline on real Adult data | Ported to `assoc/` and reproduced on the cluster for seeds 0–2: every §4.8 count and every §2.1 seed-0 check is exact (§2.7). The REFERENCE numbers (Claude web sandbox) are unchanged |
-| Current phase | **B3 complete (2026-10-12).** The §5.2 flags added with the vanilla default path unchanged (GPU check A); `assoc/sample.py`, `assoc/score.py` and `assoc/gate2.py` built and tested; floors and real-data references committed for all three CONFIRMED datasets; the Adult seed-0 floor and test-side counts exact against §2.1; both GPU checks passed; pytest 304. Next: B4 (Prompt 5). Earlier: **B2 complete (2026-10-12).** Rule pipeline and metrics ported and proven against the reference module and the §4.8 regression; profiler matches its Adult REFERENCE output; wilt smoke end to end; diabetes_UCI and BRFSS cards CONFIRMED with data, rules and recorded Gate 1. **Gate 1 passes only on adult**: diabetes_UCI fails at all three seeds and BRFSS fails at seed 0, so by §13 G9 both are reported and stopped (§2.7), which the user accepted on 2026-10-12 (Q13, option (a)). Phase 1 therefore covers adult only. Next: B3 (Prompt 4) |
+| Current phase | **B4 complete (2026-10-12).** All Phase-2 code built and tested: the lever check (§10.1), D1-D3 with the §7.5 efficiency metrics, the C port with its four required checks passing (three CPU tests and GPU job 41262), the tuning grid approved by the user and written to `configs/ar/phase2.yaml`, and the go/no-go evaluator giving every §11 outcome on hand-made tables. Phase 2 still runs only after a dataset's Gate 2 is GO. pytest 418. Next: B5 (Prompt 6). Earlier: **B3 complete (2026-10-12).** The §5.2 flags added with the vanilla default path unchanged (GPU check A); `assoc/sample.py`, `assoc/score.py` and `assoc/gate2.py` built and tested; floors and real-data references committed for all three CONFIRMED datasets; the Adult seed-0 floor and test-side counts exact against §2.1; both GPU checks passed; pytest 304. Next: B4 (Prompt 5). Earlier: **B2 complete (2026-10-12).** Rule pipeline and metrics ported and proven against the reference module and the §4.8 regression; profiler matches its Adult REFERENCE output; wilt smoke end to end; diabetes_UCI and BRFSS cards CONFIRMED with data, rules and recorded Gate 1. **Gate 1 passes only on adult**: diabetes_UCI fails at all three seeds and BRFSS fails at seed 0, so by §13 G9 both are reported and stopped (§2.7), which the user accepted on 2026-10-12 (Q13, option (a)). Phase 1 therefore covers adult only. Next: B3 (Prompt 4) |
 | Superseded document | The web spec doc "Association-Rule Calibration for ReTabSyn: Reproducible Experiment Specification" (claude.ai/code/artifact/143e617a-aec5-4e0b-a970-05e18fc315a7). Where it differs from `docs/ar/*`, `docs/ar` wins. Main differences: data built from `adult.zip` (same rows); the definition of vanilla; the two sampling settings; the environment; the flags; open questions Q2–Q5 |
 
 ## 2. Evidence register
@@ -483,6 +483,87 @@ Artifacts: `runs/env_check/b3_checks.json`, `runs/env_check/samples/{model,defau
 
 **Tests:** pytest 304 passing, including the G1 scan and the Adult floor regression.
 
+### 2.9 Phase-2 code: lever check, D1-D3, C and the go/no-go (2026-10-12, Prompt 5, roadmap B4)
+
+All of Phase 2 is built and tested. **No Phase-2 result exists:** Phase 2 runs only after a
+dataset's Gate 2 is GO, and no model has been trained on real data yet. Every number in this
+section is SMOKE (the GPU check), STAND-IN (the CPU chain below) or ACTUAL on real training rows
+with no model (the lever check's step 1 and the floor).
+
+**New code.** `assoc/lever_check.py` (§10.1), `assoc/posthoc.py` (D1-D3, §10.3-§10.5 with the §7.5
+efficiency metrics), `assoc/calibrate.py` (the port of `reference/ar/retabsyn_calibration.py`:
+pair builder, soft collator, soft-label DPO-Positive trainer, the S76 noise gate and the C
+training entry point), `assoc/tune.py` (the §10.7 grid runner and selection rule),
+`assoc/gonogo.py` (§11), `assoc/b4_checks.py` + `slurm/ar/b4_gpu_checks.sbatch` (the GPU half of
+C's four checks). `configs/ar/phase2.yaml` carries the Phase-2 settings (S70-S77, §10.1-§10.7);
+`assoc/metrics.py` gained `training_target_metrics` (the training-side wMAE the tuning selects on);
+`assoc/vanilla.py` gained the §2.2 Phase-2 run layout. The G1 literal scan still passes over
+`assoc/` and `slurm/ar/` with an empty allow-list.
+
+**C's four required checks (§10.6 step 2) all pass.**
+
+| Check | How | Result |
+|---|---|---|
+| q = 1 equals `DPOUtils.DPOPositiveTrainer`'s loss | `tests/test_calibrate.py`, a 4-pair batch of log-probabilities through both `dpo_loss` implementations, at beta 1.0 and 0.1 | **exactly equal** (`torch.equal`), losses and both reward tensors. With q = 0.6 the loss differs, so q is really used |
+| `pref_prob` survives TRL 0.13 preprocessing and reaches the loss | a real `CalibratedDPOPositiveTrainer` on a tiny GPT-2, on the CPU | present in `train_dataset.column_names` after TRL's map, in `_signature_columns`, in the collated batch (0.62), and the loss equals the soft formula recomputed from the model's own log-probabilities (and differs from the q = 1 value) |
+| a decoded pair shows ", " at the junction and ends with EOS | `DPOTrainer.tokenize_row` with the real GPT-2 tokenizer | the last prompt token is `,`, the first completion token starts with `Ġ`, the junction decodes to `", "`, the last token is EOS, and `decode(prompt + completion)` is the original text plus EOS |
+| a ~20-pair overfit moves P(b \| context) in lambda's direction | **GPU check**, job 41262 on `dgx-v100-01` (SMOKE), plus a CPU version on a tiny model in the test suite | mean `log pi(chosen) - log pi(rejected)` **4.1699 -> 5.1578 (+0.9879)** with lambda = +1.0, **20/20 pairs rose**, loss 0.6931 -> 0.5930, no non-finite loss. Artifacts: `runs/env_check/b4_checks.json`, `slurm/ar_b4_checks-41262.out` |
+
+The GPU check overfits 20 pairs of `{sex=Male} -> {relationship=Husband}` built from the env-check
+slice; its 480 MB checkpoint was deleted afterwards (S82), and `b4_checks.json` keeps every number.
+The measured shift (+0.988 against lambda = 1.0) is what the residual-soft-label construction
+predicts, but it is a deliberate overfit of a tiny model on 20 pairs: it proves the trainer moves
+the conditional in the right direction, never a result.
+
+**Lever check on Adult seed 0 (step 1 ACTUAL on the real training rows; step 2 on a STAND-IN pool).**
+Step 1 needs only the 1,000 training rows, and it **reproduces the REFERENCE lever diagnostic of
+§2.1 exactly**: a single other column fixes the consequent for at least 80% of the region rows in
+**30 of the 67** target rules, and for `{marital-status=Married-civ-spouse} -> {sex=Male}` that
+column is `relationship`. Step 2's decomposition was exercised on a STAND-IN pool (30,000 rows
+resampled from the real training rows with `relationship` and `sex` perturbed, written to the
+scratchpad only, **not** a model sample): 24 rules "within", 6 "mix", 37 "no Z", the mix carrying
+6.9% of the weighted gap, so no escalation. The identity `within + mix = c_hat - t` held to
+1.7e-16 on every rule, which is the check the decomposition has to pass.
+
+**D1-D3 and C's pairs on the same STAND-IN pool (STAND-IN; plumbing only).** Raking reached all 67
+targets (0 stuck, largest deviation 9.4e-05 < 1e-4); D1 kept 88.6% of the pool; D2 accepted 37.1%;
+D3 produced 17.0% duplicates, ESS fraction 0.845 for both. C's noise gate (S76) kept 42 of 67
+target rules and the builder produced 941 pairs over 6 consequent items, 10.6% of them choosing a
+real exception, with lambda in [-1.77, 3.0] (the cap biting) and q in [0.52, 0.95]. The 400-pairs-
+per-item cap (S71) bound for `relationship=Husband`. None of these numbers is a result: the pool is
+not a model sample.
+
+**Equivalence with the reference pair builder.** `tests/test_calibrate.py` imports
+`reference/ar/retabsyn_calibration.py` (and `reference/ar/assoc_audit.py` for its itemizer and rule
+types) and compares pair by pair -- prompt, chosen, rejected, `pref_prob`, lambda and the rule item
+-- for four lambda vectors covering one rule, a negative lambda and two overlapping rules. The port
+agrees exactly.
+
+**Go/no-go evaluator (§11).** `python -m assoc.gonogo --dataset <d>`. Like Gate 2, the decision is a
+pure function of a metrics structure, and the inputs are recomputed from the saved samples in its
+own process (it re-scores B, C, D1, D2 and D3 and verifies each folder itself). `tests/test_gonogo.py`
+(29 tests) drives every outcome from hand-made tables: "Promising" through the cost half of
+condition (5) and through the held-out half, "DPO adds little" via D2 and via D3, "Abandon" by each
+of its three routes, "Report and ask", and six ways to fail a precondition; two tests pin the Q4
+readings, and one pins that §11's table is applied top to bottom. Plumbing checked end to end on
+adult seed 0 with no Phase-2 tables on disk: the evaluator recomputed the floor in process
+(target wMAE 0.029549, exaggeration +0.011885, retention 1.01524; held-out 0.029242 / +0.021994 /
+0.92379 -- every §2.1 value exact) and reported `STOP: precondition failed`, naming each missing
+table. That run was written to the scratchpad, not to `docs/ar/adult/`, so no misleading verdict is
+committed.
+
+**Tuning grid (S74), approved by the user on 2026-10-12.** Six points in
+`configs/ar/phase2.yaml`: learning rate {1e-6, 1e-5, 1e-4} x epochs {1, 3}, batch size 16, on seed
+0 only. Selection is the lowest target-rule wMAE against the 1,000-row targets on a fresh
+10,000-row model-setting sample, among the points whose primary utility (S58), trained on the
+synthetic table and tested on the 1,000 real training rows, is no more than 0.01 below B's.
+`tests/test_tune.py` pins the grid on disk against the approved values, the six points, the
+selection rule with its guard (including a drop exactly at the guard, which passes) and the
+training-side wMAE computed by hand.
+
+**Tests:** pytest 418 passing (304 before), including the four C checks, the raking invariant, the
+lever-check identity and the G1 scan.
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
@@ -586,8 +667,8 @@ Mirrors `roadmap.md`. Tick each item with the date and the artifact path.
 - [x] **B1 (2026-10-12):** environment cloned and locked (`env/requirements.lock.txt`, sha256 `a5a42cb62820e3cb…`; ten pure additions including `mlxtend 0.23.4`, no core version changed, `pip check` clean); `slurm/ar/common.sh` (activates by prefix, resolves `HF_HOME`, defines `REPO`/`RUNS`/`RESULTS`/`CONFIGS`); run utilities `assoc/runs.py` (seeding, §2.3 manifest, `DONE`, unfinished-folder deletion); `configs/ar/datasets/adult.yaml` CONFIRMED (sha256 `3b348862e661b136…`); generic loader `assoc/{cards,data,prepare_data}.py`; Adult data for seeds 0–2 with the §3.3 counts exact (`runs/adult/data/`, committed `results/ar/adult/data_manifest.json`); G1 literal scan passes over 7 modules and 2 job scripts with an empty allow-list; env-check job 41144 on `dgx-v100-01` passed the CLAUDE.md success rule (`runs/env_check/`, 3:00); pytest 75/75; stale `__pycache__` removed. Also measured, beyond B1's scope: the §4.8 regression reproduces exactly for seeds 0–2 with the locked libraries, via the reference pipeline (§2.6)
 - [x] **B2 (2026-10-12):** rules, metrics, baselines and the profiler ported into `assoc/`, dataset-agnostic (`itemize`, `rules`, `mine_rules`, `metrics`, `baselines`, `augment`, `profile`, `config`); `configs/ar/rules.yaml` = S11–S29 + S51; the §4.8 regression exact for Adult seeds 0–2 and Adult Gate 1 PASS (103/105/102); every §2.1 seed-0 check exact; function-by-function equivalence with `reference/ar/assoc_audit.py`; the profiler reproduces its Adult REFERENCE output (§13 G5); wilt DRAFT card smoked end to end (`runs/wilt/smoke/`); diabetes_UCI and BRFSS cards CONFIRMED after the user's 13 decisions, with data, rules and Gate 1 recorded. **Gate 1 fails for diabetes_UCI (all seeds) and BRFSS (seed 0), so both are marked not runnable (§13 G9); no threshold was changed.** pytest 171/171. Artifacts: `results/ar/{adult,diabetes_UCI,BRFSS}/` (data manifest, profile, rules), §2.7
 - [x] **B3 (2026-10-12):** the protocol §5.2 flags added to `pretrain.py` and `DPOFeatureAndTarget.py`, the diff limited to them and each guarded so the default path passes the same arguments as before (`tests/test_vanilla_flags.py`); the order-invariant augmented-frame hash, tested against a direct `smote.generate_smote_synthetic` call; `assoc/{vanilla,train,sample,utility,privacy,score,gate2,b3_checks}.py`; the §4.8-style regression for the floor is exact at Adult seed 0 (target wMAE 0.0295, exaggeration +0.0119, retention 1.015; held-out wMAE 0.0292; real test forbidden rate 0.63%; test-side Married → Male 4,149 / 3,683); floors and real-data references committed for adult, diabetes_UCI and BRFSS; the Gate 2 evaluator gives every §9.2 outcome on hand-made tables and was smoked end to end; GPU check A (the vanilla path with no new flag) and GPU check B (the sampler, both settings) passed in job 41146; pytest 304/304. Artifacts: `results/ar/<d>/phase1/floor_and_real/`, `runs/env_check/b3_checks.json`, §2.8
-- [ ] B4: lever check; D1–D3; C ported with its four tests passing; tuning grid approved and in `configs/ar/phase2.yaml`; go/no-go evaluator tested
-- [ ] B5: batch pipelines with dry-runs; SLURM smoke passed for every CONFIRMED dataset (Phase 1) and Adult (Phase 2); `docs/ar/RUNBOOK.md`; tags `phase1-prereg-<d>`
+- [x] **B4 (2026-10-12):** the lever check (§10.1), reproducing the REFERENCE lever count on Adult seed 0 (30 of 67 target rules have a column that fixes the consequent for ≥ 80% of region rows) and decomposing the gap with the identity exact to 1.7e-16; D1–D3 with the §7.5 efficiency metrics and the raking invariant (0 stuck, largest deviation 9.4e-05 < 1e-4 on a STAND-IN pool); `assoc/calibrate.py` ported from `reference/ar/retabsyn_calibration.py` and proven pair-by-pair equivalent to it, with **all four required C checks passing** (q = 1 exactly equals `DPOPositiveTrainer`'s loss; `pref_prob` reaches the loss through TRL 0.13; the ", " junction and EOS; GPU job 41262 moved the log-ratio +0.9879 at lambda = +1.0, 20/20 pairs); the tuning grid approved once by the user and written to `configs/ar/phase2.yaml` with its selection rule and utility guard; `assoc/gonogo.py` giving every §11 outcome on hand-made tables and recomputing the §2.1 floor exactly in a live plumbing run; pytest 418/418. Artifacts: `runs/env_check/b4_checks.json`, `slurm/ar_b4_checks-41262.out`, §2.9
+- [ ] **B5 (next, Prompt 6):** batch pipelines with dry-runs; SLURM smoke passed for every CONFIRMED dataset (Phase 1) and Adult (Phase 2); `docs/ar/RUNBOOK.md`; tags `phase1-prereg-<d>`
 
 **Run (user) and report:**
 
@@ -616,7 +697,7 @@ Answered on 2026-10-11 (Prompt 1), in one message from the user: "Confirm everyt
 | Q3 | Gate 2 condition (c): require retention outside [0.8, 1.25] in every seed, matching conditions (a) and (b)? | Yes | Before `phase1-prereg-adult` | **Yes.** Condition (c) requires retention outside [0.8, 1.25] in every seed. Written into `protocol.md` §9.2 |
 | Q4 | Operational readings in the go/no-go (§11 †): what "privacy not worse" and "beats on cost or on held-out rules" mean | As written in §11 | Before `phase1-prereg-adult` | **As written in §11.** Privacy not worse = C's exact-copy share ≤ B's + 0.01 and C's median DCR ≥ 0.95 × B's; "beats D2/D3" = cost (C's target wMAE ≤ D2's + 0.01 while D2 acceptance < 30% and D3 duplicates > 5%) or held-out (C's held-out wMAE below both, every seed). The † readings are binding (`protocol.md` §11) |
 | Q5 | Parse-failure precondition of 5% (S55) | 5% | Before `phase1-prereg-adult` | **5%** (S55, CONFIRMED). Applied as a Gate 2 precondition per table (`protocol.md` §9.1) |
-| Q6 | C tuning grid (S74) | Claude Code proposes it in Prompt 5; the user approves it once; the same grid serves every dataset | Prompt 5 | **As recommended.** Claude Code proposes the grid in Prompt 5; the user approves it once; one grid serves every dataset, written to `configs/ar/phase2.yaml` (S74 CONFIRMED, `protocol.md` §10.7) |
+| Q6 | C tuning grid (S74) | Claude Code proposes it in Prompt 5; the user approves it once; the same grid serves every dataset | Prompt 5 | **Closed 2026-10-12.** The grid was proposed in Prompt 5 and approved by the user in one message: learning rate {1e-6, 1e-5, 1e-4} × epochs {1, 3} × batch size {16} = 6 points, seed 0 only. It is in `configs/ar/phase2.yaml` and `tests/test_tune.py` pins it; it serves every dataset unchanged (S74, `protocol.md` §10.7) |
 | Q7 | Second round (S75), noise gate (S76), E (S77) | One round only; the suggested Wilson-interval noise gate; no E | Prompt 1 (the batch pipeline needs them before any result) | **One round only** (S75), **the Wilson-interval noise gate** (S76: skip a target rule whose confidence on B's pool lies inside its Wilson 95% interval), **no E** (S77: dropped from the run matrix). All three CONFIRMED; `protocol.md` §10.7–§10.9 |
 | Q8 | α-precision/β-recall and MIA: implement or skip | Decide before the report | Prompt 8 | Still open, by design. Decide before the report (Prompt 8). S54 keeps the status CONFIRMED / NOT SPECIFIED: Shape and Corr are confirmed, α-precision/β-recall and MIA are not |
 | Q9 | Add CGM-relax (closest prior work) as an extra baseline | Only if Phase 2 is promising | After the Phase-2 runs | Still open, by design. Revisit only if Phase 2 is promising |
@@ -631,6 +712,15 @@ Append entries; never edit past ones.
 
 | Date | Decision | By | Notes |
 |---|---|---|---|
+| 2026-10-12 | **B4 built (Prompt 5).** The lever check (§10.1), D1-D3 with the §7.5 efficiency metrics (`assoc/posthoc.py`), `assoc/calibrate.py` (the port of `reference/ar/retabsyn_calibration.py`, with all four required C checks passing), the §10.7 tuning runner and selection rule, and the §11 go/no-go evaluator. `configs/ar/phase2.yaml` added. pytest 418 | Claude Code | §2.9, §5 |
+| 2026-10-12 | **The C tuning grid (S74) is approved and fixed: learning rate {1e-6, 1e-5, 1e-4} × epochs {1, 3} × batch size {16}, 6 points, seed 0 only.** Claude Code proposed three options with the cost of each; the user chose the 6-point learning-rate sweep. Batch 16 was fixed because Adult's pair count (about 900-1,400) gives roughly 90 optimiser steps per epoch there, where 64 would give about 22. The grid now serves every dataset unchanged | User | `configs/ar/phase2.yaml`, `tests/test_tune.py` |
+| 2026-10-12 | **Reading of §11's seed quantifiers, recorded before any result.** §11 writes "in every seed" on conditions (1), (2) and the held-out half of (5); the other conditions carry no quantifier, so the evaluator reads them on the **mean over seeds** and reports the per-seed values next to them. This is an implementation reading of the text the user already confirmed in Q4, not a new threshold; it is listed in every `gonogo.json` under `settled_questions.seed_quantifiers` and in `docs/ar/<d>/phase2.md`. Flagged to the user in the Prompt 5 report | Claude Code | `assoc/gonogo.py` (`PER_SEED_CONDITIONS`), §2.9 |
+| 2026-10-12 | Threshold comparisons in the go/no-go and in the tuning guard carry a 1e-9 tolerance, because they compare a **mean over seeds** against a threshold and the mean of three identical floats is not exactly that float (numpy gives 0.8000000000000002 for three 0.8s). Values within the tolerance count as equal, and §11's own inequality then decides: "at least" and "at most" include the boundary, "below" and "above" exclude it. No threshold moved | Claude Code | `assoc/gonogo.py` (`EPS`), `assoc/tune.py` (`GUARD_EPS`) |
+| 2026-10-12 | The Phase-2 settings live in `configs/ar/phase2.yaml` (pool and table sizes, the lever-check thresholds, S71's pair settings, S76's noise gate, S72's loss and the S74 grid), validated key by key like `rules.yaml`. The §11 go/no-go thresholds stay as named constants in `assoc/gonogo.py`, exactly as Gate 2's live in `assoc/gate2.py`: they are preregistered decision thresholds, not procedure settings | Claude Code | `configs/ar/phase2.yaml`, `assoc/config.py` |
+| 2026-10-12 | D1, D2 and D3 record the **pool's** parse-failure rate in their `sample_stats.json`, and the go/no-go's precondition reads it there. Their rows are the pool's rows: no text was generated for them, so the pool's sampling diagnostics are the ones that describe them. Each folder also carries `efficiency.json` (§7.5) and the pool's `order.csv` rows, so the §7.6 order diagnostics keep working | Claude Code | `assoc/posthoc.py`, `assoc/gonogo.py` |
+| 2026-10-12 | The lever check weights each rule's gap by its **training-side** region share and takes the truth from the 1,000-row target t_k, because the test split may not be read outside `assoc/score.py`. Its escalation share has every target rule in the denominator, including the rules with no lever column ("no Z"), so a handful of "mix" rules cannot escalate Phase 2 on their own | Claude Code | `assoc/lever_check.py`, §2.9 |
+| 2026-10-12 | C's training is refused unless a grid point is given: either the seed-0 tuning selection (`results/ar/<d>/phase2/tuning_selection.json`) or explicit flags for a smoke test. There is no default learning rate, epoch count or batch size for C, so no run can silently use an untuned setting | Claude Code | `assoc/calibrate.py` |
+| 2026-10-12 | The 480 MB checkpoint the B4 GPU check overfit was deleted after the check (S82: `runs/` stays small on the 200 GB home volume). `runs/env_check/b4_checks.json` keeps every number, including the per-pair log-ratios before and after | Claude Code | §2.9 |
 | 2026-10-12 | **B3 built (Prompt 4).** The protocol §5.2 flags added to the two vanilla scripts and nothing else; the augmented-frame hash helper; `assoc/sample.py` (protocol §6), `assoc/score.py` (§7.1–§7.6, all three target types), `assoc/gate2.py` (§9) and the A/B training wrapper; floors and real-data references for every CONFIRMED dataset; the Adult seed-0 floor and test-side counts exact against §2.1; both GPU checks passed; pytest 304 | Claude Code | §2.8, §5 |
 | 2026-10-12 | `assoc/runs.py` now writes strict JSON: a non-finite metric is written as `null`, not `NaN`, in every `manifest.json` and committed result file. An undefined metric (an empty rule group, a median over no rows) is a real outcome and must stay machine-readable; `NaN` is not JSON and other tools refuse it. No metric value changed | Claude Code | `results/ar/<d>/phase1/floor_and_real/` |
 | 2026-10-12 | The §5.3 training settings (S32–S37) live as named constants in `assoc/train.py` rather than in a new `configs/ar/phase1.yaml`. The protocol's layout lists that file, but nothing in B3 needs to vary those values, and inventing a config schema now could clash with the batch pipelines of B5. If B5 needs one, it lifts the constants | Claude Code | `protocol.md` §2.1, §5.3 |

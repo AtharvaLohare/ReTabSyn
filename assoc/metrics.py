@@ -84,6 +84,46 @@ def calibration_metrics(
     )
 
 
+def training_target_metrics(
+    oh_table: pd.DataFrame,
+    oh_train: pd.DataFrame,
+    rules: Sequence[Rule],
+) -> dict:
+    """Protocol §10.7 step 2: the target-rule wMAE against the **1,000-row targets**.
+
+    Tuning may not read the test split, so both the truth and the weights come
+    from the training rows: ``t_k`` is the rule's confidence there (its frozen
+    target) and ``w_k`` its region share there. The error is measured on
+    ``oh_table``, a fresh model-setting sample. A rule whose region is empty in
+    either frame is dropped and counted.
+
+    This is **not** the §7.1 wMAE, which is scored against the test split, and
+    the two must not be compared with each other.
+    """
+    train = confidences(oh_train, rules)
+    table = confidences(oh_table, rules)
+    ok = train["nA"].gt(0) & table["nA"].gt(0)
+    if not ok.any():
+        return {
+            "n_rules": 0, "wMAE": float("nan"), "MAE": float("nan"),
+            "rules_missing_in_table": int((~table["nA"].gt(0)).sum()),
+            "truth": "the 1,000-row targets t_k", "weights": "training-side region share",
+        }
+    t = train.loc[ok, "conf"].to_numpy()
+    c = table.loc[ok, "conf"].to_numpy()
+    w = train.loc[ok, "suppA"].to_numpy()
+    err = np.abs(c - t)
+    return {
+        "n_rules": int(ok.sum()),
+        "wMAE": float(np.sum(w * err) / np.sum(w)),
+        "MAE": float(np.mean(err)),
+        "mean_signed_error": float(np.mean(c - t)),
+        "rules_missing_in_table": int((~table["nA"].gt(0)).sum()),
+        "truth": "the 1,000-row targets t_k",
+        "weights": "training-side region share",
+    }
+
+
 def forbidden_violation_rate(oh: pd.DataFrame, pairs: Sequence[dict]) -> float:
     """Protocol §7.2: share of rows containing at least one forbidden pair."""
     if not pairs:
