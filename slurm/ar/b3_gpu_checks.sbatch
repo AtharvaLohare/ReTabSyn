@@ -25,6 +25,7 @@
 set -euo pipefail
 
 AR_REPO="${AR_REPO:-${SLURM_SUBMIT_DIR:-$PWD}}"
+if [ -d "${AR_REPO}" ]; then AR_REPO="$(cd "${AR_REPO}" && pwd -P)"; fi
 AR_COMMON="${AR_REPO}/slurm/ar/common.sh"
 if [ ! -r "${AR_COMMON}" ]; then
   echo "cannot read ${AR_COMMON}: submit from the repository root, or set AR_REPO" >&2

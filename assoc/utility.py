@@ -226,7 +226,6 @@ def classification_utility(card: Card, train: pd.DataFrame, test: pd.DataFrame) 
 
     keep_train, y_train = _encode_labels(train, card, classes)
     keep_test, y_test = _encode_labels(test, card, classes)
-    x_train, x_test = _design(card, train.loc[keep_train], test.loc[keep_test])
 
     present = sorted(set(int(v) for v in y_train))
     flags: list[str] = []
@@ -234,6 +233,16 @@ def classification_utility(card: Card, train: pd.DataFrame, test: pd.DataFrame) 
     if missing_classes:
         flags.append(f"classes missing from the training table: {missing_classes}")
     single_class = len(present) < 2
+    if int(keep_train.sum()) == 0:
+        # A table with no usable row (a sampler that parsed nothing) is the
+        # degenerate single-label case: every model is NaN and flagged, as §7.3
+        # already prescribes, instead of the preprocessing raising.
+        flags.append("the training table has no row with a label the card lists")
+    # The preprocessing is fitted on the training table, so it is built only
+    # when a model will actually be fitted.
+    x_train = x_test = None
+    if not single_class:
+        x_train, x_test = _design(card, train.loc[keep_train], test.loc[keep_test])
 
     models: dict[str, dict] = {}
     for name, model in _classifiers(multiclass).items():
@@ -296,12 +305,24 @@ def regression_utility(card: Card, train: pd.DataFrame, test: pd.DataFrame) -> d
     y_test_raw = pd.to_numeric(test[target], errors="coerce")
     keep_train = y_train_raw.notna().to_numpy()
     keep_test = y_test_raw.notna().to_numpy()
-    x_train, x_test = _design(card, train.loc[keep_train], test.loc[keep_test])
     y_train = y_train_raw[keep_train].to_numpy(dtype=float)
     y_test = y_test_raw[keep_test].to_numpy(dtype=float)
+    # No usable row (a sampler that parsed nothing): every model is NaN and
+    # flagged, instead of the preprocessing raising.
+    usable = int(keep_train.sum()) > 0
+    x_train = x_test = None
+    if usable:
+        x_train, x_test = _design(card, train.loc[keep_train], test.loc[keep_test])
 
     models: dict[str, dict] = {}
     for name, model in _regressors().items():
+        if not usable:
+            models[name] = {
+                "r2": float("nan"),
+                "rmse": float("nan"),
+                "flag": "the training table has no row with a numeric target",
+            }
+            continue
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             model.fit(x_train, y_train)

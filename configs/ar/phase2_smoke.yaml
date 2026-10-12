@@ -1,0 +1,53 @@
+# Phase-2 settings for SMOKE TESTS ONLY (roadmap B5).
+#
+# This file is `phase2.yaml` with the SIZES shrunk, and nothing else: every
+# threshold, every loss setting and the approved S74 grid are byte-identical to
+# `phase2.yaml`. `tests/test_pipelines.py` checks that, key by key, so a smoke
+# test can never quietly run with a different method.
+#
+# What is smaller here, and only here:
+#   * pool.rows           30000 -> 300   (the pool the pipeline samples)
+#   * baselines.rows      10000 -> 200   (a smoke table, never an evaluation table)
+#   * pairs.max_pairs_per_item 400 -> 25 (about a hundred pairs in all)
+#   * tuning.sample_rows  10000 -> 200   (each grid point's fresh sample)
+#
+# A smoke run is labelled SMOKE and is never a result (CLAUDE.md).
+
+pool:                      # protocol §10.2
+  rows: 300                # SMOKE size
+  stage: B
+  setting: model
+
+baselines:                 # SMOKE size
+  rows: 200
+
+lever_check:               # protocol §10.1 -- unchanged
+  fix_high: 0.95
+  fix_low: 0.05
+  min_stratum_rows: 5
+  min_fixed_share: 0.8
+  escalate_gap_share: 0.5
+
+pairs:                     # protocol §10.6 step 1, S71
+  beta: 1.0
+  combine: sum
+  lam_cap: 3.0
+  min_abs_lambda: 0.05
+  max_pairs_per_item: 25   # SMOKE size
+
+noise_gate:                # protocol §10.7 step 7, S76 -- unchanged
+  enabled: true
+  z: 1.96
+
+loss:                      # protocol §10.6, S72 -- unchanged
+  beta: 1.0
+  lambda_reg: 0.1
+
+tuning:                    # protocol §10.7, S74 -- the grid is unchanged
+  seed: 0
+  sample_rows: 200         # SMOKE size
+  utility_guard: 0.01
+  grid:
+    learning_rate: [1.0e-6, 1.0e-5, 1.0e-4]
+    epochs: [1, 3]
+    batch_size: [16]

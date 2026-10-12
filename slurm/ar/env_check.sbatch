@@ -18,6 +18,7 @@ set -euo pipefail
 # SLURM copies this script into its spool directory, so BASH_SOURCE does not
 # point at the repository. Locate it from the submit directory instead.
 AR_REPO="${AR_REPO:-${SLURM_SUBMIT_DIR:-$PWD}}"
+if [ -d "${AR_REPO}" ]; then AR_REPO="$(cd "${AR_REPO}" && pwd -P)"; fi
 AR_COMMON="${AR_REPO}/slurm/ar/common.sh"
 if [ ! -r "${AR_COMMON}" ]; then
   echo "cannot read ${AR_COMMON}: submit from the repository root, or set AR_REPO" >&2

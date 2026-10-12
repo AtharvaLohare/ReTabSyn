@@ -1,6 +1,6 @@
 # Status, evidence and decision log
 
-Last updated: 2026-10-12, after Prompt 5 (roadmap B4): the Phase-2 code (lever check, D1-D3, method C, the tuning grid) and the go/no-go evaluator built and verified.
+Last updated: 2026-10-12, after Prompt 6 (roadmap B5): the two batch pipelines, the twelve job scripts, the runbook and the chain checker built; the Adult Phase-1 smoke chain run through SLURM and **stopped at model B by a vanilla crash** (§2.10, Q14).
 Update this file at the end of every Claude Code session: the snapshot, the checklist and the decision log.
 
 ## 1. Snapshot
@@ -8,12 +8,12 @@ Update this file at the end of every Claude Code session: the snapshot, the chec
 | Item | State |
 |---|---|
 | Branch | `exp/ar-mining` = `main` (`59f4898`) + the `.gitignore`, handoff, B1, B2, B3 and B4 commits. Two vanilla `.py` files now differ from `main`, by the protocol §5.2 flags and nothing else (§2.8): `git diff --name-only main..HEAD -- '*.py'` lists `pretrain.py`, `DPOFeatureAndTarget.py` and `reference/ar/*.py`. `DPOUtils.py`, `feature_correlation.py` and `smote.py` are untouched |
-| Experiment code in the repo | B4 built: `assoc/` (paths, cards, runs, data, prepare_data, env_check, config, itemize, rules, mine_rules, metrics, baselines, augment, profile, vanilla, train, sample, utility, privacy, score, gate2, b3_checks, **lever_check, posthoc, calibrate, tune, gonogo, b4_checks**), `configs/ar/{rules.yaml,phase2.yaml}`, four cards in `configs/ar/datasets/` (adult, diabetes_UCI, BRFSS CONFIRMED; wilt DRAFT), `slurm/ar/{common.sh,env_check.sbatch,b3_gpu_checks.sbatch,b4_gpu_checks.sbatch}`, `tests/` (418 tests). Phase 1 and Phase 2 are both implemented; the batch pipelines are still missing (B5) |
+| Experiment code in the repo | B4 built: `assoc/` (paths, cards, runs, data, prepare_data, env_check, config, itemize, rules, mine_rules, metrics, baselines, augment, profile, vanilla, train, sample, utility, privacy, score, gate2, b3_checks, **lever_check, posthoc, calibrate, tune, gonogo, b4_checks**), `configs/ar/{rules.yaml,phase2.yaml}`, four cards in `configs/ar/datasets/` (adult, diabetes_UCI, BRFSS CONFIRMED; wilt DRAFT), `slurm/ar/` (`common.sh`, `pipeline.sh`, `run_phase1.sh`, `run_phase2.sh`, twelve pipeline job scripts, the env and B3/B4 check scripts), `tests/` (496 tests). Phase 1, Phase 2 and both batch pipelines are implemented; `assoc/{plan,b5_checks}.py` and `configs/ar/phase2_smoke.yaml` are the B5 additions |
 | Handoff files | `CLAUDE.md`, `docs/ar/*` (including `datasets.md`), `reference/ar/*` |
 | Datasets | The code must be general to all datasets (user, 2026-10-11): everything dataset-specific lives in dataset cards (`datasets.md`, protocol §13). Chosen for this build (user, 2026-10-11): `adult` (reference), `diabetes_UCI` and `BRFSS` (study), plus `wilt` as a pipeline check only. Cards CONFIRMED on disk for `adult`, `diabetes_UCI` and `BRFSS` (2026-10-12); `wilt` stays DRAFT by decision. **Runnable set after Gate 1: `adult` only** (Q13, option (a)) |
 | Model runs (A, B, C) | NOT RUN. The only GPU work so far is the environment check, the two B3 checks and the B4 check (all SMOKE): a 50-row, 1-epoch vanilla A + B run, 200-row sampling in each setting, and a 20-pair C overfit, jobs 41144, 41146 and 41262 on `dgx-v100-01`, `runs/env_check/` |
 | Rule pipeline on real Adult data | Ported to `assoc/` and reproduced on the cluster for seeds 0–2: every §4.8 count and every §2.1 seed-0 check is exact (§2.7). The REFERENCE numbers (Claude web sandbox) are unchanged |
-| Current phase | **B4 complete (2026-10-12).** All Phase-2 code built and tested: the lever check (§10.1), D1-D3 with the §7.5 efficiency metrics, the C port with its four required checks passing (three CPU tests and GPU job 41262), the tuning grid approved by the user and written to `configs/ar/phase2.yaml`, and the go/no-go evaluator giving every §11 outcome on hand-made tables. Phase 2 still runs only after a dataset's Gate 2 is GO. pytest 418. Next: B5 (Prompt 6). Earlier: **B3 complete (2026-10-12).** The §5.2 flags added with the vanilla default path unchanged (GPU check A); `assoc/sample.py`, `assoc/score.py` and `assoc/gate2.py` built and tested; floors and real-data references committed for all three CONFIRMED datasets; the Adult seed-0 floor and test-side counts exact against §2.1; both GPU checks passed; pytest 304. Next: B4 (Prompt 5). Earlier: **B2 complete (2026-10-12).** Rule pipeline and metrics ported and proven against the reference module and the §4.8 regression; profiler matches its Adult REFERENCE output; wilt smoke end to end; diabetes_UCI and BRFSS cards CONFIRMED with data, rules and recorded Gate 1. **Gate 1 passes only on adult**: diabetes_UCI fails at all three seeds and BRFSS fails at seed 0, so by §13 G9 both are reported and stopped (§2.7), which the user accepted on 2026-10-12 (Q13, option (a)). Phase 1 therefore covers adult only. Next: B3 (Prompt 4) |
+| Current phase | **B5 built, blocked at B (2026-10-12).** `slurm/ar/run_phase1.sh` and `run_phase2.sh` submit the whole §8.2 / §10.9 matrix with `--dependency=afterok`, refuse to run on an unCONFIRMED card, a failed Gate 1, a failed S46 check or a missing Gate 2 GO, and print every command with `--dry-run`; `docs/ar/RUNBOOK.md` is written; pytest 496. The Adult Phase-1 smoke proved the chain as far as B (data, rules, A, both A tables, the frame hash, the parse accounting, the S40 configs, the wall-time logging), then `DPOFeatureAndTarget.py` crashed building its pairs, on every Adult seed, for a data reason that a full run would hit identically (§2.10, **Q14, waiting for the user**). Next: Q14, then the remaining smokes (diabetes_UCI, BRFSS, Adult Phase 2) and the prereg tags. Earlier: **B4 complete (2026-10-12).** All Phase-2 code built and tested: the lever check (§10.1), D1-D3 with the §7.5 efficiency metrics, the C port with its four required checks passing (three CPU tests and GPU job 41262), the tuning grid approved by the user and written to `configs/ar/phase2.yaml`, and the go/no-go evaluator giving every §11 outcome on hand-made tables. Phase 2 still runs only after a dataset's Gate 2 is GO. pytest 418. Next: B5 (Prompt 6). Earlier: **B3 complete (2026-10-12).** The §5.2 flags added with the vanilla default path unchanged (GPU check A); `assoc/sample.py`, `assoc/score.py` and `assoc/gate2.py` built and tested; floors and real-data references committed for all three CONFIRMED datasets; the Adult seed-0 floor and test-side counts exact against §2.1; both GPU checks passed; pytest 304. Next: B4 (Prompt 5). Earlier: **B2 complete (2026-10-12).** Rule pipeline and metrics ported and proven against the reference module and the §4.8 regression; profiler matches its Adult REFERENCE output; wilt smoke end to end; diabetes_UCI and BRFSS cards CONFIRMED with data, rules and recorded Gate 1. **Gate 1 passes only on adult**: diabetes_UCI fails at all three seeds and BRFSS fails at seed 0, so by §13 G9 both are reported and stopped (§2.7), which the user accepted on 2026-10-12 (Q13, option (a)). Phase 1 therefore covers adult only. Next: B3 (Prompt 4) |
 | Superseded document | The web spec doc "Association-Rule Calibration for ReTabSyn: Reproducible Experiment Specification" (claude.ai/code/artifact/143e617a-aec5-4e0b-a970-05e18fc315a7). Where it differs from `docs/ar/*`, `docs/ar` wins. Main differences: data built from `adult.zip` (same rows); the definition of vanilla; the two sampling settings; the environment; the flags; open questions Q2–Q5 |
 
 ## 2. Evidence register
@@ -564,6 +564,99 @@ training-side wMAE computed by hand.
 **Tests:** pytest 418 passing (304 before), including the four C checks, the raking invariant, the
 lever-check identity and the G1 scan.
 
+
+### 2.10 Batch pipelines and the first end-to-end SLURM smoke (2026-10-12, Prompt 6, roadmap B5)
+
+The two batch pipelines, the twelve job scripts, the runbook and the chain checker are built, and
+the Adult Phase-1 chain was submitted through SLURM. **The chain stops at model B**, on a vanilla
+crash that is not a smoke artifact: see "The B blocker" below and open question Q14. Every number
+in this section is SMOKE.
+
+**New code.** `assoc/plan.py` (the preflight, the `--time` limits, the §8.2/§10.9 matrix, the run
+paths and the recorded augmented-frame hash, all in one place so no shell script holds a protocol
+number), `assoc/b5_checks.py` (verifies a finished chain), `slurm/ar/pipeline.sh` (shared
+submission machinery), `slurm/ar/run_phase1.sh` and `run_phase2.sh`, twelve job scripts
+(`prepare, train_A, train_B, sample, score, gate2, pool, lever, d123, tune, train_C, gonogo`; no E,
+S77), and `configs/ar/phase2_smoke.yaml` (the same method at smoke sizes; `tests/test_pipelines.py`
+checks key by key that only four size keys differ from `configs/ar/phase2.yaml`).
+`slurm/ar/common.sh` gained `ar_workdir`, `ar_walltime`, `ar_run` and `ar_gpu_report`.
+`assoc/utility.py` gained one guard (below). pytest 496 (418 before), G1 scan included.
+
+**What the pipelines refuse.** `run_phase1.sh` submits nothing when the card is not CONFIRMED
+(§13 G10), when Gate 1 failed for any seed (S29, §13 G9) or when S42's `max_length` does not fit
+GPT-2's context (S46, §13 G7); `run_phase2.sh` also requires `results/ar/<d>/gate2.json` to say GO.
+Verified on disk: `wilt` (DRAFT) and `diabetes_UCI` (Gate 1 9/13/14) are refused, `adult` passes,
+and Phase 2 for `adult` is refused with "Recorded verdict: none". `--smoke` turns the card and
+Gate 1 refusals into warnings (a smoke proves the pipeline, never a result); S46 stays a refusal.
+
+**Dry runs.** `--dry-run` prints the whole protocol §8.2 matrix with the §5.3 command lines and
+their §5.2 flags, then every `sbatch` line it would submit: 19 jobs for three seeds (1 + 2 arrays +
+12 samples + 3 scores + 1 gate), 9 for one seed, and 9 for Phase 2 at one seed. Nothing is
+submitted.
+
+**Time limits.** `assoc/plan.py`'s `JOB_MINUTES` holds one base figure per job type at a reference
+row length of 150 tokens, scaled by the dataset's S42 `max_length` for the GPU jobs (adult 142 ->
+x1.0; BRFSS 273 -> x1.82; diabetes_UCI 333 -> x2.22) and rounded up to five minutes. They are
+**estimates with a margin, not measurements**; every job now prints `[time] <job>: wall time N s
+... exit C` and every manifest records `duration_s`, so the first real run tightens them. Measured
+so far (SMOKE, adult seed 0): data and rules 100 s; A at 1 epoch 152 s; one 200-row sampling task
+124 s and 154 s.
+
+**The Adult Phase-1 smoke chain (SMOKE, jobs 41289-41297 on `dgx-v100-01`).**
+`python -m assoc.b5_checks --dataset adult --phase 1 --seeds 0 --smoke` reports **9 of 23 checks
+passing**, and the 14 failures are all B and everything downstream of it:
+
+| Step | Result |
+|---|---|
+| `prepare` | **exit 0.** Data in `runs/adult/smoke/data/`, and the seed-0 rule counts are exact against §4.8: 457 candidates, 137 validated, 10 hard, 127 soft, 108 after duplicate removal, 67 target, 41 held-out, 11 forbidden, Gate 1 103 PASS |
+| `train_A` (1 epoch) | **exit 0**, 152 s. `DONE`, manifest, both derived folders present, clean log |
+| `sample A/model` | **exit 0.** 5 valid rows of 200 requested from 2,000 sequences, parse-failure rate 0.9975, every failure `missing_columns`; logged config `top_k` 0, temperature 1.0 |
+| `sample A/default` | **exit 0.** Logged config `top_k` 50, temperature 0.7 |
+| augmented-frame hash | **one hash** for A and both samplers (§6 step 1) |
+| `train_B` (1 epoch) | **exit 1**, a vanilla crash before any training step (below) |
+| `sample B/*`, `score`, `gate2` | never ran (`DependencyNeverSatisfied`), which is the chain behaving correctly |
+
+So the pipeline machinery is proven as far as B: dependencies, per-job logs inside the run folder,
+the GPU preflight, the DONE skip, the frame-hash check, the parse-failure accounting, the S40
+configs and the wall-time logging all work. The chain checker's "git status shows nothing outside
+`runs/`" also failed, because this session's own new files were still uncommitted when it ran.
+
+**The B blocker (ACTUAL, not a smoke artifact; Q14).** `DPOFeatureAndTarget.py` crashes while
+building its Type I/II pairs, on the first row:
+
+```
+File "DPOFeatureAndTarget.py", line 242, in create_perturbed_dataset
+    new_quantile = np.random.choice(other_quantiles)
+ValueError: 'a' cannot be empty unless no samples are taken
+```
+
+Cause, measured on the real SMOTE-augmented frames (`pd.qcut(col, Q=10, duplicates='drop')`):
+
+| Dataset | Seed | Numeric columns that collapse to **one** quantile bin |
+|---|---|---|
+| adult | 0 | `capital-gain` (310 distinct values), `capital-loss` (245) |
+| adult | 1 | `capital-loss` (185); `capital-gain` gets 2 bins |
+| adult | 2 | `capital-gain` (311), `capital-loss` (248) |
+| diabetes_UCI | 0/1/2 | none |
+| BRFSS | 0/1/2 | none |
+
+With one bin, `other_quantiles` is empty after the current quantile is removed and
+`np.random.choice` raises. Both columns are over 90% zeros, so the quantile edges collapse at any
+Q. The crash therefore hits **every Adult seed**, at pair construction, before the first optimiser
+step: epochs and batch size are irrelevant, so a full 50-epoch B run fails identically. It is
+reached because this protocol uses all 15 UCI columns (S01); the authors' own prepared
+`data/adult.csv` drops `fnlwgt`, `capital-gain` and `capital-loss` (§4.1), which is why the public
+code never met it. Adult is the only runnable dataset (Q13), so **Phase 1 cannot proceed until this
+is decided**; the fix would change a protected vanilla file, which is a stop-and-ask (CLAUDE.md).
+
+**One guard added to our own code (not vanilla).** `assoc/utility.py` raised
+`ValueError: Found array with 0 sample(s)` when a table had no usable row, because the §7.3
+preprocessing was fitted before the single-class branch was reached. A table with no row is the
+degenerate case §7.3 already covers with "NaN plus a flag", so the preprocessing is now built only
+when a model will be fitted, and an empty table returns NaN metrics with the flag "the training
+table has no row with a label the card lists". No metric value changed; the 1-epoch smoke needed it
+because such a model parses almost nothing.
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
@@ -655,6 +748,9 @@ Seeding the pair split with `--pair_split_seed` is allowed: it adds no new behav
 | SLURM copies a batch script into its spool directory, so `${BASH_SOURCE[0]}` does not point at the repository (job 41139) | `slurm/ar/*.sbatch` locate `common.sh` through `${AR_REPO:-${SLURM_SUBMIT_DIR:-$PWD}}` and fail with a clear message if it is unreadable |
 | The site's `sbatch` wrapper rejects `--wrap` ("Script arguments not permitted with --wrap option") | Use a script file; pass parameters as positional arguments |
 | Stale `__pycache__/` in the working tree (`scripts/__pycache__`, `tests/__pycache__`; no `.pytest_cache/` exists, verified 2026-10-11 with `find`) | Delete them in B1 |
+| The compute node does not isolate GPUs: `nvidia-smi` inside a job shows every device, and a device SLURM hands out can already hold another user's 32 GB process (job 41279 got 2.7 GB free and OOMed at the protocol's batch size) | Every GPU job calls `ar_gpu_report <MiB>` first: it logs the assigned device's free memory and exits 75 with a plain message when it is too small, so nothing is trained and the chain stops legibly |
+| `sbatch` propagates the submitting shell's environment, and `/home/student` is a symlink to `/u/student` that the compute node does not resolve, so an `AR_ENV_PREFIX` or `HF_HOME` that worked on the login node can be meaningless inside a job (job 41269) | `slurm/ar/common.sh` resolves every path with `pwd -P`, and validates an inherited `AR_ENV_PREFIX` (`conda-meta`) or `HF_HOME` (`hub/`) before trusting it; the pipelines submit from the physical path |
+| A SLURM output file inside a run folder is destroyed when that folder is deleted for a retry (`assoc/runs.py`) | Job logs go to `runs/<d>/logs/phase<n>/`, never into the folder the entry point writes |
 | Wilt labels look swapped | Irrelevant: wilt is a pipeline check only (`datasets.md` §2.6) |
 | Categories stored as numbers (BRFSS, parts of business_licenses and university) are interpolated by SMOTE into codes that do not exist (by reading the audit; not measured) | The profiler's SMOTE check measures it; the card's `text_codes` field prevents it (protocol S17, §13 G2) |
 
@@ -668,7 +764,7 @@ Mirrors `roadmap.md`. Tick each item with the date and the artifact path.
 - [x] **B2 (2026-10-12):** rules, metrics, baselines and the profiler ported into `assoc/`, dataset-agnostic (`itemize`, `rules`, `mine_rules`, `metrics`, `baselines`, `augment`, `profile`, `config`); `configs/ar/rules.yaml` = S11–S29 + S51; the §4.8 regression exact for Adult seeds 0–2 and Adult Gate 1 PASS (103/105/102); every §2.1 seed-0 check exact; function-by-function equivalence with `reference/ar/assoc_audit.py`; the profiler reproduces its Adult REFERENCE output (§13 G5); wilt DRAFT card smoked end to end (`runs/wilt/smoke/`); diabetes_UCI and BRFSS cards CONFIRMED after the user's 13 decisions, with data, rules and Gate 1 recorded. **Gate 1 fails for diabetes_UCI (all seeds) and BRFSS (seed 0), so both are marked not runnable (§13 G9); no threshold was changed.** pytest 171/171. Artifacts: `results/ar/{adult,diabetes_UCI,BRFSS}/` (data manifest, profile, rules), §2.7
 - [x] **B3 (2026-10-12):** the protocol §5.2 flags added to `pretrain.py` and `DPOFeatureAndTarget.py`, the diff limited to them and each guarded so the default path passes the same arguments as before (`tests/test_vanilla_flags.py`); the order-invariant augmented-frame hash, tested against a direct `smote.generate_smote_synthetic` call; `assoc/{vanilla,train,sample,utility,privacy,score,gate2,b3_checks}.py`; the §4.8-style regression for the floor is exact at Adult seed 0 (target wMAE 0.0295, exaggeration +0.0119, retention 1.015; held-out wMAE 0.0292; real test forbidden rate 0.63%; test-side Married → Male 4,149 / 3,683); floors and real-data references committed for adult, diabetes_UCI and BRFSS; the Gate 2 evaluator gives every §9.2 outcome on hand-made tables and was smoked end to end; GPU check A (the vanilla path with no new flag) and GPU check B (the sampler, both settings) passed in job 41146; pytest 304/304. Artifacts: `results/ar/<d>/phase1/floor_and_real/`, `runs/env_check/b3_checks.json`, §2.8
 - [x] **B4 (2026-10-12):** the lever check (§10.1), reproducing the REFERENCE lever count on Adult seed 0 (30 of 67 target rules have a column that fixes the consequent for ≥ 80% of region rows) and decomposing the gap with the identity exact to 1.7e-16; D1–D3 with the §7.5 efficiency metrics and the raking invariant (0 stuck, largest deviation 9.4e-05 < 1e-4 on a STAND-IN pool); `assoc/calibrate.py` ported from `reference/ar/retabsyn_calibration.py` and proven pair-by-pair equivalent to it, with **all four required C checks passing** (q = 1 exactly equals `DPOPositiveTrainer`'s loss; `pref_prob` reaches the loss through TRL 0.13; the ", " junction and EOS; GPU job 41262 moved the log-ratio +0.9879 at lambda = +1.0, 20/20 pairs); the tuning grid approved once by the user and written to `configs/ar/phase2.yaml` with its selection rule and utility guard; `assoc/gonogo.py` giving every §11 outcome on hand-made tables and recomputing the §2.1 floor exactly in a live plumbing run; pytest 418/418. Artifacts: `runs/env_check/b4_checks.json`, `slurm/ar_b4_checks-41262.out`, §2.9
-- [ ] **B5 (next, Prompt 6):** batch pipelines with dry-runs; SLURM smoke passed for every CONFIRMED dataset (Phase 1) and Adult (Phase 2); `docs/ar/RUNBOOK.md`; tags `phase1-prereg-<d>`
+- [~] **B5 (2026-10-12, Prompt 6; built, blocked at B):** `slurm/ar/{pipeline.sh,run_phase1.sh,run_phase2.sh}` and the twelve job scripts; `assoc/plan.py` (preflight, `--time` limits, the §8.2/§10.9 matrix, run paths) and `assoc/b5_checks.py` (the chain checker); `configs/ar/phase2_smoke.yaml` (sizes only, pinned by a test); `docs/ar/RUNBOOK.md`; every dry-run prints the full matrix and every refusal was exercised on disk; pytest 496/496. **Not done:** the Adult Phase-1 smoke stops at B (§2.10, Q14), so the Phase-1 smoke for diabetes_UCI and BRFSS, the Adult Phase-2 smoke and the `phase1-prereg-adult` tag's "smoke passed" criterion are outstanding. Artifacts: `runs/adult/smoke/`, `runs/adult/smoke/b5_checks_phase1.json`, §2.10
 
 **Run (user) and report:**
 
@@ -704,6 +800,7 @@ Answered on 2026-10-11 (Prompt 1), in one message from the user: "Confirm everyt
 | Q10 | Which further datasets to build cards for, and in what order | diabetes_UCI, then BRFSS; business_licenses and university optional; wilt only as a pipeline check (`datasets.md` §3). Supersedes the earlier answer "only if Phase 2 is promising" (decision log, 2026-10-11) | Prompt 1 | **adult, diabetes_UCI, BRFSS**, with **wilt as a pipeline check only**. business_licenses and university stay optional for Prompt 7 (BD) |
 | Q12 | **`mlxtend==0.25.0` (S80, S20) cannot be installed:** it requires Python >= 3.11, and `retabsyn_ar` is Python 3.10.21 (cloned from `retabsyn`, which runs vanilla A and B). The newest version available for 3.10 is 0.24.0 | Install `mlxtend==0.24.0`. Between 0.24.0 and 0.25.0 the only `frequent_patterns` changes are an `n_jobs` argument for `apriori` and stricter `min_support` validation for `apriori`/`fpgrowth`/`fpmax`/`hmine`; `association_rules` has no listed changes. The protocol uses `fpgrowth` with `min_support=0.02` (inside the valid `(0, 1]` interval) and `max_len=3`, so neither change affects our path. 0.24.0 also added the scikit-learn 1.8.0 / pandas 2.3.3 compatibility this env needs. The §4.8 regression is the proof: if the seed-0–2 counts do not reproduce exactly, stop and ask. Rebuilding on Python 3.11 is not proposed, because it would change the torch/transformers/trl builds that define vanilla | Prompt 3 (B2), before any mining code runs | **Settled 2026-10-12: use `mlxtend==0.23.4`.** The user confirmed 0.24.0, but 0.24.0 is also uninstallable here (it requires scipy >= 1.16.3, which has no Python 3.10 build); 0.23.4 is the newest that resolves against the pinned stack. Equivalence is measured, not assumed: the §4.8 regression reproduces exactly on all three seeds (§2.6). S20 and S80 updated |
 | Q13 | **Gate 1 fails for both study datasets** (diabetes_UCI 9/13/14; BRFSS 12/24/28, seed 0 below the threshold of 20). By §13 G9 both are reported and stopped, and no threshold may change. Only adult is runnable into Phase 1 | Not Claude Code's call. The options are: (a) accept it — report "no soft-rule headroom at N = 1,000" as a finding and run Phase 1 on adult only; (b) raise `n_train` for those two cards (a card change, so a new decision, and it must be made before their prereg tags; it is adaptive, because it follows a Gate 1 result); (c) choose a different study dataset (business_licenses or university, through Prompt 7). Recommended: (a) now, with (b) or (c) as a separate, explicitly recorded decision | Before any prereg tag for a study dataset | **Answered 2026-10-12: option (a).** The Gate 1 results stand as recorded: diabetes_UCI and BRFSS are not runnable at N = 1,000 and will be reported as findings. No threshold and no `n_train` change. Phase 1 proceeds with **adult only** for now; another dataset may be added later through Prompt 7 (roadmap BD) |
+| Q14 | **Vanilla B cannot build its pairs on Adult.** `DPOFeatureAndTarget.py:242` calls `np.random.choice(other_quantiles)` with an empty list whenever a numeric column's `pd.qcut(col, Q=10, duplicates='drop')` collapses to a single bin. On the SMOTE-augmented Adult frame that is `capital-gain` and `capital-loss` (over 90% zeros): seeds 0 and 2 collapse both, seed 1 collapses `capital-loss`. So B crashes on **every Adult seed**, at pair construction, before the first optimiser step — a full 50-epoch run fails identically, and Adult is the only runnable dataset (Q13). diabetes_UCI and BRFSS have no such column. The public code never met this because the authors' own `data/adult.csv` drops `fnlwgt`, `capital-gain` and `capital-loss` (§4.1), while S01 keeps all 15 UCI columns | Not Claude Code's call: every route touches a protected file or a binding setting. (a) **Add one guard to `DPOFeatureAndTarget.py`**: when a column's quantile bounds give fewer than two bins, leave that column unperturbed for that pair and count it. Identical behaviour wherever vanilla does not raise, so B stays the vanilla baseline everywhere it can run; cost: a new entry in protocol §5.2, a decision-log entry and a deviation line in the report. (b) Treat such a column as categorical in the same place (vanilla's own `len(unique) <= 15` branch: draw a different existing value) — also a vanilla edit, and it changes the kind of perturbation for those columns. (c) Add `capital-gain` and `capital-loss` to the Adult card's `drop_columns`, as the authors' file did: no vanilla edit, but it changes S01 and the Adult card, so the committed rules, bins, forbidden pairs and floors must all be re-made and the preregistration re-done. (d) Set `--perturb_target_prob 1.0`: no vanilla edit, but it drops Type I/II correlation pairs entirely and so changes S34 and what B is. **Recommended: (a)** — the minimal change, bit-identical on every path where vanilla runs today, and it keeps the data, the rules and the preregistration intact | Before any Phase-1 run of model B | Open (raised 2026-10-12, Prompt 6) |
 | Q11 | Each chosen dataset's open card decisions (`datasets.md` §2) | Settled with profiler evidence in Prompt 3 (later datasets: Prompt 7) | Before that dataset's prereg tag | **Answered 2026-10-12 (Prompt 3):** all 13 items of the card decision list as recommended. diabetes_UCI and BRFSS cards are CONFIRMED; wilt stays DRAFT. Details in §7 |
 
 ## 7. Decision log
@@ -712,6 +809,13 @@ Append entries; never edit past ones.
 
 | Date | Decision | By | Notes |
 |---|---|---|---|
+| 2026-10-12 | **B5 built (Prompt 6).** The two batch pipelines (`slurm/ar/run_phase1.sh`, `run_phase2.sh`, `pipeline.sh`), twelve job scripts, `assoc/plan.py` (one place for the preflight, the `--time` limits, the §8.2/§10.9 matrix and the run paths), `assoc/b5_checks.py`, `configs/ar/phase2_smoke.yaml` and `docs/ar/RUNBOOK.md`. pytest 496 | Claude Code | §2.10, §5 |
+| 2026-10-12 | **Q14 raised: vanilla B crashes on Adult** at `DPOFeatureAndTarget.py:242`, because `capital-gain` and `capital-loss` collapse to one quantile bin on the augmented frame. Every Adult seed, before any training step; measured, not inferred. Nothing was fixed: the file is protected and every route is a binding decision. Phase 1 is blocked until the user chooses | Claude Code | §2.10, §6 Q14 |
+| 2026-10-12 | The `--time` limits are **estimates with a margin**, not measurements: one base figure per job type in `assoc/plan.py` (`JOB_MINUTES`) at a reference row length of 150 tokens, scaled by the dataset's S42 `max_length` for the GPU jobs and rounded up to five minutes. Every job prints its wall time and every manifest records `duration_s`, so the first real run tightens them. They are an operational setting, not a protocol setting, which is why they live in code like the §5.3 training constants | Claude Code | §2.10, `assoc/plan.py` |
+| 2026-10-12 | A smoke run uses `configs/ar/phase2_smoke.yaml`, which differs from `configs/ar/phase2.yaml` in **four size keys only** (`pool.rows`, `baselines.rows`, `pairs.max_pairs_per_item`, `tuning.sample_rows`); `tests/test_pipelines.py` compares the two key by key, so a smoke can never quietly change a threshold, the loss or the approved S74 grid. A smoke's verdicts are written to `runs/<d>/smoke/docs/`, never to `docs/ar/<d>/` | Claude Code | `configs/ar/phase2_smoke.yaml` |
+| 2026-10-12 | Only three jobs may soften an exit code, and only in a smoke test: `gate2`, `gonogo` and `tune`, through `ar_run <artifact>`. In a smoke the protocol's sizes cannot hold (a table has 200 rows, never 10,000), so a size-dependent outcome is the expected plumbing result and the chain continues if the report was written. A real run always passes `-`, so its exit code is never softened, and the verdict is always read from the artifact | Claude Code | `slurm/ar/common.sh`, `tests/test_pipelines.py` |
+| 2026-10-12 | `assoc/utility.py` builds the §7.3 preprocessing only when a model will be fitted, so a table with no usable row returns NaN metrics with a flag instead of raising inside `StandardScaler`. §7.3 already prescribes "NaN plus a flag" for a single-class table; a table with no row is the same degenerate case. No metric value changed | Claude Code | §2.10 |
+| 2026-10-12 | Job logs live in `runs/<d>/logs/phase<n>/`, not inside the folder an entry point writes: `assoc/runs.py` deletes an unfinished folder before a retry, which would take an open SLURM log file with it | Claude Code | §4.4 |
 | 2026-10-12 | **B4 built (Prompt 5).** The lever check (§10.1), D1-D3 with the §7.5 efficiency metrics (`assoc/posthoc.py`), `assoc/calibrate.py` (the port of `reference/ar/retabsyn_calibration.py`, with all four required C checks passing), the §10.7 tuning runner and selection rule, and the §11 go/no-go evaluator. `configs/ar/phase2.yaml` added. pytest 418 | Claude Code | §2.9, §5 |
 | 2026-10-12 | **The C tuning grid (S74) is approved and fixed: learning rate {1e-6, 1e-5, 1e-4} × epochs {1, 3} × batch size {16}, 6 points, seed 0 only.** Claude Code proposed three options with the cost of each; the user chose the 6-point learning-rate sweep. Batch 16 was fixed because Adult's pair count (about 900-1,400) gives roughly 90 optimiser steps per epoch there, where 64 would give about 22. The grid now serves every dataset unchanged | User | `configs/ar/phase2.yaml`, `tests/test_tune.py` |
 | 2026-10-12 | **Reading of §11's seed quantifiers, recorded before any result.** §11 writes "in every seed" on conditions (1), (2) and the held-out half of (5); the other conditions carry no quantifier, so the evaluator reads them on the **mean over seeds** and reports the per-seed values next to them. This is an implementation reading of the text the user already confirmed in Q4, not a new threshold; it is listed in every `gonogo.json` under `settled_questions.seed_quantifiers` and in `docs/ar/<d>/phase2.md`. Flagged to the user in the Prompt 5 report | Claude Code | `assoc/gonogo.py` (`PER_SEED_CONDITIONS`), §2.9 |
