@@ -84,6 +84,11 @@ export TOKENIZERS_PARALLELISM=false
 # --- keep the vanilla scripts importable and quiet ---------------------------
 export PYTHONPATH="${REPO}${PYTHONPATH:+:${PYTHONPATH}}"
 export PYTHONUNBUFFERED=1
+# matplotlib (imported by feature_correlation.py) cannot write its cache under
+# the non-physical spelling of home inside a job, and then rebuilds it in /tmp
+# on every import. Point it at the git-ignored run tree instead.
+export MPLCONFIGDIR="${MPLCONFIGDIR:-${RUNS}/.mplconfig}"
+mkdir -p "${MPLCONFIGDIR}"
 
 ar_banner() {
   echo "=== $* ==="
