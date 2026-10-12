@@ -9,6 +9,7 @@ Nothing here is dataset-specific: every path comes from the card (§13 G1).
 """
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 import sys
@@ -168,6 +169,7 @@ def dpo_command(
     batch_size: int | None,
     learning_rate: float | None,
     n_aug: int,
+    gradient_accumulation_steps: int | None = None,
     python: str | None = None,
 ) -> list[str]:
     """Protocol §5.3's B command, with the §5.2 flags.
@@ -196,10 +198,18 @@ def dpo_command(
         cmd += ["--learning_rate", repr(float(learning_rate))]
     if batch_size is not None:
         cmd += ["--batch_size", str(int(batch_size))]
+    if gradient_accumulation_steps is not None:
+        cmd += ["--gradient_accumulation_steps", str(int(gradient_accumulation_steps))]
     cmd += [
         "--save_strategy", "no",
         "--pair_split_seed", str(int(seed)),
         "--skip_final_sample",
+        # The degenerate-perturbation guard (protocol §5.2, status.md §4.3,
+        # decided by the user on 2026-10-13 as Q14 option (a)). Without it the
+        # pair builder raises on a column that offers no other value, which is
+        # every Adult seed; the flag is recorded in every command line, and the
+        # run's manifest keeps the count of firings.
+        "--allow_degenerate_perturbation",
     ]
     return cmd
 
@@ -227,6 +237,20 @@ def log_problems(log: str, name: str, *, require_loss: bool = False) -> list[str
     if require_loss and not LOSS.search(log):
         problems.append(f"{name} shows no loss values (neither per-step 'loss' nor 'train_loss')")
     return problems
+
+
+PERTURBATION = re.compile(r"^PERTURBATION_STATS: (\{.*\})$", re.MULTILINE)
+
+
+def perturbation_stats(log: str) -> dict | None:
+    """The pair builder's own counters, printed once per B run (§5.2 guard)."""
+    hit = PERTURBATION.search(log)
+    if not hit:
+        return None
+    try:
+        return json.loads(hit.group(1))
+    except ValueError:
+        return None
 
 
 def loss_values(log: str) -> list[float]:

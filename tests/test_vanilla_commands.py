@@ -126,6 +126,7 @@ def _b_command(card, tmp_path, **overrides):
         batch_size=train_mod.B_BATCH_SIZE,
         learning_rate=train_mod.B_LEARNING_RATE,
         n_aug=train_mod.N_AUG,
+        gradient_accumulation_steps=train_mod.B_GRAD_ACCUM,
     )
     kwargs.update(overrides)
     return dpo_command(card, SEED, **kwargs)
@@ -144,7 +145,11 @@ def test_dpo_command_is_protocol_5_3(card, tmp_path):
     assert got["--N_aug"] == "-114514"               # S33
     assert got["--seed"] == str(SEED)                # S35
     assert got["--learning_rate"] == "0.0001"        # S34
-    assert got["--batch_size"] == "64"               # S34
+    # S34's effective batch is 64, run as 32 x 2 accumulation steps (Q15,
+    # the user's conditional approval of 2026-10-13; status.md §4.3).
+    assert got["--batch_size"] == "32"
+    assert got["--gradient_accumulation_steps"] == "2"
+    assert int(got["--batch_size"]) * int(got["--gradient_accumulation_steps"]) == 64
     assert got["--save_strategy"] == "no"            # S36
     assert got["--pair_split_seed"] == str(SEED)     # S37
     assert got["--skip_final_sample"] is True
@@ -202,6 +207,7 @@ def test_loss_and_margin_values_are_parsed():
 # ---------------------------------------------------- the binding settings
 def test_the_training_settings_are_the_protocol_values():
     assert (train_mod.A_EPOCHS, train_mod.A_BATCH_SIZE) == (50, 64)          # S32
-    assert (train_mod.B_EPOCHS, train_mod.B_BATCH_SIZE) == (3, 64)           # S34
+    assert train_mod.B_EPOCHS == 3                                           # S34
+    assert train_mod.B_BATCH_SIZE * train_mod.B_GRAD_ACCUM == 64             # S34, as 32 x 2
     assert train_mod.B_LEARNING_RATE == 1e-4                                 # S34
     assert train_mod.N_AUG == -114514                                        # S33

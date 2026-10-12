@@ -60,7 +60,7 @@ for arg in "$@"; do
 done
 
 ar_banner "AR tuning grid: ${DATASET}, seed ${SEED}"
-ar_gpu_report 8000
+ar_gpu_report 12000
 ar_workdir "${RUNS}/${DATASET}/jobs/tune_s${SEED}"
 
 ar_run "${TOLERATE}" "assoc.tune" \

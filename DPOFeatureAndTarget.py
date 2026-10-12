@@ -1,4 +1,5 @@
 import argparse
+import json
 import os
 import random
 import numpy as np
@@ -18,7 +19,10 @@ from smote import generate_smote_synthetic
 from DPOUtils import suggest_synthetic_count, calculate_max_seq_len, DPOPositiveTrainer
 
 
-def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr_threshold=0.1, Q=10, perturb_target_prob=0.5):
+PERTURBATION_STATS = {}
+
+
+def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr_threshold=0.1, Q=10, perturb_target_prob=0.5, allow_degenerate=False):
     """
     Create perturbed dataset based on correlation between column pairs.
     
@@ -31,9 +35,28 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
         min_corr_threshold (float): Minimum correlation threshold
         Q (int): Number of quantiles for numerical columns
         perturb_target_prob (float): Probability of perturbing only target column vs correlation-based perturbation
+        allow_degenerate (bool): When True, a column that offers no other value to
+            perturb to is left unperturbed for that pair instead of raising, as the
+            target-only branch already does at the two guards below. False keeps the
+            original behaviour exactly (protocol §5.2; status.md §4.3).
     """
     random.seed(42)
     np.random.seed(42)
+
+    # Counted, never estimated: how often the degenerate guard fired, and how many
+    # pairs ended up with chosen == rejected, split by cause (status.md §4.3).
+    stats = {
+        "allow_degenerate": bool(allow_degenerate),
+        "rows": 0,
+        "degenerate_skips": 0,
+        "skips_numeric": 0,
+        "skips_categorical": 0,
+        "skip_columns": {},
+        "rows_with_skip": 0,
+        "identical_pairs": 0,
+        "identical_pairs_after_skip": 0,
+        "identical_pairs_without_skip": 0,
+    }
     
     # Step 1: Calculate correlation matrix
     from feature_correlation import create_combined_correlation_matrix
@@ -85,6 +108,8 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
     
     data = []
     for idx, row in df.iterrows():
+        stats["rows"] += 1
+        row_skipped = False
         # Decide whether to perturb target only or use correlation-based perturbation
         perturb_target_only = random.random() < perturb_target_prob
         
@@ -217,6 +242,15 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
                     # Categorical perturbation
                     current_value = row[to_perturb_col]
                     other_values = df[to_perturb_col][df[to_perturb_col] != current_value].unique()
+                    if allow_degenerate and len(other_values) == 0:
+                        # A constant column offers nothing to perturb to, so this
+                        # column is left as it is for this pair: no draw is taken,
+                        # exactly as the target-only branch does above.
+                        stats["degenerate_skips"] += 1
+                        stats["skips_categorical"] += 1
+                        stats["skip_columns"][to_perturb_col] = stats["skip_columns"].get(to_perturb_col, 0) + 1
+                        row_skipped = True
+                        continue
                     perturbed_row[to_perturb_col] = np.random.choice(other_values)
                 else:
                     # Numerical perturbation - randomly select different quantile
@@ -239,6 +273,15 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
                     other_quantiles = list(range(actual_quantiles))
                     if current_quantile in other_quantiles:
                         other_quantiles.remove(current_quantile)
+                    if allow_degenerate and len(other_quantiles) == 0:
+                        # The column's quantile edges collapsed to a single bin (a
+                        # point mass), so there is no other bin to draw: this column
+                        # is left as it is for this pair, with no draw taken.
+                        stats["degenerate_skips"] += 1
+                        stats["skips_numeric"] += 1
+                        stats["skip_columns"][to_perturb_col] = stats["skip_columns"].get(to_perturb_col, 0) + 1
+                        row_skipped = True
+                        continue
                     new_quantile = np.random.choice(other_quantiles)
                     
                     # Get value range for new quantile
@@ -318,6 +361,15 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
                 rejected_parts.append(f"{col} is {val}")
             rejected_str = ", ".join(rejected_parts)
 
+        if row_skipped:
+            stats["rows_with_skip"] += 1
+        if chosen_str == rejected_str:
+            # Two causes, counted apart: the guard above left a column alone, or
+            # the perturbed column fell inside the prompt (audit quirk #2).
+            stats["identical_pairs"] += 1
+            key = "identical_pairs_after_skip" if row_skipped else "identical_pairs_without_skip"
+            stats[key] += 1
+
         data.append({
             "prompt": prompt_str,
             "chosen": chosen_str,
@@ -327,6 +379,10 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
         if idx % 1000 == 0:
             print(f"Creating perturbed dataset: {idx} / {len(df)}")
         
+    PERTURBATION_STATS.clear()
+    PERTURBATION_STATS.update(stats)
+    print("PERTURBATION_STATS: " + json.dumps(stats, sort_keys=True))
+
     dataset = Dataset.from_pandas(pd.DataFrame(data))
 
     return dataset
@@ -403,7 +459,7 @@ def main(args):
     # Create initial perturbed dataset
     if args.dpo_data == 0:
         print(f"Creating perturbed dataset with split ratio {args.split_ratio}")
-        dataset = create_perturbed_dataset(train, target_column, args.split_ratio, args.shuffle==1, perturb_target_prob=args.perturb_target_prob)
+        dataset = create_perturbed_dataset(train, target_column, args.split_ratio, args.shuffle==1, perturb_target_prob=args.perturb_target_prob, allow_degenerate=args.allow_degenerate_perturbation)
         
         # Apply class balancing if minor_to_major_ratio is specified
         if args.minor_to_major_ratio != -1:
@@ -495,6 +551,8 @@ def main(args):
         dpo_config_kwargs["learning_rate"] = args.learning_rate
     if args.batch_size is not None:
         dpo_config_kwargs["per_device_train_batch_size"] = args.batch_size
+    if args.gradient_accumulation_steps is not None:
+        dpo_config_kwargs["gradient_accumulation_steps"] = args.gradient_accumulation_steps
     if args.save_strategy is not None:
         dpo_config_kwargs["save_strategy"] = args.save_strategy
 
@@ -599,6 +657,15 @@ if __name__ == "__main__":
                         help='Passed to the DPO pair train_test_split(seed=...).')
     parser.add_argument('--skip_final_sample', action='store_true',
                         help='Skip the final sample() call and its CSV.')
+    parser.add_argument('--gradient_accumulation_steps', type=int, default=None,
+                        help='Passed to DPOConfig(gradient_accumulation_steps=...). With '
+                             'per-device batch 32 and 2 steps the effective batch stays '
+                             'S34\'s 64 while the peak GPU memory halves. See protocol.md §5.2.')
+    parser.add_argument('--allow_degenerate_perturbation', action='store_true',
+                        help='Leave a column unperturbed when it offers no other value '
+                             'to perturb to (a constant column, or quantile edges that '
+                             'collapse to one bin) instead of raising. Absent, the code '
+                             'behaves exactly as before. See protocol.md §5.2.')
     
     args = parser.parse_args()
     

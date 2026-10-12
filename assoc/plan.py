@@ -118,7 +118,13 @@ POSTHOC_TABLES = (D1, D2, D3)     # §10.3-§10.5; C is sampled, not filtered
 
 DEFAULT_SEEDS = (0, 1, 2)
 SMOKE_SAMPLE_ROWS = 200           # §8.1 step 2: tiny sizes, never a result
-SMOKE_EPOCHS = 1
+# A at 1 epoch has not learned the row format at all (parse-failure rate 0.998
+# measured in §2.10), which leaves every later smoke check with an empty table
+# and Phase 2 with an empty pool. A few epochs are still a shrink of S32's 50
+# and make the chain's later steps mean something. B stays at 1 epoch: it
+# inherits A's model, and one DPO epoch is enough to prove the plumbing.
+SMOKE_EPOCHS = 15                 # A (S32 is 50)
+SMOKE_EPOCHS_B = 1                # B (S34 is 3)
 SMOKE_MAX_BATCHES = 20            # a 1-epoch model may never parse a row (§2.8)
 SMOKE_PHASE2_CONFIG = "configs/ar/phase2_smoke.yaml"   # the same method, smaller sizes
 # C refuses to train without a grid point, and a smoke tuning run writes no
@@ -423,6 +429,7 @@ def pipeline_env(card: Card, seeds, *, phase: int, smoke: bool = False) -> dict:
         "AR_TUNING_SEED": int(phase2["tuning"]["seed"]),
         "AR_PHASE2_CONFIG": SMOKE_PHASE2_CONFIG if smoke else "",
         "AR_TRAIN_EPOCHS": SMOKE_EPOCHS if smoke else "",
+        "AR_TRAIN_EPOCHS_B": SMOKE_EPOCHS_B if smoke else "",
         "AR_MAX_BATCHES": SMOKE_MAX_BATCHES if smoke else "",
         "AR_SMOKE_DOCS": smoke_docs_dir(card) if smoke else "",
         "AR_SMOKE_RESULTS": smoke_results_dir(card) if smoke else "",

@@ -59,7 +59,7 @@ for arg in "$@"; do
 done
 
 ar_banner "AR train B: ${DATASET}, seed ${SEED}"
-ar_gpu_report 8000
+ar_gpu_report 12000
 ar_workdir "${RUNS}/${DATASET}/jobs/B_s${SEED}"
 
 python -m assoc.train --dataset "${DATASET}" --seed "${SEED}" --stage B "$@"

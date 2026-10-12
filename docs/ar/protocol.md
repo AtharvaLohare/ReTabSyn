@@ -311,6 +311,21 @@ Add exactly these flags. When a flag is absent, the code must behave exactly as 
 - `--save_strategy STR`: passed to `DPOConfig(save_strategy=...)`.
 - `--pair_split_seed INT`: passed to `dpo_dataset.train_test_split(..., seed=...)`.
 - `--skip_final_sample`: skip the final `sample()` and its CSV.
+- `--allow_degenerate_perturbation`: in `create_perturbed_dataset`, leave a column
+  unperturbed for that pair when it offers no other value to perturb to, instead of
+  raising. Two cases, both of which vanilla already guards in its target-only branch
+  and neither of which it guards in the correlation branch: a **constant** column
+  (`other_values` empty) and a numeric column whose quantile edges **collapse to one
+  bin** (`other_quantiles` empty after the current bin is removed). The guard takes no
+  random draw, so the pair is built from the row's own values. Absent, the code raises
+  exactly where it raises today.
+
+  This is a **deviation**, not a quirk fix: without it B cannot run at all on Adult
+  (`status.md` §4.3, §6 Q14; the user's decision of 2026-10-13, option (a)). The flag
+  defaults to OFF, so `git diff main` and the env check still prove the default path
+  unchanged; every B command line records the flag, and every B manifest records how
+  often the guard fired, on which columns, and how many pairs ended with
+  `chosen == rejected`, split by cause.
 
 How to implement them:
 - Build an extra-kwargs dictionary only from the flags that were given.

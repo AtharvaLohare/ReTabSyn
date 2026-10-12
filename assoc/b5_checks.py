@@ -78,17 +78,35 @@ def _stats(folder: Path) -> dict:
     return json.loads(path.read_text()) if path.exists() else {}
 
 
-def job_exits(log_dir: Path) -> dict:
-    """Every job's exit code and wall time, from the ``[time]`` line each one prints."""
-    out: dict[str, dict] = {}
+def job_exits(log_dir: Path) -> tuple[dict, dict]:
+    """``(latest attempt per job, superseded attempts)``, from the ``[time]`` lines.
+
+    A job that failed and was fixed leaves its old log in place, which is the
+    record of what happened; the chain is judged by the newest attempt of each
+    job, and the older ones are listed apart.
+    """
+    attempts: dict[str, list] = {}
     for log in sorted(log_dir.glob("*.out")):
+        label = log.name.rsplit("-", 1)[0]          # "train_B-41419_0.out" -> "train_B"
         hits = WALLTIME.findall(log.read_text(errors="replace"))
-        if not hits:
-            out[log.name] = {"exit": None, "seconds": None, "note": "no [time] line"}
-            continue
-        name, seconds, code = hits[-1]
-        out[log.name] = {"job": name, "exit": int(code), "seconds": int(seconds)}
-    return out
+        entry = {"log": log.name, "mtime": log.stat().st_mtime}
+        if hits:
+            name, seconds, code = hits[-1]
+            entry.update(job=name, exit=int(code), seconds=int(seconds))
+        else:
+            entry.update(exit=None, seconds=None, note="no [time] line")
+        attempts.setdefault(label, []).append(entry)
+
+    latest: dict[str, dict] = {}
+    superseded: dict[str, list] = {}
+    for label, entries in attempts.items():
+        entries.sort(key=lambda e: e["mtime"])
+        latest[entries[-1]["log"]] = entries[-1]
+        if len(entries) > 1:
+            superseded[label] = [
+                {k: e[k] for k in ("log", "exit", "seconds")} for e in entries[:-1]
+            ]
+    return latest, superseded
 
 
 def git_outside_runs() -> list[str]:
@@ -234,10 +252,12 @@ def run(card: Card, seeds, *, phase: int, smoke: bool = False) -> dict:
     if smoke:
         root = root / "smoke"
     log_dir = root / "logs" / f"phase{phase}"
-    exits = job_exits(log_dir)
+    exits, superseded = job_exits(log_dir)
     bad = {name: entry for name, entry in exits.items() if entry.get("exit") != 0}
-    _check(checks, "every job in the chain exited 0", not bad and bool(exits),
-           {"jobs": len(exits), "failed": bad})
+    _check(checks, "every job in the chain exited 0 on its latest attempt",
+           not bad and bool(exits),
+           {"jobs": len(exits), "failed": bad,
+            "superseded_attempts": superseded})
 
     outside = git_outside_runs()
     _check(checks, "git status shows nothing written outside runs/", not outside, outside)
@@ -250,6 +270,7 @@ def run(card: Card, seeds, *, phase: int, smoke: bool = False) -> dict:
         "label": "SMOKE" if smoke else "ACTUAL",
         "log_dir": str(log_dir),
         "jobs": exits,
+        "superseded_attempts": superseded,
         "checks": checks,
         "n_checks": len(checks),
         "n_failed": len(failed),

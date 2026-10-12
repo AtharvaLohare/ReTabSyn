@@ -182,7 +182,10 @@ def test_the_smoke_sizes_are_smaller_than_the_protocol_sizes():
     for section, key in SMOKE_SIZE_KEYS:
         assert smoke[section][key] < real[section][key], (section, key)
     assert plan.SMOKE_SAMPLE_ROWS < 10_000
-    assert plan.SMOKE_EPOCHS == 1
+    # Still a shrink of S32's 50 epochs and S34's 3, but not so small that the
+    # model cannot write a row at all (§2.10).
+    assert plan.SMOKE_EPOCHS < 50
+    assert plan.SMOKE_EPOCHS_B < 3
 
 
 # ---------------------------------------------------------------- preflight

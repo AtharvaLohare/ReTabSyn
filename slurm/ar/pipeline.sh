@@ -61,6 +61,7 @@ ar_pipeline_plan() {
   local phase="${1}"
   AR_SMOKE_ARGS=()
   AR_EPOCH_ARGS=()
+  AR_EPOCH_ARGS_B=()
   AR_SHORT_ARGS=()
   AR_CONFIG_ARGS=()
   AR_C_POINT_ARGS=()
@@ -81,6 +82,7 @@ ar_pipeline_plan() {
 
   if [ "${AR_SMOKE}" -eq 1 ]; then
     AR_EPOCH_ARGS=(--epochs "${AR_TRAIN_EPOCHS}")
+    AR_EPOCH_ARGS_B=(--epochs "${AR_TRAIN_EPOCHS_B}")
     AR_SHORT_ARGS=(--max-batches "${AR_MAX_BATCHES}" --allow-short)
     AR_CONFIG_ARGS=(--config "${AR_PHASE2_CONFIG}")
     AR_DOCS_ARGS=(--docs-dir "${AR_SMOKE_DOCS}" --results-dir "${AR_SMOKE_RESULTS}")

@@ -39,6 +39,7 @@ from .vanilla import (
     log_problems,
     loss_values,
     margin_values,
+    perturbation_stats,
     pretrain_command,
     run_logged,
     stage_dir,
@@ -49,7 +50,11 @@ from .vanilla import (
 A_EPOCHS = 50                     # S32
 A_BATCH_SIZE = 64                 # S32
 B_EPOCHS = 3                      # S34
-B_BATCH_SIZE = 64                 # S34
+# S34 fixes B's effective batch at 64. It is run as 32 x 2 accumulation steps,
+# because at 64 in one step B needs about 18 GB and the shared V100 does not
+# always have it (Q15, the user's conditional approval of 2026-10-13; §4.3).
+B_BATCH_SIZE = 32                 # S34's 64, split
+B_GRAD_ACCUM = 2                  # ... into two accumulation steps
 B_LEARNING_RATE = 1e-4            # S34
 N_AUG = DYNAMIC_N_AUG             # S33
 STAGE_B_LIB = "Blib"              # S38, optional and informational
@@ -134,6 +139,7 @@ def run(
             data_path=data_path, checkpoint_path=checkpoint, base_model_path=base,
             output_dir=run_dir / "model", synth_data_dir=run_dir / "synth",
             epochs=epochs, batch_size=batch_size, learning_rate=learning_rate, n_aug=n_aug,
+            gradient_accumulation_steps=None if library_defaults else B_GRAD_ACCUM,
         )
         log_name = "dpo.log"
 
@@ -146,6 +152,8 @@ def run(
             "llm": llm,
             "epochs": epochs,
             "batch_size": batch_size,
+            "gradient_accumulation_steps": None if stage == STAGE_A else (
+                None if stage == STAGE_B_LIB else B_GRAD_ACCUM),
             "learning_rate": learning_rate,
             "n_aug": n_aug,
             "n_aug_resolved": resolved_n_aug,
@@ -195,6 +203,11 @@ def run(
         "outputs": {name: str(path) for name, path in outputs.items()},
     }
     if stage != STAGE_A:
+        # The pair builder's own counters, so the §5.2 degenerate-perturbation
+        # guard is visible in the manifest of every run that used it
+        # (status.md §4.3): how often it fired, on which columns, and how many
+        # pairs ended up with chosen == rejected, by cause.
+        checks["perturbation"] = perturbation_stats(log)
         # §5.4: rewards/margins must rise over training.
         checks["margins_count"] = len(margins)
         if margins:

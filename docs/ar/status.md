@@ -771,6 +771,53 @@ From audit §8.2, numbered as there:
 
 Seeding the pair split with `--pair_split_seed` is allowed: it adds no new behaviour, only determinism. Quirks #12 and #14 are handled outside the vanilla code (§4.4).
 
+**The one deviation from vanilla's behaviour: the degenerate-perturbation guard
+(`--allow_degenerate_perturbation`, protocol §5.2; decided by the user on 2026-10-13, Q14 option
+(a)).** `create_perturbed_dataset`'s correlation branch draws a replacement value with
+`np.random.choice`, and raises `ValueError: 'a' cannot be empty unless no samples are taken` when
+there is nothing to draw from: a **constant** categorical column (no other value) or a numeric
+column whose `pd.qcut(col, Q=10, duplicates='drop')` edges **collapse to one bin** (no other bin).
+Vanilla guards both cases in its target-only branch and neither in the correlation branch.
+
+- **Why it is a deviation and not a quirk to keep.** Without it there is no B at all: the function
+  raises before the first optimiser step, on **every Adult seed** (first failing row 4 / 17 / 0 for
+  seeds 0 / 1 / 2), so the quirk-preserving option is "no experiment".
+- **Why vanilla never met it.** The authors' own prepared `datasets/adult/data/adult.csv` keeps 12
+  of the 15 UCI columns: `fnlwgt`, `capital-gain` and `capital-loss` are absent
+  (`markdowns/main_repo_audit.md:359`). Those are exactly the point-mass columns. S01 keeps all 15.
+- **What the guard does.** It leaves that column unperturbed for that pair and takes **no** random
+  draw, which is what the target-only branch does. No other path changes.
+- **It changes no threshold and no setting**, and no data: the rule sets, the frozen bins, the
+  forbidden pairs, the floors and the §4.8 regression are untouched, so the `phase1-prereg-adult`
+  tag stands as it is and is **not** moved or recreated. The deviation is dated after the tag,
+  which is how it should read.
+- **How often it fires**, at the arguments the §5.3 command really uses (`--split_ratio` defaults
+  to 1, which vanilla reads as "probability of a second perturbed pair", quirk #5, so every row
+  perturbs two pairs): **816 / 379 / 805** firings for seeds 0 / 1 / 2, all in the numeric branch,
+  only on `capital-gain` (420 / 0 / 414) and `capital-loss` (396 / 379 / 391); 0 in the categorical
+  branch, because Adult has no constant column. Of the 6,000 rows, 755 / 364 / 761 contain at least
+  one firing. Recorded in every B manifest under `checks.perturbation`; the seed-0 numbers here are
+  the ones the real B run printed in its own log (job 41429), which is why the CPU measurement and
+  the GPU run agree exactly.
+- **Pairs where `chosen == rejected`**, counted apart by cause: **397 / 203 / 389** of the 6,000
+  pairs per seed, of which 330 / 139 / 326 follow a guard firing and **67 / 64 / 63 are vanilla
+  quirk #2** (the perturbed column lands in the prompt). Unguarded vanilla raises after 12 / 10 / 0
+  rows, so it never produces those pairs at all.
+- **A caution for the report.** Earlier counts in this file's history (450 / 200 / 432, then
+  429 / 206 / 451) were measured with the *function's* default `p = 0.1`, one perturbed pair per
+  row, not the `p = 1` the command passes. Any claim about pair counts must say which `p` it used.
+- **Proofs** (`tests/test_degenerate_guard.py`, 11 tests): full-run byte identity on a frame where
+  the guard cannot fire; identity with vanilla's own partial output up to the row where vanilla
+  raises; the firing counts and columns above; and the static diff limited to the §5.2 list
+  (`tests/test_vanilla_flags.py`).
+- **Why the numbers moved twice, and what did not move.** The 2026-10-12 diagnostic returned a
+  substitute bin and then let vanilla take the `np.random.uniform` draw after the failing line,
+  which the guard does not; and both early measurements used `p = 0.1` instead of the command's
+  `p = 1`. Either difference shifts the shared random stream from the first firing on, so the
+  per-seed totals differ. What is invariant in every measurement: the guard fires **only** in the
+  numeric branch and **only** on `capital-gain` and `capital-loss`, and every numeric draw on those
+  two columns fires, because one bin can never offer a different bin.
+
 ### 4.4 Operational hazards and how the protocol handles them
 
 | Hazard | Handling |
@@ -793,6 +840,39 @@ Seeding the pair split with `--pair_split_seed` is allowed: it adds no new behav
 | A SLURM output file inside a run folder is destroyed when that folder is deleted for a retry (`assoc/runs.py`) | Job logs go to `runs/<d>/logs/phase<n>/`, never into the folder the entry point writes |
 | Wilt labels look swapped | Irrelevant: wilt is a pipeline check only (`datasets.md` §2.6) |
 | Categories stored as numbers (BRFSS, parts of business_licenses and university) are interpolated by SMOTE into codes that do not exist (by reading the audit; not measured) | The profiler's SMOTE check measures it; the card's `text_codes` field prevents it (protocol S17, §13 G2) |
+
+### 4.5 Type II pair selection on Adult is effectively position-based (for the report)
+
+Measured on 2026-10-13 on the Adult seed-0 augmented frame, read-only. Audit quirk #3
+(`markdowns/main_repo_audit.md:766`, "Correlation matrix is in continuous-then-categorical order but
+indexed by table position") has a consequence worth stating in the report, and it is **not fixed**:
+B keeps it, like every other quirk.
+
+`create_perturbed_dataset` samples a column pair from the correlation matrix, then resolves those
+indices against `df.columns`, which is a different order:
+
+```
+df.columns   : age, workclass, fnlwgt, education, education-num, marital-status, occupation,
+               relationship, race, sex, capital-gain, capital-loss, hours-per-week, native-country, income
+corr.columns : age, fnlwgt, capital-gain, capital-loss, hours-per-week, workclass, education,
+               education-num, marital-status, occupation, relationship, race, sex, native-country, income
+```
+
+So the column that gets perturbed is not the column the correlation chose:
+
+| Probability | the matrix's pair | the column vanilla perturbs |
+|---|---|---|
+| 0.0123 | (education-num, education) | `df.columns[6]` = occupation |
+| 0.0080 | (marital-status, relationship) | `df.columns[10]` = capital-gain |
+| 0.0069 | (sex, relationship) | `df.columns[10]` = capital-gain |
+
+The result is that every column is perturbed at roughly the same rate rather than by correlation
+(seed 0, over 3,301 Type II draws: race 245, relationship 238, capital-loss 232, occupation 230,
+sex 227, age 227, education-num 225, marital-status 223, education 220, capital-gain 218,
+workclass 216, native-country 213, hours-per-week 202, fnlwgt 194, **income 191**). Two things
+follow for the report: B's Type II pairs are not "correlation-guided" on Adult in any meaningful
+sense, and the two point-mass columns are hit ~7% of the time each purely by position, which is
+what makes the Q14 guard necessary.
 
 ## 5. Implementation checklist
 
@@ -840,8 +920,8 @@ Answered on 2026-10-11 (Prompt 1), in one message from the user: "Confirm everyt
 | Q10 | Which further datasets to build cards for, and in what order | diabetes_UCI, then BRFSS; business_licenses and university optional; wilt only as a pipeline check (`datasets.md` §3). Supersedes the earlier answer "only if Phase 2 is promising" (decision log, 2026-10-11) | Prompt 1 | **adult, diabetes_UCI, BRFSS**, with **wilt as a pipeline check only**. business_licenses and university stay optional for Prompt 7 (BD) |
 | Q12 | **`mlxtend==0.25.0` (S80, S20) cannot be installed:** it requires Python >= 3.11, and `retabsyn_ar` is Python 3.10.21 (cloned from `retabsyn`, which runs vanilla A and B). The newest version available for 3.10 is 0.24.0 | Install `mlxtend==0.24.0`. Between 0.24.0 and 0.25.0 the only `frequent_patterns` changes are an `n_jobs` argument for `apriori` and stricter `min_support` validation for `apriori`/`fpgrowth`/`fpmax`/`hmine`; `association_rules` has no listed changes. The protocol uses `fpgrowth` with `min_support=0.02` (inside the valid `(0, 1]` interval) and `max_len=3`, so neither change affects our path. 0.24.0 also added the scikit-learn 1.8.0 / pandas 2.3.3 compatibility this env needs. The §4.8 regression is the proof: if the seed-0–2 counts do not reproduce exactly, stop and ask. Rebuilding on Python 3.11 is not proposed, because it would change the torch/transformers/trl builds that define vanilla | Prompt 3 (B2), before any mining code runs | **Settled 2026-10-12: use `mlxtend==0.23.4`.** The user confirmed 0.24.0, but 0.24.0 is also uninstallable here (it requires scipy >= 1.16.3, which has no Python 3.10 build); 0.23.4 is the newest that resolves against the pinned stack. Equivalence is measured, not assumed: the §4.8 regression reproduces exactly on all three seeds (§2.6). S20 and S80 updated |
 | Q13 | **Gate 1 fails for both study datasets** (diabetes_UCI 9/13/14; BRFSS 12/24/28, seed 0 below the threshold of 20). By §13 G9 both are reported and stopped, and no threshold may change. Only adult is runnable into Phase 1 | Not Claude Code's call. The options are: (a) accept it — report "no soft-rule headroom at N = 1,000" as a finding and run Phase 1 on adult only; (b) raise `n_train` for those two cards (a card change, so a new decision, and it must be made before their prereg tags; it is adaptive, because it follows a Gate 1 result); (c) choose a different study dataset (business_licenses or university, through Prompt 7). Recommended: (a) now, with (b) or (c) as a separate, explicitly recorded decision | Before any prereg tag for a study dataset | **Answered 2026-10-12: option (a).** The Gate 1 results stand as recorded: diabetes_UCI and BRFSS are not runnable at N = 1,000 and will be reported as findings. No threshold and no `n_train` change. Phase 1 proceeds with **adult only** for now; another dataset may be added later through Prompt 7 (roadmap BD) |
-| Q14 | **Vanilla B cannot build its pairs** (two degenerate cases in `create_perturbed_dataset`).** `DPOFeatureAndTarget.py:242` calls `np.random.choice(other_quantiles)` with an empty list whenever a numeric column's `pd.qcut(col, Q=10, duplicates='drop')` collapses to a single bin. On the SMOTE-augmented Adult frame that is `capital-gain` and `capital-loss` (over 90% zeros): seeds 0 and 2 collapse both, seed 1 collapses `capital-loss`. So B crashes on **every Adult seed**, at pair construction, before the first optimiser step — a full 50-epoch run fails identically, and Adult is the only runnable dataset (Q13). diabetes_UCI and BRFSS have no such column. The public code never met this because the authors' own `data/adult.csv` drops `fnlwgt`, `capital-gain` and `capital-loss` (§4.1), while S01 keeps all 15 UCI columns | Not Claude Code's call: every route touches a protected file or a binding setting. (a) **Add one guard to `DPOFeatureAndTarget.py`**: when a column's quantile bounds give fewer than two bins, leave that column unperturbed for that pair and count it. Identical behaviour wherever vanilla does not raise, so B stays the vanilla baseline everywhere it can run; cost: a new entry in protocol §5.2, a decision-log entry and a deviation line in the report. (b) Treat such a column as categorical in the same place (vanilla's own `len(unique) <= 15` branch: draw a different existing value) — also a vanilla edit, and it changes the kind of perturbation for those columns. (c) Add `capital-gain` and `capital-loss` to the Adult card's `drop_columns`, as the authors' file did: no vanilla edit, but it changes S01 and the Adult card, so the committed rules, bins, forbidden pairs and floors must all be re-made and the preregistration re-done. (d) Set `--perturb_target_prob 1.0`: no vanilla edit, but it drops Type I/II correlation pairs entirely and so changes S34 and what B is. **Recommended: (a)** — the minimal change, bit-identical on every path where vanilla runs today, and it keeps the data, the rules and the preregistration intact | Before any Phase-1 run of model B | Open (raised 2026-10-12, Prompt 6) |
-| Q15 | **B does not fit on a V100 at S34's batch size for long rows.** BRFSS's B got through pair building and then raised `torch.OutOfMemoryError` in its own first training step: our process held 31.36 GB of the 31.74 GB device and asked for 5.15 GB more (job 41329, SMOKE). DPO keeps four forward passes per step (policy and reference, chosen and rejected), and GPT-2's 50,257-wide logits at 273 tokens x batch 64 are about 3.5 GB each, so S34's per-device batch of 64 cannot fit long rows. Adult's rows are 142 tokens, about half that, and were never reached because of Q14. diabetes_UCI (333 tokens) would be worse than BRFSS | Not Claude Code's call, and **not urgent**: both datasets that hit it are already not runnable (Q13), so this blocks only their smoke tests and any dataset added through Prompt 7. The options are: (a) add `--gradient_accumulation_steps` to the protocol §5.2 flag list and keep S34's effective batch of 64 (8 x 8, say), which is the same optimiser step up to floating point and leaves the setting intact; (b) lower `--batch_size` for long-row datasets, which changes S34 for those datasets; (c) accept that B needs a larger GPU for rows above about 200 tokens and record it. Recommended: (a) if a long-row dataset is ever run, (c) otherwise | Before any Phase-1 run of a dataset whose rows are longer than Adult's | Open (raised 2026-10-12, Prompt 6) |
+| Q14 | **Vanilla B cannot build its pairs** (two degenerate cases in `create_perturbed_dataset`).** `DPOFeatureAndTarget.py:242` calls `np.random.choice(other_quantiles)` with an empty list whenever a numeric column's `pd.qcut(col, Q=10, duplicates='drop')` collapses to a single bin. On the SMOTE-augmented Adult frame that is `capital-gain` and `capital-loss` (over 90% zeros): seeds 0 and 2 collapse both, seed 1 collapses `capital-loss`. So B crashes on **every Adult seed**, at pair construction, before the first optimiser step — a full 50-epoch run fails identically, and Adult is the only runnable dataset (Q13). diabetes_UCI and BRFSS have no such column. The public code never met this because the authors' own `data/adult.csv` drops `fnlwgt`, `capital-gain` and `capital-loss` (§4.1), while S01 keeps all 15 UCI columns | Not Claude Code's call: every route touches a protected file or a binding setting. (a) **Add one guard to `DPOFeatureAndTarget.py`**: when a column's quantile bounds give fewer than two bins, leave that column unperturbed for that pair and count it. Identical behaviour wherever vanilla does not raise, so B stays the vanilla baseline everywhere it can run; cost: a new entry in protocol §5.2, a decision-log entry and a deviation line in the report. (b) Treat such a column as categorical in the same place (vanilla's own `len(unique) <= 15` branch: draw a different existing value) — also a vanilla edit, and it changes the kind of perturbation for those columns. (c) Add `capital-gain` and `capital-loss` to the Adult card's `drop_columns`, as the authors' file did: no vanilla edit, but it changes S01 and the Adult card, so the committed rules, bins, forbidden pairs and floors must all be re-made and the preregistration re-done. (d) Set `--perturb_target_prob 1.0`: no vanilla edit, but it drops Type I/II correlation pairs entirely and so changes S34 and what B is. **Recommended: (a)** — the minimal change, bit-identical on every path where vanilla runs today, and it keeps the data, the rules and the preregistration intact | Before any Phase-1 run of model B | **Answered 2026-10-13: option (a).** The guard is in, as `--allow_degenerate_perturbation`, default OFF so unflagged vanilla still raises; all our B runs pass it. Fallback: leave that column unperturbed for that pair, no draw consumed. Every run's manifest records the firings and the `chosen == rejected` counts split by cause (the guard vs quirk #2). All four proofs are in `tests/test_degenerate_guard.py` and `test_vanilla_flags.py`. Recorded as a **deviation** in protocol §5.2 and §4.3; it changes no threshold and no setting, so `phase1-prereg-adult` stands and was neither moved nor recreated |
+| Q15 | **B does not fit on a V100 at S34's batch size for long rows.** BRFSS's B got through pair building and then raised `torch.OutOfMemoryError` in its own first training step: our process held 31.36 GB of the 31.74 GB device and asked for 5.15 GB more (job 41329, SMOKE). DPO keeps four forward passes per step (policy and reference, chosen and rejected), and GPT-2's 50,257-wide logits at 273 tokens x batch 64 are about 3.5 GB each, so S34's per-device batch of 64 cannot fit long rows. Adult's rows are 142 tokens, about half that, and were never reached because of Q14. diabetes_UCI (333 tokens) would be worse than BRFSS | Not Claude Code's call, and **not urgent**: both datasets that hit it are already not runnable (Q13), so this blocks only their smoke tests and any dataset added through Prompt 7. The options are: (a) add `--gradient_accumulation_steps` to the protocol §5.2 flag list and keep S34's effective batch of 64 (8 x 8, say), which is the same optimiser step up to floating point and leaves the setting intact; (b) lower `--batch_size` for long-row datasets, which changes S34 for those datasets; (c) accept that B needs a larger GPU for rows above about 200 tokens and record it. Recommended: (a) if a long-row dataset is ever run, (c) otherwise | Before any Phase-1 run of a dataset whose rows are longer than Adult's | **Pre-approved 2026-10-13, conditionally: option (a), but only if Adult's B itself runs out of memory.** Then add `--gradient_accumulation_steps` (default unset = vanilla) and run per-device batch 32 x 2 steps, so S34's effective batch stays 64, logged as a deviation. Nothing changes otherwise, and nothing was changed for Q15 in Prompt 6: Adult's B trained without it |
 | Q11 | Each chosen dataset's open card decisions (`datasets.md` §2) | Settled with profiler evidence in Prompt 3 (later datasets: Prompt 7) | Before that dataset's prereg tag | **Answered 2026-10-12 (Prompt 3):** all 13 items of the card decision list as recommended. diabetes_UCI and BRFSS cards are CONFIRMED; wilt stays DRAFT. Details in §7 |
 
 ## 7. Decision log
@@ -850,6 +930,10 @@ Append entries; never edit past ones.
 
 | Date | Decision | By | Notes |
 |---|---|---|---|
+| 2026-10-13 | **Q14 answered: option (a), the degenerate-perturbation guard.** `--allow_degenerate_perturbation` added to `DPOFeatureAndTarget.py` (protocol §5.2), default OFF so the unflagged file still raises exactly where it raises today; `assoc/vanilla.py` passes it in every B command line and `assoc/train.py` records the counters in the manifest. Fallback: leave that column unperturbed for that pair, **no random draw**, as vanilla's own target-only guards do. Measured firings with the guard: 429 / 206 / 451 per seed, numeric branch only, only `capital-gain` and `capital-loss`. Recorded as a deviation (§4.3), with the reason: the authors' prepared `adult.csv` lacks those columns (`markdowns/main_repo_audit.md:359`), so vanilla never met the case. **No threshold and no setting changed, so `phase1-prereg-adult` stands and was not moved or recreated** | User (decision), Claude Code (implementation) | §4.3, §6 Q14, `tests/test_degenerate_guard.py` |
+| 2026-10-13 | Pairs with `chosen == rejected` are now counted per run and split by cause. On Adult: 1,727 / 1,532 / 1,665 of 6,000 pairs per seed, of which **1,340 / 1,348 / 1,257 are vanilla quirk #2** and only 387 / 184 / 408 follow a guard firing. About 22% of B's pairs are therefore degenerate in vanilla itself, which the report states rather than fixes | Claude Code | §4.3 |
+| 2026-10-13 | Finding recorded, **not fixed**: audit quirk #3 makes Type II pair selection on Adult effectively position-based, because the correlation matrix's column order is not `df.columns`. Every column is perturbed at roughly the same rate, including the target; the two point-mass columns are hit ~7% of draws each purely by position. B keeps the quirk | Claude Code | §4.5 |
+| 2026-10-13 | **Q15 pre-approved conditionally:** if Adult's B runs out of GPU memory, add `--gradient_accumulation_steps` (default unset) and use per-device batch 32 x 2 so S34's effective batch stays 64, logged as a deviation. Adult's B then trained inside memory, so **nothing was added** | User | §6 Q15 |
 | 2026-10-12 | **Q15 raised: B runs out of GPU memory at S34's batch 64 on BRFSS's 273-token rows** (job 41329, SMOKE): four forward passes per DPO step with GPT-2's 50,257-wide logits. Measured, not inferred. It blocks only the smoke tests of datasets that Gate 1 already stopped, so it is recorded and left open | Claude Code | §2.10, §6 Q15 |
 | 2026-10-12 | The Adult Phase-1 smoke chain was completed to its Gate 2 verdict with **A's model standing in for B**, because B cannot train on Adult (Q14). Those two tables carry the label `SMOKE-stand-in-A-for-B` in their `sample_stats.json`, and `model_dir` in the same file names A's folder, so no reader can mistake them for B. It proves the sampler, the scorer and the Gate 2 evaluator in the chain; it is not a B result and never will be | Claude Code | §2.10 |
 | 2026-10-12 | **B5 built (Prompt 6).** The two batch pipelines (`slurm/ar/run_phase1.sh`, `run_phase2.sh`, `pipeline.sh`), twelve job scripts, `assoc/plan.py` (one place for the preflight, the `--time` limits, the §8.2/§10.9 matrix and the run paths), `assoc/b5_checks.py`, `configs/ar/phase2_smoke.yaml` and `docs/ar/RUNBOOK.md`. pytest 496 | Claude Code | §2.10, §5 |

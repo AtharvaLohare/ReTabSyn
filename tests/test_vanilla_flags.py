@@ -26,6 +26,15 @@ EXPECTED_FLAGS = {
     "DPOFeatureAndTarget.py": {
         "--seed", "--learning_rate", "--batch_size", "--save_strategy",
         "--pair_split_seed", "--skip_final_sample",
+        # Q15, the user's conditional approval of 2026-10-13: B needs about
+        # 18 GB at S34's batch 64, which a shared V100 does not always have, so
+        # the effective batch is kept at 64 as 32 x 2 accumulation steps.
+        "--gradient_accumulation_steps",
+        # The degenerate-perturbation guard (Q14 option (a), the user on
+        # 2026-10-13). Like --skip_final_sample it is a store_true, so with the
+        # flag absent the file behaves exactly as before: it still raises where
+        # vanilla raises. status.md §4.3 records it as a deviation.
+        "--allow_degenerate_perturbation",
     },
 }
 # Added value-carrying flags and the call argument each one feeds.
@@ -35,6 +44,7 @@ FORWARDED = {
         "--seed": "seed",
         "--learning_rate": "learning_rate",
         "--batch_size": "per_device_train_batch_size",
+        "--gradient_accumulation_steps": "gradient_accumulation_steps",
         "--save_strategy": "save_strategy",
         "--pair_split_seed": "seed",
     },

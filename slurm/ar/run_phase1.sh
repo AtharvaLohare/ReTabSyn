@@ -46,7 +46,7 @@ TRAIN_A="$(ar_pipeline_submit train_A train_A.sbatch "${AR_TIME_TRAIN_A}" "${PRE
 
 # 3. B, one GPU task per seed, from A (S34).
 TRAIN_B="$(ar_pipeline_submit train_B train_B.sbatch "${AR_TIME_TRAIN_B}" "${TRAIN_A}" \
-  "${AR_ARRAY}" "${AR_DATASET}" auto - "${AR_EPOCH_ARGS[@]}" "${AR_SMOKE_ARGS[@]}")"
+  "${AR_ARRAY}" "${AR_DATASET}" auto - "${AR_EPOCH_ARGS_B[@]}" "${AR_SMOKE_ARGS[@]}")"
 
 # 4. the four tables per seed: {A, B} x {model, default} (§8.2, S40, S44).
 SCORE_IDS=()
