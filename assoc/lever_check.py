@@ -39,7 +39,7 @@ from .cards import Card, load_card
 from .config import load_phase2_config, load_rules_config
 from .data import DataError, read_table
 from .itemize import Itemizer, item_column
-from .paths import results_root
+from .paths import phase2_results_dir, runs_root
 from .rules import Rule, region_mask
 from .runs import write_json
 from .score import ScoreError, load_rule_sets, markdown_table
@@ -423,7 +423,7 @@ def run(
         "label": "SMOKE" if smoke else "ACTUAL (CPU, on B's pool)",
     }
 
-    folder = Path(out_dir) if out_dir else results_root() / card.name / "phase2"
+    folder = Path(out_dir) if out_dir else phase2_results_dir(card, smoke=smoke)
     folder.mkdir(parents=True, exist_ok=True)
     write_json(folder / "lever_check.json", result)
     (folder / "lever_check.md").write_text(to_markdown(card, result))

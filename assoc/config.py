@@ -57,6 +57,10 @@ def phase2_path() -> Path:
 
 def _load_checked(path: Path, schema: dict, what: str) -> dict:
     """Load a YAML config and check it against ``schema`` exactly."""
+    if not path.exists() and not path.is_absolute() and (REPO / path).exists():
+        # Jobs run in their own working directory (slurm/ar/common.sh), so a
+        # path given relative to the repository is resolved against it.
+        path = REPO / path
     if not path.exists():
         raise ConfigError(f"no {what} at {path}")
     cfg = yaml.safe_load(path.read_text()) or {}

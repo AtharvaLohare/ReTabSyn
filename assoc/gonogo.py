@@ -35,7 +35,7 @@ import pandas as pd
 from .cards import Card, load_card
 from .config import load_phase2_config, load_rules_config
 from .data import DataError, read_table
-from .paths import REPO, results_root
+from .paths import REPO, phase2_results_dir, results_root
 from .runs import is_done, write_json
 from .score import (
     FLOOR_LABEL,
@@ -554,7 +554,7 @@ def collect(card: Card, seeds=DEFAULT_SEEDS, *, smoke: bool = False,
             efficiency[table][str(seed)] = eff
             artifacts[f"{table}_s{seed}"] = str(folder)
 
-    lever_path = results_root() / card.name / "phase2" / "lever_check.json"
+    lever_path = phase2_results_dir(card, smoke=smoke) / "lever_check.json"
     lever = json.loads(lever_path.read_text()) if lever_path.exists() else {}
     if lever:
         artifacts["lever_check"] = str(lever_path)
@@ -764,7 +764,7 @@ def run(card: Card, seeds=DEFAULT_SEEDS, *, smoke: bool = False,
     report = docs / "phase2.md"
     report.write_text(to_markdown(card, inputs, result))
 
-    out_dir = Path(results_dir) if results_dir else results_root() / card.name / "phase2"
+    out_dir = Path(results_dir) if results_dir else phase2_results_dir(card, smoke=smoke)
     out_dir.mkdir(parents=True, exist_ok=True)
     payload = {
         "dataset": card.name,

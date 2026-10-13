@@ -102,14 +102,19 @@ JOB_MINUTES: dict[str, dict] = {
     "train_A":  {"gpu": True,  "base": 150, "smoke": 30, "scale": True},
     "train_B":  {"gpu": True,  "base": 120, "smoke": 30, "scale": True},
     "sample":   {"gpu": True,  "base": 120, "smoke": 30, "scale": True},
-    "score":    {"gpu": False, "base": 120, "smoke": 45, "scale": False},
-    "gate2":    {"gpu": False, "base": 240, "smoke": 60, "scale": False},
+    # Measured in the B5 smoke: one score job took 34 min on 200-row tables,
+    # where the floor's own 1,000 rows and the 9,045-row test split dominate,
+    # and Gate 2 re-scores every table of every seed in one process. The real
+    # 10,000-row tables are slower, and these are CPU jobs, so the limits are
+    # generous on purpose.
+    "score":    {"gpu": False, "base": 300, "smoke": 90, "scale": False},
+    "gate2":    {"gpu": False, "base": 600, "smoke": 120, "scale": False},
     "pool":     {"gpu": True,  "base": 300, "smoke": 30, "scale": True},
-    "lever":    {"gpu": False, "base": 120, "smoke": 45, "scale": False},
-    "d123":     {"gpu": False, "base": 120, "smoke": 45, "scale": False},
+    "lever":    {"gpu": False, "base": 180, "smoke": 45, "scale": False},
+    "d123":     {"gpu": False, "base": 180, "smoke": 45, "scale": False},
     "tune":     {"gpu": True,  "base": 360, "smoke": 90, "scale": True},
     "train_C":  {"gpu": True,  "base": 120, "smoke": 30, "scale": True},
-    "gonogo":   {"gpu": False, "base": 300, "smoke": 60, "scale": False},
+    "gonogo":   {"gpu": False, "base": 600, "smoke": 120, "scale": False},
 }
 
 PHASE1_JOBS = ("prepare", "train_A", "train_B", "sample", "score", "gate2")
@@ -427,7 +432,7 @@ def pipeline_env(card: Card, seeds, *, phase: int, smoke: bool = False) -> dict:
         "AR_POOL_ROWS": int(phase2["pool"]["rows"]),
         "AR_TABLE_ROWS": int(phase2["baselines"]["rows"]),
         "AR_TUNING_SEED": int(phase2["tuning"]["seed"]),
-        "AR_PHASE2_CONFIG": SMOKE_PHASE2_CONFIG if smoke else "",
+        "AR_PHASE2_CONFIG": REPO / SMOKE_PHASE2_CONFIG if smoke else "",
         "AR_TRAIN_EPOCHS": SMOKE_EPOCHS if smoke else "",
         "AR_TRAIN_EPOCHS_B": SMOKE_EPOCHS_B if smoke else "",
         "AR_MAX_BATCHES": SMOKE_MAX_BATCHES if smoke else "",

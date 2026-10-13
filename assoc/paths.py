@@ -29,3 +29,15 @@ def cards_dir() -> Path:
 
 def lock_file() -> Path:
     return REPO / "env" / "requirements.lock.txt"
+
+
+def phase2_results_dir(card, *, smoke: bool = False):
+    """Where Phase-2's committed tables go -- or the smoke tree, for a smoke run.
+
+    A smoke run is never a result (CLAUDE.md), so it must not write into
+    ``results/ar/<d>/``; its outputs live beside the rest of the smoke, under
+    ``runs/<d>/smoke/results/``.
+    """
+    if smoke:
+        return runs_root() / card.name / "smoke" / "results"
+    return results_root() / card.name / "phase2"

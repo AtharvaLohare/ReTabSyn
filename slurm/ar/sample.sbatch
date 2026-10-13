@@ -3,7 +3,7 @@
 #SBATCH --partition=cse-ai-gpu-all
 #SBATCH --nodelist=dgx-v100-01
 #SBATCH --gres=gpu:1
-#SBATCH --cpus-per-task=8
+#SBATCH --cpus-per-task=4
 #SBATCH --time=03:00:00
 #SBATCH --output=slurm/ar_sample-%j.out
 #SBATCH --error=slurm/ar_sample-%j.err

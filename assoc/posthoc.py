@@ -38,7 +38,7 @@ from .baselines import efficiency, hard_filter_mask, importance_resample, rake, 
 from .cards import Card, load_card
 from .config import load_phase2_config, load_rules_config
 from .data import DataError, read_table
-from .paths import results_root
+from .paths import phase2_results_dir
 from .rules import region_mask
 from .runs import RunRecorder, is_done, seed_all, write_json
 from .sample import sampling_seed
@@ -395,9 +395,9 @@ def run(
     }
 
 
-def commit(card: Card, result: dict) -> Path:
-    """Write the committed efficiency table (§7.5)."""
-    folder = results_root() / card.name / "phase2"
+def commit(card: Card, result: dict, *, smoke: bool = False) -> Path:
+    """Write the committed efficiency table (§7.5); the smoke tree for a smoke run."""
+    folder = phase2_results_dir(card, smoke=smoke)
     folder.mkdir(parents=True, exist_ok=True)
     write_json(folder / "posthoc.json", result)
     pd.DataFrame(summary_rows(result)).to_csv(folder / "posthoc_efficiency.csv", index=False)
@@ -437,7 +437,8 @@ def main(argv=None) -> int:
                 rows=args.rows,
             )
         if args.commit and not args.smoke:
-            commit(card, {"dataset": card.name, "card_sha256": card.sha256, "seeds": per_seed})
+            commit(card, {"dataset": card.name, "card_sha256": card.sha256, "seeds": per_seed},
+                   smoke=args.smoke)
     except (PosthocError, ScoreError, DataError) as exc:
         print(f"[FAIL] {exc}", file=sys.stderr)
         return 1

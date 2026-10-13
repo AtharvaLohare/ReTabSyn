@@ -28,6 +28,12 @@ squeue                                            # who else is on the node
   to activate anything.
 - The partition is `cse-ai-gpu-all` and the usable GPU node is `dgx-v100-01`
   (`dgx-p100-01` has been down since 2026-09-26).
+- **Two recorded deviations from vanilla are always on** (protocol §5.2, `status.md` §4.3):
+  every B command passes `--allow_degenerate_perturbation`, without which the pair
+  builder raises on Adult, and B runs per-device batch 32 with
+  `--gradient_accumulation_steps 2`, keeping S34's effective batch at 64 while
+  halving the peak memory. Both appear in every B command line and every B
+  manifest, and neither changes a threshold or a setting.
 - **The node is shared and does not isolate GPUs.** A device SLURM hands out can
   already be full of another user's process. Every GPU job therefore checks its
   assigned device first and exits with code 75 and the message "the GPU SLURM
@@ -152,7 +158,8 @@ python -m assoc.b5_checks --dataset <name> --phase 2 --seeds 0 1 2
 | "Gate 1 fails with N rules" | S29 failed for a seed (§13 G9) | that dataset is reported and stopped; **no threshold is ever changed for a dataset** |
 | "S42 max_length ... exceeds GPT-2's 1024" | S46 | stop and ask me; no GPU job may run |
 | `STOP: precondition failed` in `gate2.md` | a table is missing, short of 10,000 rows, or above the 5% parse-failure limit (§9.1, S55) | read the named table's `sample_stats.json`; bring it to me |
-| the lever check escalated | mix-term rules carry most of B's gap (§10.1 step 3) | stop; bring `lever_check.md` to me |
+| the lever check escalated | mix-term rules carry most of B's gap (§10.1 step 3); the job exits 3 and everything downstream stays `DependencyNeverSatisfied` | stop; bring `results/ar/<name>/phase2/lever_check.md` to me. Do not re-run past it: adapting the method is a research decision |
+| a GPU job waits with "Nodes required for job are DOWN, DRAINED or reserved" | the node's CPUs are all taken by other jobs, not its GPUs | nothing to fix; it starts when CPUs free up (`sinfo -p cse-ai-gpu-all -o "%n %T %C"`) |
 | "no grid point passed the utility guard" | §10.7 step 3 | stop; bring `tuning.md` to me |
 
 **Retrying one job by hand.** Every job script takes the same three leading
@@ -183,10 +190,13 @@ first unfinished step. Nothing is recomputed and no result changes.
 ./slurm/ar/run_phase2.sh --dataset <name> --seeds 0 --smoke
 ```
 
-Tiny sizes (1 epoch, about a hundred pairs, 200 rows per setting) under
+Tiny sizes (A 15 epochs of S32's 50 and B 1 of S34's 3, about a hundred pairs,
+200 rows per setting, a 300-row pool) under
 `runs/<name>/smoke/`, with the verdicts written to `runs/<name>/smoke/docs/` so
 they can never be mistaken for the real ones. Everything a smoke run produces is
-labelled SMOKE and is never a result.
+labelled SMOKE and is never a result. A 1-epoch A parses almost nothing, which
+is why the smoke trains A a little longer; even so, a smoke's Gate 2 verdict is
+always `STOP: precondition failed`, because 200 rows are not 10,000.
 
 ## 7. Disk
 

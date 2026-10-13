@@ -6,6 +6,7 @@ The chain itself is proven by the SMOKE runs recorded in ``status.md`` §2.10.
 from __future__ import annotations
 
 import json
+import pathlib
 import re
 import stat
 
@@ -368,7 +369,9 @@ def test_the_pipeline_env_carries_every_size_a_script_needs(tiny_run_tree):
     assert env["AR_SAMPLE_ROWS"] == 10_000
     smoke = plan.pipeline_env(card, [0], phase=1, smoke=True)
     assert smoke["AR_SAMPLE_ROWS"] == plan.SMOKE_SAMPLE_ROWS
-    assert smoke["AR_PHASE2_CONFIG"] == plan.SMOKE_PHASE2_CONFIG
+    # An absolute path, because a job runs in its own working directory.
+    assert str(smoke["AR_PHASE2_CONFIG"]).endswith(plan.SMOKE_PHASE2_CONFIG)
+    assert pathlib.Path(smoke["AR_PHASE2_CONFIG"]).is_absolute()
     assert "--learning-rate" in smoke["AR_C_POINT"]
     assert str(smoke["AR_SMOKE_DOCS"]).endswith("smoke/docs")
 
