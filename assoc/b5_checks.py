@@ -26,6 +26,7 @@ import sys
 from pathlib import Path
 
 from .cards import Card, load_card
+from .lever_check import ESCALATE_EXIT
 from .paths import REPO, results_root, runs_root
 from .plan import smoke_docs_dir, smoke_results_dir
 from .runs import write_json
@@ -43,11 +44,19 @@ from .vanilla import (
 
 WALLTIME = re.compile(r"^\[time\] (\S+): wall time (\d+) s .*exit (\d+)", re.MULTILINE)
 POSTHOC = ("D1", "D2", "D3")
+# A smoke chain may legitimately stop at the lever gate; the label says so out loud.
+SMOKE_ESCALATED = "ESCALATED (expected, smoke pool)"
+LEVER_JOB = "ar_lever"
 
 
 # ------------------------------------------------------------------ helpers
-def _check(checks: list, name: str, ok: bool, detail) -> bool:
-    checks.append({"check": name, "ok": bool(ok), "detail": detail})
+def _check(checks: list, name: str, ok: bool, detail, state: str | None = None) -> bool:
+    """One check. ``state`` labels a pass that is not an ordinary one, so the
+    reader sees why it passed instead of a silent [ok]."""
+    entry = {"check": name, "ok": bool(ok), "detail": detail}
+    if state:
+        entry["state"] = state
+    checks.append(entry)
     return bool(ok)
 
 
@@ -230,8 +239,22 @@ def check_phase2(card: Card, seeds, *, smoke: bool) -> list:
     _check(checks, "lever check written (§10.1)", lever.exists(), str(lever))
     if lever.exists():
         payload = json.loads(lever.read_text())
-        _check(checks, "lever check did not escalate (§10.1 step 3)",
-               not payload.get("escalate"), {"escalate": payload.get("escalate")})
+        escalated = bool(payload.get("escalate"))
+        if smoke and escalated:
+            # The designed stop (§10.1 step 3). A smoke pool is far below the
+            # protocol's size, so an escalation here says nothing about the
+            # method; it says the gate fires. A real run keeps it as a stop.
+            _check(checks, "lever check escalated (§10.1 step 3)", True,
+                   {"escalate": True,
+                    "mix_gap_share": {
+                        seed: ((entry.get("gap_share_by_kind") or {}).get("mix"))
+                        for seed, entry in (payload.get("seeds") or {}).items()},
+                    "threshold": payload.get("escalate_gap_share"),
+                    "note": "expected at smoke sizes; not a result"},
+                   state=SMOKE_ESCALATED)
+        else:
+            _check(checks, "lever check did not escalate (§10.1 step 3)",
+                   not escalated, {"escalate": escalated})
 
     docs = (smoke_docs_dir(card) if smoke else REPO / "docs" / "ar" / card.name) / "phase2.md"
     verdict_path = phase2_results / "gonogo.json"
@@ -254,10 +277,20 @@ def run(card: Card, seeds, *, phase: int, smoke: bool = False) -> dict:
     log_dir = root / "logs" / f"phase{phase}"
     exits, superseded = job_exits(log_dir)
     bad = {name: entry for name, entry in exits.items() if entry.get("exit") != 0}
-    _check(checks, "every job in the chain exited 0 on its latest attempt",
+    # In a smoke chain the lever gate firing is the documented §10.1 stop, not a
+    # failed job: the jobs after it are meant to be left unsubmitted. Outside a
+    # smoke it stays a stop, so it keeps failing this check.
+    escalated = {}
+    if smoke:
+        escalated = {name: entry for name, entry in bad.items()
+                     if entry.get("job") == LEVER_JOB and entry.get("exit") == ESCALATE_EXIT}
+        bad = {name: entry for name, entry in bad.items() if name not in escalated}
+    _check(checks, "every job in the chain exited 0 on its latest attempt"
+           + (f", except the lever gate ({ESCALATE_EXIT})" if escalated else ""),
            not bad and bool(exits),
-           {"jobs": len(exits), "failed": bad,
-            "superseded_attempts": superseded})
+           {"jobs": len(exits), "failed": bad, "escalated": escalated,
+            "superseded_attempts": superseded},
+           state=SMOKE_ESCALATED if escalated and not bad else None)
 
     outside = git_outside_runs()
     _check(checks, "git status shows nothing written outside runs/", not outside, outside)
@@ -282,8 +315,9 @@ def run(card: Card, seeds, *, phase: int, smoke: bool = False) -> dict:
     print(f"\n=== chain check: {card.name}, phase {phase}, seeds {seeds}"
           f"{' (SMOKE)' if smoke else ''} ===")
     for entry in checks:
-        print(f"  [{'ok' if entry['ok'] else 'FAIL'}] {entry['check']}")
-        if not entry["ok"]:
+        label = entry.get("state") or ("ok" if entry["ok"] else "FAIL")
+        print(f"  [{label}] {entry['check']}")
+        if not entry["ok"] or entry.get("state"):
             print(f"        {entry['detail']}")
     print(f"\njob wall times ({log_dir}):")
     for name, entry in exits.items():

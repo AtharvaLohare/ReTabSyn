@@ -32,7 +32,13 @@ import numpy as np
 import pandas as pd
 
 from . import sample as sampler
-from .calibrate import CalibrateError, TUNING_SELECTION, build_pairs_for_seed, train_pairs
+from .calibrate import (
+    SELECTION_KEYS,
+    CalibrateError,
+    TUNING_SELECTION,
+    build_pairs_for_seed,
+    train_pairs,
+)
 from .cards import Card, load_card
 from .config import load_phase2_config
 from .data import DataError, read_table
@@ -44,7 +50,6 @@ from .utility import score_utility
 from .vanilla import STAGE_B, model_dir_for, phase2_dir, samples_dir, training_csv
 
 TUNE_STAGE = "Ctune"              # the sampler's stage label for a grid point
-SELECTION_KEYS = ("learning_rate", "epochs", "batch_size")
 
 
 class TuneError(ValueError):
@@ -99,6 +104,27 @@ def measure_table(
 # so the comparison carries a float-representation tolerance: 0.80 - 0.79 is
 # 0.010000000000000009 in binary floating point.
 GUARD_EPS = 1e-9
+
+
+def selection_payload(card, seed: int, selection: dict, *, grid: dict, source) -> dict:
+    """What the tuner writes to `tuning_selection.json`, and what C reads back.
+
+    The one handoff between `assoc.tune` and `assoc.calibrate`: a real C run
+    passes no grid flags, so `calibrate.resolve_grid_point` takes every value
+    from the "selected" key of this payload.
+    """
+    return {
+        "dataset": card.name,
+        "seed": int(seed),
+        "selected": selection["selected"],
+        "selected_id": selection["selected_id"],
+        "selected_wMAE": selection["selected_wMAE"],
+        "rule": selection["rule"],
+        "utility_guard": selection["utility_guard"],
+        "baseline_utility": selection["baseline_utility"],
+        "grid": grid,
+        "source": str(source),
+    }
 
 
 def select(points: list[dict], *, utility_guard: float, baseline_utility: float | None) -> dict:
@@ -358,18 +384,9 @@ def run(
         if selection["selected"] is not None:
             write_json(
                 folder / TUNING_SELECTION,
-                {
-                    "dataset": card.name,
-                    "seed": seed,
-                    "selected": selection["selected"],
-                    "selected_id": selection["selected_id"],
-                    "selected_wMAE": selection["selected_wMAE"],
-                    "rule": selection["rule"],
-                    "utility_guard": selection["utility_guard"],
-                    "baseline_utility": selection["baseline_utility"],
-                    "grid": phase2["tuning"]["grid"],
-                    "source": str(folder / "tuning.json"),
-                },
+                selection_payload(card, seed, selection,
+                                  grid=phase2["tuning"]["grid"],
+                                  source=folder / "tuning.json"),
             )
         print(f"[tune] written {folder}")
     else:

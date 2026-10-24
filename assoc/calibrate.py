@@ -57,6 +57,9 @@ from .vanilla import LLM, STAGE_B, STAGE_C, c_model_dir, model_dir_for, phase2_t
 
 PAIR_FIELDS = ("prompt", "chosen", "rejected", "pref_prob", "rule_item", "lam")
 TUNING_SELECTION = "tuning_selection.json"
+# The three axes of the tuning grid (S74): what `assoc.tune` selects and what
+# C trains with. Defined here because the selection file is read here.
+SELECTION_KEYS = ("learning_rate", "epochs", "batch_size")
 
 
 class CalibrateError(ValueError):
@@ -505,7 +508,34 @@ def selected_grid_point(card: Card, *, path: Path | None = None) -> dict | None:
     path = Path(path) if path else results_root() / card.name / "phase2" / TUNING_SELECTION
     if not path.exists():
         return None
-    return json.loads(path.read_text())
+    # Stamped with where it was read, so C's manifest records the actual file.
+    return {**json.loads(path.read_text()), "path": str(path)}
+
+
+def resolve_grid_point(
+    selection: dict | None,
+    *,
+    learning_rate: float | None = None,
+    epochs: float | None = None,
+    batch_size: int | None = None,
+) -> tuple[dict, list[str], str]:
+    """The grid point C trains with: explicit flags, else the seed-0 selection.
+
+    This is the handoff between `assoc.tune`, which writes the selection, and
+    this module, which trains C from it. A real run passes no flags, so every
+    value comes from the file; a smoke test passes all three. Returns the point,
+    the keys still missing, and where the values came from.
+    """
+    point = dict((selection or {}).get("selected") or {})
+    flags = {"learning_rate": learning_rate, "epochs": epochs, "batch_size": batch_size}
+    resolved = {key: (flags[key] if flags[key] is not None else point.get(key))
+                for key in SELECTION_KEYS}
+    missing = [key for key, value in resolved.items() if value is None]
+    source = (
+        "flags" if not selection or any(v is not None for v in flags.values())
+        else str((selection or {}).get("path") or TUNING_SELECTION)
+    )
+    return resolved, missing, source
 
 
 def build_pairs_for_seed(
@@ -628,13 +658,9 @@ def run(
 
     # The grid point: explicit flags, else the selection the seed-0 tuning wrote.
     selection = selected_grid_point(card, path=selection_path)
-    point = dict((selection or {}).get("selected") or {})
-    resolved = {
-        "learning_rate": learning_rate if learning_rate is not None else point.get("learning_rate"),
-        "epochs": epochs if epochs is not None else point.get("epochs"),
-        "batch_size": batch_size if batch_size is not None else point.get("batch_size"),
-    }
-    missing = [k for k, v in resolved.items() if v is None]
+    resolved, missing, point_source = resolve_grid_point(
+        selection, learning_rate=learning_rate, epochs=epochs, batch_size=batch_size
+    )
     if missing and not pairs_only:
         raise CalibrateError(
             f"no {missing} for C: run the seed-{phase2['tuning']['seed']} tuning grid first "
@@ -655,11 +681,7 @@ def run(
             "pool": built["pool"],
             "rules_folder": built["rules_folder"],
             "grid_point": resolved,
-            "grid_point_source": (
-                "flags" if not selection or any(
-                    v is not None for v in (learning_rate, epochs, batch_size)
-                ) else str(selection.get("path") or TUNING_SELECTION)
-            ),
+            "grid_point_source": point_source,
             "settings": built["settings"],
             "label": "SMOKE" if smoke else "ACTUAL (C training)",
         },
