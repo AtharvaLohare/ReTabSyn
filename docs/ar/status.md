@@ -653,16 +653,25 @@ submitted the whole §10.9 chain. What it proved, and what it did not:
 | `pool` (§10.2) | **exit 0**, 12 s. 300 rows from B in the model setting, parse-failure rate 0.5690, its own S45 sampling seed (stage `pool`), so the pool is not B's evaluation draw |
 | `lever` (§10.1) | **exit 3 = ESCALATE**, by design: 2 within, 20 mix, 45 no Z, with the mix carrying 0.519 of the weighted gap, just over the 0.5 threshold. **The chain stopped itself**, leaving everything downstream `DependencyNeverSatisfied`. That is the §10.1 step 3 behaviour working; the escalation itself is a smoke artifact of a 300-row pool from a 15-epoch model, not a finding |
 | `d123` (§10.3-§10.5) | **exit 0**, 19 s, submitted by hand past the escalated gate to prove the plumbing. D1 kept 97% of the pool; D2 accepted 3.3% (10 rows); D3 produced 58% duplicates; ESS fraction 0.171; **31 of 67 target rules stuck**, because a 300-row pool has no rows on one side of most regions. All expected at this size |
-| `tune`, `train_C`, C's samples, `score`, `gonogo` | **queued, not yet run.** The GPU node has 0 idle CPUs (another user holds all 96 of `dgx-v100-01`, 2026-10-13 20:44), so the GPU jobs wait on CPUs. Jobs 41703-41708 are queued with `--cpus-per-task=4` |
+| `tune` (§10.7, S74) | **exit 0**, 1,597 s, submitted by hand past the escalated gate. All six approved grid points were trained and measured on a fresh 200-row model-setting sample; the utility guard rejected two (`lr1e-06_ep3`, drop 0.0109, and `lr0.0001_ep3`, drop 0.2305) and one point (`lr0.0001_ep1`) parsed 0 rows, leaving 3 eligible; `lr1e-06_ep1_bs16` selected at training-side wMAE 0.2259 against B's 0.2382. In `--smoke` the selection is written only to `runs/adult/smoke/phase2/s0/tuning/`, never to `results/`, so no smoke choice can ever reach a real C |
+| `train_C` (§10.6) | **exit 0**, 48 s. 108 pairs over B's pool, trained from B with frozen B as the reference, `train_loss` 0.6780, 0 non-finite losses, `CalibratedDPOPositiveTrainer`. In a smoke the grid point comes from explicit flags (1e-5 / 1 / 16), so the chain's own `tuning_selection.json` handoff is the one link a smoke does not exercise; it is covered by the refusal in `assoc/calibrate.py` and the selection-rule tests (`tests/test_tune.py`) |
+| C's two samples (§10.6 step 4) | **exit 0**, 94 s and 82 s. 200 rows each, both generation configs matching S40 |
+| `score` (§7) | **exit 0**, 980 s. D1, D2, D3 and C's two tables |
+| `gonogo` (§11) | **exit 0**, 1,589 s. Verdict `STOP: precondition failed`, naming each table's 200 rows and its parse-failure rate (B 0.5763, C 0.5859, D2/D3 0.5690) and the lever-check escalation. Written to `runs/adult/smoke/docs/phase2.md` and `runs/adult/smoke/results/gonogo.json` |
 
-So Phase 2's first three jobs and its escalation stop are proven; the tuning grid, C, C's samples
-and the go/no-go are built and unit-tested (§2.9) but have not yet run inside the chain.
+So the whole §10.9 chain has now run. `python -m assoc.b5_checks --dataset adult --phase 2 --seeds 0
+--smoke` gives **17 of 20** checks: the two that fail are the same fact twice -- the lever check
+escalated (`escalate: true`) and the `lever` job therefore exited 3 -- which is the designed stop,
+not a pipeline defect. Jobs 41703-41708 ran on 2026-10-14 once `dgx-v100-01` had CPUs again.
 
 **A smoke must not write into the committed tree.** The first Phase-2 smoke wrote
 `results/ar/adult/phase2/lever_check.{json,md}` from a 300-row pool. Those files were deleted, and
 `assoc/paths.py` now has `phase2_results_dir(card, smoke=...)`, which `lever_check`, `posthoc` and
 `gonogo` all use: with `--smoke` their outputs go to `runs/<d>/smoke/results/`. The `git status`
-check in `assoc.b5_checks` is what caught it.
+check in `assoc.b5_checks` is what caught it. The checker itself kept one hardcoded
+`results/ar/<d>/phase2/lever_check.json` from before that change, so on a smoke run it reported the
+lever check as missing; it now reads the same `phase2_results` directory it already computes
+(2026-10-24).
 
 **Wall times worth keeping** (SMOKE; only the shapes transfer). A at 15 epochs took 587 s, so S32's
 50 epochs are roughly 30 min per seed; B at 1 epoch took 230 s inside the script. The CPU side is

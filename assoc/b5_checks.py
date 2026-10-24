@@ -226,7 +226,7 @@ def check_phase2(card: Card, seeds, *, smoke: bool) -> list:
                    {"wanted": wanted, "logged": config})
 
     phase2_results = smoke_results_dir(card) if smoke else results_root() / card.name / "phase2"
-    lever = (results_root() / card.name / "phase2" / "lever_check.json")
+    lever = phase2_results / "lever_check.json"
     _check(checks, "lever check written (§10.1)", lever.exists(), str(lever))
     if lever.exists():
         payload = json.loads(lever.read_text())
