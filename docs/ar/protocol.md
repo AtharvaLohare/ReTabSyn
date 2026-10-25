@@ -326,6 +326,22 @@ Add exactly these flags. When a flag is absent, the code must behave exactly as 
   unchanged; every B command line records the flag, and every B manifest records how
   often the guard fired, on which columns, and how many pairs ended with
   `chosen == rejected`, split by cause.
+- `--join_with_separator`: in `create_perturbed_dataset`, end the prompt with `","` and
+  begin both completions with `" "`, so that `prompt + completion` reproduces GReaT's
+  own text, `", ".join("<col> is <value>")`. An empty prompt has no junction and is left
+  alone. Absent, the two are concatenated with nothing between them, exactly as today
+  (audit quirk #1).
+
+  This is a **deviation**, not a quirk fix, and the quirk's cost is measured rather than
+  argued (`status.md` §2.12, §6 Q16; the user's decision of 2026-10-25). Trained on the
+  unseparated text, B learns that a value is followed by the next column name: its mean
+  probability of `","` at a column boundary is 0.7238 against A's 0.9333, and 0.142 at
+  the first boundary. Four rows in five of B's Adult samples then failed to parse
+  (0.8005 model, 0.6343 default), which stopped Gate 2 at its §9.1 precondition. The
+  flag defaults to OFF, so `git diff main` still proves the default path unchanged; the
+  flag is recorded in every B command line and every B manifest. Both B's are reported:
+  the unseparated one as the finding about the published code, the separated one as the
+  baseline C is compared against.
 
 How to implement them:
 - Build an extra-kwargs dictionary only from the flags that were given.

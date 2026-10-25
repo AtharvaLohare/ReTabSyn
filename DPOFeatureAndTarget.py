@@ -22,7 +22,8 @@ from DPOUtils import suggest_synthetic_count, calculate_max_seq_len, DPOPositive
 PERTURBATION_STATS = {}
 
 
-def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr_threshold=0.1, Q=10, perturb_target_prob=0.5, allow_degenerate=False):
+def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr_threshold=0.1, Q=10, perturb_target_prob=0.5, allow_degenerate=False,
+                             join_with_separator=False):
     """
     Create perturbed dataset based on correlation between column pairs.
     
@@ -39,6 +40,12 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
             perturb to is left unperturbed for that pair instead of raising, as the
             target-only branch already does at the two guards below. False keeps the
             original behaviour exactly (protocol §5.2; status.md §4.3).
+        join_with_separator (bool): When True, end the prompt with "," and begin the
+            completions with " ", so prompt + completion reproduces GReaT's own
+            ", " separator. False keeps the original behaviour exactly, in which the
+            two are concatenated with nothing between them (audit quirk #1), which
+            teaches the model to omit the separator (protocol §5.2; status.md §2.12,
+            §4.3). The prompt is left alone when it is empty: there is no junction.
     """
     random.seed(42)
     np.random.seed(42)
@@ -47,6 +54,9 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
     # pairs ended up with chosen == rejected, split by cause (status.md §4.3).
     stats = {
         "allow_degenerate": bool(allow_degenerate),
+        "join_with_separator": bool(join_with_separator),
+        "separators_added": 0,
+        "empty_prompts": 0,
         "rows": 0,
         "degenerate_skips": 0,
         "skips_numeric": 0,
@@ -370,6 +380,19 @@ def create_perturbed_dataset(df, target, p=0.1, shuffle=False, tau=1.0, min_corr
             key = "identical_pairs_after_skip" if row_skipped else "identical_pairs_without_skip"
             stats[key] += 1
 
+        # Vanilla concatenates prompt and completion with nothing between them
+        # (audit quirk #1), so DPO teaches the model that a value is followed by the
+        # next column name rather than ", ". Off by default; on, the junction reads
+        # exactly as GReaT's own text does (status.md §2.12).
+        if prompt_str:
+            if join_with_separator:
+                prompt_str = prompt_str + ","
+                chosen_str = " " + chosen_str
+                rejected_str = " " + rejected_str
+                stats["separators_added"] += 1
+        else:
+            stats["empty_prompts"] += 1
+
         data.append({
             "prompt": prompt_str,
             "chosen": chosen_str,
@@ -459,7 +482,7 @@ def main(args):
     # Create initial perturbed dataset
     if args.dpo_data == 0:
         print(f"Creating perturbed dataset with split ratio {args.split_ratio}")
-        dataset = create_perturbed_dataset(train, target_column, args.split_ratio, args.shuffle==1, perturb_target_prob=args.perturb_target_prob, allow_degenerate=args.allow_degenerate_perturbation)
+        dataset = create_perturbed_dataset(train, target_column, args.split_ratio, args.shuffle==1, perturb_target_prob=args.perturb_target_prob, allow_degenerate=args.allow_degenerate_perturbation, join_with_separator=args.join_with_separator)
         
         # Apply class balancing if minor_to_major_ratio is specified
         if args.minor_to_major_ratio != -1:
@@ -666,6 +689,12 @@ if __name__ == "__main__":
                              'to perturb to (a constant column, or quantile edges that '
                              'collapse to one bin) instead of raising. Absent, the code '
                              'behaves exactly as before. See protocol.md §5.2.')
+    parser.add_argument('--join_with_separator', action='store_true',
+                        help='End each DPO prompt with "," and begin its completions '
+                             'with " ", so prompt + completion carries GReaT\'s own '
+                             '", " separator. Absent, the code behaves exactly as '
+                             'before, concatenating the two with nothing between them '
+                             '(audit quirk #1). See protocol.md §5.2.')
     
     args = parser.parse_args()
     

@@ -210,6 +210,12 @@ def dpo_command(
         # every Adult seed; the flag is recorded in every command line, and the
         # run's manifest keeps the count of firings.
         "--allow_degenerate_perturbation",
+        # The ", " junction (protocol §5.2, status.md §2.12, decided by the
+        # user on 2026-10-25 as Q16). Without it the pair builder joins prompt
+        # and completion with nothing between them (audit quirk #1), which
+        # teaches B to omit GReaT's separator: on Adult seed 0 that cost four
+        # rows in five to parse failures and stopped Gate 2 at its precondition.
+        "--join_with_separator",
     ]
     return cmd
 

@@ -35,6 +35,11 @@ EXPECTED_FLAGS = {
         # flag absent the file behaves exactly as before: it still raises where
         # vanilla raises. status.md §4.3 records it as a deviation.
         "--allow_degenerate_perturbation",
+        # The ", " junction (Q16, the user on 2026-10-25). Also a store_true,
+        # so with the flag absent the pairs are concatenated exactly as vanilla
+        # concatenates them (audit quirk #1). status.md §2.12 measures what the
+        # quirk does to B: P(",") at a column boundary falls to 0.142.
+        "--join_with_separator",
     },
 }
 # Added value-carrying flags and the call argument each one feeds.
