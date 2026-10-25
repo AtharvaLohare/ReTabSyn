@@ -1,6 +1,6 @@
 # Status, evidence and decision log
 
-Last updated: 2026-10-24, after Prompt 6 (roadmap B5): **B5 is complete**. Both Adult smoke chains run end to end through SLURM and pass every check (Phase 1 23/23, Phase 2 20/20, the lever gate reported as the expected smoke escalation); the build is finished and the real Adult Phase-1 run has started.
+Last updated: 2026-10-25. **The first real run is done: Adult Phase 1, seed 0, ACTUAL.** Gate 2's verdict is `STOP: precondition failed` -- B's two tables have parse-failure rates of 0.8005 and 0.6343, far above the 5% limit (S55), so §9.1 forbids interpreting the calibration comparison. B5 is complete; the run exposed four bugs in our own code, all fixed with tests. pytest 523.
 Update this file at the end of every Claude Code session: the snapshot, the checklist and the decision log.
 
 ## 1. Snapshot
@@ -13,7 +13,7 @@ Update this file at the end of every Claude Code session: the snapshot, the chec
 | Datasets | The code must be general to all datasets (user, 2026-10-11): everything dataset-specific lives in dataset cards (`datasets.md`, protocol §13). Chosen for this build (user, 2026-10-11): `adult` (reference), `diabetes_UCI` and `BRFSS` (study), plus `wilt` as a pipeline check only. Cards CONFIRMED on disk for `adult`, `diabetes_UCI` and `BRFSS` (2026-10-12); `wilt` stays DRAFT by decision. **Runnable set after Gate 1: `adult` only** (Q13, option (a)) |
 | Model runs (A, B, C) | NOT RUN. The only GPU work so far is the environment check, the two B3 checks and the B4 check (all SMOKE): a 50-row, 1-epoch vanilla A + B run, 200-row sampling in each setting, and a 20-pair C overfit, jobs 41144, 41146 and 41262 on `dgx-v100-01`, `runs/env_check/` |
 | Rule pipeline on real Adult data | Ported to `assoc/` and reproduced on the cluster for seeds 0–2: every §4.8 count and every §2.1 seed-0 check is exact (§2.7). The REFERENCE numbers (Claude web sandbox) are unchanged |
-| Current phase | **B5 complete (2026-10-24); the build is done and the real runs have begun.** Both batch pipelines submit the whole §8.2 / §10.9 matrix with `--dependency=afterok`, refuse to run on an unCONFIRMED card, a failed Gate 1, a failed S46 check or a missing Gate 2 GO, and print every command with `--dry-run`; `docs/ar/RUNBOOK.md` is written; pytest 515. The Adult Phase-1 and Phase-2 smoke chains both ran end to end and pass every check (23/23 and 20/20), after the user's **Q14** (the §5.2 degenerate-perturbation guard) and **Q15** (B's effective batch of 64 as 32 x 2 accumulation steps) decisions. Adult is the only dataset in scope (Q13). `phase1-prereg-adult` is tagged and pushed. Next: the real Adult Phase-1 run (seed 0 first, RUNBOOK §1), then its Gate 2 verdict, then Prompt 8. Earlier: **B4 complete (2026-10-12).** All Phase-2 code built and tested: the lever check (§10.1), D1-D3 with the §7.5 efficiency metrics, the C port with its four required checks passing (three CPU tests and GPU job 41262), the tuning grid approved by the user and written to `configs/ar/phase2.yaml`, and the go/no-go evaluator giving every §11 outcome on hand-made tables. Phase 2 still runs only after a dataset's Gate 2 is GO. pytest 418. Next: B5 (Prompt 6). Earlier: **B3 complete (2026-10-12).** The §5.2 flags added with the vanilla default path unchanged (GPU check A); `assoc/sample.py`, `assoc/score.py` and `assoc/gate2.py` built and tested; floors and real-data references committed for all three CONFIRMED datasets; the Adult seed-0 floor and test-side counts exact against §2.1; both GPU checks passed; pytest 304. Next: B4 (Prompt 5). Earlier: **B2 complete (2026-10-12).** Rule pipeline and metrics ported and proven against the reference module and the §4.8 regression; profiler matches its Adult REFERENCE output; wilt smoke end to end; diabetes_UCI and BRFSS cards CONFIRMED with data, rules and recorded Gate 1. **Gate 1 passes only on adult**: diabetes_UCI fails at all three seeds and BRFSS fails at seed 0, so by §13 G9 both are reported and stopped (§2.7), which the user accepted on 2026-10-12 (Q13, option (a)). Phase 1 therefore covers adult only. Next: B3 (Prompt 4) |
+| Current phase | **RUN started (2026-10-25): Adult Phase 1 seed 0 is complete and Gate 2 has stopped it.** Verdict `STOP: precondition failed` (`docs/ar/adult/gate2.md`, `results/ar/adult/gate2.json`): B/model's parse-failure rate is 0.8005 and B/default's 0.6343, against the 5% precondition (S55, §9.1). Utility sanity passed (A 0.799, B 0.816) and all four tables verified at exactly 10,000 rows, so the stop is about the sampler, not the tables' size. The chain check gives 21 of 23 (§2.11). **B5 complete (2026-10-24)**: both pipelines, twelve job scripts, `assoc/{plan,b5_checks}.py`, `docs/ar/RUNBOOK.md`, both Adult smoke chains passing (23/23 and 20/20), `phase1-prereg-adult` tagged and pushed. Next: the user reads the verdict and decides (Prompt 8); seeds 1 and 2 are not run. Earlier: **B4 complete (2026-10-12).** All Phase-2 code built and tested: the lever check (§10.1), D1-D3 with the §7.5 efficiency metrics, the C port with its four required checks passing (three CPU tests and GPU job 41262), the tuning grid approved by the user and written to `configs/ar/phase2.yaml`, and the go/no-go evaluator giving every §11 outcome on hand-made tables. Phase 2 still runs only after a dataset's Gate 2 is GO. pytest 418. Next: B5 (Prompt 6). Earlier: **B3 complete (2026-10-12).** The §5.2 flags added with the vanilla default path unchanged (GPU check A); `assoc/sample.py`, `assoc/score.py` and `assoc/gate2.py` built and tested; floors and real-data references committed for all three CONFIRMED datasets; the Adult seed-0 floor and test-side counts exact against §2.1; both GPU checks passed; pytest 304. Next: B4 (Prompt 5). Earlier: **B2 complete (2026-10-12).** Rule pipeline and metrics ported and proven against the reference module and the §4.8 regression; profiler matches its Adult REFERENCE output; wilt smoke end to end; diabetes_UCI and BRFSS cards CONFIRMED with data, rules and recorded Gate 1. **Gate 1 passes only on adult**: diabetes_UCI fails at all three seeds and BRFSS fails at seed 0, so by §13 G9 both are reported and stopped (§2.7), which the user accepted on 2026-10-12 (Q13, option (a)). Phase 1 therefore covers adult only. Next: B3 (Prompt 4) |
 | Superseded document | The web spec doc "Association-Rule Calibration for ReTabSyn: Reproducible Experiment Specification" (claude.ai/code/artifact/143e617a-aec5-4e0b-a970-05e18fc315a7). Where it differs from `docs/ar/*`, `docs/ar` wins. Main differences: data built from `adult.zip` (same rows); the definition of vanilla; the two sampling settings; the environment; the flags; open questions Q2–Q5 |
 
 ## 2. Evidence register
@@ -749,6 +749,87 @@ when a model will be fitted, and an empty table returns NaN metrics with the fla
 table has no row with a label the card lists". No metric value changed; the 1-epoch smoke needed it
 because such a model parses almost nothing.
 
+### 2.11 Adult Phase 1, seed 0 (ACTUAL, the first real run; 2026-10-25)
+
+The first run of the real experiment, submitted with
+`./slurm/ar/run_phase1.sh --dataset adult --seeds 0` from `docs/ar/RUNBOOK.md`. Every number here
+is ACTUAL: a GReaT/ReTabSyn run on `dgx-v100-01`, scored against the held-out test split.
+
+**Gate 2's verdict: `STOP: precondition failed`** (`docs/ar/adult/gate2.md`,
+`results/ar/adult/gate2.json`). Two of §9.1's preconditions fail:
+
+- B/model seed 0: parse-failure rate **0.8005**, not below 0.05 (S55)
+- B/default seed 0: parse-failure rate **0.6343**, not below 0.05
+
+§9.1 says to stop and report without interpreting calibration, so the evaluator did not evaluate
+the §9.2 conditions. Utility sanity passed (A 0.799325, B 0.815788, well inside the 0.01 band) and
+all four tables verified at exactly 10,000 rows: the stop is about **how the rows had to be
+obtained**, not about the tables being short.
+
+| table | rows | sequences generated | parse-failure rate |
+|---|---|---|---|
+| A/model | 10,000 | ~10,500 | 0.0439 |
+| A/default | 10,000 | ~10,100 | 0.0054 |
+| B/model | 10,000 | ~50,000 | **0.8005** |
+| B/default | 10,000 | 27,400 | **0.6343** |
+
+B's 10,000 rows are therefore a heavily selected subset -- the rows the model happened to write
+well -- which is exactly the situation the precondition exists to catch. The dominant failure
+reason is `missing_columns` (36,210 of B/model's failures): the model stops before all 15 columns
+are written.
+
+**Metrics, target rules, recomputed by the evaluator from the saved tables** (reported, not
+interpreted; the precondition failure means the A-vs-B comparison is not admissible):
+
+| setting | table | wMAE | exaggeration | exception retention | hardening |
+|---|---|---|---|---|---|
+| model | floor | 0.0295 | 0.0119 | 1.0152 | 0.0000 |
+| model | A | 0.0357 | 0.0156 | 0.9547 | 0.0000 |
+| model | B | 0.1320 | 0.1127 | 0.3453 | 0.1143 |
+| default | A | 0.0861 | 0.0743 | 0.5451 | 0.0571 |
+| default | B | 0.1634 | 0.1469 | 0.0813 | 0.4286 |
+
+**B's training itself was healthy**, which is what makes the sampler result worth reporting:
+exit 0 in 7 min 13 s, loss 1.0529 -> 0.2309, `rewards/margins` 0.7466 -> 4.4872 rising, no NaN. The
+Q14 guard fired **816** times (`capital-gain` 420, `capital-loss` 396, 0 categorical) with 397
+identical pairs of which 67 are quirk #2 -- every count identical to the read-only CPU measurement
+of §4.3, which is the proof that the guard is deterministic.
+
+**Wall times (ACTUAL, the real sizes), for tightening `JOB_MINUTES`:** `train_A` 33 min 23 s
+(50 epochs), `train_B` 7 min 13 s, `sample A/model` 5 min 16 s, `sample A/default` 5 min 18 s,
+`sample B/model` 25 min 39 s, `sample B/default` 16 min 15 s, `score` 46 min, `gate2` 60 min. Every
+limit held with room: `score` used 15% of its 5 h and `gate2` 10% of its 10 h.
+
+**Chain check: 21 of 23** (`runs/adult/b5_checks_phase1.json`). The two that do not pass are the
+`gate2` job's exit 1, which is how the evaluator signals a verdict that is not GO, and `git status`,
+which saw the verdict files before they were committed.
+
+**Four bugs in our own code, found by the first real run and all fixed with tests.** None touched a
+protocol setting, a threshold or a vanilla file:
+
+1. **B's GPU guard was too lax.** Job 42774 passed a 12 GB check on a device holding another user's
+   process with 16,187 MiB free, then OOMed: B needs about 16 GB (it held 14.75 GiB and asked for
+   1.23 GiB more). The guard is now 20 GB, so a shared device makes the job exit 75 without
+   training instead of crashing inside torch.
+2. **The row parser and the frame builder disagreed.** `parse_text` accepted a numeric cell whenever
+   `float()` could read it, and `float("4E2106")` is `inf`; `typed_frame` uses `pd.to_numeric`,
+   which refuses it. Job 42909 collected all 10,000 rows and then died building `samples.csv`. A row
+   is now valid only when every numeric column is **finite**, which puts such values in
+   `numeric_unparsable` (§7.6). It surfaced on B because B's model emits far more malformed
+   numerics than A's. The three tables already finished were checked cell by cell and hold no
+   non-finite value, so the stricter rule would have accepted exactly the same rows.
+3. **A finished GPU step still demanded a GPU.** The job scripts check the device before Python
+   reaches its "already has DONE" check, so on a resubmitted chain `train_B` failed 75 with nothing
+   left to do (job 42926) and left everything behind it `DependencyNeverSatisfied`. `assoc.plan`
+   gained a `done` mode and every GPU script now asks it first; `train_B` then skipped in 7 s.
+4. **Scoring one seed truncated a committed table.** `commit_floor` wrote only the seeds it had just
+   scored, so scoring seed 0 -- which the runbook recommends doing first -- rewrote
+   `results/ar/adult/phase1/floor_and_real/summary.{csv,md}` with a single row and dropped the
+   seed-1 and seed-2 rows. The per-seed JSONs are the record and survived; the summary is now
+   derived from every seed on disk, and the regenerated file is byte-identical to the committed one.
+
+**What was not run:** Adult seeds 1 and 2, and all of Phase 2 (which §10 allows only after a GO).
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
@@ -936,7 +1017,7 @@ Mirrors `roadmap.md`. Tick each item with the date and the artifact path.
 - [x] **B2 (2026-10-12):** rules, metrics, baselines and the profiler ported into `assoc/`, dataset-agnostic (`itemize`, `rules`, `mine_rules`, `metrics`, `baselines`, `augment`, `profile`, `config`); `configs/ar/rules.yaml` = S11–S29 + S51; the §4.8 regression exact for Adult seeds 0–2 and Adult Gate 1 PASS (103/105/102); every §2.1 seed-0 check exact; function-by-function equivalence with `reference/ar/assoc_audit.py`; the profiler reproduces its Adult REFERENCE output (§13 G5); wilt DRAFT card smoked end to end (`runs/wilt/smoke/`); diabetes_UCI and BRFSS cards CONFIRMED after the user's 13 decisions, with data, rules and Gate 1 recorded. **Gate 1 fails for diabetes_UCI (all seeds) and BRFSS (seed 0), so both are marked not runnable (§13 G9); no threshold was changed.** pytest 171/171. Artifacts: `results/ar/{adult,diabetes_UCI,BRFSS}/` (data manifest, profile, rules), §2.7
 - [x] **B3 (2026-10-12):** the protocol §5.2 flags added to `pretrain.py` and `DPOFeatureAndTarget.py`, the diff limited to them and each guarded so the default path passes the same arguments as before (`tests/test_vanilla_flags.py`); the order-invariant augmented-frame hash, tested against a direct `smote.generate_smote_synthetic` call; `assoc/{vanilla,train,sample,utility,privacy,score,gate2,b3_checks}.py`; the §4.8-style regression for the floor is exact at Adult seed 0 (target wMAE 0.0295, exaggeration +0.0119, retention 1.015; held-out wMAE 0.0292; real test forbidden rate 0.63%; test-side Married → Male 4,149 / 3,683); floors and real-data references committed for adult, diabetes_UCI and BRFSS; the Gate 2 evaluator gives every §9.2 outcome on hand-made tables and was smoked end to end; GPU check A (the vanilla path with no new flag) and GPU check B (the sampler, both settings) passed in job 41146; pytest 304/304. Artifacts: `results/ar/<d>/phase1/floor_and_real/`, `runs/env_check/b3_checks.json`, §2.8
 - [x] **B4 (2026-10-12):** the lever check (§10.1), reproducing the REFERENCE lever count on Adult seed 0 (30 of 67 target rules have a column that fixes the consequent for ≥ 80% of region rows) and decomposing the gap with the identity exact to 1.7e-16; D1–D3 with the §7.5 efficiency metrics and the raking invariant (0 stuck, largest deviation 9.4e-05 < 1e-4 on a STAND-IN pool); `assoc/calibrate.py` ported from `reference/ar/retabsyn_calibration.py` and proven pair-by-pair equivalent to it, with **all four required C checks passing** (q = 1 exactly equals `DPOPositiveTrainer`'s loss; `pref_prob` reaches the loss through TRL 0.13; the ", " junction and EOS; GPU job 41262 moved the log-ratio +0.9879 at lambda = +1.0, 20/20 pairs); the tuning grid approved once by the user and written to `configs/ar/phase2.yaml` with its selection rule and utility guard; `assoc/gonogo.py` giving every §11 outcome on hand-made tables and recomputing the §2.1 floor exactly in a live plumbing run; pytest 418/418. Artifacts: `runs/env_check/b4_checks.json`, `slurm/ar_b4_checks-41262.out`, §2.9
-- [x] **B5 complete (2026-10-24, Prompt 6).** `slurm/ar/{pipeline.sh,run_phase1.sh,run_phase2.sh}` and the twelve job scripts; `assoc/plan.py` (preflight, `--time` limits, the §8.2/§10.9 matrix, run paths) and `assoc/b5_checks.py` (the chain checker); `configs/ar/phase2_smoke.yaml` (sizes only, pinned by a test); `docs/ar/RUNBOOK.md`; every dry-run prints the full matrix and every refusal was exercised on disk; the Q14 guard and the Q15 accumulation flag added with four proofs each (`tests/test_degenerate_guard.py`, `tests/test_vanilla_flags.py`); `phase1-prereg-adult` tagged and pushed; pytest 515. **Both Adult smoke chains now pass end to end through SLURM**: Phase 1 23 of 23 checks, Phase 2 20 of 20, where the lever gate firing is reported as `ESCALATED (expected, smoke pool)` because a 300-row pool is far below the protocol's size -- outside a smoke it stays a stop. **Scope: Adult only.** Gate 1 passes for no other dataset (§2.7, Q13), so diabetes_UCI's and BRFSS's Phase-1 smokes were cancelled on 2026-10-24 rather than delay the real Adult runs; both got as far as `prepare`, A and their two A-samples on 2026-10-12, which is what a smoke of a not-runnable dataset can show. Artifacts: `runs/adult/smoke/`, `runs/adult/smoke/b5_checks_phase{1,2}.json`, §2.10
+- [x] **B5 complete (2026-10-24, Prompt 6).** `slurm/ar/{pipeline.sh,run_phase1.sh,run_phase2.sh}` and the twelve job scripts; `assoc/plan.py` (preflight, `--time` limits, the §8.2/§10.9 matrix, run paths) and `assoc/b5_checks.py` (the chain checker); `configs/ar/phase2_smoke.yaml` (sizes only, pinned by a test); `docs/ar/RUNBOOK.md`; every dry-run prints the full matrix and every refusal was exercised on disk; the Q14 guard and the Q15 accumulation flag added with four proofs each (`tests/test_degenerate_guard.py`, `tests/test_vanilla_flags.py`); `phase1-prereg-adult` tagged and pushed; pytest 523. **Both Adult smoke chains now pass end to end through SLURM**: Phase 1 23 of 23 checks, Phase 2 20 of 20, where the lever gate firing is reported as `ESCALATED (expected, smoke pool)` because a 300-row pool is far below the protocol's size -- outside a smoke it stays a stop. **Scope: Adult only.** Gate 1 passes for no other dataset (§2.7, Q13), so diabetes_UCI's and BRFSS's Phase-1 smokes were cancelled on 2026-10-24 rather than delay the real Adult runs; both got as far as `prepare`, A and their two A-samples on 2026-10-12, which is what a smoke of a not-runnable dataset can show. Artifacts: `runs/adult/smoke/`, `runs/adult/smoke/b5_checks_phase{1,2}.json`, §2.10
 
 **Run (user) and report:**
 
@@ -982,6 +1063,8 @@ Append entries; never edit past ones.
 
 | Date | Decision | By | Notes |
 |---|---|---|---|
+| 2026-10-25 | **Adult Phase 1 seed 0 run, and stopped by Gate 2** with `STOP: precondition failed`: B's parse-failure rates are 0.8005 and 0.6343 against the 5% limit (S55). No threshold was touched; the verdict is the protocol working as written (§9.1 forbids interpreting calibration when a precondition fails). Seeds 1 and 2 not run; Phase 2 not reachable without a GO | Claude Code (run), the protocol (verdict) | §2.11, `docs/ar/adult/gate2.md` |
+| 2026-10-25 | Four bugs in our own code, found by that run and fixed with tests: B's GPU guard raised to 20 GB after a measured OOM; a sampled row is valid only when its numbers are **finite** (`float("4E2106")` is `inf`, which `pd.to_numeric` refuses); a GPU job whose folder has DONE no longer asks for a GPU (`assoc.plan --mode done`); and `commit_floor` derives the committed summary from every seed on disk, after scoring seed 0 alone dropped the seed-1 and seed-2 rows. None changed a setting, a threshold or a vanilla file | Claude Code | §2.11, commits `80a39e8`, `5f04cb8` |
 | 2026-10-24 | **A smoke's lever escalation is reported, not failed.** In `--smoke`, a `lever` job that exits 3 is shown by `assoc.b5_checks` as `ESCALATED (expected, smoke pool)` with its mix share, and is excluded from "every job exited 0"; a real run keeps treating it as a stop that fails both checks. The gate itself is unchanged -- only how a smoke's result is read, because a 300-row pool cannot tell us anything about the method | User (decision), Claude Code (implementation) | §2.10, `assoc/b5_checks.py` |
 | 2026-10-24 | **B5's dataset scope is Adult.** diabetes_UCI's and BRFSS's Phase-1 smoke chains were cancelled (jobs 42752-42760, 42763-42771) rather than delay the real Adult runs: neither passes Gate 1 (§2.7, Q13), so neither will ever be run, and a smoke on them proves nothing the Adult chain has not already proven | User | §5 B5, §2.10 |
 | 2026-10-24 | The tuning -> C handoff is covered on the CPU (`tests/test_tuning_handoff.py`), the one link a smoke cannot exercise because it passes C its grid point as flags. `SELECTION_KEYS` moved to `assoc/calibrate.py` (where the file is read) and the resolution factored into `calibrate.resolve_grid_point`; writing the test found that C's manifest recorded `grid_point_source` as a bare filename, now the path actually read | User (request), Claude Code | §2.10 |

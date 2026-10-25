@@ -1,0 +1,238 @@
+{
+  "dataset": "adult",
+  "card_sha256": "3b348862e661b136d1e4b5086a84c4c1ea14f1fdb3a1cf3ec07f5f3c44872dff",
+  "verdict": "STOP: precondition failed",
+  "reasons": [
+    "B/model seed 0: parse-failure rate 0.8005 is not below 0.05",
+    "B/default seed 0: parse-failure rate 0.6343 is not below 0.05"
+  ],
+  "seeds": [
+    0
+  ],
+  "group": "target",
+  "inputs": {
+    "floor": {
+      "0": {
+        "n_rules_total": 67,
+        "n_rules": 67,
+        "MAE": 0.045796809549937464,
+        "wMAE": 0.029549431470094496,
+        "exaggeration": 0.01188540858545898,
+        "exception_retention": 1.0152404606005871,
+        "hardening_rate": 0.0,
+        "logit_slope": 0.8801550280471542,
+        "rules_missing_in_syn": 0,
+        "rules_missing_in_real": 0
+      }
+    },
+    "metrics": {
+      "model": {
+        "A": {
+          "0": {
+            "n_rules_total": 67,
+            "n_rules": 67,
+            "MAE": 0.04436850832889801,
+            "wMAE": 0.03572374807525593,
+            "exaggeration": 0.015603476285367365,
+            "exception_retention": 0.9547382794277713,
+            "hardening_rate": 0.0,
+            "logit_slope": 0.9674617377517228,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          }
+        },
+        "B": {
+          "0": {
+            "n_rules_total": 67,
+            "n_rules": 67,
+            "MAE": 0.165104507733503,
+            "wMAE": 0.13202527614675483,
+            "exaggeration": 0.11270195879262235,
+            "exception_retention": 0.3452623316735755,
+            "hardening_rate": 0.11428571428571428,
+            "logit_slope": 0.8415097834076175,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          }
+        }
+      },
+      "default": {
+        "A": {
+          "0": {
+            "n_rules_total": 67,
+            "n_rules": 67,
+            "MAE": 0.09500978377697619,
+            "wMAE": 0.08605181470012323,
+            "exaggeration": 0.07432504102351231,
+            "exception_retention": 0.5451117976645544,
+            "hardening_rate": 0.05714285714285714,
+            "logit_slope": 1.1810905024837552,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          }
+        },
+        "B": {
+          "0": {
+            "n_rules_total": 67,
+            "n_rules": 67,
+            "MAE": 0.195413356558572,
+            "wMAE": 0.16340479841599928,
+            "exaggeration": 0.14691999140067,
+            "exception_retention": 0.08129439621152311,
+            "hardening_rate": 0.42857142857142855,
+            "logit_slope": 1.333982371762177,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          }
+        }
+      }
+    },
+    "utility": {
+      "A": {
+        "0": 0.799325281206691
+      },
+      "B": {
+        "0": 0.8157878353262213
+      }
+    },
+    "tables": [
+      {
+        "stage": "A",
+        "setting": "model",
+        "seed": 0,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/s0/samples/A_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.04388564872358734,
+        "sampling_seed": 7000,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "c94594e59a11a7df37975ea6b9756f8c0a6e652c47b6f978855494dc957c19fb",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/s0/samples/A_model/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "model",
+        "seed": 0,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/s0/samples/B_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.8005186515060841,
+        "sampling_seed": 7100,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "c94594e59a11a7df37975ea6b9756f8c0a6e652c47b6f978855494dc957c19fb",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/s0/samples/B_model/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "default",
+        "seed": 0,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/s0/samples/A_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.0053709966182613885,
+        "sampling_seed": 7010,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "c94594e59a11a7df37975ea6b9756f8c0a6e652c47b6f978855494dc957c19fb",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/s0/samples/A_default/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "default",
+        "seed": 0,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/s0/samples/B_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.634262307073367,
+        "sampling_seed": 7110,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "c94594e59a11a7df37975ea6b9756f8c0a6e652c47b6f978855494dc957c19fb",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/s0/samples/B_default/samples.csv"
+      }
+    ],
+    "artifacts": {
+      "rules_s0": "/u/student/2023/es23btech11010/ReTabSyn/results/ar/adult/rules/s0",
+      "A_model_s0": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/s0/samples/A_model",
+      "B_model_s0": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/s0/samples/B_model",
+      "A_default_s0": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/s0/samples/A_default",
+      "B_default_s0": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/s0/samples/B_default"
+    }
+  },
+  "preconditions": {
+    "passes": false,
+    "problems": [
+      "B/model seed 0: parse-failure rate 0.8005 is not below 0.05",
+      "B/default seed 0: parse-failure rate 0.6343 is not below 0.05"
+    ],
+    "tables_expected": 4,
+    "tables_verified": 4,
+    "rows_per_table": 10000,
+    "parse_failure_max": 0.05,
+    "utility_tolerance": 0.01,
+    "mean_primary_utility": {
+      "A": 0.799325281206691,
+      "B": 0.8157878353262213
+    }
+  },
+  "model_setting": null,
+  "default_setting": null,
+  "strongest_case": null,
+  "no_problem": null,
+  "settled_questions": null,
+  "report": "/u/student/2023/es23btech11010/ReTabSyn/docs/ar/adult/gate2.md"
+}

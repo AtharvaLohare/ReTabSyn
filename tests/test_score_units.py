@@ -18,6 +18,7 @@ from assoc.gate2 import _table_entry
 from assoc.itemize import Itemizer
 from assoc.privacy import closest_distances, dcr_summary, exact_copy_share, score_privacy
 from assoc.rules import Rule
+from assoc import score
 from assoc.score import markdown_table, order_diagnostics, order_positions, rule_table
 from tests.conftest import base_card, card_from, write_csv
 
@@ -230,3 +231,38 @@ def test_markdown_table_handles_missing_cells():
 
 def test_markdown_table_of_nothing():
     assert markdown_table([]) == "(no rows)"
+
+
+# --------------------------------------------- the committed floor summary
+def _floor_scored(seed: int) -> dict:
+    """The little of a scored floor that `summary_row` reads."""
+    return {
+        "dataset": "tiny",
+        "seed": seed,
+        "label": "floor_and_real",
+        "rows": 1000,
+        "association": {"target": {"n_rules": 10 + seed, "wMAE": 0.01 * (seed + 1)}},
+        "forbidden": {"rate": 0.0, "real_test_rate": 0.0},
+    }
+
+
+def test_scoring_one_seed_keeps_the_seeds_already_committed(tmp_path, monkeypatch, tiny):
+    """A seed-0 run used to rewrite the committed table with a single row.
+
+    The runbook recommends running seed 0 first, so on 2026-10-25 scoring the
+    real Adult seed 0 dropped the seed-1 and seed-2 floor rows from
+    `results/ar/adult/phase1/floor_and_real/summary.csv`. The per-seed JSONs
+    are the record; the summary is derived from all of them.
+    """
+    monkeypatch.setenv("ASSOC_RESULTS", str(tmp_path / "results"))
+    csv, columns, numeric = tiny
+    card = card_from(tmp_path, base_card(csv, columns, numeric))
+
+    folder = score.commit_floor(card, {s: _floor_scored(s) for s in (0, 1, 2)})
+    assert len(pd.read_csv(folder / "summary.csv")) == 3
+
+    # ... and now only seed 0 is re-scored.
+    score.commit_floor(card, {0: _floor_scored(0)})
+    table = pd.read_csv(folder / "summary.csv")
+    assert list(table["seed"]) == [0, 1, 2]
+    assert sorted(p.name for p in folder.glob("s*.json")) == ["s0.json", "s1.json", "s2.json"]

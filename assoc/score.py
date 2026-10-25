@@ -466,10 +466,16 @@ def commit_floor(card: Card, scored_by_seed: dict[int, dict]) -> Path:
     """Write the committed floor / real-data reference table (§7.1, §7.3)."""
     folder = results_root() / card.name / "phase1" / FLOOR_LABEL
     folder.mkdir(parents=True, exist_ok=True)
-    rows = []
     for seed in sorted(scored_by_seed):
-        scored = scored_by_seed[seed]
-        write_json(folder / f"s{seed}.json", scored)
+        write_json(folder / f"s{seed}.json", scored_by_seed[seed])
+    # The summary is derived from every seed on disk, not only the seeds this
+    # command scored: the runbook recommends running seed 0 first, and that
+    # used to rewrite the committed table with one row, dropping the seeds
+    # scored earlier (seen on 2026-10-25). The per-seed JSONs are the record.
+    rows = []
+    for path in sorted(folder.glob("s*.json"), key=lambda q: int(q.stem[1:])):
+        seed = int(path.stem[1:])
+        scored = scored_by_seed.get(seed) or json.loads(path.read_text())
         rows.append(summary_row(scored))
     pd.DataFrame(rows).to_csv(folder / "summary.csv", index=False)
     (folder / "summary.md").write_text(_format_markdown(card, rows))
