@@ -59,7 +59,11 @@ for arg in "$@"; do
 done
 
 ar_banner "AR train B: ${DATASET}, seed ${SEED}"
-ar_gpu_report 12000
+# Measured on 2026-10-25 (job 42774): B held 14.75 GiB and asked for 1.23 GiB
+# more on a device with 16,187 MiB free, so 12 GB was too lax a guard and the
+# job reached torch before failing. 20 GB is that peak plus headroom; a device
+# with less is another user's, and the job exits 75 instead of crashing.
+ar_gpu_report 20000
 ar_workdir "${RUNS}/${DATASET}/jobs/B_s${SEED}"
 
 python -m assoc.train --dataset "${DATASET}" --seed "${SEED}" --stage B "$@"

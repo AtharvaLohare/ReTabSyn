@@ -98,7 +98,7 @@ def parse_text(text: str, columns: Sequence[str], numeric: Iterable[str]) -> tup
     ``_convert_text_to_tabular_data`` (split on ``,`` then on ``" is "``, first
     occurrence of each known column wins); the acceptance rule is stricter: a
     row is valid only when every card column is present, no value is the text
-    ``"None"``, and every numeric column parses as a number.
+    ``"None"``, and every numeric column parses as a finite number.
     """
     known = set(columns)
     numeric = set(numeric)
@@ -116,8 +116,14 @@ def parse_text(text: str, columns: Sequence[str], numeric: Iterable[str]) -> tup
         return record, order, "missing_columns"
     for col in numeric:
         try:
-            float(record[col])
+            value = float(record[col])
         except (TypeError, ValueError):
+            return record, order, "numeric_unparsable"
+        # `float()` is laxer than the typing of samples.csv: it reads "4E2106"
+        # and "1e400" as inf and "nan" as NaN, which `pd.to_numeric` rejects
+        # and no column of a real table holds. Count them where they belong
+        # rather than accept a row the frame cannot be built from.
+        if not math.isfinite(value):
             return record, order, "numeric_unparsable"
     return record, order, None
 

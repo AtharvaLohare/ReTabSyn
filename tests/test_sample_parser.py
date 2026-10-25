@@ -98,6 +98,30 @@ def test_an_unparsable_numeric_value_is_a_failure(adult):
     assert reason == "numeric_unparsable"
 
 
+@pytest.mark.parametrize("text", ["4E2106", "1e400", "-1e400", "inf", "-inf", "nan"])
+def test_a_numeric_value_that_is_not_finite_is_a_failure(adult, text):
+    """`float()` accepts all of these; `pd.to_numeric` does not, and job 42909
+    crashed building samples.csv after the row parser had let "4E2106" through
+    (2026-10-25). A row is valid only when every numeric column is finite."""
+    values = dict(ADULT_VALUES, age=text)
+    record, order, reason = parse(adult, serialize(values, ADULT_ORDER))
+    assert reason == "numeric_unparsable"
+
+
+def test_a_table_of_accepted_rows_always_types(adult):
+    """What the crash really showed: the parser and `typed_frame` must agree."""
+    rows, orders = [], []
+    for text in ("38", "4E2106", "0", "nan", "17"):
+        values = dict(ADULT_VALUES, age=text)
+        record, order, reason = parse(adult, serialize(values, ADULT_ORDER))
+        if reason is None:
+            rows.append(record)
+            orders.append(order)
+    assert len(rows) == 3
+    frame = typed_frame(rows, adult)
+    assert list(frame["age"]) == [38, 0, 17]
+
+
 def test_a_non_numeric_categorical_value_is_fine(adult):
     values = dict(ADULT_VALUES, occupation="Machine-op-inspct")
     record, order, reason = parse(adult, serialize(values, ADULT_ORDER))
