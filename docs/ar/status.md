@@ -1,6 +1,6 @@
 # Status, evidence and decision log
 
-Last updated: 2026-10-25. **The first real run is done: Adult Phase 1, seed 0, ACTUAL.** Gate 2's verdict is `STOP: precondition failed` -- B's two tables have parse-failure rates of 0.8005 and 0.6343, far above the 5% limit (S55), so §9.1 forbids interpreting the calibration comparison. B5 is complete; the run exposed four bugs in our own code, all fixed with tests. pytest 523.
+Last updated: 2026-10-25. **The first real run is done: Adult Phase 1, seed 0, ACTUAL.** Gate 2's verdict is `STOP: precondition failed` -- B's two tables have parse-failure rates of 0.8005 and 0.6343, far above the 5% limit (S55), so §9.1 forbids interpreting the calibration comparison. B5 is complete; the run exposed four bugs in our own code, all fixed with tests. pytest 523. **The cause of B's parse failures is now measured (§2.12): vanilla quirk #1 erodes the `", "` separator, so B drops it mid-row and the parser loses columns. That raises Q16, which only the user can settle, and nothing more should run for adult until it is settled.**
 Update this file at the end of every Claude Code session: the snapshot, the checklist and the decision log.
 
 ## 1. Snapshot
@@ -13,7 +13,7 @@ Update this file at the end of every Claude Code session: the snapshot, the chec
 | Datasets | The code must be general to all datasets (user, 2026-10-11): everything dataset-specific lives in dataset cards (`datasets.md`, protocol §13). Chosen for this build (user, 2026-10-11): `adult` (reference), `diabetes_UCI` and `BRFSS` (study), plus `wilt` as a pipeline check only. Cards CONFIRMED on disk for `adult`, `diabetes_UCI` and `BRFSS` (2026-10-12); `wilt` stays DRAFT by decision. **Runnable set after Gate 1: `adult` only** (Q13, option (a)) |
 | Model runs (A, B, C) | NOT RUN. The only GPU work so far is the environment check, the two B3 checks and the B4 check (all SMOKE): a 50-row, 1-epoch vanilla A + B run, 200-row sampling in each setting, and a 20-pair C overfit, jobs 41144, 41146 and 41262 on `dgx-v100-01`, `runs/env_check/` |
 | Rule pipeline on real Adult data | Ported to `assoc/` and reproduced on the cluster for seeds 0–2: every §4.8 count and every §2.1 seed-0 check is exact (§2.7). The REFERENCE numbers (Claude web sandbox) are unchanged |
-| Current phase | **RUN started (2026-10-25): Adult Phase 1 seed 0 is complete and Gate 2 has stopped it.** Verdict `STOP: precondition failed` (`docs/ar/adult/gate2.md`, `results/ar/adult/gate2.json`): B/model's parse-failure rate is 0.8005 and B/default's 0.6343, against the 5% precondition (S55, §9.1). Utility sanity passed (A 0.799, B 0.816) and all four tables verified at exactly 10,000 rows, so the stop is about the sampler, not the tables' size. The chain check gives 21 of 23 (§2.11). **B5 complete (2026-10-24)**: both pipelines, twelve job scripts, `assoc/{plan,b5_checks}.py`, `docs/ar/RUNBOOK.md`, both Adult smoke chains passing (23/23 and 20/20), `phase1-prereg-adult` tagged and pushed. Next: the user reads the verdict and decides (Prompt 8); seeds 1 and 2 are not run. Earlier: **B4 complete (2026-10-12).** All Phase-2 code built and tested: the lever check (§10.1), D1-D3 with the §7.5 efficiency metrics, the C port with its four required checks passing (three CPU tests and GPU job 41262), the tuning grid approved by the user and written to `configs/ar/phase2.yaml`, and the go/no-go evaluator giving every §11 outcome on hand-made tables. Phase 2 still runs only after a dataset's Gate 2 is GO. pytest 418. Next: B5 (Prompt 6). Earlier: **B3 complete (2026-10-12).** The §5.2 flags added with the vanilla default path unchanged (GPU check A); `assoc/sample.py`, `assoc/score.py` and `assoc/gate2.py` built and tested; floors and real-data references committed for all three CONFIRMED datasets; the Adult seed-0 floor and test-side counts exact against §2.1; both GPU checks passed; pytest 304. Next: B4 (Prompt 5). Earlier: **B2 complete (2026-10-12).** Rule pipeline and metrics ported and proven against the reference module and the §4.8 regression; profiler matches its Adult REFERENCE output; wilt smoke end to end; diabetes_UCI and BRFSS cards CONFIRMED with data, rules and recorded Gate 1. **Gate 1 passes only on adult**: diabetes_UCI fails at all three seeds and BRFSS fails at seed 0, so by §13 G9 both are reported and stopped (§2.7), which the user accepted on 2026-10-12 (Q13, option (a)). Phase 1 therefore covers adult only. Next: B3 (Prompt 4) |
+| Current phase | **RUN started (2026-10-25): Adult Phase 1 seed 0 is complete and Gate 2 has stopped it.** Verdict `STOP: precondition failed` (`docs/ar/adult/gate2.md`, `results/ar/adult/gate2.json`): B/model's parse-failure rate is 0.8005 and B/default's 0.6343, against the 5% precondition (S55, §9.1). Utility sanity passed (A 0.799, B 0.816) and all four tables verified at exactly 10,000 rows, so the stop is about the sampler, not the tables' size. The chain check gives 21 of 23 (§2.11). **B5 complete (2026-10-24)**: both pipelines, twelve job scripts, `assoc/{plan,b5_checks}.py`, `docs/ar/RUNBOOK.md`, both Adult smoke chains passing (23/23 and 20/20), `phase1-prereg-adult` tagged and pushed. **Cause found and recorded 2026-10-25 (§2.12):** vanilla quirk #1 joins the DPO prompt and completion with nothing between them, so DPO teaches B that a value is followed by the next column name; B's mean P(`","`) at a column boundary is 0.7238 against A's 0.9333, and 0.142 at the first boundary. 92% of B's failures are `missing_columns`. Next: the user settles **Q16** (report and stop / add a §5.2 separator flag and rerun B / both). Seeds 1 and 2 are not run. Earlier: **B4 complete (2026-10-12).** All Phase-2 code built and tested: the lever check (§10.1), D1-D3 with the §7.5 efficiency metrics, the C port with its four required checks passing (three CPU tests and GPU job 41262), the tuning grid approved by the user and written to `configs/ar/phase2.yaml`, and the go/no-go evaluator giving every §11 outcome on hand-made tables. Phase 2 still runs only after a dataset's Gate 2 is GO. pytest 418. Next: B5 (Prompt 6). Earlier: **B3 complete (2026-10-12).** The §5.2 flags added with the vanilla default path unchanged (GPU check A); `assoc/sample.py`, `assoc/score.py` and `assoc/gate2.py` built and tested; floors and real-data references committed for all three CONFIRMED datasets; the Adult seed-0 floor and test-side counts exact against §2.1; both GPU checks passed; pytest 304. Next: B4 (Prompt 5). Earlier: **B2 complete (2026-10-12).** Rule pipeline and metrics ported and proven against the reference module and the §4.8 regression; profiler matches its Adult REFERENCE output; wilt smoke end to end; diabetes_UCI and BRFSS cards CONFIRMED with data, rules and recorded Gate 1. **Gate 1 passes only on adult**: diabetes_UCI fails at all three seeds and BRFSS fails at seed 0, so by §13 G9 both are reported and stopped (§2.7), which the user accepted on 2026-10-12 (Q13, option (a)). Phase 1 therefore covers adult only. Next: B3 (Prompt 4) |
 | Superseded document | The web spec doc "Association-Rule Calibration for ReTabSyn: Reproducible Experiment Specification" (claude.ai/code/artifact/143e617a-aec5-4e0b-a970-05e18fc315a7). Where it differs from `docs/ar/*`, `docs/ar` wins. Main differences: data built from `adult.zip` (same rows); the definition of vanilla; the two sampling settings; the environment; the flags; open questions Q2–Q5 |
 
 ## 2. Evidence register
@@ -830,6 +830,92 @@ protocol setting, a threshold or a vanilla file:
 
 **What was not run:** Adult seeds 1 and 2, and all of Phase 2 (which §10 allows only after a GO).
 
+### 2.12 Why B's parse-failure rate is 0.80: vanilla quirk #1 erodes the ", " separator (ACTUAL models, CPU probe; 2026-10-25)
+
+§2.11 recorded the rate. This section records the cause, measured on the two seed-0 models
+themselves. It is a **diagnosis, not a protocol number**: nothing here changes a setting, a
+threshold or the Gate 2 verdict.
+
+**The failure is a format collapse, not a content problem.** 92% of B/model's failures
+(37,037 of 40,130) are `missing_columns`, and the saved examples show the separator gone:
+`fnlwgt is 225142education is Some-college`, `education-num is 10marital-status is Never-married`.
+The parser then reads two fields as one and the row is short.
+
+| table | sequences generated | failures | rate | dominant mode |
+|---|---|---|---|---|
+| A/model | 10,500 | 459 | 0.0439 | missing_columns 437 |
+| A/default | 10,100 | 54 | 0.0054 | missing_columns 54 |
+| B/model | 50,200 | 40,130 | 0.8005 | missing_columns 37,037 |
+| B/default | 27,400 | 17,342 | 0.6343 | missing_columns 15,062 |
+
+A and B share the sampler, the generation config, the parser and the prompt. The only difference
+between them is the DPO stage, so the stage is the cause.
+
+**The probe.** 100 real seed-0 training rows (`runs/adult/data/s0/adult_n1000_s0.csv`) were written
+as GReaT writes them (`", ".join("%s is %s")`, `be_great/great_dataset.py:64`), teacher-forced
+through each model on the CPU, and the probability each model puts on the separator comma was read
+off at every column boundary (1,500 boundaries per model).
+
+| | A (vanilla GReaT) | B (A + ReTabSyn DPO) |
+|---|---|---|
+| mean P(",") at a boundary | 0.9333 | 0.7238 |
+| median | 1.0000 | 0.9177 |
+| "," is the top-1 token | 1,400 / 1,500 (93.3%) | 1,169 / 1,500 (77.9%) |
+| boundaries with P(",") < 0.1 | 100 | 194 |
+
+A's 100 misses are the one boundary per row where the row really ends and `<|endoftext|>` wins, so
+A is right at **1,400 of 1,400** real boundaries. B's extra 231 misses prefer the **next column
+name** instead: `f` (fnlwgt) 91, `work` (workclass) 84, `mar` 23, `education` 17, `occup` 3.
+
+**Broken down by boundary, the loss is front-loaded** (mean P(","), same 100 rows):
+
+| boundary | A | B |
+|---|---|---|
+| age → workclass | 1.000 | **0.142** |
+| workclass → fnlwgt | 1.000 | **0.219** |
+| fnlwgt → education | 1.000 | 0.664 |
+| education → education-num | 1.000 | 0.906 |
+| education-num → marital-status | 1.000 | 0.701 |
+| marital-status → occupation | 1.000 | 0.719 |
+| occupation → relationship | 1.000 | 0.968 |
+| relationship → race | 1.000 | 0.922 |
+| race → sex | 1.000 | 0.981 |
+| sex → capital-gain | 1.000 | 0.957 |
+| capital-gain → capital-loss | 1.000 | 0.993 |
+| capital-loss → hours-per-week | 1.000 | 0.987 |
+| hours-per-week → native-country | 1.000 | 0.975 |
+| native-country → income | 1.000 | **0.712** |
+
+**The mechanism is vanilla quirk #1** (§4.3; audit §8.2 #1). `create_perturbed_dataset` builds a
+pair as `prompt = ", ".join(... for columns[:min_perturbed_idx])` and
+`chosen = ", ".join(... for columns[min_perturbed_idx:])` (`DPOFeatureAndTarget.py:316-332`), and
+TRL concatenates the two with nothing between them. Every DPO example therefore teaches the model
+that at that junction the token after a value is the **next column name**, not `", "`. DPO raises
+the chosen sequence's likelihood, so it raises exactly that. The junction sits at
+`min_perturbed_idx`, the smaller of the two perturbed column indices (two pairs per row, quirk #5),
+which skews to the first columns -- and Type I pairs put it just before the target column `income`.
+The measured profile is that distribution: deepest after columns 1 and 2, a second dip before
+`income`, near-intact in the middle.
+
+At sampling time nothing teacher-forces the comma back in, so B drops it early in the row, the row
+loses columns, and four rows in five are discarded.
+
+**Our C does not have this bug.** `assoc/calibrate.py:86,90` appends the comma to the prompt on
+purpose, with the quirk named in the comment. So a Phase-2 comparison of B against C would compare
+a model that keeps quirk #1 with one that does not, and part of any difference would be formatting
+rather than calibration. That is the open decision recorded as Q16 (§6).
+
+**What this does not say.** It does not say whether B distorts association rules. The 10,000 B rows
+that survived are the 20% the parser accepted, which is not a random subsample, so B's metrics in
+§2.11 are confounded by that selection -- which is why §9.1 refuses to interpret them and why the
+verdict is `STOP: precondition failed`.
+
+**Reproducing it.** Two short CPU scripts, written this session and kept out of the package because
+they hardcode Adult paths and would fail the G1 literal scan: the per-model probe and the
+per-boundary breakdown. If the finding goes into the report they should become one generic
+`assoc/` entry point driven by the card, with tests. Models probed:
+`runs/adult/phase1/s0/A/trained_base_gpt2_adult_n1000_s0_0` and `runs/adult/phase1/s0/B/model`.
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
@@ -1056,6 +1142,7 @@ Answered on 2026-10-11 (Prompt 1), in one message from the user: "Confirm everyt
 | Q14 | **Vanilla B cannot build its pairs** (two degenerate cases in `create_perturbed_dataset`).** `DPOFeatureAndTarget.py:242` calls `np.random.choice(other_quantiles)` with an empty list whenever a numeric column's `pd.qcut(col, Q=10, duplicates='drop')` collapses to a single bin. On the SMOTE-augmented Adult frame that is `capital-gain` and `capital-loss` (over 90% zeros): seeds 0 and 2 collapse both, seed 1 collapses `capital-loss`. So B crashes on **every Adult seed**, at pair construction, before the first optimiser step — a full 50-epoch run fails identically, and Adult is the only runnable dataset (Q13). diabetes_UCI and BRFSS have no such column. The public code never met this because the authors' own `data/adult.csv` drops `fnlwgt`, `capital-gain` and `capital-loss` (§4.1), while S01 keeps all 15 UCI columns | Not Claude Code's call: every route touches a protected file or a binding setting. (a) **Add one guard to `DPOFeatureAndTarget.py`**: when a column's quantile bounds give fewer than two bins, leave that column unperturbed for that pair and count it. Identical behaviour wherever vanilla does not raise, so B stays the vanilla baseline everywhere it can run; cost: a new entry in protocol §5.2, a decision-log entry and a deviation line in the report. (b) Treat such a column as categorical in the same place (vanilla's own `len(unique) <= 15` branch: draw a different existing value) — also a vanilla edit, and it changes the kind of perturbation for those columns. (c) Add `capital-gain` and `capital-loss` to the Adult card's `drop_columns`, as the authors' file did: no vanilla edit, but it changes S01 and the Adult card, so the committed rules, bins, forbidden pairs and floors must all be re-made and the preregistration re-done. (d) Set `--perturb_target_prob 1.0`: no vanilla edit, but it drops Type I/II correlation pairs entirely and so changes S34 and what B is. **Recommended: (a)** — the minimal change, bit-identical on every path where vanilla runs today, and it keeps the data, the rules and the preregistration intact | Before any Phase-1 run of model B | **Answered 2026-10-13: option (a).** The guard is in, as `--allow_degenerate_perturbation`, default OFF so unflagged vanilla still raises; all our B runs pass it. Fallback: leave that column unperturbed for that pair, no draw consumed. Every run's manifest records the firings and the `chosen == rejected` counts split by cause (the guard vs quirk #2). All four proofs are in `tests/test_degenerate_guard.py` and `test_vanilla_flags.py`. Recorded as a **deviation** in protocol §5.2 and §4.3; it changes no threshold and no setting, so `phase1-prereg-adult` stands and was neither moved nor recreated |
 | Q15 | **B does not fit on a V100 at S34's batch size for long rows.** BRFSS's B got through pair building and then raised `torch.OutOfMemoryError` in its own first training step: our process held 31.36 GB of the 31.74 GB device and asked for 5.15 GB more (job 41329, SMOKE). DPO keeps four forward passes per step (policy and reference, chosen and rejected), and GPT-2's 50,257-wide logits at 273 tokens x batch 64 are about 3.5 GB each, so S34's per-device batch of 64 cannot fit long rows. Adult's rows are 142 tokens, about half that, and were never reached because of Q14. diabetes_UCI (333 tokens) would be worse than BRFSS | Not Claude Code's call, and **not urgent**: both datasets that hit it are already not runnable (Q13), so this blocks only their smoke tests and any dataset added through Prompt 7. The options are: (a) add `--gradient_accumulation_steps` to the protocol §5.2 flag list and keep S34's effective batch of 64 (8 x 8, say), which is the same optimiser step up to floating point and leaves the setting intact; (b) lower `--batch_size` for long-row datasets, which changes S34 for those datasets; (c) accept that B needs a larger GPU for rows above about 200 tokens and record it. Recommended: (a) if a long-row dataset is ever run, (c) otherwise | Before any Phase-1 run of a dataset whose rows are longer than Adult's | **Pre-approved 2026-10-13, conditionally: option (a), but only if Adult's B itself runs out of memory.** Then add `--gradient_accumulation_steps` (default unset = vanilla) and run per-device batch 32 x 2 steps, so S34's effective batch stays 64, logged as a deviation. Nothing changes otherwise, and nothing was changed for Q15 in Prompt 6: Adult's B trained without it |
 | Q11 | Each chosen dataset's open card decisions (`datasets.md` §2) | Settled with profiler evidence in Prompt 3 (later datasets: Prompt 7) | Before that dataset's prereg tag | **Answered 2026-10-12 (Prompt 3):** all 13 items of the card decision list as recommended. diabetes_UCI and BRFSS cards are CONFIRMED; wilt stays DRAFT. Details in §7 |
+| Q16 | **Vanilla quirk #1 makes B unusable on Adult: it drops the `", "` separator and four rows in five fail to parse (0.8005 model, 0.6343 default, against the 5% precondition S55).** The cause is measured, not inferred (§2.12): the DPO pairs join prompt and completion with nothing between them (`DPOFeatureAndTarget.py:316-332`, audit §8.2 #1), so DPO teaches the model that the token after a value is the next column name. B's mean P(`","`) at a boundary falls from A's 0.9333 to 0.7238, and to 0.142 at the first boundary. Gate 2 therefore stops at §9.1 and Phase 2 cannot start. Our C already fixes the quirk (`assoc/calibrate.py:86,90`), so B-vs-C would partly compare formatting, not calibration | Not Claude Code's call: every route touches a protected file or ends the experiment. (a) **Report it and stop for Adult** — "the published ReTabSyn DPO stage destroys GReaT's row format at N = 1,000" is a real finding, but no dataset then reaches Phase 2 and the calibration question is never tested. (b) **Add a §5.2 flag that joins prompt and completion with `", "`** (default OFF = vanilla, exactly the Q14 pattern), retrain B on seed 0 and re-run its two samples, the score and Gate 2, logged as a second deviation; about 35 min of GPU plus about 1h45 of CPU. (c) **Both** — keep the broken B as a reported finding and run the fixed B as the baseline C is compared against. Recommended: **(c)**. (a) alone throws away the experiment over a formatting bug the authors' own 12-column Adult file never exposed, and the fix is smaller and better evidenced than Q14's, which the user approved | Before anything else runs for adult | **Open.** Raised 2026-10-25 after the seed-0 run |
 
 ## 7. Decision log
 
@@ -1063,6 +1150,7 @@ Append entries; never edit past ones.
 
 | Date | Decision | By | Notes |
 |---|---|---|---|
+| 2026-10-25 | **Cause of B's parse failures measured, and raised as Q16.** The failure is a format collapse: 92% of B/model's 40,130 failures are `missing_columns`, and B's mean probability on the `","` separator at a column boundary is 0.7238 against A's 0.9333, falling to 0.142 at the first boundary, with the next column name taking the mass instead. The mechanism is vanilla quirk #1: the DPO pairs join prompt and completion with nothing between them, so DPO rewards omitting the separator. Nothing was fixed: the quirk is one B keeps (§4.3), and a flag to change it is a protected-file decision for the user (Q16). Recorded only | Claude Code (measurement); Q16 is the user's | §2.12, §6 Q16; probe on the seed-0 A and B models |
 | 2026-10-25 | **Adult Phase 1 seed 0 run, and stopped by Gate 2** with `STOP: precondition failed`: B's parse-failure rates are 0.8005 and 0.6343 against the 5% limit (S55). No threshold was touched; the verdict is the protocol working as written (§9.1 forbids interpreting calibration when a precondition fails). Seeds 1 and 2 not run; Phase 2 not reachable without a GO | Claude Code (run), the protocol (verdict) | §2.11, `docs/ar/adult/gate2.md` |
 | 2026-10-25 | Four bugs in our own code, found by that run and fixed with tests: B's GPU guard raised to 20 GB after a measured OOM; a sampled row is valid only when its numbers are **finite** (`float("4E2106")` is `inf`, which `pd.to_numeric` refuses); a GPU job whose folder has DONE no longer asks for a GPU (`assoc.plan --mode done`); and `commit_floor` derives the committed summary from every seed on disk, after scoring seed 0 alone dropped the seed-1 and seed-2 rows. None changed a setting, a threshold or a vanilla file | Claude Code | §2.11, commits `80a39e8`, `5f04cb8` |
 | 2026-10-24 | **A smoke's lever escalation is reported, not failed.** In `--smoke`, a `lever` job that exits 3 is shown by `assoc.b5_checks` as `ESCALATED (expected, smoke pool)` with its mix share, and is excluded from "every job exited 0"; a real run keeps treating it as a stop that fails both checks. The gate itself is unchanged -- only how a smoke's result is read, because a 300-row pool cannot tell us anything about the method | User (decision), Claude Code (implementation) | §2.10, `assoc/b5_checks.py` |
