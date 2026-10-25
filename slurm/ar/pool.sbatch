@@ -63,6 +63,7 @@ ROWS="${1:?${USAGE}}"
 shift 1
 
 ar_banner "AR pool: ${DATASET}, seed ${SEED}, ${ROWS} rows"
+ar_skip_if_done "${DATASET}" "${SEED}" pool "${SMOKE_FLAG[@]}" && exit 0
 ar_gpu_report 4000
 ar_workdir "${RUNS}/${DATASET}/jobs/pool_s${SEED}"
 

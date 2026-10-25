@@ -65,6 +65,7 @@ ROWS="${3:?${USAGE}}"
 shift 3
 
 ar_banner "AR sample: ${DATASET}, seed ${SEED}, ${STAGE}/${SETTING}, ${ROWS} rows"
+ar_skip_if_done "${DATASET}" "${SEED}" sample --stage "${STAGE}" --setting "${SETTING}" "${SMOKE_FLAG[@]}" && exit 0
 ar_gpu_report 4000
 ar_workdir "${RUNS}/${DATASET}/jobs/sample_${STAGE}_${SETTING}_s${SEED}"
 

@@ -66,6 +66,7 @@ from .vanilla import (
     phase2_dir,
     phase2_table_dir,
     pretrain_command,
+    samples_dir,
     stage_dir,
     training_csv,
 )
@@ -487,6 +488,34 @@ def job_paths(card: Card, seed: int, *, smoke: bool = False) -> dict:
     return paths
 
 
+JOB_FOLDERS = ("A", "B", "C", "pool", "sample")
+
+
+def job_folder(card: Card, seed: int, job: str, *, stage: str | None = None,
+               setting: str | None = None, smoke: bool = False) -> Path:
+    """The run folder one GPU job writes, so the job script can see its DONE.
+
+    The job scripts check the GPU before Python runs, and a device another user
+    is holding makes them exit 75. A step that already has DONE recomputes
+    nothing (CLAUDE.md), so it must not ask for a GPU at all -- job 42926
+    failed exactly that way on 2026-10-25.
+    """
+    seed = int(seed)
+    if job == "A":
+        return stage_dir(card, seed, STAGE_A, smoke=smoke)
+    if job == "B":
+        return stage_dir(card, seed, STAGE_B, smoke=smoke)
+    if job == "C":
+        return phase2_table_dir(card, seed, STAGE_C, smoke=smoke)
+    if job == "pool":
+        return phase2_table_dir(card, seed, POOL, smoke=smoke)
+    if job == "sample":
+        if not stage or not setting:
+            raise PlanError("a sample job needs --stage and --setting")
+        return samples_dir(card, seed, stage, setting, smoke=smoke)
+    raise PlanError(f"unknown job {job!r}; expected one of {', '.join(JOB_FOLDERS)}")
+
+
 def print_shell(values: dict) -> None:
     """Shell variables for the pipeline scripts to ``eval``."""
     for name, value in values.items():
@@ -699,13 +728,27 @@ def main(argv=None) -> int:
     parser.add_argument("--seed", type=int, default=None, help="one seed (frame-hash mode)")
     parser.add_argument("--phase", type=int, default=1, choices=[1, 2])
     parser.add_argument("--mode", default="check",
-                        choices=["check", "env", "paths", "matrix", "frame-hash", "json"])
+                        choices=["check", "env", "paths", "matrix", "frame-hash", "json",
+                                 "done"])
+    parser.add_argument("--job", default=None, choices=list(JOB_FOLDERS),
+                        help="done mode: which job's folder to look at")
+    parser.add_argument("--stage", default=None, help="done mode, sample jobs: A, B or C")
+    parser.add_argument("--setting", default=None, help="done mode, sample jobs: model or default")
     parser.add_argument("--require-rules", action="store_true",
                         help="a missing rule set is a refusal, not a warning")
     parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args(argv)
 
     card = load_card(args.dataset)
+
+    if args.mode == "done":
+        seed = args.seed if args.seed is not None else args.seeds[0]
+        folder = job_folder(card, seed, args.job, stage=args.stage,
+                            setting=args.setting, smoke=args.smoke)
+        if (folder / "DONE").exists():
+            print(f"[skip] {folder} already has DONE; no GPU needed (CLAUDE.md).")
+            return 0
+        return 1
 
     if args.mode == "frame-hash":
         seed = args.seed if args.seed is not None else args.seeds[0]

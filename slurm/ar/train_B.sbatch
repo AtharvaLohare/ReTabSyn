@@ -63,6 +63,7 @@ ar_banner "AR train B: ${DATASET}, seed ${SEED}"
 # more on a device with 16,187 MiB free, so 12 GB was too lax a guard and the
 # job reached torch before failing. 20 GB is that peak plus headroom; a device
 # with less is another user's, and the job exits 75 instead of crashing.
+ar_skip_if_done "${DATASET}" "${SEED}" B "${SMOKE_FLAG[@]}" && exit 0
 ar_gpu_report 20000
 ar_workdir "${RUNS}/${DATASET}/jobs/B_s${SEED}"
 

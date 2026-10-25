@@ -163,6 +163,19 @@ ar_run() {
 #
 #   ar_gpu_report <needed MiB>
 AR_GPU_BUSY_EXIT=75                 # EX_TEMPFAIL: transient, requeue later
+# A finished step recomputes nothing (CLAUDE.md), so it must not wait for, or be
+# refused by, a GPU another user is holding: ask the plan before checking the
+# device. Job 42926 (2026-10-25) failed 75 although its folder had DONE.
+ar_skip_if_done() {
+  local out
+  if out="$(python -m assoc.plan --dataset "${1}" --seed "${2}" --mode done --job "${3}" \
+            "${@:4}" 2>/dev/null)"; then
+    echo "${out}"
+    return 0
+  fi
+  return 1
+}
+
 ar_gpu_report() {
   local need="${1:-0}"
   echo "--- GPUs on $(hostname) ---"

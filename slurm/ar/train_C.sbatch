@@ -60,6 +60,7 @@ for arg in "$@"; do
 done
 
 ar_banner "AR train C: ${DATASET}, seed ${SEED}"
+ar_skip_if_done "${DATASET}" "${SEED}" C "${SMOKE_FLAG[@]}" && exit 0
 ar_gpu_report 12000
 ar_workdir "${RUNS}/${DATASET}/jobs/C_s${SEED}"
 
