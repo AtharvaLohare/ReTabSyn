@@ -304,7 +304,7 @@ def frame_hash(card: Card, seed: int, *, smoke: bool = False) -> str | None:
 
 # ----------------------------------------------------------------- preflight
 def preflight(card: Card, seeds, *, phase: int, smoke: bool = False,
-              require_rules: bool = False) -> dict:
+              require_rules: bool = False, exploratory: bool = False) -> dict:
     """Every refusal and warning for one pipeline run."""
     seeds = [int(s) for s in seeds]
     refusals: list[str] = []
@@ -355,7 +355,19 @@ def preflight(card: Card, seeds, *, phase: int, smoke: bool = False,
                 f"Phase 2 runs only after that dataset's Gate 2 is GO (§10). "
                 f"Recorded verdict: {gate2['verdict'] or 'none'} ({gate2['path']})"
             )
-            (warnings if smoke else refusals).append(message)
+            if exploratory:
+                # The user may run Phase 2 against a non-GO Gate 2 as an explicitly
+                # labelled exploratory arm (the user, 2026-10-26). It is never a
+                # silent override: the verdict it ran under is printed here and
+                # carried into every manifest, and the result is EXPLORATORY, not a
+                # §11 go/no-go outcome. The verdict itself is never edited.
+                warnings.append(
+                    f"EXPLORATORY: {message}. Running anyway at the user's explicit "
+                    f"request; every output of this run is labelled EXPLORATORY and "
+                    f"is not a §11 verdict."
+                )
+            else:
+                (warnings if smoke else refusals).append(message)
 
     return {
         "dataset": card.name,
@@ -734,6 +746,11 @@ def main(argv=None) -> int:
                         help="done mode: which job's folder to look at")
     parser.add_argument("--stage", default=None, help="done mode, sample jobs: A, B or C")
     parser.add_argument("--setting", default=None, help="done mode, sample jobs: model or default")
+    parser.add_argument("--exploratory", action="store_true",
+                        help="Phase 2 only: run against a non-GO Gate 2 as an "
+                             "explicitly labelled exploratory arm (the user, "
+                             "2026-10-26). The verdict is printed and never edited; "
+                             "the result is not a §11 outcome.")
     parser.add_argument("--require-rules", action="store_true",
                         help="a missing rule set is a refusal, not a warning")
     parser.add_argument("--smoke", action="store_true")
@@ -773,6 +790,7 @@ def main(argv=None) -> int:
                 result = preflight(
                     card, args.seeds, phase=args.phase, smoke=args.smoke,
                     require_rules=args.require_rules,
+                    exploratory=args.exploratory,
                 )
                 print_check(result)
                 values = pipeline_env(card, args.seeds, phase=args.phase, smoke=args.smoke)
@@ -783,6 +801,7 @@ def main(argv=None) -> int:
     result = preflight(
         card, args.seeds, phase=args.phase, smoke=args.smoke,
         require_rules=args.require_rules,
+        exploratory=args.exploratory,
     )
     if args.mode == "check":
         print_check(result)

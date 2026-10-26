@@ -379,3 +379,35 @@ def test_the_pipeline_env_carries_every_size_a_script_needs(tiny_run_tree):
 def test_shell_values_are_quoted(tiny_run_tree):
     line = plan._shell("AR_X", "a b'c")
     assert line == "AR_X='a b'\\''c'"
+
+
+def test_exploratory_runs_phase2_without_a_go_but_never_hides_the_verdict(tiny_run_tree):
+    """The user may run Phase 2 against a non-GO Gate 2 (2026-10-26), labelled.
+
+    The flag turns the refusal into a warning and nothing else: the recorded
+    verdict is unchanged, it is named in the warning, and the word EXPLORATORY
+    is carried so no output of such a run can be read as a §11 outcome.
+    """
+    from assoc.gate2 import VERDICT_MIXED
+    from assoc.paths import results_root
+
+    card = tiny_run_tree
+    _write_rules(card, 0, count=30, passes=True)
+    _write_context(card, 0, max_length=142)
+    folder = results_root() / card.name
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "gate2.json").write_text(json.dumps({"verdict": VERDICT_MIXED}))
+
+    # without the flag the run is refused, as before
+    assert not plan.preflight(card, [0], phase=2)["ok"]
+
+    result = plan.preflight(card, [0], phase=2, exploratory=True)
+    assert result["ok"]                                   # it runs
+    assert not result["refusals"]
+    warning = "\n".join(result["warnings"])
+    assert "EXPLORATORY" in warning                       # and says so, loudly
+    assert VERDICT_MIXED in warning                       # naming the real verdict
+    # the verdict on disk is never edited
+    assert json.loads((folder / "gate2.json").read_text())["verdict"] == VERDICT_MIXED
+    # and the flag does not invent a GO
+    assert plan.gate2_verdict(card)["is_go"] is False
