@@ -15,15 +15,19 @@ AR_DATASET_ARG=""
 AR_SEED_ARGS=()
 AR_SMOKE=0
 AR_DRY=0
+AR_EXPLORATORY=0
 
 ar_pipeline_usage() {
   cat >&2 <<USAGE
-usage: ${1} --dataset <name> [--seeds 0 1 2] [--smoke] [--dry-run]
+usage: ${1} --dataset <name> [--seeds 0 1 2] [--smoke] [--dry-run] [--exploratory]
 
-  --dataset   the card name (configs/ar/datasets/<name>.yaml)
-  --seeds     the data seeds to run (default: 0 1 2, protocol S07)
-  --smoke     tiny sizes under runs/<name>/smoke/, labelled SMOKE, never a result
-  --dry-run   print the run matrix and every sbatch command, submit nothing
+  --dataset       the card name (configs/ar/datasets/<name>.yaml)
+  --seeds         the data seeds to run (default: 0 1 2, protocol S07)
+  --smoke         tiny sizes under runs/<name>/smoke/, labelled SMOKE, never a result
+  --dry-run       print the run matrix and every sbatch command, submit nothing
+  --exploratory   run even though the preflight refuses. Every output is labelled
+                  EXPLORATORY and is not a §11 verdict. The gate's own verdict is
+                  left exactly as it stands.
 USAGE
 }
 
@@ -40,6 +44,7 @@ ar_pipeline_parse() {
         ;;
       --smoke) AR_SMOKE=1; shift ;;
       --dry-run) AR_DRY=1; shift ;;
+      --exploratory) AR_EXPLORATORY=1; shift ;;
       -h|--help) ar_pipeline_usage "${who}"; exit 0 ;;
       *) echo "unknown argument: ${1}" >&2; ar_pipeline_usage "${who}"; exit 2 ;;
     esac
@@ -69,11 +74,16 @@ ar_pipeline_plan() {
   if [ "${AR_SMOKE}" -eq 1 ]; then
     AR_SMOKE_ARGS=(--smoke)
   fi
+  AR_EXPLORATORY_ARGS=()
+  if [ "${AR_EXPLORATORY}" -eq 1 ]; then
+    AR_EXPLORATORY_ARGS=(--exploratory)
+  fi
 
   local plan_env
   if ! plan_env="$(cd "${REPO}" && python -m assoc.plan \
         --dataset "${AR_DATASET_ARG}" --phase "${phase}" --seeds "${AR_SEED_ARGS[@]}" \
-        --mode env --require-rules "${AR_SMOKE_ARGS[@]}")"; then
+        --mode env --require-rules "${AR_SMOKE_ARGS[@]}" \
+        "${AR_EXPLORATORY_ARGS[@]}")"; then
     echo "" >&2
     echo "[refuse] the preflight above rejected this run; nothing was submitted." >&2
     exit 2

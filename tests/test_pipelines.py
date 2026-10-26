@@ -106,6 +106,25 @@ def test_pipeline_refuses_when_the_preflight_refuses():
     assert "--dependency=afterok:" in text
 
 
+def test_exploratory_is_threaded_through_the_launchers_and_defaults_off():
+    """The override has to reach `assoc.plan`, and has to be off unless asked for.
+
+    `assoc.plan` already refuses to launch Phase 2 on a non-GO Gate 2; the flag
+    is useless if the shell never passes it on, and dangerous if the shell turns
+    it on by itself.
+    """
+    text = (JOB_DIR / "pipeline.sh").read_text()
+    assert "AR_EXPLORATORY=0" in text, "the override must default to off"
+    assert "--exploratory) AR_EXPLORATORY=1" in text
+    assert '"${AR_EXPLORATORY_ARGS[@]}")"' in text, "the env call must pass it on"
+    for name in PIPELINES:
+        launcher = (JOB_DIR / name).read_text()
+        assert '"${AR_EXPLORATORY_ARGS[@]}"' in launcher, (
+            f"{name}'s --mode matrix call must pass the override too, or the "
+            f"dry run disagrees with what the chain would really do"
+        )
+
+
 def test_phase1_pipeline_submits_the_whole_matrix():
     text = (JOB_DIR / "run_phase1.sh").read_text()
     for job in ("prepare.sbatch", "train_A.sbatch", "train_B.sbatch", "sample.sbatch",

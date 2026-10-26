@@ -31,7 +31,8 @@ ar_pipeline_banner 1
 
 if [ "${AR_DRY}" -eq 1 ]; then
   (cd "${REPO}" && python -m assoc.plan --dataset "${AR_DATASET}" --phase 1 \
-     --seeds "${AR_SEED_ARGS[@]}" --mode matrix "${AR_SMOKE_ARGS[@]}")
+     --seeds "${AR_SEED_ARGS[@]}" --mode matrix "${AR_SMOKE_ARGS[@]}" \
+     "${AR_EXPLORATORY_ARGS[@]}")
   echo
   echo "--- the sbatch commands this chain would submit ---" >&2
 fi

@@ -1,0 +1,77 @@
+{
+  "label": "ACTUAL (derived from scored runs)",
+  "question": "does B's rule distortion track its parse-discard rate?",
+  "arms": [
+    {
+      "arm": "B_model_s0",
+      "discard": 0.06785980611483967,
+      "target_wMAE": 0.14644631464002197,
+      "target_exception_retention": 0.8209132776999484,
+      "target_hardening_rate": 0.14705882352941177
+    },
+    {
+      "arm": "B_model_s1",
+      "discard": 0.14544522303879678,
+      "target_wMAE": 0.1376630485023581,
+      "target_exception_retention": 0.1583994225216556,
+      "target_hardening_rate": 0.24390243902439024
+    },
+    {
+      "arm": "B_model_s2",
+      "discard": 0.0867579908675799,
+      "target_wMAE": 0.09812242460596117,
+      "target_exception_retention": 0.5492307692307696,
+      "target_hardening_rate": 0.09090909090909091
+    },
+    {
+      "arm": "B_default_s0",
+      "discard": 0.052132701421800945,
+      "target_wMAE": 0.1559118012029965,
+      "target_exception_retention": 0.5008964353511921,
+      "target_hardening_rate": 0.18181818181818182
+    },
+    {
+      "arm": "B_default_s1",
+      "discard": 0.1244965855366836,
+      "target_wMAE": 0.16579024843273485,
+      "target_exception_retention": 0.11385209300005002,
+      "target_hardening_rate": 0.2926829268292683
+    },
+    {
+      "arm": "B_default_s2",
+      "discard": 0.06182568721268412,
+      "target_wMAE": 0.11756173291799131,
+      "target_exception_retention": 0.5270972531551599,
+      "target_hardening_rate": 0.10909090909090909
+    }
+  ],
+  "spearman_vs_discard": {
+    "target_wMAE": -0.02857142857142847,
+    "target_exception_retention": -0.4285714285714286,
+    "target_hardening_rate": 0.4285714285714286
+  },
+  "spearman_vs_hardening": {
+    "target_wMAE": 0.8285714285714285,
+    "target_exception_retention": -0.8285714285714285
+  },
+  "within_seed0_control": {
+    "B_model_s0_quirk1": {
+      "discard": 0.8005186515060841,
+      "target_wMAE": 0.13202527614675483,
+      "target_exception_retention": 0.3452623316735755,
+      "target_hardening_rate": 0.11428571428571428
+    },
+    "B_model_s0_sep_bs32": {
+      "discard": 0.07071833472725583,
+      "target_wMAE": 0.1392715780675888,
+      "target_exception_retention": 0.7913565426170476,
+      "target_hardening_rate": 0.09090909090909091
+    },
+    "B_model_s0": {
+      "discard": 0.06785980611483967,
+      "target_wMAE": 0.14644631464002197,
+      "target_exception_retention": 0.8209132776999484,
+      "target_hardening_rate": 0.14705882352941177
+    }
+  }
+}
