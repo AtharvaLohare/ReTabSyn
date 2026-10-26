@@ -11,9 +11,9 @@ Update this file at the end of every Claude Code session: the snapshot, the chec
 | Experiment code in the repo | B4 built: `assoc/` (paths, cards, runs, data, prepare_data, env_check, config, itemize, rules, mine_rules, metrics, baselines, augment, profile, vanilla, train, sample, utility, privacy, score, gate2, b3_checks, **lever_check, posthoc, calibrate, tune, gonogo, b4_checks**), `configs/ar/{rules.yaml,phase2.yaml}`, four cards in `configs/ar/datasets/` (adult, diabetes_UCI, BRFSS CONFIRMED; wilt DRAFT), `slurm/ar/` (`common.sh`, `pipeline.sh`, `run_phase1.sh`, `run_phase2.sh`, twelve pipeline job scripts, the env and B3/B4 check scripts), `tests/` (515 tests). Phase 1, Phase 2 and both batch pipelines are implemented; `assoc/{plan,b5_checks}.py` and `configs/ar/phase2_smoke.yaml` are the B5 additions |
 | Handoff files | `CLAUDE.md`, `docs/ar/*` (including `datasets.md`), `reference/ar/*` |
 | Datasets | The code must be general to all datasets (user, 2026-10-11): everything dataset-specific lives in dataset cards (`datasets.md`, protocol §13). Chosen for this build (user, 2026-10-11): `adult` (reference), `diabetes_UCI` and `BRFSS` (study), plus `wilt` as a pipeline check only. Cards CONFIRMED on disk for `adult`, `diabetes_UCI` and `BRFSS` (2026-10-12); `wilt` stays DRAFT by decision. **Runnable set after Gate 1: `adult` only** (Q13, option (a)) |
-| Model runs (A, B, C) | NOT RUN. The only GPU work so far is the environment check, the two B3 checks and the B4 check (all SMOKE): a 50-row, 1-epoch vanilla A + B run, 200-row sampling in each setting, and a 20-pair C overfit, jobs 41144, 41146 and 41262 on `dgx-v100-01`, `runs/env_check/` |
+| Model runs (A, B, C) | **A and B: ACTUAL on Adult, all three seeds** (Phase 1 complete 2026-10-26, §2.15). B is trained at 16 x 4 with the §5.2 separator flag. **C: running** as Phase 2 seed 0 on the `--exploratory` path, jobs 43048-43056, EXPLORATORY and not a §11 verdict. Superseded B archives kept on disk: `B_quirk1` (the published-DPO code, 0.80 parse failure) and `B_sep_bs32` (32 x 2). Earlier GPU work was the environment check and the B3/B4 checks (SMOKE), jobs 41144, 41146, 41262, `runs/env_check/` |
 | Rule pipeline on real Adult data | Ported to `assoc/` and reproduced on the cluster for seeds 0–2: every §4.8 count and every §2.1 seed-0 check is exact (§2.7). The REFERENCE numbers (Claude web sandbox) are unchanged |
-| Current phase | **RUN started (2026-10-25): Adult Phase 1 seed 0 is complete and Gate 2 has stopped it.** Verdict `STOP: precondition failed` (`docs/ar/adult/gate2.md`, `results/ar/adult/gate2.json`): B/model's parse-failure rate is 0.8005 and B/default's 0.6343, against the 5% precondition (S55, §9.1). Utility sanity passed (A 0.799, B 0.816) and all four tables verified at exactly 10,000 rows, so the stop is about the sampler, not the tables' size. The chain check gives 21 of 23 (§2.11). **B5 complete (2026-10-24)**: both pipelines, twelve job scripts, `assoc/{plan,b5_checks}.py`, `docs/ar/RUNBOOK.md`, both Adult smoke chains passing (23/23 and 20/20), `phase1-prereg-adult` tagged and pushed. **Cause found and recorded 2026-10-25 (§2.12):** vanilla quirk #1 joins the DPO prompt and completion with nothing between them, so DPO teaches B that a value is followed by the next column name; B's mean P(`","`) at a column boundary is 0.7238 against A's 0.9333, and 0.142 at the first boundary. 92% of B's failures are `missing_columns`. Next: the user settles **Q16** (report and stop / add a §5.2 separator flag and rerun B / both). Seeds 1 and 2 are not run. Earlier: **B4 complete (2026-10-12).** All Phase-2 code built and tested: the lever check (§10.1), D1-D3 with the §7.5 efficiency metrics, the C port with its four required checks passing (three CPU tests and GPU job 41262), the tuning grid approved by the user and written to `configs/ar/phase2.yaml`, and the go/no-go evaluator giving every §11 outcome on hand-made tables. Phase 2 still runs only after a dataset's Gate 2 is GO. pytest 418. Next: B5 (Prompt 6). Earlier: **B3 complete (2026-10-12).** The §5.2 flags added with the vanilla default path unchanged (GPU check A); `assoc/sample.py`, `assoc/score.py` and `assoc/gate2.py` built and tested; floors and real-data references committed for all three CONFIRMED datasets; the Adult seed-0 floor and test-side counts exact against §2.1; both GPU checks passed; pytest 304. Next: B4 (Prompt 5). Earlier: **B2 complete (2026-10-12).** Rule pipeline and metrics ported and proven against the reference module and the §4.8 regression; profiler matches its Adult REFERENCE output; wilt smoke end to end; diabetes_UCI and BRFSS cards CONFIRMED with data, rules and recorded Gate 1. **Gate 1 passes only on adult**: diabetes_UCI fails at all three seeds and BRFSS fails at seed 0, so by §13 G9 both are reported and stopped (§2.7), which the user accepted on 2026-10-12 (Q13, option (a)). Phase 1 therefore covers adult only. Next: B3 (Prompt 4) |
+| Current phase | **Adult Phase 1 complete on three seeds (2026-10-26, §2.15); Phase 2 (C) running on the exploratory path.** Gate 2 recomputed over seeds 0-2 in one pass: `STOP: precondition failed` (`docs/ar/adult/gate2.md`, `results/ar/adult/gate2.json`) -- all six B arms breach S55's 0.05 parse ceiling (0.0521-0.1454). The threshold is pre-registered and does not move. The result Phase 1 was built to measure is three for three regardless: target-rule wMAE floor 0.0295/0.0348/0.0393, A 0.0357/0.0497/0.0450, B 0.1464/0.1377/0.0981; A hardens 0.000 of the rules on every seed while B hardens 0.147/0.244/0.091. The objection that the discarded rows cause this is tested and rejected (`results/ar/adult/discard_bias_check.json`, §2.15): wMAE's Spearman against the discard rate is -0.03, against hardening +0.83. C is queued under `--exploratory` because Gate 2 is not GO; every output is labelled EXPLORATORY. A prediction is recorded in §2.15 **before** C's results exist: the lever check passed at mix share 0.4624 (threshold 0.50), but pairs on the consequent cannot move a mix term, so C can close at most ~53.8% of B's weighted gap. Earlier history: §2.11-§2.14 (seed-0 first run, the quirk #1 diagnosis, the separator fix, the batch split), B5 complete 2026-10-24, B4 2026-10-12, B3 2026-10-12, B2 2026-10-12. **Gate 1 passes only on adult** (Q13 option (a)) |
 | Superseded document | The web spec doc "Association-Rule Calibration for ReTabSyn: Reproducible Experiment Specification" (claude.ai/code/artifact/143e617a-aec5-4e0b-a970-05e18fc315a7). Where it differs from `docs/ar/*`, `docs/ar` wins. Main differences: data built from `adult.zip` (same rows); the definition of vanilla; the two sampling settings; the environment; the flags; open questions Q2–Q5 |
 
 ## 2. Evidence register
@@ -1025,6 +1025,74 @@ those checks and Gate 1 results are recorded in §2.7-§2.9, `results/ar/` and t
 `b3_checks`/`b4_checks` JSONs, all of which survive). Kept in full: both B archives with
 their weights, every manifest, every log, and the live Phase-1 tree.
 
+### 2.15 Adult Phase 1 complete, three seeds (ACTUAL; 2026-10-26)
+
+All three seeds trained, sampled and scored at 16 x 4, and Gate 2 recomputed over
+seeds 0, 1 and 2 in one pass (`docs/ar/adult/gate2.md`, `results/ar/adult/gate2.json`).
+Earlier per-seed Gate 2 jobs each overwrote that report; the committed one is the
+three-seed verdict.
+
+**Gate 2: STOP, precondition failed.** All six B arms breach S55's 0.05 parse ceiling
+(0.0521 to 0.1454). The threshold is pre-registered (`phase1-prereg-adult`) and does
+not move.
+
+**The measured result, target rules, model setting** (from
+`runs/adult/phase1/scores/*/summary.json`):
+
+| metric | arm | s0 | s1 | s2 |
+|---|---|---|---|---|
+| wMAE | floor | 0.0295 | 0.0348 | 0.0393 |
+| wMAE | A | 0.0357 | 0.0497 | 0.0450 |
+| wMAE | B | 0.1464 | 0.1377 | 0.0981 |
+| hardening | A | 0.0000 | 0.0000 | 0.0000 |
+| hardening | B | 0.1471 | 0.2439 | 0.0909 |
+
+A tracks the floor on every seed; B is 2-4x worse with no overlap between the two
+sets. A hardens no rule on any seed; B hardens 9-24% of them, so DPO makes rules
+stricter than the real data rather than merely blurring them. On seed 0, B loses
+rules outright: 66 of 67 survive in the model setting, 65 in default.
+
+**The discard is not the cause** (`results/ar/adult/discard_bias_check.json`). Since B
+breaches the parse gate, the objection is that discarding 5-15% of B's rows biases the
+rule statistics. Spearman over all six B arms:
+
+| | vs discard rate | vs hardening |
+|---|---|---|
+| wMAE | -0.03 | +0.83 |
+| exception retention | -0.43 | -0.83 |
+
+The distortion metrics predict each other, not the discard. Two checks settle it:
+
+- Within seed 0, a 12x change in discard moved wMAE almost not at all: `B_quirk1`
+  discards 0.8005 and scores 0.1320; the fixed run discards 0.0679 and scores 0.1464.
+  The change is smaller than the spread between two runs at the *same* discard
+  (`B_sep_bs32` 0.0707 -> 0.1393 versus 0.0679 -> 0.1464).
+- `B_default_s0` discards *less* than `B_model_s0` (0.0521 versus 0.0679) yet retains
+  far fewer exceptions (0.5009 versus 0.8209), the wrong direction for a filter
+  artefact. The 3-point monotonicity seen in B/model alone does not survive adding
+  the default arms.
+
+Both the lost tail rows and the degraded numeric fields follow from one cause,
+over-sharpening, which is why they move together and neither follows the discard.
+
+**Prediction recorded before C's results exist.** The lever check passed without
+escalation (`results/ar/adult/lever_check.md`, seed 0): mix share 0.4624 against the
+0.50 escalation threshold. But the gap decomposes as no-Z 0.5215 (37 rules), mix
+0.4624 (23 rules), within 0.0160 (7 rules). Among rules where a Z was found, the mix
+term carries 97% of the weight; escalation was avoided only because the no-Z rules
+dilute the share. Pairs on the consequent column cannot move a mix term (§6.1), so
+**C can address at most the within plus no-Z portion, about 53.8% of B's weighted
+gap**, even if calibration works perfectly. The mix rules are almost all one family:
+`{sex=Male} -> {relationship=Husband}` with Z=marital-status, `{marital-status=
+Married-civ-spouse} -> {sex=Male}` with Z=relationship, and so on. B has the
+husband/wife/unmarried composition wrong, which drags all of those confidences
+together.
+
+**Phase 2 (C) is running on the exploratory path.** Gate 2 is not GO, so §10 refuses
+Phase 2; the user asked for C anyway and `--exploratory` was used. Jobs 43048-43056,
+seed 0 only. Every output is labelled EXPLORATORY and is not a §11 verdict;
+`AR_PLAN_OK` still exports the honest `0`, and `gate2.json` is untouched.
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
@@ -1259,6 +1327,7 @@ Append entries; never edit past ones.
 
 | Date | Decision | By | Notes |
 |---|---|---|---|
+| 2026-10-26 | **Adult Phase 1 closed on three seeds, and C launched under `--exploratory`.** Gate 2 recomputed over seeds 0-2 in one pass (the per-seed jobs had each overwritten the report): `STOP: precondition failed`, all six B arms over S55's 0.05 parse ceiling. No threshold moved. Before launching C, the objection that the discarded rows drive B's distortion was tested over all six B arms and rejected: wMAE's Spearman against the discard rate is -0.03 against +0.83 for hardening, a 12x discard change within seed 0 moved wMAE 0.132 -> 0.146, and `B_default_s0` discards less than `B_model_s0` while retaining fewer exceptions. C then launched on seed 0 only (jobs 43048-43056), labelled EXPLORATORY. A ceiling on C is recorded in §2.15 before its results exist: the lever check passed at mix share 0.4624 against the 0.50 threshold, but pairs on the consequent cannot move a mix term, so at most ~53.8% of B's weighted gap is reachable | The user (decision to run C), Claude Code (checks, run) | §2.15, `results/ar/adult/discard_bias_check.json`, `results/ar/adult/lever_check.md` |
 | 2026-10-26 | **`--exploratory` added: Phase 2 may run against a non-GO Gate 2, labelled.** The user asked to run C and see whether it closes B's gap, rather than stop at the gate. The flag turns the §10 refusal into a warning that names the recorded verdict and carries the word EXPLORATORY; `gate2.json` is never edited and no output of such a run is a §11 outcome. What such a run can support is the paired claim "C improves on B" (both tables carry the same parse filter, so it largely cancels); what it cannot support is "C closes >= 50% of B's gap to the floor", which needs B's gap measured precisely. Built and tested (`tests/test_pipelines.py`); **not yet used** -- the user chose to wait for all three seeds' scores first, to check whether the discard biases the rule numbers at all | The user (decision), Claude Code (implementation) | §6 Q16, `assoc/plan.py`, `docs/ar/adult/gate2.md` |
 | 2026-10-26 | **S34's batch 64 is split 16 x 4 instead of 32 x 2, and all three seeds' B retrained.** Three `train_B` jobs died at the memory guard on the one crowded device SLURM kept assigning. The effective batch, and so S34, is unchanged. Also a disk cleanup: `runs/` 22 GB -> 4.9 GB, nothing in git or `results/` touched, both B archives kept whole | Claude Code, under the user's "go with A" of 2026-10-26 and Q15's approved mechanism | §2.14 |
 | 2026-10-26 | **Q16 answered: add the `", "` junction flag, run both B's.** The user chose to fix B rather than stop at the published code. `--join_with_separator` added to `DPOFeatureAndTarget.py`, default OFF, 11 tests; B retrained on seed 0. Parse failures 0.8005 → 0.0707 (model) and 0.6343 → 0.0465 (default), and the separator probability at the first boundary recovered from 0.142 to 0.940. Gate 2 is still `STOP: precondition failed`: B/model is 0.0707 against the 5% bar. The residual is numeric, not formatting, and concentrated in `capital-loss` and `fnlwgt`. **No threshold was moved and no column dropped**; both would be post-hoc changes | The user (decision), Claude Code (implementation and run) | §2.13, protocol §5.2, `docs/ar/adult/gate2.md` |
