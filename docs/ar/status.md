@@ -1093,6 +1093,64 @@ Phase 2; the user asked for C anyway and `--exploratory` was used. Jobs 43048-43
 seed 0 only. Every output is labelled EXPLORATORY and is not a §11 verdict;
 `AR_PLAN_OK` still exports the honest `0`, and `gate2.json` is untouched.
 
+### 2.16 Why post-hoc repair cannot fix B, and what raking's non-convergence shows (ACTUAL; 2026-10-26)
+
+From Phase 2 seed 0's D1-D3 run (`results/ar/adult/phase2/posthoc.{json,md}`, job
+43050, exit 0, 30 s). Label ACTUAL, EXPLORATORY (Gate 2 is not GO).
+
+**The `tol` question is settled.** `configs/ar/rules.yaml` `rake.tol = 0.0001` is the
+IPF **stopping rule**, not an acceptance criterion: `assoc/baselines.py:56` breaks out
+of the sweep loop when the max deviation falls below `tol`, otherwise it runs all 200
+`iters`. The final deviation is 0.008280, so the loop ran all 200 sweeps and **never
+converged**. The report's wording ("must end within the tolerance") overstates what
+the code enforces; the job is right to exit 0. Raising `iters` would not help, for the
+reason below.
+
+**Raking fails on exactly the rules the lever check flagged.** The eight largest
+deviations are all the `marital-status` x `sex`/`relationship` family:
+
+| deviation | rule |
+|---|---|
+| 0.00828 | `{age>=49.2, marital-status=Married-civ-spouse} -> {sex=Male}` |
+| 0.00254 | `{marital-status=Married-civ-spouse} -> {sex=Male}` |
+| 0.00208 | `{hours-per-week=40, marital-status=Married-civ-spouse} -> {sex=Male}` |
+| 0.00190 | `{marital-status=Divorced} -> {sex=Female}` |
+
+These overlap and constrain the same joint composition, so no single weight vector
+satisfies them simultaneously. This is the same object as the lever check's mix share
+of 0.4624 (§2.15), seen from a different direction.
+
+**Four rules are stuck because B generated no counterexamples at all.** A rule is stuck
+when its region has no rows with, or none without, the consequent. All four stuck rules
+sit at pool confidence exactly 1.0000:
+
+| real-data target | B's pool | rule |
+|---|---|---|
+| 0.9158 | 1.0000 | `{age=<26, sex=Female} -> {workclass=Private}` |
+| 0.9355 | 1.0000 | `{marital-status=Married-civ-spouse, workclass=Self-emp-not-inc} -> {sex=Male}` |
+| 0.9344 | 1.0000 | `{marital-status=Married-civ-spouse, sex=Female} -> {relationship=Wife}` |
+| 0.6852 | 1.0000 | `{marital-status=Divorced, sex=Male} -> {relationship=Not-in-family}` |
+
+The last is the sharpest result in the experiment so far: a rule that holds 68.5% of
+the time in real data holds in **all** 168 of B's rows. DPO erased a 31.5% minority
+outright. This is the hardening rate of §2.15 with its mechanism exposed.
+
+**Consequence: post-hoc repair is structurally impossible here, not merely inefficient.**
+No reweighting can return a region to 0.6852 when 100% of its rows are on one side; the
+rows to up-weight do not exist. That is why the efficiency numbers collapse:
+
+| table | rows | efficiency |
+|---|---|---|
+| D1 (hard filter) | 10000 | keep rate 0.9957 |
+| D2 (rejection) | **174** | acceptance 0.0058, 172 pool rows per kept row -- cannot fill a table |
+| D3 (resampling) | 10000 | ESS fraction 0.1403, duplicate share 0.2671 |
+
+D2 cannot produce a 10,000-row table from a 30,000-row pool. D3 produces one only by
+duplicating 27% of it down to an effective 1,403 rows. **This is the argument for
+training-time calibration**: the damage DPO does is the removal of rows from the
+distribution, and only a method that changes what is generated can undo it. The D arms
+were nearly dropped from the design as uninteresting; they turn out to carry this point.
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
