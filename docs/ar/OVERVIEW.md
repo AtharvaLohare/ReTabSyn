@@ -19,7 +19,7 @@ compares it against simply fixing the samples afterwards.
                 test split (sealed)        on the mining half, validated on the other half
                 <N> training rows          ─► rule set with a frozen target % per rule
                 split in half                   │
-                   │                       GATE 1 : >=20 soft rules with targets
+                   │                       GATE 1 : >=20 soft rules with confidence
                    │                            │        in [0.6, 0.97], every seed?
                    │                            │   no ──► stop this dataset, report it
                    ▼                            │ yes   (no GPU work is done)
@@ -117,7 +117,9 @@ Each group exists for one reason. None of it is method.
 ## 7. The gates, in one line each
 
 - **Gate 1** — does `<dataset>` have enough soft rules to study at `<N>` rows: at least 20 validated
-  soft rules whose target sits in [0.6, 0.97], in every seed? Below 0.6 a rule is weak, above 0.97 its
+  soft rules whose **confidence** (the target, measured on all `<N>` rows) sits in [0.6, 0.97], in
+  every seed? Support plays no part here; it is only the 2% minimum that decides what gets counted
+  at all. Below 0.6 a rule is weak, above 0.97 its
   exceptions cannot be told from noise, so the window is where exceptions exist and can be erased.
   It runs on the rules alone, before any GPU work, so a dataset that cannot answer the question is
   stopped and reported — never re-tuned.
@@ -211,7 +213,7 @@ rules by how much of the data they cover.
 
 **The borders.** Support 2%, confidence 50%, lift 1.2x, two-condition rules must beat their one-part
 versions by 2 points, significance 0.05 (Holm-corrected across all candidates on the second half),
-hard/soft at 98%, Gate 1 at >=20 rules with targets in [0.6, 0.97]. They are conventional defaults,
+hard/soft at 98%, Gate 1 at >=20 rules with confidence in [0.6, 0.97]. They are conventional defaults,
 not derived — what makes them sound is that they were frozen in `configs/ar/rules.yaml` and tagged
 before any model ran, and apply identically to every method and every dataset.
 
