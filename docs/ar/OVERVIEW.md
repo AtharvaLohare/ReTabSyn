@@ -193,3 +193,24 @@ the truth would mean a method that only works when it is not needed.
 **One subtlety.** The target is not just noisy, it is slightly *too strong*: rules got in because they
 looked strong on the 1,000 rows. The real rows' own exaggeration is **+0.012** (ACTUAL, seed 0), so the
 gates always read exaggeration as **model minus floor**, never raw.
+
+**How a rule gets in.** The two halves have separate jobs: rules are *found* on the first 500,
+then re-counted from scratch on the second 500 — a rule cannot fail on the rows it was picked for.
+The never-married rule held at 50% then 51%, so it stayed; a fluke drops to the base rate and is
+deleted. 457 proposals → 137 survivors. Only then is the percentage frozen, on all 1,000 rows.
+
+**Why some weak-looking rules count.** Confidence is "how often it holds"; lift is "how much the
+condition changed the odds". `{never-married} -> {age<26}` holds only 50.6% of the time, but under-26
+is 19% overall, so the condition makes it 2.6x more likely. Both kinds matter, and the metrics weight
+rules by how much of the data they cover.
+
+**The borders.** Support 2%, confidence 50%, lift 1.2x, two-condition rules must beat their one-part
+versions by 2 points, significance 0.05 (Holm-corrected across all candidates on the second half),
+hard/soft at 98%, Gate 1 at >=20 rules with targets in [0.6, 0.97]. They are conventional defaults,
+not derived — what makes them sound is that they were frozen in `configs/ar/rules.yaml` and tagged
+before any model ran, and apply identically to every method and every dataset.
+
+**What is stored per seed** (`results/ar/<dataset>/rules/s{0,1,2}/`): `rules.json` (every rule with
+its counts, percentage, uncertainty, hard/soft and group), `bins.json` (the frozen ruler),
+`forbidden.json` (pairs that should essentially never occur), `summary.json` (the funnel and the
+Gate 1 verdict).
