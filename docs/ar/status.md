@@ -1151,6 +1151,57 @@ training-time calibration**: the damage DPO does is the removal of rows from the
 distribution, and only a method that changes what is generated can undo it. The D arms
 were nearly dropped from the design as uninteresting; they turn out to carry this point.
 
+### 2.17 Seeds 1 and 2 replicate §2.16, and C's predicted ceiling is revised upward (ACTUAL; 2026-10-26)
+
+Jobs 43057-43059, all exit 0. Still before any C result exists.
+
+**The lever check passes on every seed, and seed 0 was the worst case.**
+
+| seed | rules | within | mix | no Z | mix share | escalate |
+|---|---|---|---|---|---|---|
+| 0 | 67 | 0.0160 | 0.4624 | 0.5215 | 0.4624 | False |
+| 1 | 88 | 0.0149 | 0.3826 | 0.6025 | 0.3826 | False |
+| 2 | 97 | 0.0362 | 0.2489 | 0.7149 | 0.2489 | False |
+
+**This revises the prediction in §2.15.** That number, "C can close at most about 53.8%
+of B's weighted gap", was computed on seed 0 alone, which was the only seed scored at
+the time. The reachable portion is within + no-Z, and it differs materially by seed:
+
+| seed | 0 | 1 | 2 | mean |
+|---|---|---|---|---|
+| C's ceiling | 0.5375 | 0.6174 | 0.7511 | 0.6353 |
+
+So the standing prediction is **54%, 62% and 75% per seed, mean 64%**, not a flat 54%.
+The direction of the §2.15 claim is unchanged -- a large part of B's gap is structurally
+out of the lever's reach on every seed -- but the size was understated by generalising
+one seed. Recorded before C's scores exist, as the original was.
+
+**D1-D3 replicate closely.**
+
+| seed | D2 rows | D2 acceptance | D3 ESS | D3 duplicates | stuck | rake max dev |
+|---|---|---|---|---|---|---|
+| 0 | 174 | 0.0058 | 0.1403 | 0.2671 | 4 | 0.0083 |
+| 1 | 149 | 0.0050 | 0.1376 | 0.2759 | 2 | 0.0400 |
+| 2 | 165 | 0.0055 | 0.1764 | 0.2681 | 3 | 0.0254 |
+
+D2 fails to fill a table on all three seeds (149-174 rows from a 30,000-row pool).
+Raking fails to converge on all three, and by a wider margin on seeds 1 and 2 than on
+seed 0. Every stuck rule on every seed sits at pool confidence exactly 1.0000:
+
+| seed | real | B | rule |
+|---|---|---|---|
+| 1 | 0.9697 | 1.0000 | `{married, occupation=Transport-moving} -> {relationship=Husband}` |
+| 1 | 0.9032 | 1.0000 | `{married, workclass=Local-gov} -> {relationship=Husband}` |
+| 2 | 0.9737 | 1.0000 | `{married, occupation=Craft-repair} -> {relationship=Husband}` |
+| 2 | 0.9375 | 1.0000 | `{married, workclass=Self-emp-not-inc} -> {relationship=Husband}` |
+| 2 | 0.9667 | 1.0000 | `{married, race=Black} -> {relationship=Husband}` |
+
+**One qualification on §2.16's headline.** Seed 0's
+`{divorced, sex=Male} -> {relationship=Not-in-family}`, 0.6852 collapsing to 1.0000, is
+the most extreme single case in the experiment, not a typical one: seeds 1 and 2's stuck
+rules start from 0.90-0.97. What replicates universally is the *collapse to exactly
+1.0000*, not the size of the drop. §2.16 should be read that way.
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
