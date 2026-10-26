@@ -28,7 +28,7 @@ EXPECTED_FLAGS = {
         "--pair_split_seed", "--skip_final_sample",
         # Q15, the user's conditional approval of 2026-10-13: B needs about
         # 18 GB at S34's batch 64, which a shared V100 does not always have, so
-        # the effective batch is kept at 64 as 32 x 2 accumulation steps.
+        # the effective batch is kept at 64 as 16 x 4 accumulation steps.
         "--gradient_accumulation_steps",
         # The degenerate-perturbation guard (Q14 option (a), the user on
         # 2026-10-13). Like --skip_final_sample it is a store_true, so with the

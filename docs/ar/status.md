@@ -997,6 +997,34 @@ guard, while nine of the sixteen devices had over 28,000 MiB free. The guard was
 the same device gave job 42774 a CUDA OOM. Resubmitted once per CLAUDE.md; the second
 submission drew a usable device.
 
+### 2.14 B's batch split, and a disk cleanup (2026-10-26)
+
+**S34's effective batch of 64 is now run as 16 x 4 accumulation steps, not 32 x 2.**
+Nothing about S34 changes: the effective batch is still 64 and the optimiser step is the
+same up to floating point. Only the peak memory changes.
+
+Why: B at 32 x 2 needs about 16 GiB, and SLURM repeatedly assigned `train_B` device 2 of
+`dgx-v100-01`, which has another user's process on it and only 16,185 MiB free. Three B
+jobs died there in a row (42968, 42992, 43001), each in about 9 s at the guard, while
+devices 14 and 15 sat with over 32,000 MiB free. The guard was right, not conservative:
+job 42774 took a CUDA OOM at exactly that much free memory. Splitting the batch four
+ways roughly halves the peak, so B fits on any device; the `train_B` guard is lowered
+from 20,000 to 15,000 MiB to match. Q15's decision of 2026-10-13 approved the mechanism
+(accumulation, S34 preserved); this is a finer split of it, recorded here.
+
+All three seeds are retrained at 16 x 4 so that every seed is formed identically. The
+32 x 2 seed-0 run is kept as `runs/adult/phase1/s0/B_sep_bs32` with a README; its
+numbers are §2.13's and stand as measured, but they are superseded.
+
+**Disk.** `runs/` went from 22 GB to 4.9 GB, and the volume from 65% to 59% full
+(83 GB free). Nothing in `results/` or git was touched; `runs/` is git-ignored. Removed:
+seven 949 MB `optimizer.pt` files (Adam state that nothing here ever resumes from),
+`runs/adult/smoke` (6.1 GB; B5's results are recorded in §2.10 and its checks JSON), and
+the model weights under `runs/env_check`, `runs/diabetes_UCI` and `runs/BRFSS` (8 GB;
+those checks and Gate 1 results are recorded in §2.7-§2.9, `results/ar/` and the
+`b3_checks`/`b4_checks` JSONs, all of which survive). Kept in full: both B archives with
+their weights, every manifest, every log, and the live Phase-1 tree.
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
@@ -1231,6 +1259,7 @@ Append entries; never edit past ones.
 
 | Date | Decision | By | Notes |
 |---|---|---|---|
+| 2026-10-26 | **S34's batch 64 is split 16 x 4 instead of 32 x 2, and all three seeds' B retrained.** Three `train_B` jobs died at the memory guard on the one crowded device SLURM kept assigning. The effective batch, and so S34, is unchanged. Also a disk cleanup: `runs/` 22 GB -> 4.9 GB, nothing in git or `results/` touched, both B archives kept whole | Claude Code, under the user's "go with A" of 2026-10-26 and Q15's approved mechanism | §2.14 |
 | 2026-10-26 | **Q16 answered: add the `", "` junction flag, run both B's.** The user chose to fix B rather than stop at the published code. `--join_with_separator` added to `DPOFeatureAndTarget.py`, default OFF, 11 tests; B retrained on seed 0. Parse failures 0.8005 → 0.0707 (model) and 0.6343 → 0.0465 (default), and the separator probability at the first boundary recovered from 0.142 to 0.940. Gate 2 is still `STOP: precondition failed`: B/model is 0.0707 against the 5% bar. The residual is numeric, not formatting, and concentrated in `capital-loss` and `fnlwgt`. **No threshold was moved and no column dropped**; both would be post-hoc changes | The user (decision), Claude Code (implementation and run) | §2.13, protocol §5.2, `docs/ar/adult/gate2.md` |
 | 2026-10-25 | **Cause of B's parse failures measured, and raised as Q16.** The failure is a format collapse: 92% of B/model's 40,130 failures are `missing_columns`, and B's mean probability on the `","` separator at a column boundary is 0.7238 against A's 0.9333, falling to 0.142 at the first boundary, with the next column name taking the mass instead. The mechanism is vanilla quirk #1: the DPO pairs join prompt and completion with nothing between them, so DPO rewards omitting the separator. Nothing was fixed: the quirk is one B keeps (§4.3), and a flag to change it is a protected-file decision for the user (Q16). Recorded only | Claude Code (measurement); Q16 is the user's | §2.12, §6 Q16; probe on the seed-0 A and B models |
 | 2026-10-25 | **Adult Phase 1 seed 0 run, and stopped by Gate 2** with `STOP: precondition failed`: B's parse-failure rates are 0.8005 and 0.6343 against the 5% limit (S55). No threshold was touched; the verdict is the protocol working as written (§9.1 forbids interpreting calibration when a precondition fails). Seeds 1 and 2 not run; Phase 2 not reachable without a GO | Claude Code (run), the protocol (verdict) | §2.11, `docs/ar/adult/gate2.md` |

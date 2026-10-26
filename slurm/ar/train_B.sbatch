@@ -64,7 +64,7 @@ ar_banner "AR train B: ${DATASET}, seed ${SEED}"
 # job reached torch before failing. 20 GB is that peak plus headroom; a device
 # with less is another user's, and the job exits 75 instead of crashing.
 ar_skip_if_done "${DATASET}" "${SEED}" B "${SMOKE_FLAG[@]}" && exit 0
-ar_gpu_report 20000
+ar_gpu_report 15000
 ar_workdir "${RUNS}/${DATASET}/jobs/B_s${SEED}"
 
 python -m assoc.train --dataset "${DATASET}" --seed "${SEED}" --stage B "$@"

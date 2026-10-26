@@ -53,8 +53,8 @@ B_EPOCHS = 3                      # S34
 # S34 fixes B's effective batch at 64. It is run as 32 x 2 accumulation steps,
 # because at 64 in one step B needs about 18 GB and the shared V100 does not
 # always have it (Q15, the user's conditional approval of 2026-10-13; §4.3).
-B_BATCH_SIZE = 32                 # S34's 64, split
-B_GRAD_ACCUM = 2                  # ... into two accumulation steps
+B_BATCH_SIZE = 16                 # S34's 64, split
+B_GRAD_ACCUM = 4                  # ... into four accumulation steps (see §2.14)
 B_LEARNING_RATE = 1e-4            # S34
 N_AUG = DYNAMIC_N_AUG             # S33
 STAGE_B_LIB = "Blib"              # S38, optional and informational
