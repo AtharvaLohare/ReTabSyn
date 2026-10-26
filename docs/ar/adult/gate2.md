@@ -10,8 +10,7 @@ every seed (Q3).
 
 ## Verdict reasons
 
-- B/model seed 0: parse-failure rate 0.8005 is not below 0.05
-- B/default seed 0: parse-failure rate 0.6343 is not below 0.05
+- B/model seed 0: parse-failure rate 0.0707 is not below 0.05
 
 ## Inputs
 
@@ -30,19 +29,18 @@ every seed (Q3).
 
 - tables verified: 4 of 4, each needing exactly 10000 rows
 - parse-failure rate below 0.05 in every table (S55)
-- utility sanity: B's mean primary utility may not fall more than 0.01 below A's. A: 0.799325281206691, B: 0.8157878353262213
+- utility sanity: B's mean primary utility may not fall more than 0.01 below A's. A: 0.799325281206691, B: 0.825061811755353
 - **FAILED**
-  - B/model seed 0: parse-failure rate 0.8005 is not below 0.05
-  - B/default seed 0: parse-failure rate 0.6343 is not below 0.05
+  - B/model seed 0: parse-failure rate 0.0707 is not below 0.05
 
 ## Tables
 
 | table | rows | parse_failure_rate | verified | note |
 |---|---|---|---|---|
 | A/model s0 | 10000 | 0.0439 | True |  |
-| B/model s0 | 10000 | 0.8005 | True |  |
+| B/model s0 | 10000 | 0.0707 | True |  |
 | A/default s0 | 10000 | 0.0054 | True |  |
-| B/default s0 | 10000 | 0.6343 | True |  |
+| B/default s0 | 10000 | 0.0465 | True |  |
 
 ## Metrics, target rules
 
@@ -52,7 +50,7 @@ every seed (Q3).
 |---|---|---|---|---|---|
 | floor s0 | 0.0295 | 0.0119 | 1.0152 | 0.0000 | 67 |
 | A s0 | 0.0357 | 0.0156 | 0.9547 | 0.0000 | 67 |
-| B s0 | 0.1320 | 0.1127 | 0.3453 | 0.1143 | 67 |
+| B s0 | 0.1393 | 0.0297 | 0.7914 | 0.0909 | 65 |
 
 ### default setting
 
@@ -60,7 +58,7 @@ every seed (Q3).
 |---|---|---|---|---|---|
 | floor s0 | 0.0295 | 0.0119 | 1.0152 | 0.0000 | 67 |
 | A s0 | 0.0861 | 0.0743 | 0.5451 | 0.0571 | 67 |
-| B s0 | 0.1634 | 0.1469 | 0.0813 | 0.4286 | 67 |
+| B s0 | 0.1579 | 0.0562 | 0.4669 | 0.2000 | 67 |
 
 ## Conditions
 

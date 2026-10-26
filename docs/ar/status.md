@@ -1,6 +1,6 @@
 # Status, evidence and decision log
 
-Last updated: 2026-10-25. **The first real run is done: Adult Phase 1, seed 0, ACTUAL.** Gate 2's verdict is `STOP: precondition failed` -- B's two tables have parse-failure rates of 0.8005 and 0.6343, far above the 5% limit (S55), so §9.1 forbids interpreting the calibration comparison. B5 is complete; the run exposed four bugs in our own code, all fixed with tests. pytest 523. **The cause of B's parse failures is now measured (§2.12): vanilla quirk #1 erodes the `", "` separator, so B drops it mid-row and the parser loses columns. That raises Q16, which only the user can settle, and nothing more should run for adult until it is settled.**
+Last updated: 2026-10-25. **The first real run is done: Adult Phase 1, seed 0, ACTUAL.** Gate 2's verdict is `STOP: precondition failed` -- B's two tables have parse-failure rates of 0.8005 and 0.6343, far above the 5% limit (S55), so §9.1 forbids interpreting the calibration comparison. B5 is complete; the run exposed four bugs in our own code, all fixed with tests. pytest 523. **Q16 settled and acted on 2026-10-26: the `", "` junction flag is in, B was retrained, and the parse-failure rate fell from 0.8005 to 0.0707 (§2.13). Gate 2 still reads `STOP: precondition failed`, now on one table and by a small margin, for a different reason: ReTabSyn's DPO degrades the high-entropy and point-mass numeric columns (`capital-loss` 0.980 → 0.617, `fnlwgt` 0.429 → 0.318), which is a finding, not a bug. Next is the user's call.** pytest 534.
 Update this file at the end of every Claude Code session: the snapshot, the checklist and the decision log.
 
 ## 1. Snapshot
@@ -916,6 +916,87 @@ per-boundary breakdown. If the finding goes into the report they should become o
 `assoc/` entry point driven by the card, with tests. Models probed:
 `runs/adult/phase1/s0/A/trained_base_gpt2_adult_n1000_s0_0` and `runs/adult/phase1/s0/B/model`.
 
+### 2.13 Adult Phase 1, seed 0, with the separator flag (ACTUAL; 2026-10-26)
+
+The Q16 flag was added and B retrained on the same seed 0, same data, same rules,
+same floor and the same A. Only the junction changed. Jobs 42981-42989; the earlier
+run's B is archived under `runs/adult/phase1/s0/B_quirk1` with a README.
+
+**Verdict: `STOP: precondition failed`** again, but on one table and by a small
+margin (`docs/ar/adult/gate2.md`, `results/ar/adult/gate2.json`).
+
+**The fix worked.** Parse-failure rate, before and after:
+
+| table | with quirk #1 | with the separator | A, for scale |
+|---|---|---|---|
+| B/model | 0.8005 | **0.0707** | 0.0439 |
+| B/default | 0.6343 | **0.0465** (passes) | 0.0054 |
+
+The separator probe (§2.12's method, re-run on the new model) shows the mechanism
+repaired, not merely the symptom:
+
+| boundary | A | B with quirk #1 | B with the flag |
+|---|---|---|---|
+| age → workclass | 1.000 | 0.142 | **0.940** |
+| workclass → fnlwgt | 1.000 | 0.219 | **1.000** |
+| fnlwgt → education | 1.000 | 0.664 | **0.969** |
+| native-country → income | 1.000 | 0.712 | **1.000** |
+| (all others) | 1.000 | 0.701-0.993 | 0.999-1.000 |
+
+`missing_columns` failures fell from 37,037 to 138.
+
+**What is left is a different effect, and it is not a formatting bug.** B/model's
+remaining failures are 623 `numeric_unparsable` against 138 `missing_columns`; A/model's
+are 22 and 437. The saved examples are all malformed numbers in one column:
+`fnlwgt is 370160 (not-in-family,`, `fnlwgt is 293522 General,`, `fnlwgt is 216-216,`.
+
+A per-column value probe (teacher-forcing 100 real rows, mean probability on the value
+tokens; the same CPU method as §2.12, covering 11 of the 14 columns -- `age`,
+`education-num` and `hours-per-week` did not match cleanly and are absent) locates it:
+
+| column | A | B with the flag | change |
+|---|---|---|---|
+| capital-loss | 0.980 | 0.617 | **−0.363** |
+| fnlwgt | 0.429 | 0.318 | **−0.112** |
+| capital-gain | 0.588 | 0.577 | −0.011 |
+| workclass, education, marital-status, occupation, relationship, race, native-country, income | 0.958-1.000 | 0.969-1.000 | −0.001 to +0.012 |
+
+Only the numeric columns move, and the two that move are `capital-loss` and `fnlwgt`.
+These are the same columns the experiment already knew were awkward: `capital-gain` and
+`capital-loss` are the point-mass columns the Q14 guard fires on (816 firings at seed 0),
+and `fnlwgt`, `capital-gain` and `capital-loss` are exactly the three the authors' own
+prepared Adult file drops (audit `markdowns/main_repo_audit.md:359`) while S01 keeps all
+15. So the residual is a property of ReTabSyn's DPO on high-entropy and point-mass
+numeric columns, not a defect in our code. It is a finding for the report, not a bug to
+fix, and **no column may be dropped and no threshold moved now**: both would be changes
+made after seeing a result (§13 G9, CLAUDE.md).
+
+**Metrics (not interpretable: a precondition failed).** Recorded for the report only.
+
+| setting | table | wMAE | exaggeration | retention | hardening | n_rules |
+|---|---|---|---|---|---|---|
+| model | floor | 0.0295 | 0.0119 | 1.0152 | 0.0000 | 67 |
+| model | A | 0.0357 | 0.0156 | 0.9547 | 0.0000 | 67 |
+| model | B | 0.1393 | 0.0297 | 0.7914 | 0.0909 | 65 |
+| default | A | 0.0861 | 0.0743 | 0.5451 | 0.0571 | 67 |
+| default | B | 0.1579 | 0.0562 | 0.4669 | 0.2000 | 67 |
+
+B's exception retention rose from 0.3453 (quirk #1) to 0.7914, and its two dropped rules
+(65 of 67) are rules whose region the table never shows. Utility sanity passed: A 0.7993,
+B 0.8251.
+
+**Wall times (ACTUAL).** train_B 7:37 (was 7:13), sample B/model 5:25 (was 25:39),
+B/default 5:06 (was 16:15), score 24:58 (was 46 min), gate2 55:44. B's sampling is about
+five times faster because it no longer discards four rows in five. Chain check 21 of 23
+(`runs/adult/b5_checks_phase1.json`); the two are gate2's exit 1 for a non-GO verdict and
+the git status taken before this commit.
+
+**One failed attempt, retried once.** Jobs 42966-42974: `train_B` exited 75 after 9 s
+because SLURM assigned it device 2, which had 16,185 MiB free against the 20,000 MiB
+guard, while nine of the sixteen devices had over 28,000 MiB free. The guard was right --
+the same device gave job 42774 a CUDA OOM. Resubmitted once per CLAUDE.md; the second
+submission drew a usable device.
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
@@ -1150,6 +1231,7 @@ Append entries; never edit past ones.
 
 | Date | Decision | By | Notes |
 |---|---|---|---|
+| 2026-10-26 | **Q16 answered: add the `", "` junction flag, run both B's.** The user chose to fix B rather than stop at the published code. `--join_with_separator` added to `DPOFeatureAndTarget.py`, default OFF, 11 tests; B retrained on seed 0. Parse failures 0.8005 → 0.0707 (model) and 0.6343 → 0.0465 (default), and the separator probability at the first boundary recovered from 0.142 to 0.940. Gate 2 is still `STOP: precondition failed`: B/model is 0.0707 against the 5% bar. The residual is numeric, not formatting, and concentrated in `capital-loss` and `fnlwgt`. **No threshold was moved and no column dropped**; both would be post-hoc changes | The user (decision), Claude Code (implementation and run) | §2.13, protocol §5.2, `docs/ar/adult/gate2.md` |
 | 2026-10-25 | **Cause of B's parse failures measured, and raised as Q16.** The failure is a format collapse: 92% of B/model's 40,130 failures are `missing_columns`, and B's mean probability on the `","` separator at a column boundary is 0.7238 against A's 0.9333, falling to 0.142 at the first boundary, with the next column name taking the mass instead. The mechanism is vanilla quirk #1: the DPO pairs join prompt and completion with nothing between them, so DPO rewards omitting the separator. Nothing was fixed: the quirk is one B keeps (§4.3), and a flag to change it is a protected-file decision for the user (Q16). Recorded only | Claude Code (measurement); Q16 is the user's | §2.12, §6 Q16; probe on the seed-0 A and B models |
 | 2026-10-25 | **Adult Phase 1 seed 0 run, and stopped by Gate 2** with `STOP: precondition failed`: B's parse-failure rates are 0.8005 and 0.6343 against the 5% limit (S55). No threshold was touched; the verdict is the protocol working as written (§9.1 forbids interpreting calibration when a precondition fails). Seeds 1 and 2 not run; Phase 2 not reachable without a GO | Claude Code (run), the protocol (verdict) | §2.11, `docs/ar/adult/gate2.md` |
 | 2026-10-25 | Four bugs in our own code, found by that run and fixed with tests: B's GPU guard raised to 20 GB after a measured OOM; a sampled row is valid only when its numbers are **finite** (`float("4E2106")` is `inf`, which `pd.to_numeric` refuses); a GPU job whose folder has DONE no longer asks for a GPU (`assoc.plan --mode done`); and `commit_floor` derives the committed summary from every seed on disk, after scoring seed 0 alone dropped the seed-1 and seed-2 rows. None changed a setting, a threshold or a vanilla file | Claude Code | §2.11, commits `80a39e8`, `5f04cb8` |
