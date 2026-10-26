@@ -19,8 +19,9 @@ compares it against simply fixing the samples afterwards.
                 test split (sealed)        on the mining half, validated on the other half
                 <N> training rows          ─► rule set with a frozen target % per rule
                 split in half                   │
-                   │                            │
-                   ▼                            │
+                   │                       GATE 1 : enough soft rules to study?
+                   │                            │   no ──► stop this dataset, report it
+                   ▼                            │ yes
             ReTabSyn, untouched                 │
             A = GReaT   (+ SMOTE rows)          │
             B = A + ReTabSyn's DPO              │
