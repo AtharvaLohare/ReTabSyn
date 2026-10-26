@@ -1,0 +1,795 @@
+{
+  "dataset": "adult",
+  "card_sha256": "3b348862e661b136d1e4b5086a84c4c1ea14f1fdb3a1cf3ec07f5f3c44872dff",
+  "seeds": {
+    "0": {
+      "dataset": "adult",
+      "seed": 0,
+      "rows": 10000,
+      "pool": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase2/s0/pool",
+      "pool_rows": 30000,
+      "rules_folder": "/u/student/2023/es23btech11010/ReTabSyn/results/ar/adult/rules/s0",
+      "posthoc_seed": 7549,
+      "raking": {
+        "per_rule": [
+          {
+            "rule": "{sex=Male} -> {relationship=Husband}",
+            "target": 0.595166163141994,
+            "weighted_confidence": 0.5951382390027111,
+            "deviation": 2.7924139282875515e-05,
+            "region_rows": 17572,
+            "rows_with_consequent": 11910,
+            "stuck": false
+          },
+          {
+            "rule": "{marital-status=Married-civ-spouse} -> {sex=Male}",
+            "target": 0.8673913043478261,
+            "weighted_confidence": 0.8648546733456433,
+            "deviation": 0.002536631002182821,
+            "region_rows": 17063,
+            "rows_with_consequent": 11910,
+            "stuck": false
+          },
+          {
+            "rule": "{marital-status=Married-civ-spouse} -> {relationship=Husband}",
+            "target": 0.8565217391304348,
+            "weighted_confidence": 0.8567969361515387,
+            "deviation": 0.0002751970211039012,
+            "region_rows": 17063,
+            "rows_with_consequent": 11908,
+            "stuck": false
+          },
+          {
+            "rule": "{income=>50K} -> {sex=Male}",
+            "target": 0.8225108225108225,
+            "weighted_confidence": 0.822624545410228,
+            "deviation": 0.00011372289940547731,
+            "region_rows": 7239,
+            "rows_with_consequent": 5124,
+            "stuck": false
+          },
+          {
+            "rule": "{income=>50K} -> {relationship=Husband}",
+            "target": 0.7229437229437229,
+            "weighted_confidence": 0.7230537503496934,
+            "deviation": 0.0001100274059705475,
+            "region_rows": 7239,
+            "rows_with_consequent": 4841,
+            "stuck": false
+          },
+          {
+            "rule": "{age=[41,49.2)} -> {relationship=Husband}",
+            "target": 0.5601851851851852,
+            "weighted_confidence": 0.5606470171288694,
+            "deviation": 0.00046183194368421,
+            "region_rows": 6756,
+            "rows_with_consequent": 3641,
+            "stuck": false
+          },
+          {
+            "rule": "{hours-per-week=>=50} -> {relationship=Husband}",
+            "target": 0.6080402010050251,
+            "weighted_confidence": 0.6082290570855269,
+            "deviation": 0.00018885608050178693,
+            "region_rows": 3541,
+            "rows_with_consequent": 2676,
+            "stuck": false
+          },
+          {
+            "rule": "{marital-status=Divorced} -> {sex=Female}",
+            "target": 0.625,
+            "weighted_confidence": 0.6269049186177102,
+            "deviation": 0.0019049186177102495,
+            "region_rows": 2163,
+            "rows_with_consequent": 1967,
+            "stuck": false
+          },
+          {
+            "rule": "{marital-status=Divorced} -> {relationship=Not-in-family}",
+            "target": 0.5902777777777778,
+            "weighted_confidence": 0.5909035633185518,
+            "deviation": 0.000625785540773971,
+            "region_rows": 2163,
+            "rows_with_consequent": 1375,
+            "stuck": false
+          },
+          {
+            "rule": "{hours-per-week=<30} -> {sex=Female}",
+            "target": 0.59375,
+            "weighted_confidence": 0.5936589861259566,
+            "deviation": 9.101387404342187e-05,
+            "region_rows": 6606,
+            "rows_with_consequent": 4696,
+            "stuck": false
+          },
+          {
+            "rule": "{occupation=Adm-clerical} -> {sex=Female}",
+            "target": 0.6495726495726496,
+            "weighted_confidence": 0.6495841556188292,
+            "deviation": 1.1506046179610152e-05,
+            "region_rows": 4909,
+            "rows_with_consequent": 4463,
+            "stuck": false
+          },
+          {
+            "rule": "{occupation=Other-service} -> {sex=Female}",
+            "target": 0.5663716814159292,
+            "weighted_confidence": 0.5663208508508298,
+            "deviation": 5.0830565099357905e-05,
+            "region_rows": 3470,
+            "rows_with_consequent": 2162,
+            "stuck": false
+          },
+          {
+            "rule": "{relationship=Unmarried} -> {sex=Female}",
+            "target": 0.7766990291262136,
+            "weighted_confidence": 0.7767755818059062,
+            "deviation": 7.655267969264301e-05,
+            "region_rows": 1586,
+            "rows_with_consequent": 1467,
+            "stuck": false
+          },
+          {
+            "rule": "{occupation=Transport-moving} -> {sex=Male}",
+            "target": 0.9285714285714286,
+            "weighted_confidence": 0.9285920829408225,
+            "deviation": 2.0654369393913186e-05,
+            "region_rows": 612,
+            "rows_with_consequent": 577,
+            "stuck": false
+          },
+          {
+            "rule": "{occupation=Farming-fishing} -> {workclass=Self-emp-not-inc}",
+            "target": 0.5957446808510638,
+            "weighted_confidence": 0.5958555921984748,
+            "deviation": 0.0001109113474110357,
+            "region_rows": 234,
+            "rows_with_consequent": 3,
+            "stuck": false
+          },
+          {
+            "rule": "{capital-gain=[7298,9812)} -> {relationship=Husband}",
+            "target": 0.9230769230769231,
+            "weighted_confidence": 0.9231290256785627,
+            "deviation": 5.210260163956981e-05,
+            "region_rows": 236,
+            "rows_with_consequent": 189,
+            "stuck": false
+          },
+          {
+            "rule": "{marital-status=Never-married, native-country=United-States} -> {relationship=Not-in-family}",
+            "target": 0.4756944444444444,
+            "weighted_confidence": 0.4757391027593521,
+            "deviation": 4.4658314907686236e-05,
+            "region_rows": 9821,
+            "rows_with_consequent": 3600,
+            "stuck": false
+          },
+          {
+            "rule": "{hours-per-week=40, marital-status=Married-civ-spouse} -> {sex=Male}",
+            "target": 0.8930232558139535,
+            "weighted_confidence": 0.8950998601164007,
+            "deviation": 0.0020766043024472713,
+            "region_rows": 5625,
+            "rows_with_consequent": 4175,
+            "stuck": false
+          },
+          {
+            "rule": "{hours-per-week=40, marital-status=Married-civ-spouse} -> {relationship=Husband}",
+            "target": 0.8837209302325582,
+            "weighted_confidence": 0.8837361473542753,
+            "deviation": 1.5217121717148174e-05,
+            "region_rows": 5625,
+            "rows_with_consequent": 4174,
+            "stuck": false
+          },
+          {
+            "rule": "{relationship=Not-in-family, workclass=Private} -> {sex=Female}",
+            "target": 0.5073891625615764,
+            "weighted_confidence": 0.5078234810099088,
+            "deviation": 0.00043431844833241584,
+            "region_rows": 5187,
+            "rows_with_consequent": 2373,
+            "stuck": false
+          },
+          {
+            "rule": "{age=<26, marital-status=Never-married} -> {relationship=Own-child}",
+            "target": 0.5914634146341463,
+            "weighted_confidence": 0.5914920774209833,
+            "deviation": 2.866278683699708e-05,
+            "region_rows": 5475,
+            "rows_with_consequent": 4764,
+            "stuck": false
+          },
+          {
+            "rule": "{age=[41,49.2), sex=Male} -> {relationship=Husband}",
+            "target": 0.7756410256410257,
+            "weighted_confidence": 0.7759400725643727,
+            "deviation": 0.000299046923347035,
+            "region_rows": 4321,
+            "rows_with_consequent": 3641,
+            "stuck": false
+          },
+          {
+            "rule": "{age=[33,41), sex=Male} -> {relationship=Husband}",
+            "target": 0.6578947368421053,
+            "weighted_confidence": 0.6580386698443343,
+            "deviation": 0.00014393300222903527,
+            "region_rows": 4321,
+            "rows_with_consequent": 3451,
+            "stuck": false
+          },
+          {
+            "rule": "{age=[41,49.2), marital-status=Married-civ-spouse} -> {relationship=Husband}",
+            "target": 0.8768115942028986,
+            "weighted_confidence": 0.877133269779713,
+            "deviation": 0.0003216755768143953,
+            "region_rows": 5394,
+            "rows_with_consequent": 3641,
+            "stuck": false
+          },
+          {
+            "rule": "{age=>=49.2, sex=Male} -> {relationship=Husband}",
+            "target": 0.782608695652174,
+            "weighted_confidence": 0.7828655545449655,
+            "deviation": 0.00025685889279158935,
+            "region_rows": 3499,
+            "rows_with_consequent": 3167,
+            "stuck": false
+          },
+          {
+            "rule": "{hours-per-week=>=50, marital-status=Married-civ-spouse} -> {sex=Male}",
+            "target": 0.9534883720930233,
+            "weighted_confidence": 0.9544242284867208,
+            "deviation": 0.0009358563936975317,
+            "region_rows": 2765,
+            "rows_with_consequent": 2676,
+            "stuck": false
+          },
+          {
+            "rule": "{hours-per-week=>=50, marital-status=Married-civ-spouse} -> {relationship=Husband}",
+            "target": 0.937984496124031,
+            "weighted_confidence": 0.9379734691033931,
+            "deviation": 1.1027020637932594e-05,
+            "region_rows": 2765,
+            "rows_with_consequent": 2675,
+            "stuck": false
+          },
+          {
+            "rule": "{age=>=49.2, marital-status=Married-civ-spouse} -> {sex=Male}",
+            "target": 0.9083333333333333,
+            "weighted_confidence": 0.9000537268610739,
+            "deviation": 0.008279606472259449,
+            "region_rows": 3834,
+            "rows_with_consequent": 3166,
+            "stuck": false
+          },
+          {
+            "rule": "{age=>=49.2, marital-status=Married-civ-spouse} -> {relationship=Husband}",
+            "target": 0.9,
+            "weighted_confidence": 0.9000537268610739,
+            "deviation": 5.372686107385505e-05,
+            "region_rows": 3834,
+            "rows_with_consequent": 3166,
+            "stuck": false
+          },
+          {
+            "rule": "{marital-status=Divorced, workclass=Private} -> {sex=Female}",
+            "target": 0.6666666666666666,
+            "weighted_confidence": 0.6657265962498315,
+            "deviation": 0.0009400704168350815,
+            "region_rows": 2142,
+            "rows_with_consequent": 1959,
+            "stuck": false
+          },
+          {
+            "rule": "{marital-status=Divorced, workclass=Private} -> {relationship=Not-in-family}",
+            "target": 0.6190476190476191,
+            "weighted_confidence": 0.6188866738442206,
+            "deviation": 0.00016094520339848817,
+            "region_rows": 2142,
+            "rows_with_consequent": 1357,
+            "stuck": false
+          },
+          {
+            "rule": "{occupation=Exec-managerial, sex=Male} -> {relationship=Husband}",
+            "target": 0.75,
+            "weighted_confidence": 0.7499995327631931,
+            "deviation": 4.6723680691140856e-07,
+            "region_rows": 2797,
+            "rows_with_consequent": 2367,
+            "stuck": false
+          },
+          {
+            "rule": "{hours-per-week=<30, workclass=Private} -> {sex=Female}",
+            "target": 0.6666666666666666,
+            "weighted_confidence": 0.6666607401569318,
+            "deviation": 5.926509734854868e-06,
+            "region_rows": 6602,
+            "rows_with_consequent": 4696,
+            "stuck": false
+          },
+          {
+            "rule": "{age=<26, sex=Male} -> {relationship=Own-child}",
+            "target": 0.5408163265306123,
+            "weighted_confidence": 0.5408123123959817,
+            "deviation": 4.01413463058109e-06,
+            "region_rows": 2254,
+            "rows_with_consequent": 1865,
+            "stuck": false
+          },
+          {
+            "rule": "{age=<26, sex=Female} -> {workclass=Private}",
+            "target": 0.9157894736842105,
+            "weighted_confidence": 1.0,
+            "deviation": 0.08421052631578951,
+            "region_rows": 3307,
+            "rows_with_consequent": 3307,
+            "stuck": true
+          },
+          {
+            "rule": "{hours-per-week=40, income=>50K} -> {relationship=Husband}",
+            "target": 0.7473684210526316,
+            "weighted_confidence": 0.747371607281283,
+            "deviation": 3.1862286514749982e-06,
+            "region_rows": 1692,
+            "rows_with_consequent": 1069,
+            "stuck": false
+          },
+          {
+            "rule": "{hours-per-week=>=50, income=>50K} -> {sex=Male}",
+            "target": 0.8888888888888888,
+            "weighted_confidence": 0.8888431529348831,
+            "deviation": 4.5735954005698964e-05,
+            "region_rows": 2060,
+            "rows_with_consequent": 1873,
+            "stuck": false
+          },
+          {
+            "rule": "{hours-per-week=>=50, income=>50K} -> {relationship=Husband}",
+            "target": 0.7555555555555555,
+            "weighted_confidence": 0.7555551305001752,
+            "deviation": 4.2505538033754675e-07,
+            "region_rows": 2060,
+            "rows_with_consequent": 1724,
+            "stuck": false
+          },
+          {
+            "rule": "{education=Some-college, marital-status=Never-married} -> {relationship=Own-child}",
+            "target": 0.6,
+            "weighted_confidence": 0.5999698334614945,
+            "deviation": 3.0166538505516094e-05,
+            "region_rows": 3203,
+            "rows_with_consequent": 2823,
+            "stuck": false
+          },
+          {
+            "rule": "{age=[41,49.2), income=>50K} -> {relationship=Husband}",
+            "target": 0.8470588235294118,
+            "weighted_confidence": 0.8471024081304549,
+            "deviation": 4.35846010431451e-05,
+            "region_rows": 2761,
+            "rows_with_consequent": 1888,
+            "stuck": false
+          },
+          {
+            "rule": "{sex=Male, workclass=Self-emp-not-inc} -> {relationship=Husband}",
+            "target": 0.6705882352941176,
+            "weighted_confidence": 0.6706846505827772,
+            "deviation": 9.641528865955706e-05,
+            "region_rows": 12,
+            "rows_with_consequent": 10,
+            "stuck": false
+          },
+          {
+            "rule": "{age=[26,33), marital-status=Never-married} -> {relationship=Not-in-family}",
+            "target": 0.5316455696202531,
+            "weighted_confidence": 0.5316458354778171,
+            "deviation": 2.658575639635785e-07,
+            "region_rows": 2188,
+            "rows_with_consequent": 1044,
+            "stuck": false
+          },
+          {
+            "rule": "{age=<26, education=Some-college} -> {relationship=Own-child}",
+            "target": 0.6486486486486487,
+            "weighted_confidence": 0.6486538229588389,
+            "deviation": 5.174310190203535e-06,
+            "region_rows": 2764,
+            "rows_with_consequent": 2556,
+            "stuck": false
+          },
+          {
+            "rule": "{marital-status=Married-civ-spouse, occupation=Craft-repair} -> {relationship=Husband}",
+            "target": 0.9726027397260274,
+            "weighted_confidence": 0.9726181755454356,
+            "deviation": 1.5435819408216034e-05,
+            "region_rows": 4048,
+            "rows_with_consequent": 4047,
+            "stuck": false
+          },
+          {
+            "rule": "{occupation=Prof-specialty, sex=Male} -> {relationship=Husband}",
+            "target": 0.7538461538461538,
+            "weighted_confidence": 0.7538600561794082,
+            "deviation": 1.3902333254378618e-05,
+            "region_rows": 2591,
+            "rows_with_consequent": 1909,
+            "stuck": false
+          },
+          {
+            "rule": "{marital-status=Never-married, occupation=Other-service} -> {relationship=Own-child}",
+            "target": 0.5161290322580645,
+            "weighted_confidence": 0.5161211377650955,
+            "deviation": 7.894492969007239e-06,
+            "region_rows": 2655,
+            "rows_with_consequent": 2437,
+            "stuck": false
+          },
+          {
+            "rule": "{hours-per-week=<30, marital-status=Never-married} -> {relationship=Own-child}",
+            "target": 0.6935483870967742,
+            "weighted_confidence": 0.6935470195696736,
+            "deviation": 1.3675271006707845e-06,
+            "region_rows": 3217,
+            "rows_with_consequent": 2522,
+            "stuck": false
+          },
+          {
+            "rule": "{marital-status=Married-civ-spouse, workclass=Self-emp-not-inc} -> {sex=Male}",
+            "target": 0.9354838709677419,
+            "weighted_confidence": 1.0,
+            "deviation": 0.06451612903225812,
+            "region_rows": 10,
+            "rows_with_consequent": 10,
+            "stuck": true
+          },
+          {
+            "rule": "{marital-status=Married-civ-spouse, sex=Female} -> {relationship=Wife}",
+            "target": 0.9344262295081968,
+            "weighted_confidence": 1.0,
+            "deviation": 0.06557377049180324,
+            "region_rows": 5052,
+            "rows_with_consequent": 5052,
+            "stuck": true
+          },
+          {
+            "rule": "{age=<26, hours-per-week=<30} -> {relationship=Own-child}",
+            "target": 0.7678571428571429,
+            "weighted_confidence": 0.7678580663875014,
+            "deviation": 9.235303585208854e-07,
+            "region_rows": 2387,
+            "rows_with_consequent": 2240,
+            "stuck": false
+          },
+          {
+            "rule": "{hours-per-week=40, occupation=Adm-clerical} -> {sex=Female}",
+            "target": 0.7321428571428571,
+            "weighted_confidence": 0.7321786569239419,
+            "deviation": 3.5799781084810967e-05,
+            "region_rows": 2299,
+            "rows_with_consequent": 2029,
+            "stuck": false
+          },
+          {
+            "rule": "{marital-status=Divorced, sex=Male} -> {relationship=Not-in-family}",
+            "target": 0.6851851851851852,
+            "weighted_confidence": 1.0,
+            "deviation": 0.31481481481481477,
+            "region_rows": 168,
+            "rows_with_consequent": 168,
+            "stuck": true
+          },
+          {
+            "rule": "{marital-status=Married-civ-spouse, occupation=Sales} -> {relationship=Husband}",
+            "target": 0.9245283018867925,
+            "weighted_confidence": 0.9245579457114521,
+            "deviation": 2.9643824659641993e-05,
+            "region_rows": 1730,
+            "rows_with_consequent": 1277,
+            "stuck": false
+          },
+          {
+            "rule": "{age=[33,41), marital-status=Never-married} -> {relationship=Not-in-family}",
+            "target": 0.7209302325581395,
+            "weighted_confidence": 0.7209265594697077,
+            "deviation": 3.673088431743743e-06,
+            "region_rows": 1131,
+            "rows_with_consequent": 865,
+            "stuck": false
+          },
+          {
+            "rule": "{age=>=49.2, marital-status=Divorced} -> {relationship=Not-in-family}",
+            "target": 0.7906976744186046,
+            "weighted_confidence": 0.7906972618216739,
+            "deviation": 4.1259693073225634e-07,
+            "region_rows": 829,
+            "rows_with_consequent": 614,
+            "stuck": false
+          },
+          {
+            "rule": "{education=Some-college, marital-status=Divorced} -> {sex=Female}",
+            "target": 0.7619047619047619,
+            "weighted_confidence": 0.7619671818367382,
+            "deviation": 6.241993197630968e-05,
+            "region_rows": 596,
+            "rows_with_consequent": 587,
+            "stuck": false
+          },
+          {
+            "rule": "{age=<26, occupation=Other-service} -> {relationship=Own-child}",
+            "target": 0.6341463414634146,
+            "weighted_confidence": 0.6341466210060207,
+            "deviation": 2.795426060631101e-07,
+            "region_rows": 1815,
+            "rows_with_consequent": 1748,
+            "stuck": false
+          },
+          {
+            "rule": "{hours-per-week=[30,45), marital-status=Married-civ-spouse} -> {relationship=Husband}",
+            "target": 0.8292682926829268,
+            "weighted_confidence": 0.8292709422267072,
+            "deviation": 2.6495437803752964e-06,
+            "region_rows": 4158,
+            "rows_with_consequent": 2953,
+            "stuck": false
+          },
+          {
+            "rule": "{hours-per-week=<30, marital-status=Married-civ-spouse} -> {relationship=Wife}",
+            "target": 0.5365853658536586,
+            "weighted_confidence": 0.5365834172680984,
+            "deviation": 1.9485855601297786e-06,
+            "region_rows": 2881,
+            "rows_with_consequent": 2327,
+            "stuck": false
+          },
+          {
+            "rule": "{income=>50K, sex=Female} -> {relationship=Wife}",
+            "target": 0.6585365853658537,
+            "weighted_confidence": 0.6585002207558509,
+            "deviation": 3.636461000278146e-05,
+            "region_rows": 2024,
+            "rows_with_consequent": 1833,
+            "stuck": false
+          },
+          {
+            "rule": "{hours-per-week=>=50, marital-status=Never-married} -> {relationship=Not-in-family}",
+            "target": 0.7692307692307693,
+            "weighted_confidence": 0.7692303660008863,
+            "deviation": 4.0322988292817996e-07,
+            "region_rows": 519,
+            "rows_with_consequent": 460,
+            "stuck": false
+          },
+          {
+            "rule": "{age=>=49.2, hours-per-week=>=50} -> {relationship=Husband}",
+            "target": 0.7714285714285715,
+            "weighted_confidence": 0.7714284773697414,
+            "deviation": 9.405883005797477e-08,
+            "region_rows": 810,
+            "rows_with_consequent": 649,
+            "stuck": false
+          },
+          {
+            "rule": "{marital-status=Married-civ-spouse, occupation=Transport-moving} -> {relationship=Husband}",
+            "target": 0.9411764705882353,
+            "weighted_confidence": 0.9412026070970044,
+            "deviation": 2.613650876914786e-05,
+            "region_rows": 388,
+            "rows_with_consequent": 376,
+            "stuck": false
+          },
+          {
+            "rule": "{hours-per-week=[45,50), marital-status=Married-civ-spouse} -> {relationship=Husband}",
+            "target": 0.9117647058823529,
+            "weighted_confidence": 0.911764705882353,
+            "deviation": 1.1102230246251565e-16,
+            "region_rows": 1634,
+            "rows_with_consequent": 1552,
+            "stuck": false
+          },
+          {
+            "rule": "{education=Some-college, relationship=Unmarried} -> {sex=Female}",
+            "target": 0.896551724137931,
+            "weighted_confidence": 0.8966040829074967,
+            "deviation": 5.235876956566354e-05,
+            "region_rows": 346,
+            "rows_with_consequent": 345,
+            "stuck": false
+          },
+          {
+            "rule": "{age=[33,41), relationship=Unmarried} -> {sex=Female}",
+            "target": 0.9166666666666666,
+            "weighted_confidence": 0.9166666797950858,
+            "deviation": 1.3128419129593283e-08,
+            "region_rows": 323,
+            "rows_with_consequent": 321,
+            "stuck": false
+          },
+          {
+            "rule": "{marital-status=Widowed, workclass=Private} -> {sex=Female}",
+            "target": 0.8695652173913043,
+            "weighted_confidence": 0.8695652173913041,
+            "deviation": 2.220446049250313e-16,
+            "region_rows": 771,
+            "rows_with_consequent": 606,
+            "stuck": false
+          }
+        ],
+        "n_rules": 67,
+        "n_stuck": 4,
+        "max_deviation_not_stuck": 0.008279606472259449
+      },
+      "rake_tol": 0.0001,
+      "lambdas": [
+        -0.15895019253934342,
+        10.750488788488868,
+        -6.689954227983902,
+        0.7064949748909648,
+        -1.131346486086935,
+        -2.0475332984439256,
+        -0.6523192088347538,
+        -11.14934743973128,
+        -12.617969957308999,
+        -11.012147647424623,
+        -1.5649494535463333,
+        -0.6231639146909373,
+        -3.889454233492213,
+        -0.1125138302823056,
+        4.643724160365824,
+        1.3055282457527417,
+        -2.1654567547818018,
+        -2.5392779092176205,
+        -0.512209975084069,
+        1.180793621660215,
+        -1.9276247031660552,
+        1.248401741024735,
+        -1.0831756484994088,
+        2.68673932777359,
+        -1.263862540711556,
+        -6.076088802191095,
+        1.640877669243765,
+        19.263188537688517,
+        -19.24560641891069,
+        8.64672404231635,
+        11.367945919495527,
+        -0.03724696573391805,
+        11.092175143297958,
+        -1.38984742311379,
+        0.0,
+        0.09408764873550764,
+        -0.13918765107235245,
+        0.9017580479675199,
+        -0.47824645638732655,
+        -0.27020455589372316,
+        -0.1860180241605155,
+        2.318114552230133,
+        -0.6942567860420655,
+        -6.2103807896570995,
+        0.45787479674622694,
+        -2.2384394108551535,
+        1.0057471402980107,
+        0.0,
+        0.0,
+        -1.2396084777716314,
+        1.0444468046032391,
+        0.0,
+        1.0805777347527599,
+        2.1946387811865415,
+        -0.9950194488917337,
+        -1.244489828401544,
+        0.2968474139141131,
+        -3.55321125117136,
+        4.551020501293673,
+        -0.5092930035607038,
+        -0.13150463170007895,
+        0.5758279632921169,
+        -0.8884576331609023,
+        -4.766040909303278,
+        -4.186180010536689,
+        15.50665189394612,
+        4.286099094270692
+      ],
+      "stuck": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "tables": {
+        "D1": {
+          "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase2/s0/D1",
+          "rows": 10000,
+          "short": false,
+          "efficiency": {
+            "keep_rate": 0.9957
+          }
+        },
+        "D2": {
+          "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase2/s0/D2",
+          "rows": 174,
+          "short": true,
+          "efficiency": {
+            "acceptance": 0.0058,
+            "rows_per_kept_row": 172.41379310344828,
+            "ess_fraction": 0.1402996215556595,
+            "rules_stuck": 4
+          }
+        },
+        "D3": {
+          "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase2/s0/D3",
+          "rows": 10000,
+          "short": false,
+          "efficiency": {
+            "duplicate_share": 0.2671,
+            "ess_fraction": 0.1402996215556595,
+            "rules_stuck": 4
+          }
+        }
+      }
+    }
+  }
+}
