@@ -48,6 +48,7 @@ tuning:                    # protocol §10.7, S74 -- the grid is unchanged
   sample_rows: 200         # SMOKE size
   utility_guard: 0.01
   grid:
-    learning_rate: [1.0e-6, 1.0e-5, 1.0e-4]
+    # mirrors phase2.yaml: 1.0e-4 dropped 2026-10-26 (diverged, status.md 2.18)
+    learning_rate: [1.0e-6, 1.0e-5]
     epochs: [1, 3]
     batch_size: [16]

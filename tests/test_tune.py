@@ -20,7 +20,7 @@ from assoc.tune import SELECTION_KEYS, grid_points, point_id, select
 # The grid the user approved once on 2026-10-12 (S74, Q6). It serves every
 # dataset, so a change here is a change to every dataset's Phase 2.
 APPROVED = {
-    "learning_rate": [1.0e-6, 1.0e-5, 1.0e-4],
+    "learning_rate": [1.0e-6, 1.0e-5],   # 1.0e-4 dropped 2026-10-26, see phase2.yaml
     "epochs": [1, 3],
     "batch_size": [16],
 }
@@ -31,12 +31,18 @@ def test_the_approved_grid_is_the_one_on_disk():
     assert {k: list(v) for k, v in grid.items()} == APPROVED
 
 
-def test_the_grid_expands_to_six_points():
+def test_the_grid_expands_to_four_points():
     points = grid_points(APPROVED)
-    assert len(points) == 6
+    assert len(points) == 4
     assert all(set(point) == set(SELECTION_KEYS) for point in points)
     assert points[0] == {"learning_rate": 1.0e-6, "epochs": 1, "batch_size": 16}
-    assert points[-1] == {"learning_rate": 1.0e-4, "epochs": 3, "batch_size": 16}
+    assert points[-1] == {"learning_rate": 1.0e-5, "epochs": 3, "batch_size": 16}
+
+
+def test_the_dropped_point_stays_dropped():
+    """1.0e-4 diverged (status.md 2.18); it must not creep back into the grid."""
+    assert 1.0e-4 not in APPROVED["learning_rate"]
+    assert all(p["learning_rate"] <= 1.0e-5 for p in grid_points(APPROVED))
 
 
 def test_point_ids_are_distinct_and_readable():

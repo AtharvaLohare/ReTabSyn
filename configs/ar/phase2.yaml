@@ -42,6 +42,13 @@ tuning:                    # protocol §10.7, S74 (approved by the user on 2026-
   sample_rows: 10000       # the fresh model-setting sample each point is judged on
   utility_guard: 0.01      # the primary utility (S58) may not drop by more than this
   grid:
-    learning_rate: [1.0e-6, 1.0e-5, 1.0e-4]
+    # 1.0e-4 removed 2026-10-26 (user-authorised): it diverges rather than
+    # calibrating. train_loss 2.112 against 0.47-0.70 at every other point,
+    # and its sample produced 0 valid rows in 331,000 sequences (100%
+    # missing_columns). A point that emits no parseable row is not a
+    # hyperparameter candidate. Recorded in status.md 2.18; the measured
+    # collapse is itself a result, not a reason to retune. S74 otherwise
+    # unchanged, and this grid still serves every dataset.
+    learning_rate: [1.0e-6, 1.0e-5]
     epochs: [1, 3]
     batch_size: [16]

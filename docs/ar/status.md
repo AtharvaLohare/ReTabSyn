@@ -1202,6 +1202,86 @@ the most extreme single case in the experiment, not a typical one: seeds 1 and 2
 rules start from 0.90-0.97. What replicates universally is the *collapse to exactly
 1.0000*, not the size of the drop. §2.16 should be read that way.
 
+### 2.18 Calibration does not work on Adult, and why (ACTUAL; 2026-10-26)
+
+From the Phase-2 tuning grid, job 43073, seed 0. Four of six points completed before
+the grid was cut (below). Every number is from
+`runs/adult/phase2/s0/tuning/*/tuning_point.json`, backed up in the session scratchpad
+since the folder is recomputed on each run.
+
+| point | wMAE | signed error | utility | train_loss |
+|---|---|---|---|---|
+| lr 1e-6, ep 1 | 0.1439 | +0.0480 | 0.8551 | 0.509 |
+| lr 1e-6, ep 3 | 0.1498 | +0.0395 | 0.8580 | 0.470 |
+| lr 1e-5, ep 1 | 0.1436 | +0.0490 | 0.8567 | 0.695 |
+| lr 1e-5, ep 3 | 0.1582 | +0.0407 | 0.8556 | 0.637 |
+| B baseline | ~0.1464 | | 0.8206 | |
+
+**No point improves on B.** A is 0.0357 and the floor 0.0295, so C is not approaching
+either. Utility is fine throughout (0.855-0.858, above both A's 0.794 and B's 0.821),
+so the `utility_guard` never binds: this is not a rules-versus-utility trade-off.
+
+**More calibration makes rule fidelity worse.** At both learning rates, 3 epochs is
+worse than 1 (0.1498 > 0.1439; 0.1582 > 0.1436) while the *signed* error falls
+(+0.0480 -> +0.0395; +0.0490 -> +0.0407). The mean bias is being corrected while the
+per-rule error grows: the lever moves rules as a group, not each to its own target.
+
+**Per-rule diagnosis** (B/model seed 0 against the lr 1e-5 ep 1 point, 66 shared rules):
+
+| | |
+|---|---|
+| mean move each rule needed | 0.1467 |
+| mean move C actually made | 0.0392 (27% of it) |
+| rules moved in the right direction | 24 / 66 (below chance) |
+| corr(needed move, actual move) | +0.41 |
+
+So the lever is both too weak and badly aimed. That explains the epoch trend: more
+training raises the magnitude without fixing the aim, so bigger moves land wrong more
+often. The most likely cause is **rule interference** -- 67 target rules over heavily
+overlapping regions (`marital-status=Married-civ-spouse` appears in a dozen), one set
+of token probabilities, and only 1,213 pairs (~18 per rule) to separate them. Moving
+one rule drags its neighbours.
+
+**This falsifies the prediction recorded in §2.15 and §2.17.** That prediction was that
+C would fix the no-Z rules and fail on the mix rules, with a ceiling from the lever
+decomposition. The measured split is the other way round:
+
+| class | n | mean err B | mean err C |
+|---|---|---|---|
+| mix | 22 | 0.1446 | 0.1410 (better) |
+| no Z | 37 | 0.1636 | 0.1722 (worse) |
+| within | 7 | 0.0632 | 0.0529 (better) |
+
+The lever-check decomposition did not predict where C would succeed. The prediction
+stands as made and is wrong; it is not edited, only corrected here. One caveat on the
++0.41 correlation: its largest single contributor is
+`{sex=Male, workclass=Self-emp-not-inc} -> {relationship=Husband}`, where B is 0.000
+and C is 1.000 against a target of 0.671 -- a tiny region flipping extreme to extreme,
+not calibration working. The true aim is likely worse than +0.41.
+
+**lr 1.0e-4 diverges and was removed from the grid (S74 deviation).** Its training loss
+is 2.112 against 0.47-0.70 at every other point, and its sample produced **0 valid rows
+in 331,000 sequences**, 100% `missing_columns`. The model loses the ability to emit a
+parseable row at all. A point that emits no row cannot be scored and is not a
+hyperparameter candidate, so the grid is now `[1.0e-6, 1.0e-5]` x `[1, 3]` x `[16]`,
+four points. The user authorised this on 2026-10-26 after being shown the collapse and
+the three options. The removal is recorded here and in both configs; no threshold moved
+and no result was reinterpreted. The divergence is itself a finding: **the usable
+learning-rate window is empty** -- 1e-6 and 1e-5 are too weak to move the rules, 1e-4
+destroys the model, and there is nothing in between.
+
+**Mechanism, consistent with §2.16.** B's damage is deleted support, not mis-weighting:
+whole regions collapsed to exactly 1.0000 with no counterexamples generated. Token-level
+calibration adjusts probabilities over what the model can already produce, so it cannot
+restore rows of zero probability -- the same reason D2 and D3 fail. This also matches
+the abandoned FD branch's post-mortem ("DPO suppresses already-negligible negatives,
+leaks mass to untrained tokens"): two independent branches, one mechanism.
+
+**Untried levers**, none attempted, all of which would change binding settings and need
+the user: `beta` (1.0) and `lambda_reg` (0.1) were never tuned -- the grid varied only
+learning rate, epochs and batch -- and widening the KL anchor is the standard response
+to an empty learning-rate window; more pairs per rule; calibrating from A rather than B.
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
@@ -1436,6 +1516,8 @@ Append entries; never edit past ones.
 
 | Date | Decision | By | Notes |
 |---|---|---|---|
+| 2026-10-26 | **S74 deviation: learning rate 1.0e-4 removed from the tuning grid.** It diverges rather than calibrating -- train_loss 2.112 against 0.47-0.70 at every other point, and 0 valid rows in 331,000 sampled sequences (100% `missing_columns`). A point that emits no parseable row cannot be scored and is not a hyperparameter candidate. The grid is now [1.0e-6, 1.0e-5] x [1, 3] x [16], four points, in both `phase2.yaml` and `phase2_smoke.yaml`, with a test pinning 1.0e-4 out. The user was shown the collapse and three options (extend the wall clock, cut the point, or salvage) and chose to act on the recommendation. No threshold moved and no result was reinterpreted; the divergence is recorded as a finding | The user (authorisation), Claude Code (measurement, change) | §2.18, protocol §1 S74, `configs/ar/phase2.yaml` |
+| 2026-10-26 | **Prediction in §2.15/§2.17 falsified, and recorded as such.** C was predicted to fix the no-Z rules and fail on the mix rules, with a ceiling of 54/62/75% from the lever decomposition. Measured on seed 0: mix improved (0.1446 -> 0.1410), no-Z got worse (0.1636 -> 0.1722), and no point improved on B at all. The prediction is left standing as made and corrected in §2.18 rather than edited | Claude Code | §2.18 |
 | 2026-10-26 | **Adult Phase 1 closed on three seeds, and C launched under `--exploratory`.** Gate 2 recomputed over seeds 0-2 in one pass (the per-seed jobs had each overwritten the report): `STOP: precondition failed`, all six B arms over S55's 0.05 parse ceiling. No threshold moved. Before launching C, the objection that the discarded rows drive B's distortion was tested over all six B arms and rejected: wMAE's Spearman against the discard rate is -0.03 against +0.83 for hardening, a 12x discard change within seed 0 moved wMAE 0.132 -> 0.146, and `B_default_s0` discards less than `B_model_s0` while retaining fewer exceptions. C then launched on seed 0 only (jobs 43048-43056), labelled EXPLORATORY. A ceiling on C is recorded in §2.15 before its results exist: the lever check passed at mix share 0.4624 against the 0.50 threshold, but pairs on the consequent cannot move a mix term, so at most ~53.8% of B's weighted gap is reachable | The user (decision to run C), Claude Code (checks, run) | §2.15, `results/ar/adult/discard_bias_check.json`, `results/ar/adult/lever_check.md` |
 | 2026-10-26 | **`--exploratory` added: Phase 2 may run against a non-GO Gate 2, labelled.** The user asked to run C and see whether it closes B's gap, rather than stop at the gate. The flag turns the §10 refusal into a warning that names the recorded verdict and carries the word EXPLORATORY; `gate2.json` is never edited and no output of such a run is a §11 outcome. What such a run can support is the paired claim "C improves on B" (both tables carry the same parse filter, so it largely cancels); what it cannot support is "C closes >= 50% of B's gap to the floor", which needs B's gap measured precisely. Built and tested (`tests/test_pipelines.py`); **not yet used** -- the user chose to wait for all three seeds' scores first, to check whether the discard biases the rule numbers at all | The user (decision), Claude Code (implementation) | §6 Q16, `assoc/plan.py`, `docs/ar/adult/gate2.md` |
 | 2026-10-26 | **S34's batch 64 is split 16 x 4 instead of 32 x 2, and all three seeds' B retrained.** Three `train_B` jobs died at the memory guard on the one crowded device SLURM kept assigning. The effective batch, and so S34, is unchanged. Also a disk cleanup: `runs/` 22 GB -> 4.9 GB, nothing in git or `results/` touched, both B archives kept whole | Claude Code, under the user's "go with A" of 2026-10-26 and Q15's approved mechanism | §2.14 |
