@@ -15,11 +15,13 @@ column cannot fix the rule and the method has to be adapted with the user
 
 | seed | target rules | within | mix | no Z | mix share of gap | within share | no-Z share | escalate |
 |---|---|---|---|---|---|---|---|---|
+| 0 | 67 | 7 | 23 | 37 | 0.4624 | 0.0160 | 0.5215 | False |
 | 1 | 88 | 7 | 17 | 64 | 0.3826 | 0.0149 | 0.6025 | False |
 | 2 | 97 | 13 | 28 | 56 | 0.2489 | 0.0362 | 0.7149 | False |
 
 ## Inputs
 
+- seed 0: pool `/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase2/s0/pool/samples.csv`, rules `/u/student/2023/es23btech11010/ReTabSyn/results/ar/adult/rules/s0`
 - seed 1: pool `/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase2/s1/pool/samples.csv`, rules `/u/student/2023/es23btech11010/ReTabSyn/results/ar/adult/rules/s1`
 - seed 2: pool `/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase2/s2/pool/samples.csv`, rules `/u/student/2023/es23btech11010/ReTabSyn/results/ar/adult/rules/s2`
 
@@ -27,6 +29,29 @@ column cannot fix the rule and the method has to be adapted with the user
 
 | seed | rule | Z | fixed share | t | pool conf | gap | within | mix |
 |---|---|---|---|---|---|---|---|---|
+| 0 | {sex=Male} -> {relationship=Husband} | marital-status | 1.0000 | 0.5952 | 0.6778 | 0.0826 | 0.0084 | 0.0742 |
+| 0 | {marital-status=Married-civ-spouse} -> {sex=Male} | relationship | 0.9804 | 0.8674 | 0.6980 | -0.1694 | 0.0000 | -0.1694 |
+| 0 | {marital-status=Married-civ-spouse} -> {relationship=Husband} | sex | 1.0000 | 0.8565 | 0.6979 | -0.1586 | 0.0036 | -0.1622 |
+| 0 | {income=>50K} -> {sex=Male} | relationship | 0.8398 | 0.8225 | 0.7078 | -0.1147 | -0.0079 | -0.1068 |
+| 0 | {occupation=Transport-moving} -> {sex=Male} | relationship | 0.9107 | 0.9286 | 0.9428 | 0.0142 | -0.0189 | 0.0332 |
+| 0 | {hours-per-week=40, marital-status=Married-civ-spouse} -> {sex=Male} | relationship | 0.9814 | 0.8930 | 0.7422 | -0.1508 | 0.0000 | -0.1508 |
+| 0 | {hours-per-week=40, marital-status=Married-civ-spouse} -> {relationship=Husband} | sex | 1.0000 | 0.8837 | 0.7420 | -0.1417 | 0.0046 | -0.1462 |
+| 0 | {age=[41,49.2), sex=Male} -> {relationship=Husband} | marital-status | 0.9744 | 0.7756 | 0.8426 | 0.0670 | 0.0061 | 0.0609 |
+| 0 | {age=[33,41), sex=Male} -> {relationship=Husband} | marital-status | 0.9868 | 0.6579 | 0.7987 | 0.1408 | 0.0078 | 0.1330 |
+| 0 | {age=[41,49.2), marital-status=Married-civ-spouse} -> {relationship=Husband} | sex | 1.0000 | 0.8768 | 0.6750 | -0.2018 | -0.0002 | -0.2016 |
+| 0 | {age=>=49.2, sex=Male} -> {relationship=Husband} | marital-status | 0.9710 | 0.7826 | 0.9051 | 0.1225 | 0.0081 | 0.1144 |
+| 0 | {hours-per-week=>=50, marital-status=Married-civ-spouse} -> {relationship=Husband} | sex | 1.0000 | 0.9380 | 0.9675 | 0.0295 | 0.0110 | 0.0185 |
+| 0 | {age=>=49.2, marital-status=Married-civ-spouse} -> {sex=Male} | relationship | 0.9583 | 0.9083 | 0.8258 | -0.0826 | 0.0000 | -0.0826 |
+| 0 | {age=>=49.2, marital-status=Married-civ-spouse} -> {relationship=Husband} | sex | 1.0000 | 0.9000 | 0.8258 | -0.0742 | 0.0012 | -0.0755 |
+| 0 | {occupation=Exec-managerial, sex=Male} -> {relationship=Husband} | marital-status | 0.9800 | 0.7500 | 0.8463 | 0.0963 | 0.0324 | 0.0639 |
+| 0 | {age=[41,49.2), income=>50K} -> {relationship=Husband} | sex | 1.0000 | 0.8471 | 0.6838 | -0.1632 | -0.0191 | -0.1441 |
+| 0 | {sex=Male, workclass=Self-emp-not-inc} -> {relationship=Husband} | marital-status | 0.9294 | 0.6706 | 0.8333 | 0.1627 | 0.0144 | 0.1484 |
+| 0 | {occupation=Prof-specialty, sex=Male} -> {relationship=Husband} | marital-status | 1.0000 | 0.7538 | 0.7368 | -0.0171 | 0.0000 | -0.0171 |
+| 0 | {marital-status=Married-civ-spouse, workclass=Self-emp-not-inc} -> {sex=Male} | relationship | 0.9194 | 0.9355 | 1.0000 | 0.0645 | 0.0000 | 0.0645 |
+| 0 | {marital-status=Married-civ-spouse, occupation=Sales} -> {relationship=Husband} | sex | 0.9245 | 0.9245 | 0.7382 | -0.1864 | -0.0006 | -0.1858 |
+| 0 | {hours-per-week=[30,45), marital-status=Married-civ-spouse} -> {relationship=Husband} | sex | 1.0000 | 0.8293 | 0.7102 | -0.1191 | -0.0026 | -0.1165 |
+| 0 | {hours-per-week=<30, marital-status=Married-civ-spouse} -> {relationship=Wife} | sex | 1.0000 | 0.5366 | 0.8077 | 0.2711 | 0.0428 | 0.2283 |
+| 0 | {marital-status=Married-civ-spouse, occupation=Transport-moving} -> {relationship=Husband} | sex | 0.9412 | 0.9412 | 0.9691 | 0.0279 | 0.0000 | 0.0279 |
 | 1 | {sex=Male} -> {relationship=Husband} | marital-status | 1.0000 | 0.5977 | 0.8186 | 0.2209 | 0.0070 | 0.2139 |
 | 1 | {marital-status=Married-civ-spouse} -> {sex=Male} | relationship | 0.9846 | 0.9207 | 0.9830 | 0.0623 | -0.0002 | 0.0625 |
 | 1 | {marital-status=Married-civ-spouse} -> {relationship=Husband} | sex | 1.0000 | 0.9097 | 0.9830 | 0.0733 | 0.0117 | 0.0616 |
@@ -54,22 +79,6 @@ column cannot fix the rule and the method has to be adapted with the user
 | 2 | {hours-per-week=40, marital-status=Married-civ-spouse} -> {sex=Male} | relationship | 0.9667 | 0.9190 | 0.8865 | -0.0325 | -0.0010 | -0.0316 |
 | 2 | {hours-per-week=40, marital-status=Married-civ-spouse} -> {relationship=Husband} | sex | 1.0000 | 0.9000 | 0.8873 | -0.0127 | 0.0170 | -0.0297 |
 | 2 | {hours-per-week=>=50, sex=Male} -> {marital-status=Married-civ-spouse} | relationship | 0.9820 | 0.6587 | 0.7873 | 0.1286 | -0.0002 | 0.1288 |
-| 2 | {age=[34,41.4), sex=Male} -> {marital-status=Married-civ-spouse} | relationship | 0.9226 | 0.6710 | 0.6768 | 0.0059 | -0.0038 | 0.0096 |
-| 2 | {age=>=51, sex=Male} -> {marital-status=Married-civ-spouse} | relationship | 1.0000 | 0.7500 | 0.8347 | 0.0847 | -0.0008 | 0.0855 |
-| 2 | {age=>=51, sex=Male} -> {relationship=Husband} | marital-status | 0.9429 | 0.7500 | 0.8352 | 0.0852 | -0.0013 | 0.0864 |
-| 2 | {age=[41.4,51), sex=Male} -> {marital-status=Married-civ-spouse} | relationship | 0.9701 | 0.7239 | 0.6628 | -0.0611 | 0.0000 | -0.0611 |
-| 2 | {age=[41.4,51), sex=Male} -> {relationship=Husband} | marital-status | 0.9478 | 0.7239 | 0.6628 | -0.0611 | 0.0000 | -0.0611 |
-| 2 | {hours-per-week=>=50, marital-status=Married-civ-spouse} -> {relationship=Husband} | sex | 1.0000 | 0.9565 | 0.9873 | 0.0308 | 0.0000 | 0.0308 |
-| 2 | {age=[34,41.4), marital-status=Married-civ-spouse} -> {sex=Male} | relationship | 0.9558 | 0.9204 | 0.9474 | 0.0270 | -0.0003 | 0.0273 |
-| 2 | {age=[41.4,51), marital-status=Married-civ-spouse} -> {sex=Male} | relationship | 0.9905 | 0.9238 | 0.9360 | 0.0122 | 0.0000 | 0.0122 |
-| 2 | {age=[41.4,51), marital-status=Married-civ-spouse} -> {relationship=Husband} | sex | 1.0000 | 0.9238 | 0.9360 | 0.0122 | -0.0006 | 0.0128 |
-| 2 | {occupation=Exec-managerial, sex=Male} -> {marital-status=Married-civ-spouse} | relationship | 0.9451 | 0.7363 | 0.8059 | 0.0696 | 0.0000 | 0.0696 |
-| 2 | {occupation=Exec-managerial, sex=Male} -> {relationship=Husband} | marital-status | 1.0000 | 0.7363 | 0.8059 | 0.0696 | 0.0000 | 0.0696 |
-| 2 | {hours-per-week=<30, workclass=Private} -> {marital-status=Never-married} | age | 0.8312 | 0.7143 | 0.8623 | 0.1480 | 0.0103 | 0.1377 |
-| 2 | {age=[41.4,51), income=>50K} -> {relationship=Husband} | marital-status | 0.9867 | 0.8133 | 0.9177 | 0.1043 | 0.0116 | 0.0928 |
-| 2 | {education=Some-college, marital-status=Married-civ-spouse} -> {relationship=Husband} | sex | 1.0000 | 0.9077 | 0.8751 | -0.0326 | -0.0009 | -0.0317 |
-| 2 | {age=<26, education=HS-grad} -> {marital-status=Never-married} | relationship | 0.8750 | 0.8906 | 0.9836 | 0.0930 | 0.0152 | 0.0778 |
-| 2 | {marital-status=Married-civ-spouse, workclass=Self-emp-not-inc} -> {relationship=Husband} | sex | 0.9375 | 0.9375 | 1.0000 | 0.0625 | 0.0000 | 0.0625 |
-| 2 | {marital-status=Married-civ-spouse, occupation=Sales} -> {relationship=Husband} | sex | 1.0000 | 0.8913 | 0.9410 | 0.0497 | 0.0000 | 0.0497 |
-| 2 | {hours-per-week=[45,50), marital-status=Married-civ-spouse} -> {relationship=Husband} | sex | 0.9091 | 0.9091 | 0.9768 | 0.0677 | -0.0007 | 0.0684 |
+
+(68 such rules in all; the full list is in `lever_check.json`.)
 

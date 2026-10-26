@@ -1095,6 +1095,8 @@ seed 0 only. Every output is labelled EXPLORATORY and is not a §11 verdict;
 
 ### 2.16 Why post-hoc repair cannot fix B, and what raking's non-convergence shows (ACTUAL; 2026-10-26)
 
+> **Corrected in §2.19.** The claim below that post-hoc repair is "structurally impossible" is wrong: once D3's rule metrics were scored, D3 brought target-rule wMAE to the floor and closed 53-83% of B's held-out gap on all three seeds. Only the 2-4 stuck rules per seed are unfixable. The efficiency costs below stand.
+
 From Phase 2 seed 0's D1-D3 run (`results/ar/adult/phase2/posthoc.{json,md}`, job
 43050, exit 0, 30 s). Label ACTUAL, EXPLORATORY (Gate 2 is not GO).
 
@@ -1204,6 +1206,8 @@ rules start from 0.90-0.97. What replicates universally is the *collapse to exac
 
 ### 2.18 Calibration does not work on Adult, and why (ACTUAL; 2026-10-26)
 
+> **Corrected in §2.19.** The mechanism offered at the end of this section (deleted support) does not explain C: C moves collapsed regions *more* than ordinary ones. The supported explanation, and a version of C that works, are in §2.19.
+
 From the Phase-2 tuning grid, job 43073, seed 0. Four of six points completed before
 the grid was cut (below). Every number is from
 `runs/adult/phase2/s0/tuning/*/tuning_point.json`, backed up in the session scratchpad
@@ -1281,6 +1285,79 @@ leaks mass to untrained tokens"): two independent branches, one mechanism.
 the user: `beta` (1.0) and `lambda_reg` (0.1) were never tuned -- the grid varied only
 learning rate, epochs and batch -- and widening the KL anchor is the standard response
 to an empty learning-rate window; more pairs per rule; calibrating from A rather than B.
+
+### 2.19 C-joint: calibration DPO on whole rows works on two seeds of three (ACTUAL, EXPLORATORY; 2026-10-26)
+
+All numbers: `results/ar/adult/diagnostic/cjoint/summary.json`, derived from
+`runs/adult/phase1/scores/*_s{0,1,2}/` and `runs/adult/diagnostic/Cjoint_s{0,1,2}/`; the exact
+scripts are in `results/ar/adult/diagnostic/cjoint/scripts/`. EXPLORATORY twice over: Gate 2 is not
+GO, and the method was designed after seeing C fail and D3 succeed. The pass bar and the two
+training points were committed before the first C-joint run (`1e009c3`), and seeds 1 and 2 were run
+with exactly those settings before any of their results existed, so they are the out-of-sample test.
+
+**Why the original C fails.** C and D3 start from the same raking of B's pool. The raking weights
+change two things: which value follows within a kind of row, and how many rows of each kind there are
+(the composition, the lever check's "mix"). D3 applies both. C's single-column pairs, "given this
+row, prefer value X over Y", can only express the first, since a DPO pair cannot change which rows
+are prompts. It drops the part of the correction that §10.1 measured at 25-46% of B's gap and that
+`research_spec.md` §6.1 warned pairs cannot move. Measured support: a noise control (two separately
+trained B models differ on 4.6% of target rules, i.e. noise) shows C does change 23-38% of rules,
+but its summed per-value push is wrong for half of `relationship`'s values (-304 on Husband, whose
+marginal B already had right), and C continues B's drift (Wife 0.058 real, 0.172 B, 0.203 C).
+Refuted along the way, each by its own test: rule-token conflict, deleted support, column-order
+mismatch (95% of sampled rows follow one fixed column order -- a fact worth keeping), truncation by
+EOS, and incoherent pairs (0 of 90 pairs contradict the stated sex).
+
+**C-joint keeps the whole correction.** Same pool, rules, targets, raking and trainer as C; only the
+pairs change. Each pair is two of B's own pool rows sharing the sampler's start prompt
+`age is <a>,`; the row the raking weighted higher is chosen, with q = sigmoid(|log w_i - log w_j|),
+capped at 3. At the DPO optimum (beta 1) pi is proportional to pi_B * w, D3's distribution, generated
+by the model itself. The pair weights reproduce D3's on every seed (max deviation 0.008280 /
+0.040024 / 0.025399, ESS 0.1403 / 0.1376 / 0.1764). 4,000 pairs per seed; lr 1e-5, beta 1.0,
+lambda_reg 0.1, batch 16, 1 and 3 epochs.
+
+**Scored (test side), model setting:**
+
+| seed | metric | floor | A | B | C | D3 | C-joint 1 ep | C-joint 3 ep |
+|---|---|---|---|---|---|---|---|---|
+| 0 | target wMAE | 0.0295 | 0.0357 | 0.1464 | 0.1581 | 0.0343 | **0.0894** | **0.0907** |
+| 0 | held-out wMAE | 0.0292 | 0.0363 | 0.1205 | 0.1167 | 0.0659 | **0.1115** | **0.1084** |
+| 0 | utility | 0.8133 | 0.7993 | 0.8285 | 0.8308 | 0.8244 | **0.8288** | **0.8270** |
+| 1 | target wMAE | 0.0348 | 0.0497 | 0.1377 | 0.1345 | 0.0344 | **0.0990** | **0.1061** |
+| 1 | held-out wMAE | 0.0409 | 0.0470 | 0.1762 | 0.1709 | 0.0636 | **0.1266** | **0.1352** |
+| 1 | utility | 0.8174 | 0.8115 | 0.8289 | 0.8357 | 0.8092 | **0.8239** | **0.8249** |
+| 2 | target wMAE | 0.0393 | 0.0450 | 0.0981 | 0.0971 | 0.0387 | **0.0856** | **0.0874** |
+| 2 | held-out wMAE | 0.0514 | 0.0617 | 0.1405 | 0.1354 | 0.0931 | **0.1112** | **0.1179** |
+| 2 | utility | 0.8228 | 0.7944 | 0.8206 | 0.8183 | 0.8056 | **0.8185** | **0.8151** |
+
+**Against the bar committed in advance** (training-side target wMAE below B - (B - A)/3, held-out
+below B, parse failure below B):
+
+| seed | bar | 1 ep | 3 ep | held-out < B | parse, B -> 1 ep / 3 ep | verdict |
+|---|---|---|---|---|---|---|
+| 0 | 0.1029 | 0.0856 | 0.0816 | yes, yes | 0.0679 -> 0.0367 / 0.0216 | **pass, both points** |
+| 1 | 0.1011 | 0.0815 | 0.0907 | yes, yes | 0.1454 -> 0.0980 / 0.0505 | **pass, both points** |
+| 2 | 0.0681 | 0.0746 | 0.0696 | yes, yes | 0.0868 -> 0.0479 / 0.0323 | **fail, both points** (19% and 30% of the gap closed, 33% needed) |
+
+**Reading.** C-joint improves on B on every seed and both points, in target and held-out wMAE and in
+parse failure, and beats the original C everywhere. On test-side target wMAE it closes 49% / 38% / 21%
+of B's gap to the floor (1 epoch), on held-out rules 10% / 37% / 33%, and it keeps 101% / 71% / 92%
+of DPO's utility gain over A. It meets the full pre-set bar on seeds 0 and 1 and narrowly misses it
+on seed 2, where B was already closest to A; the bar is not moved. The mix is repaired directly: on
+seed 0 Wife goes 0.172 -> 0.064 (real 0.058) and Male 0.583 -> 0.684 (real 0.662). Against D3, C-joint
+fixes the rules less (D3 reaches the floor on target rules and closes 53-83% of the held-out gap) but
+keeps more utility on every seed and is a model rather than a resampled table, so it has none of
+D3's 27% duplicate rows. Exception retention on target rules falls on seed 0 (0.821 -> 0.627 /
+0.698); it is not part of the bar and is reported, not explained away.
+
+**What it is and is not.** It is evidence that training-time calibration can work on Adult when the
+pairs carry the whole raking correction. It is not a §11 verdict, not a confirmed method (two of three
+seeds pass a bar that was set for one), and not shown on any other dataset. The official go/no-go
+(job 43106) evaluates the original C, not C-joint.
+
+**Smaller corrections from this session.** "C halves hardening" was a seed-0 observation that does not
+replicate (C 0.086 / 0.244 / 0.146 against B 0.147 / 0.244 / 0.091). §2.16's "structurally impossible"
+and §2.18's deleted-support mechanism are corrected at the top of those sections.
 
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
@@ -1516,6 +1593,7 @@ Append entries; never edit past ones.
 
 | Date | Decision | By | Notes |
 |---|---|---|---|
+| 2026-10-26 | **C-joint result recorded: passes the pre-committed bar on seeds 0 and 1, misses it narrowly on seed 2.** Improves on B on every seed and point (target and held-out wMAE, parse failure), keeps 71-101% of DPO's utility gain, beats the original C everywhere. Seed 2 closes 19% / 30% of the training-side gap against the 33% bar; the bar is not moved. EXPLORATORY: Gate 2 not GO and the method was designed after seeing Phase 2 results. Also corrected: §2.16's "structurally impossible" (D3 works) and §2.18's deleted-support mechanism | Claude Code (runs, analysis); the user authorised the variant ("make C work") | §2.19, `results/ar/adult/diagnostic/cjoint/` |
 | 2026-10-26 | **C-joint launched (EXPLORATORY), success criterion fixed before any result.** Diagnosis: C turns the raking solution into single-column pairs at real-row contexts, which can only tilt P(value | context); it drops the composition (mix) half of the solution that D3 keeps, and D3 works (seed 0/1 target wMAE 0.034, held-out gap closed 60%/83%). C-joint keeps C's pool, rules, targets, raking and trainer, and changes only the pairs: two of B's seed-0 pool rows sharing the sampler's start prompt `age is <a>,`, the higher-weighted row chosen, q = sigmoid(|log w_i - log w_j|), cap 3, 4,000 pairs (89 capped). The weights reproduce D3's exactly (max deviation 0.008280, ESS 0.1403). At the DPO optimum (beta 1) pi is proportional to pi_B * w. Two points declared in advance, both to be reported: lr 1e-5 x {1, 3} epochs, beta 1.0, lambda_reg 0.1, batch 16 (job 43114). **It counts as working only if, on the tuning's own training-side metric, target wMAE is below 0.103** (one third of B's gap to A closed: B 0.1353, A 0.0381; every grid point of C was 0.1436-0.1582, i.e. worse than B), **and then, on the proper score, held-out wMAE falls below B's 0.1205 and parse failure stays below B's 0.0679.** One seed only; it is a pointer, not a verdict | The user ("make C work"), Claude Code (design, run) | `runs/adult/diagnostic/Cjoint_s0/` |
 | 2026-10-26 | **S74 deviation: learning rate 1.0e-4 removed from the tuning grid.** It diverges rather than calibrating -- train_loss 2.112 against 0.47-0.70 at every other point, and 0 valid rows in 331,000 sampled sequences (100% `missing_columns`). A point that emits no parseable row cannot be scored and is not a hyperparameter candidate. The grid is now [1.0e-6, 1.0e-5] x [1, 3] x [16], four points, in both `phase2.yaml` and `phase2_smoke.yaml`, with a test pinning 1.0e-4 out. The user was shown the collapse and three options (extend the wall clock, cut the point, or salvage) and chose to act on the recommendation. No threshold moved and no result was reinterpreted; the divergence is recorded as a finding | The user (authorisation), Claude Code (measurement, change) | §2.18, protocol §1 S74, `configs/ar/phase2.yaml` |
 | 2026-10-26 | **Prediction in §2.15/§2.17 falsified, and recorded as such.** C was predicted to fix the no-Z rules and fail on the mix rules, with a ceiling of 54/62/75% from the lever decomposition. Measured on seed 0: mix improved (0.1446 -> 0.1410), no-Z got worse (0.1636 -> 0.1722), and no point improved on B at all. The prediction is left standing as made and corrected in §2.18 rather than edited | Claude Code | §2.18 |

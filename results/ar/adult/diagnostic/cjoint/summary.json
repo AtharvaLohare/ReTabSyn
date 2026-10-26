@@ -1,0 +1,247 @@
+{
+  "label": "ACTUAL, EXPLORATORY (C-joint; Gate 2 is not GO; method designed after Phase 2 results)",
+  "method": "calibration DPO on whole rows of B's pool, preferences from D3's raking weights",
+  "declared_before_run": "commit 1e009c3: pass iff training-side target wMAE < B - (B - A)/3, held-out wMAE < B's, parse failure < B's; points lr 1e-5 x {1,3} epochs",
+  "seeds": {
+    "0": {
+      "bar_training_side": 0.10288244440654876,
+      "B_training_side": 0.1352978909915956,
+      "A_training_side": 0.03805155123645513,
+      "B_parse_failure": 0.06785980611483967,
+      "tables": {
+        "floor": {
+          "target_wMAE": 0.029549431470094496,
+          "heldout_wMAE": 0.029241682799813977,
+          "target_exception_retention": 1.0152404606005871,
+          "target_hardening_rate": 0.0,
+          "primary_utility": 0.8133164179585523,
+          "source": "runs/adult/phase1/scores/floor_and_real_s0"
+        },
+        "A": {
+          "target_wMAE": 0.03572374807525593,
+          "heldout_wMAE": 0.03633882927893727,
+          "target_exception_retention": 0.9547382794277713,
+          "target_hardening_rate": 0.0,
+          "primary_utility": 0.799325281206691,
+          "source": "runs/adult/phase1/scores/A_model_s0"
+        },
+        "B": {
+          "target_wMAE": 0.14644631464002197,
+          "heldout_wMAE": 0.12052589250653885,
+          "target_exception_retention": 0.8209132776999484,
+          "target_hardening_rate": 0.14705882352941177,
+          "primary_utility": 0.8285130155456001,
+          "source": "runs/adult/phase1/scores/B_model_s0"
+        },
+        "C": {
+          "target_wMAE": 0.158128440659632,
+          "heldout_wMAE": 0.11665758945407406,
+          "target_exception_retention": 0.774436090225565,
+          "target_hardening_rate": 0.08571428571428572,
+          "primary_utility": 0.8308454625541195,
+          "source": "runs/adult/phase1/scores/C_model_s0"
+        },
+        "D3": {
+          "target_wMAE": 0.034251950479377125,
+          "heldout_wMAE": 0.06590237614199808,
+          "target_exception_retention": 0.9659860468682119,
+          "target_hardening_rate": 0.11428571428571428,
+          "primary_utility": 0.8244075804944081,
+          "source": "runs/adult/phase1/scores/D3_s0"
+        },
+        "Cjoint_lr1e-05_ep1": {
+          "target_wMAE": 0.0894338091885472,
+          "heldout_wMAE": 0.11150214070036707,
+          "target_exception_retention": 0.6268377547097269,
+          "target_hardening_rate": 0.11428571428571428,
+          "primary_utility": 0.8287501208624747,
+          "training_side_wMAE": 0.08560576541238353,
+          "parse_failure": 0.03670166650611695,
+          "source": "runs/adult/diagnostic/Cjoint_s0/lr1e-05_ep1",
+          "pass": {
+            "training_side_below_bar": true,
+            "heldout_below_B": true,
+            "parse_below_B": true,
+            "all": true
+          }
+        },
+        "Cjoint_lr1e-05_ep3": {
+          "target_wMAE": 0.09067915546200862,
+          "heldout_wMAE": 0.10841948178079279,
+          "target_exception_retention": 0.6984873453143462,
+          "target_hardening_rate": 0.11428571428571428,
+          "primary_utility": 0.8269809950473244,
+          "training_side_wMAE": 0.08158494980076993,
+          "parse_failure": 0.021622150474513258,
+          "source": "runs/adult/diagnostic/Cjoint_s0/lr1e-05_ep3",
+          "pass": {
+            "training_side_below_bar": true,
+            "heldout_below_B": true,
+            "parse_below_B": true,
+            "all": true
+          }
+        }
+      }
+    },
+    "1": {
+      "bar_training_side": 0.101058913652806,
+      "B_training_side": 0.1304228888711807,
+      "A_training_side": 0.04233096321605662,
+      "B_parse_failure": 0.14544522303879678,
+      "tables": {
+        "floor": {
+          "target_wMAE": 0.03475849625756385,
+          "heldout_wMAE": 0.04087108141827746,
+          "target_exception_retention": 0.929600000000001,
+          "target_hardening_rate": 0.0,
+          "primary_utility": 0.8173789226587597,
+          "source": "runs/adult/phase1/scores/floor_and_real_s1"
+        },
+        "A": {
+          "target_wMAE": 0.0497224984550427,
+          "heldout_wMAE": 0.04698104178172694,
+          "target_exception_retention": 0.9638745436005394,
+          "target_hardening_rate": 0.0,
+          "primary_utility": 0.811484910991502,
+          "source": "runs/adult/phase1/scores/A_model_s1"
+        },
+        "B": {
+          "target_wMAE": 0.1376630485023581,
+          "heldout_wMAE": 0.17619738165795162,
+          "target_exception_retention": 0.1583994225216556,
+          "target_hardening_rate": 0.24390243902439024,
+          "primary_utility": 0.8288942104188827,
+          "source": "runs/adult/phase1/scores/B_model_s1"
+        },
+        "C": {
+          "target_wMAE": 0.13448133300254975,
+          "heldout_wMAE": 0.1708741470332336,
+          "target_exception_retention": 0.15178814606859278,
+          "target_hardening_rate": 0.24390243902439024,
+          "primary_utility": 0.8356966889053621,
+          "source": "runs/adult/phase1/scores/C_model_s1"
+        },
+        "D3": {
+          "target_wMAE": 0.03436131221474542,
+          "heldout_wMAE": 0.06360122351800247,
+          "target_exception_retention": 0.9657670841521206,
+          "target_hardening_rate": 0.0,
+          "primary_utility": 0.8091543977825765,
+          "source": "runs/adult/phase1/scores/D3_s1"
+        },
+        "Cjoint_lr1e-05_ep1": {
+          "target_wMAE": 0.09899252153950491,
+          "heldout_wMAE": 0.12660631620044083,
+          "target_exception_retention": 0.3089808345036348,
+          "target_hardening_rate": 0.1,
+          "primary_utility": 0.823883225362856,
+          "training_side_wMAE": 0.08153699264433868,
+          "parse_failure": 0.0979613927476096,
+          "source": "runs/adult/diagnostic/Cjoint_s1/lr1e-05_ep1",
+          "pass": {
+            "training_side_below_bar": true,
+            "heldout_below_B": true,
+            "parse_below_B": true,
+            "all": true
+          }
+        },
+        "Cjoint_lr1e-05_ep3": {
+          "target_wMAE": 0.10614497241697977,
+          "heldout_wMAE": 0.13517624316180774,
+          "target_exception_retention": 0.23653177771262573,
+          "target_hardening_rate": 0.17073170731707318,
+          "primary_utility": 0.8249199621834746,
+          "training_side_wMAE": 0.09069678787824283,
+          "parse_failure": 0.050512723129510065,
+          "source": "runs/adult/diagnostic/Cjoint_s1/lr1e-05_ep3",
+          "pass": {
+            "training_side_below_bar": true,
+            "heldout_below_B": true,
+            "parse_below_B": true,
+            "all": true
+          }
+        }
+      }
+    },
+    "2": {
+      "bar_training_side": 0.0680782787432313,
+      "B_training_side": 0.08382274221180339,
+      "A_training_side": 0.036589351806087134,
+      "B_parse_failure": 0.0867579908675799,
+      "tables": {
+        "floor": {
+          "target_wMAE": 0.03934221395707022,
+          "heldout_wMAE": 0.051417546876056854,
+          "target_exception_retention": 0.8967889908256877,
+          "target_hardening_rate": 0.0,
+          "primary_utility": 0.8227667193089889,
+          "source": "runs/adult/phase1/scores/floor_and_real_s2"
+        },
+        "A": {
+          "target_wMAE": 0.04503255507647755,
+          "heldout_wMAE": 0.061711591134545364,
+          "target_exception_retention": 0.875267258510726,
+          "target_hardening_rate": 0.0,
+          "primary_utility": 0.7944048946616388,
+          "source": "runs/adult/phase1/scores/A_model_s2"
+        },
+        "B": {
+          "target_wMAE": 0.09812242460596117,
+          "heldout_wMAE": 0.14048277151788488,
+          "target_exception_retention": 0.5492307692307696,
+          "target_hardening_rate": 0.09090909090909091,
+          "primary_utility": 0.8205666193960099,
+          "source": "runs/adult/phase1/scores/B_model_s2"
+        },
+        "C": {
+          "target_wMAE": 0.09714007458099375,
+          "heldout_wMAE": 0.13540391585462105,
+          "target_exception_retention": 0.5017338966836736,
+          "target_hardening_rate": 0.14545454545454545,
+          "primary_utility": 0.8182728913526929,
+          "source": "runs/adult/phase1/scores/C_model_s2"
+        },
+        "D3": {
+          "target_wMAE": 0.03868780854399499,
+          "heldout_wMAE": 0.09314302263840202,
+          "target_exception_retention": 0.8809174579985386,
+          "target_hardening_rate": 0.03636363636363636,
+          "primary_utility": 0.8055953202049828,
+          "source": "runs/adult/phase1/scores/D3_s2"
+        },
+        "Cjoint_lr1e-05_ep1": {
+          "target_wMAE": 0.08560880922625856,
+          "heldout_wMAE": 0.11115841751571112,
+          "target_exception_retention": 0.4355272739774407,
+          "target_hardening_rate": 0.12727272727272726,
+          "primary_utility": 0.8185289156755945,
+          "training_side_wMAE": 0.07456955744427808,
+          "parse_failure": 0.04789107873940779,
+          "source": "runs/adult/diagnostic/Cjoint_s2/lr1e-05_ep1",
+          "pass": {
+            "training_side_below_bar": false,
+            "heldout_below_B": true,
+            "parse_below_B": true,
+            "all": false
+          }
+        },
+        "Cjoint_lr1e-05_ep3": {
+          "target_wMAE": 0.08741373859079286,
+          "heldout_wMAE": 0.11788348645988939,
+          "target_exception_retention": 0.48073066918893365,
+          "target_hardening_rate": 0.10909090909090909,
+          "primary_utility": 0.8151039954448276,
+          "training_side_wMAE": 0.06958048152413453,
+          "parse_failure": 0.03232049545190633,
+          "source": "runs/adult/diagnostic/Cjoint_s2/lr1e-05_ep3",
+          "pass": {
+            "training_side_below_bar": false,
+            "heldout_below_B": true,
+            "parse_below_B": true,
+            "all": false
+          }
+        }
+      }
+    }
+  }
+}
