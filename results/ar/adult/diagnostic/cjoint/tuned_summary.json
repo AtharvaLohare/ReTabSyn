@@ -1,0 +1,91 @@
+{
+  "label": "ACTUAL, EXPLORATORY (tuned C-joint, fresh runs; seed 0 chose the point)",
+  "point": {
+    "pairs": 12000,
+    "learning_rate": 3e-05,
+    "epochs": 1
+  },
+  "seeds": {
+    "0": {
+      "target_wMAE": 0.061853144810657484,
+      "heldout_wMAE": 0.084750401490338,
+      "utility": 0.8248952525219969,
+      "training_side_wMAE": 0.056278349471142894,
+      "parse_failure": 0.019127023050514957,
+      "bar": 0.10288244440654876,
+      "target_gap_closed": 0.7236563331324702,
+      "heldout_gap_closed": 0.3919132468927458,
+      "utility_gain_kept": 0.8760519408051325,
+      "untuned": {
+        "target_gap_closed": 0.4877162153981333,
+        "heldout_gap_closed": 0.09885337053541914,
+        "utility_gain_kept": 1.008123457412675
+      },
+      "D3": {
+        "target_gap_closed": 0.959772075338854,
+        "heldout_gap_closed": 0.5983895411926502,
+        "utility_gain_kept": 0.8593438256110485
+      },
+      "pass": {
+        "training_side_below_bar": true,
+        "heldout_below_B": true,
+        "parse_below_B": true,
+        "all": true
+      }
+    },
+    "1": {
+      "target_wMAE": 0.08314966981211479,
+      "heldout_wMAE": 0.0896396904558582,
+      "utility": 0.8162779353466335,
+      "training_side_wMAE": 0.06691350636330316,
+      "parse_failure": 0.02666926221530076,
+      "bar": 0.101058913652806,
+      "target_gap_closed": 0.529747008281658,
+      "heldout_gap_closed": 0.639622091557905,
+      "utility_gain_kept": 0.27531402829416735,
+      "untuned": {
+        "target_gap_closed": 0.37579024561383745,
+        "heldout_gap_closed": 0.3664554884725355,
+        "utility_gain_kept": 0.7121661858405616
+      },
+      "D3": {
+        "target_gap_closed": 1.0038597324817429,
+        "heldout_gap_closed": 0.8320345560362764,
+        "utility_gain_kept": -0.13386599608139202
+      },
+      "pass": {
+        "training_side_below_bar": true,
+        "heldout_below_B": true,
+        "parse_below_B": true,
+        "all": true
+      }
+    },
+    "2": {
+      "target_wMAE": 0.0767787473694747,
+      "heldout_wMAE": 0.1142581105202821,
+      "utility": 0.8109734693439048,
+      "training_side_wMAE": 0.0649067212788595,
+      "parse_failure": 0.017585224481776206,
+      "bar": 0.0680782787432313,
+      "target_gap_closed": 0.3631099140487545,
+      "heldout_gap_closed": 0.2944433262596498,
+      "utility_gain_kept": 0.6333135468128481,
+      "untuned": {
+        "target_gap_closed": 0.21288823639046814,
+        "heldout_gap_closed": 0.32924583214268405,
+        "utility_gain_kept": 0.9221112621165101
+      },
+      "D3": {
+        "target_gap_closed": 1.0111330906414093,
+        "heldout_gap_closed": 0.5315177620654709,
+        "utility_gain_kept": 0.4277403595123873
+      },
+      "pass": {
+        "training_side_below_bar": true,
+        "heldout_below_B": true,
+        "parse_below_B": true,
+        "all": true
+      }
+    }
+  }
+}

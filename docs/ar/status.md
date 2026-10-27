@@ -1411,6 +1411,39 @@ within error rises at 1 epoch (0.039 -> 0.070).
 information; the stated mechanism (repairing the composition) explains it on two seeds of three.
 Still EXPLORATORY: designed after seeing Phase 2 results, Gate 2 not GO, Adult only, untuned.
 
+### 2.22 Tuned C-joint: passes the bar on all three seeds, trading some utility (ACTUAL, EXPLORATORY; 2026-10-27)
+
+Grid and rule fixed in `9c195fc`; selection in `results/ar/adult/diagnostic/cjoint/tuning.json`; fresh
+runs and scores in `results/ar/adult/diagnostic/cjoint/tuned_summary.json`.
+
+**Tuning (seed 0).** All 8 points sampled healthily and passed the utility guard. Training-side target
+wMAE ranged 0.0557-0.0858; the untuned point reproduced (0.0858 against 0.0856 earlier). Selected:
+**12,000 pairs, lr 3e-5, 1 epoch** (0.0557; utility on the training rows 0.8538 against B's 0.8540).
+
+**The selected point trained fresh on every seed** (jobs 43171-43173; seed 0 is optimistic because it
+chose the point):
+
+| seed | target wMAE B / untuned / tuned | held-out B / untuned / tuned | utility A / B / tuned | training-side vs bar | parse |
+|---|---|---|---|---|---|
+| 0 | 0.1464 / 0.0894 / **0.0619** | 0.1205 / 0.1115 / **0.0848** | 0.7993 / 0.8285 / 0.8249 | 0.0563 < 0.1029 | 0.0191 |
+| 1 | 0.1377 / 0.0990 / **0.0831** | 0.1762 / 0.1266 / **0.0896** | 0.8115 / 0.8289 / 0.8163 | 0.0669 < 0.1011 | 0.0267 |
+| 2 | 0.0981 / 0.0856 / **0.0768** | 0.1405 / 0.1112 / 0.1143 | 0.7944 / 0.8206 / 0.8110 | 0.0649 < 0.0681 | 0.0176 |
+
+**Passes the unchanged one-third bar on all three seeds** (seed 2 narrowly), with held-out wMAE below B's
+and parse failure below B's everywhere, and below S55's 0.05 everywhere. Means over seeds:
+
+| | target gap closed | held-out gap closed | DPO's utility gain kept |
+|---|---|---|---|
+| untuned C-joint | 36% | 26% | 88% |
+| tuned C-joint | 54% | 44% | 59% |
+| D3 | 99% | 65% | 38% |
+
+Tuning moved C-joint along a trade-off rather than past it: more of the rules repaired, less of DPO's
+utility gain kept (seed 1 keeps 28%: AUROC 0.8163 against B's 0.8289 and A's 0.8115). In absolute terms
+tuned C-joint is 0.004 / 0.013 / 0.010 AUROC below B and above A on every seed. On seed 2's held-out
+rules it is slightly worse than untuned (0.1143 against 0.1112). The tuned point has not yet had its own
+coin-flip control; that comes next (decision log).
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
@@ -1645,6 +1678,7 @@ Append entries; never edit past ones.
 
 | Date | Decision | By | Notes |
 |---|---|---|---|
+| 2026-10-27 | **Tuned C-joint recorded, and its coin-flip control fixed before it runs.** Tuned point (12,000 pairs, lr 3e-5, 1 epoch) passes the bar on all three seeds, with a utility trade-off (§2.22). Control: the same 12,000 pairs per seed with the preferred row chosen by a fair coin, same training. The tuned point improved training-side target wMAE on B by 0.0538 on average; its gain is attributed to the calibration only if the control's mean improvement is below half of that, **0.0269** | Claude Code (the user: "do the next natural thing") | §2.22, `runs/adult/diagnostic/Cjoint_tunedflip_s*/` |
 | 2026-10-27 | **C-joint tuning grid fixed before it runs.** Seed 0 only: pairs {4000, 12000} x lr {1e-5, 3e-5} x epochs {1, 3}, 8 points; beta 1.0, lambda_reg 0.1 (S72, unchanged; beta 1 is also what makes the optimum pi_B * w), batch 16. Sampling guard: --max-batches 300 --allow-short, so a point that cannot give 10,000 valid rows in 30,000 sequences is ineligible. Selection = `assoc.tune.select` unchanged: lowest training-side target wMAE among points whose utility on the training rows is within 0.01 of B's 0.8540; the test split is not read. The selected point is then trained fresh on seeds 0, 1 and 2 and scored; seeds 1 and 2 are the clean test, seed 0 is optimistic because it chose the point. Reported against untuned C-joint (1 epoch) and the unchanged one-third bar | The user ("do the next natural thing"), Claude Code | `runs/adult/diagnostic/Cjoint_tune_s0/` |
 | 2026-10-27 | **C-joint passes its coin-flip control.** Same pairs with a random preferred row improve on B by 0.0021 / 0.0011 on average, against C-joint's 0.0359 and the pre-committed threshold of 0.018, so the gain is due to the calibration weights. The mix check confirms the mechanism on seeds 0 and 1, not on seed 2 | Claude Code | §2.21 |
 | 2026-10-27 | **Coin-flip control for C-joint, criterion fixed before it runs.** Same pairs as C-joint on each seed (same two rows, same strength q), but which row is chosen is decided by a fair coin, so the pairs carry no calibration information; same training (lr 1e-5, 1 and 3 epochs, beta 1.0, lambda_reg 0.1, batch 16) and sampling. On the training-side target wMAE, C-joint improved on B by 0.0359 on average over the three seeds at both points. **C-joint's gain is attributed to the calibration only if the control's mean improvement over B is below half of that, 0.0180 (1 epoch) and 0.0179 (3 epochs).** If the control reaches that, the claim that the raking weights do the work is withdrawn. Also a CPU check, decided in advance: the lever-check decomposition on C-joint's rows should show the mix term shrinking far more than the within term | The user ("start it"), Claude Code (design, run) | `runs/adult/diagnostic/Cjoint_flip_s*/` |
