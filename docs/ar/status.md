@@ -1359,6 +1359,22 @@ seeds pass a bar that was set for one), and not shown on any other dataset. The 
 replicate (C 0.086 / 0.244 / 0.146 against B 0.147 / 0.244 / 0.091). §2.16's "structurally impossible"
 and §2.18's deleted-support mechanism are corrected at the top of those sections.
 
+### 2.20 The go/no-go on the original C, and beta 0.1 (ACTUAL; 2026-10-27)
+
+**Go/no-go (job 43106): `STOP: precondition failed`** (`docs/ar/adult/phase2.md`,
+`results/ar/adult/phase2/gonogo.json`). The same precondition as Gate 2: B's parse-failure rate is
+above S55's 0.05 on every seed (0.0679 / 0.1454 / 0.0868), and so are C's (0.0649 / 0.1419 / 0.0772)
+and D2/D3's, which inherit B's pool; D2 also has 149-174 rows instead of 10,000. No §11 outcome is
+issued, as §9.1 requires. Nothing here is new: it follows from Gate 2.
+
+**Beta 0.1 on the original C (job 43119, EXPLORATORY diagnostic, seed 0).** One point, identical to
+the tuning's selected point except beta 0.1 instead of S72's 1.0 (config copy at
+`runs/adult/diagnostic/scripts/phase2_beta0.1.yaml`; `configs/ar/phase2.yaml` untouched). On the
+tuning's training-side metric: B 0.1353, C at beta 1.0 0.1436, **C at beta 0.1 0.3052**, more than twice
+B's error; parse failure 0.0780. Lowering beta makes the single-column pairs push harder in the same
+partly wrong directions (§2.19), as predicted before the run. So the original C's failure is one of
+aim, not strength, and an untuned beta does not explain it.
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
@@ -1593,6 +1609,7 @@ Append entries; never edit past ones.
 
 | Date | Decision | By | Notes |
 |---|---|---|---|
+| 2026-10-27 | **Phase 2 go/no-go recorded as `STOP: precondition failed`** (B's, C's and D2/D3's parse failure above 0.05 on every seed, as at Gate 2), and the beta 0.1 diagnostic on the original C recorded: wMAE 0.3052 against B's 0.1353, so beta does not rescue it | Claude Code | §2.20 |
 | 2026-10-26 | **C-joint result recorded: passes the pre-committed bar on seeds 0 and 1, misses it narrowly on seed 2.** Improves on B on every seed and point (target and held-out wMAE, parse failure), keeps 71-101% of DPO's utility gain, beats the original C everywhere. Seed 2 closes 19% / 30% of the training-side gap against the 33% bar; the bar is not moved. EXPLORATORY: Gate 2 not GO and the method was designed after seeing Phase 2 results. Also corrected: §2.16's "structurally impossible" (D3 works) and §2.18's deleted-support mechanism | Claude Code (runs, analysis); the user authorised the variant ("make C work") | §2.19, `results/ar/adult/diagnostic/cjoint/` |
 | 2026-10-26 | **C-joint launched (EXPLORATORY), success criterion fixed before any result.** Diagnosis: C turns the raking solution into single-column pairs at real-row contexts, which can only tilt P(value | context); it drops the composition (mix) half of the solution that D3 keeps, and D3 works (seed 0/1 target wMAE 0.034, held-out gap closed 60%/83%). C-joint keeps C's pool, rules, targets, raking and trainer, and changes only the pairs: two of B's seed-0 pool rows sharing the sampler's start prompt `age is <a>,`, the higher-weighted row chosen, q = sigmoid(|log w_i - log w_j|), cap 3, 4,000 pairs (89 capped). The weights reproduce D3's exactly (max deviation 0.008280, ESS 0.1403). At the DPO optimum (beta 1) pi is proportional to pi_B * w. Two points declared in advance, both to be reported: lr 1e-5 x {1, 3} epochs, beta 1.0, lambda_reg 0.1, batch 16 (job 43114). **It counts as working only if, on the tuning's own training-side metric, target wMAE is below 0.103** (one third of B's gap to A closed: B 0.1353, A 0.0381; every grid point of C was 0.1436-0.1582, i.e. worse than B), **and then, on the proper score, held-out wMAE falls below B's 0.1205 and parse failure stays below B's 0.0679.** One seed only; it is a pointer, not a verdict | The user ("make C work"), Claude Code (design, run) | `runs/adult/diagnostic/Cjoint_s0/` |
 | 2026-10-26 | **S74 deviation: learning rate 1.0e-4 removed from the tuning grid.** It diverges rather than calibrating -- train_loss 2.112 against 0.47-0.70 at every other point, and 0 valid rows in 331,000 sampled sequences (100% `missing_columns`). A point that emits no parseable row cannot be scored and is not a hyperparameter candidate. The grid is now [1.0e-6, 1.0e-5] x [1, 3] x [16], four points, in both `phase2.yaml` and `phase2_smoke.yaml`, with a test pinning 1.0e-4 out. The user was shown the collapse and three options (extend the wall clock, cut the point, or salvage) and chose to act on the recommendation. No threshold moved and no result was reinterpreted; the divergence is recorded as a finding | The user (authorisation), Claude Code (measurement, change) | §2.18, protocol §1 S74, `configs/ar/phase2.yaml` |
