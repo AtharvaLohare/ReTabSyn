@@ -1,0 +1,269 @@
+{
+  "label": "ACTUAL, EXPLORATORY (C-joint tuning, seed 0)",
+  "rule_commit": "9c195fc",
+  "baseline_utility_B": 0.8540124447146554,
+  "points": [
+    {
+      "id": "p4000_lr1e-05_ep1",
+      "point": {
+        "learning_rate": 1e-05,
+        "epochs": 1,
+        "batch_size": 16
+      },
+      "pairs": 4000,
+      "parse_failure": 0.03735078937235271,
+      "short": false,
+      "train_loss": 0.7657945804595947,
+      "measured": {
+        "rows": 10000,
+        "target_wMAE_training_side": 0.08580554967733843,
+        "association": {
+          "n_rules": 67,
+          "wMAE": 0.08580554967733843,
+          "MAE": 0.10284415777460747,
+          "mean_signed_error": 0.07663056591541505,
+          "rules_missing_in_table": 0,
+          "truth": "the 1,000-row targets t_k",
+          "weights": "training-side region share"
+        },
+        "primary_utility_on_train_rows": 0.8489788278474885,
+        "utility_metric": "auroc"
+      },
+      "status": "ok",
+      "utility_drop_vs_B": 0.005033616867166968,
+      "passes_guard": true,
+      "wMAE": 0.08580554967733843
+    },
+    {
+      "id": "p4000_lr1e-05_ep3",
+      "point": {
+        "learning_rate": 1e-05,
+        "epochs": 3,
+        "batch_size": 16
+      },
+      "pairs": 4000,
+      "parse_failure": 0.0259107734268459,
+      "short": false,
+      "train_loss": 0.7447233931223551,
+      "measured": {
+        "rows": 10000,
+        "target_wMAE_training_side": 0.07867261092045479,
+        "association": {
+          "n_rules": 67,
+          "wMAE": 0.07867261092045479,
+          "MAE": 0.10027389326116881,
+          "mean_signed_error": 0.0669969465452226,
+          "rules_missing_in_table": 0,
+          "truth": "the 1,000-row targets t_k",
+          "weights": "training-side region share"
+        },
+        "primary_utility_on_train_rows": 0.8595292512717739,
+        "utility_metric": "auroc"
+      },
+      "status": "ok",
+      "utility_drop_vs_B": -0.005516806557118503,
+      "passes_guard": true,
+      "wMAE": 0.07867261092045479
+    },
+    {
+      "id": "p4000_lr3e-05_ep1",
+      "point": {
+        "learning_rate": 3e-05,
+        "epochs": 1,
+        "batch_size": 16
+      },
+      "pairs": 4000,
+      "parse_failure": 0.020472132432167695,
+      "short": false,
+      "train_loss": 1.1912988319396973,
+      "measured": {
+        "rows": 10000,
+        "target_wMAE_training_side": 0.0858230276816373,
+        "association": {
+          "n_rules": 67,
+          "wMAE": 0.0858230276816373,
+          "MAE": 0.09114330414397966,
+          "mean_signed_error": 0.0655745844454428,
+          "rules_missing_in_table": 0,
+          "truth": "the 1,000-row targets t_k",
+          "weights": "training-side region share"
+        },
+        "primary_utility_on_train_rows": 0.8527144001786393,
+        "utility_metric": "auroc"
+      },
+      "status": "ok",
+      "utility_drop_vs_B": 0.0012980445360161186,
+      "passes_guard": true,
+      "wMAE": 0.0858230276816373
+    },
+    {
+      "id": "p4000_lr3e-05_ep3",
+      "point": {
+        "learning_rate": 3e-05,
+        "epochs": 3,
+        "batch_size": 16
+      },
+      "pairs": 4000,
+      "parse_failure": 0.009214306945407709,
+      "short": false,
+      "train_loss": 1.0093167273203532,
+      "measured": {
+        "rows": 10000,
+        "target_wMAE_training_side": 0.06886900915892155,
+        "association": {
+          "n_rules": 67,
+          "wMAE": 0.06886900915892155,
+          "MAE": 0.08896652830090229,
+          "mean_signed_error": 0.05060709990791686,
+          "rules_missing_in_table": 0,
+          "truth": "the 1,000-row targets t_k",
+          "weights": "training-side region share"
+        },
+        "primary_utility_on_train_rows": 0.8589564603868896,
+        "utility_metric": "auroc"
+      },
+      "status": "ok",
+      "utility_drop_vs_B": -0.0049440156722341255,
+      "passes_guard": true,
+      "wMAE": 0.06886900915892155
+    },
+    {
+      "id": "p12000_lr1e-05_ep1",
+      "point": {
+        "learning_rate": 1e-05,
+        "epochs": 1,
+        "batch_size": 16
+      },
+      "pairs": 12000,
+      "parse_failure": 0.037721324095458045,
+      "short": false,
+      "train_loss": 0.7709173119862874,
+      "measured": {
+        "rows": 10000,
+        "target_wMAE_training_side": 0.07416809381625487,
+        "association": {
+          "n_rules": 67,
+          "wMAE": 0.07416809381625487,
+          "MAE": 0.09185886280867771,
+          "mean_signed_error": 0.05884995854813681,
+          "rules_missing_in_table": 0,
+          "truth": "the 1,000-row targets t_k",
+          "weights": "training-side region share"
+        },
+        "primary_utility_on_train_rows": 0.8707960151393181,
+        "utility_metric": "auroc"
+      },
+      "status": "ok",
+      "utility_drop_vs_B": -0.01678357042466272,
+      "passes_guard": true,
+      "wMAE": 0.07416809381625487
+    },
+    {
+      "id": "p12000_lr1e-05_ep3",
+      "point": {
+        "learning_rate": 1e-05,
+        "epochs": 3,
+        "batch_size": 16
+      },
+      "pairs": 12000,
+      "parse_failure": 0.024580569644947328,
+      "short": false,
+      "train_loss": 0.7331717334323459,
+      "measured": {
+        "rows": 10000,
+        "target_wMAE_training_side": 0.07538598925196548,
+        "association": {
+          "n_rules": 67,
+          "wMAE": 0.07538598925196548,
+          "MAE": 0.09188638603787841,
+          "mean_signed_error": 0.05928226917707542,
+          "rules_missing_in_table": 0,
+          "truth": "the 1,000-row targets t_k",
+          "weights": "training-side region share"
+        },
+        "primary_utility_on_train_rows": 0.8572301127567709,
+        "utility_metric": "auroc"
+      },
+      "status": "ok",
+      "utility_drop_vs_B": -0.003217668042115429,
+      "passes_guard": true,
+      "wMAE": 0.07538598925196548
+    },
+    {
+      "id": "p12000_lr3e-05_ep1",
+      "point": {
+        "learning_rate": 3e-05,
+        "epochs": 1,
+        "batch_size": 16
+      },
+      "pairs": 12000,
+      "parse_failure": 0.018067556952081697,
+      "short": false,
+      "train_loss": 1.0842942695617677,
+      "measured": {
+        "rows": 10000,
+        "target_wMAE_training_side": 0.05571612215752233,
+        "association": {
+          "n_rules": 67,
+          "wMAE": 0.05571612215752233,
+          "MAE": 0.07036242614508266,
+          "mean_signed_error": 0.03664855958849878,
+          "rules_missing_in_table": 0,
+          "truth": "the 1,000-row targets t_k",
+          "weights": "training-side region share"
+        },
+        "primary_utility_on_train_rows": 0.8538412173002549,
+        "utility_metric": "auroc"
+      },
+      "status": "ok",
+      "utility_drop_vs_B": 0.00017122741440056544,
+      "passes_guard": true,
+      "wMAE": 0.05571612215752233
+    },
+    {
+      "id": "p12000_lr3e-05_ep3",
+      "point": {
+        "learning_rate": 3e-05,
+        "epochs": 3,
+        "batch_size": 16
+      },
+      "pairs": 12000,
+      "parse_failure": 0.011857707509881422,
+      "short": false,
+      "train_loss": 0.9291044512854683,
+      "measured": {
+        "rows": 10000,
+        "target_wMAE_training_side": 0.0694323933615406,
+        "association": {
+          "n_rules": 67,
+          "wMAE": 0.0694323933615406,
+          "MAE": 0.08524809992477418,
+          "mean_signed_error": 0.055918578408460526,
+          "rules_missing_in_table": 0,
+          "truth": "the 1,000-row targets t_k",
+          "weights": "training-side region share"
+        },
+        "primary_utility_on_train_rows": 0.8489774204988768,
+        "utility_metric": "auroc"
+      },
+      "status": "ok",
+      "utility_drop_vs_B": 0.005035024215778616,
+      "passes_guard": true,
+      "wMAE": 0.0694323933615406
+    }
+  ],
+  "selection": {
+    "selected": {
+      "learning_rate": 3e-05,
+      "epochs": 1,
+      "batch_size": 16
+    },
+    "selected_id": "p12000_lr3e-05_ep1",
+    "selected_wMAE": 0.05571612215752233,
+    "n_points": 8,
+    "n_eligible": 8,
+    "utility_guard": 0.01,
+    "baseline_utility": 0.8540124447146554,
+    "rule": "lowest target-rule wMAE against the 1,000-row targets, among the points whose primary utility is within the guard of B's (\u00a710.7)"
+  }
+}
