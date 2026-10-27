@@ -1444,6 +1444,34 @@ tuned C-joint is 0.004 / 0.013 / 0.010 AUROC below B and above A on every seed. 
 rules it is slightly worse than untuned (0.1143 against 0.1112). The tuned point has not yet had its own
 coin-flip control; that comes next (decision log).
 
+### 2.23 The tuned point's coin-flip control: most of its gain is the calibration, some is not (ACTUAL, EXPLORATORY; 2026-10-27)
+
+Criterion committed in `65c63b0`; numbers in
+`results/ar/adult/diagnostic/cjoint/tuned_coinflip_control.json` (jobs 43182-43184: the tuned point's
+12,000 pairs per seed, preferred row by a fair coin, 49.5-50.0% flipped, same training and sampling).
+
+Training-side target wMAE, B / tuned / coin-flip: 0.1353 / 0.0563 / 0.1208, 0.1304 / 0.0669 / 0.1172,
+0.0838 / 0.0649 / 0.0790. Control mean improvement over B **0.0108** against the threshold **0.0269**:
+**the criterion is met**, but unlike the untuned point's control (0.0021) this one is not near zero.
+
+Each point beside its own control, means over seeds (test side, share of B's gap to the floor closed;
+utility as the share of DPO's gain over A kept):
+
+| | target | held-out | utility kept |
+|---|---|---|---|
+| untuned C-joint | 36% | 26% | 88% |
+| its coin-flip control | 1% | -2% | 88% |
+| tuned C-joint | 54% | 44% | 59% |
+| its coin-flip control | 12% | 10% | 74% |
+
+**Reading.** At the untuned point the whole gain is the calibration, and it costs no utility relative to
+its matched control (88% against 88%). At the tuned point about 42 points of target and 34 points of
+held-out repair come from the calibration information, while about 12 and 10 points come from training
+harder on B's own rows at all; and part of the utility loss is that generic effect too (the control keeps
+74%), the rest (74% -> 59%) goes with the calibration. So tuning buys real extra repair, but its headline
+54% / 44% should be read as roughly 42% / 34% due to the calibration plus a smaller generic effect. Why
+coin-flip pairs help at all at the stronger setting is not tested here.
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
@@ -1678,6 +1706,7 @@ Append entries; never edit past ones.
 
 | Date | Decision | By | Notes |
 |---|---|---|---|
+| 2026-10-27 | **Tuned C-joint passes its coin-flip control (0.0108 < 0.0269), but not cleanly.** About a fifth of the tuned point's training-side gain is reproduced by coin-flip pairs (the untuned point's control reproduced ~6%). Test side: the calibration accounts for ~42 / 34 points of the 54% / 44% target / held-out repair. At the untuned point the calibration costs no utility against its control (88% vs 88%) | Claude Code | §2.23 |
 | 2026-10-27 | **Tuned C-joint recorded, and its coin-flip control fixed before it runs.** Tuned point (12,000 pairs, lr 3e-5, 1 epoch) passes the bar on all three seeds, with a utility trade-off (§2.22). Control: the same 12,000 pairs per seed with the preferred row chosen by a fair coin, same training. The tuned point improved training-side target wMAE on B by 0.0538 on average; its gain is attributed to the calibration only if the control's mean improvement is below half of that, **0.0269** | Claude Code (the user: "do the next natural thing") | §2.22, `runs/adult/diagnostic/Cjoint_tunedflip_s*/` |
 | 2026-10-27 | **C-joint tuning grid fixed before it runs.** Seed 0 only: pairs {4000, 12000} x lr {1e-5, 3e-5} x epochs {1, 3}, 8 points; beta 1.0, lambda_reg 0.1 (S72, unchanged; beta 1 is also what makes the optimum pi_B * w), batch 16. Sampling guard: --max-batches 300 --allow-short, so a point that cannot give 10,000 valid rows in 30,000 sequences is ineligible. Selection = `assoc.tune.select` unchanged: lowest training-side target wMAE among points whose utility on the training rows is within 0.01 of B's 0.8540; the test split is not read. The selected point is then trained fresh on seeds 0, 1 and 2 and scored; seeds 1 and 2 are the clean test, seed 0 is optimistic because it chose the point. Reported against untuned C-joint (1 epoch) and the unchanged one-third bar | The user ("do the next natural thing"), Claude Code | `runs/adult/diagnostic/Cjoint_tune_s0/` |
 | 2026-10-27 | **C-joint passes its coin-flip control.** Same pairs with a random preferred row improve on B by 0.0021 / 0.0011 on average, against C-joint's 0.0359 and the pre-committed threshold of 0.018, so the gain is due to the calibration weights. The mix check confirms the mechanism on seeds 0 and 1, not on seed 2 | Claude Code | §2.21 |

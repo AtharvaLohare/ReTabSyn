@@ -1,0 +1,30 @@
+{
+  "label": "ACTUAL, EXPLORATORY (tuned C-joint coin-flip control)",
+  "threshold": 0.0269,
+  "criterion_commit": "65c63b0",
+  "seeds": {
+    "0": {
+      "B_training_side": 0.1352978909915956,
+      "tuned_training_side": 0.056278349471142894,
+      "flip_training_side": 0.12082479793187442,
+      "flip_target_wMAE": 0.12854712723846126,
+      "flip_heldout_wMAE": 0.10020258940269039
+    },
+    "1": {
+      "B_training_side": 0.1304228888711807,
+      "tuned_training_side": 0.06691350636330316,
+      "flip_training_side": 0.11717055140168778,
+      "flip_target_wMAE": 0.1263476082435501,
+      "flip_heldout_wMAE": 0.1535885713619836
+    },
+    "2": {
+      "B_training_side": 0.08382274221180339,
+      "tuned_training_side": 0.0649067212788595,
+      "flip_training_side": 0.07902805554084144,
+      "flip_target_wMAE": 0.09162533273665412,
+      "flip_heldout_wMAE": 0.14911346705127987
+    }
+  },
+  "control_mean_improvement": 0.010840039066725343,
+  "calibration_does_the_work": true
+}
