@@ -1,0 +1,99 @@
+{
+  "label": "ACTUAL, EXPLORATORY (C-joint coin-flip control)",
+  "criterion_commit": "4a7a192",
+  "seeds": {
+    "0": {
+      "B_training_side": 0.1352978909915956,
+      "lr1e-05_ep1": {
+        "flip_training_side": 0.13346067475356796,
+        "flip_improvement": 0.001837216238027628,
+        "cjoint_training_side": 0.08560576541238353,
+        "cjoint_improvement": 0.04969212557921206,
+        "flip_target_wMAE": 0.14533443503021665,
+        "flip_heldout_wMAE": 0.1141958077247389,
+        "cjoint_target_wMAE": 0.0894338091885472,
+        "cjoint_heldout_wMAE": 0.11150214070036707,
+        "B_target_wMAE": 0.14644631464002197,
+        "B_heldout_wMAE": 0.12052589250653885
+      },
+      "lr1e-05_ep3": {
+        "flip_training_side": 0.12756919342423031,
+        "flip_improvement": 0.0077286975673652725,
+        "cjoint_training_side": 0.08158494980076993,
+        "cjoint_improvement": 0.05371294119082566,
+        "flip_target_wMAE": 0.13935196328247168,
+        "flip_heldout_wMAE": 0.11193230812359549,
+        "cjoint_target_wMAE": 0.09067915546200862,
+        "cjoint_heldout_wMAE": 0.10841948178079279,
+        "B_target_wMAE": 0.14644631464002197,
+        "B_heldout_wMAE": 0.12052589250653885
+      }
+    },
+    "1": {
+      "B_training_side": 0.1304228888711807,
+      "lr1e-05_ep1": {
+        "flip_training_side": 0.12404026347413667,
+        "flip_improvement": 0.0063826253970440255,
+        "cjoint_training_side": 0.08153699264433868,
+        "cjoint_improvement": 0.048885896226842016,
+        "flip_target_wMAE": 0.1325899396825111,
+        "flip_heldout_wMAE": 0.1807980081338586,
+        "cjoint_target_wMAE": 0.09899252153950491,
+        "cjoint_heldout_wMAE": 0.12660631620044083,
+        "B_target_wMAE": 0.1376630485023581,
+        "B_heldout_wMAE": 0.17619738165795162
+      },
+      "lr1e-05_ep3": {
+        "flip_training_side": 0.13038065544039132,
+        "flip_improvement": 4.223343078937902e-05,
+        "cjoint_training_side": 0.09069678787824283,
+        "cjoint_improvement": 0.03972610099293787,
+        "flip_target_wMAE": 0.13772065495542757,
+        "flip_heldout_wMAE": 0.1725709083373267,
+        "cjoint_target_wMAE": 0.10614497241697977,
+        "cjoint_heldout_wMAE": 0.13517624316180774,
+        "B_target_wMAE": 0.1376630485023581,
+        "B_heldout_wMAE": 0.17619738165795162
+      }
+    },
+    "2": {
+      "B_training_side": 0.08382274221180339,
+      "lr1e-05_ep1": {
+        "flip_training_side": 0.08575132441808642,
+        "flip_improvement": -0.0019285822062830305,
+        "cjoint_training_side": 0.07456955744427808,
+        "cjoint_improvement": 0.009253184767525305,
+        "flip_target_wMAE": 0.10009754521576399,
+        "flip_heldout_wMAE": 0.14899417972673532,
+        "cjoint_target_wMAE": 0.08560880922625856,
+        "cjoint_heldout_wMAE": 0.11115841751571112,
+        "B_target_wMAE": 0.09812242460596117,
+        "B_heldout_wMAE": 0.14048277151788488
+      },
+      "lr1e-05_ep3": {
+        "flip_training_side": 0.0881634976956373,
+        "flip_improvement": -0.004340755483833919,
+        "cjoint_training_side": 0.06958048152413453,
+        "cjoint_improvement": 0.014242260687668859,
+        "flip_target_wMAE": 0.102399447833389,
+        "flip_heldout_wMAE": 0.1427757122864471,
+        "cjoint_target_wMAE": 0.08741373859079286,
+        "cjoint_heldout_wMAE": 0.11788348645988939,
+        "B_target_wMAE": 0.09812242460596117,
+        "B_heldout_wMAE": 0.14048277151788488
+      }
+    }
+  },
+  "verdict": {
+    "lr1e-05_ep1": {
+      "control_mean_improvement": 0.0020970864762628744,
+      "threshold": 0.018,
+      "calibration_does_the_work": true
+    },
+    "lr1e-05_ep3": {
+      "control_mean_improvement": 0.0011433918381069108,
+      "threshold": 0.0179,
+      "calibration_does_the_work": true
+    }
+  }
+}

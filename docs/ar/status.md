@@ -1375,6 +1375,42 @@ B's error; parse failure 0.0780. Lowering beta makes the single-column pairs pus
 partly wrong directions (§2.19), as predicted before the run. So the original C's failure is one of
 aim, not strength, and an untuned beta does not explain it.
 
+### 2.21 C-joint survives its control, and its mechanism holds on two seeds (ACTUAL, EXPLORATORY; 2026-10-27)
+
+Both checks were decided before they ran (`4a7a192`). Numbers:
+`results/ar/adult/diagnostic/cjoint/coinflip_control.json` and `mix_check.json`.
+
+**Coin-flip control (jobs 43147-43149).** C-joint's exact pairs on each seed -- same two rows, same
+strength q (mean 0.6952 / 0.6767 / 0.7006) -- with the preferred row decided by a fair coin (49-50%
+flipped), and the same training and sampling. Training-side target wMAE:
+
+| seed | point | B | C-joint | coin-flip |
+|---|---|---|---|---|
+| 0 | 1 ep | 0.1353 | 0.0856 | 0.1335 |
+| 0 | 3 ep | 0.1353 | 0.0816 | 0.1276 |
+| 1 | 1 ep | 0.1304 | 0.0815 | 0.1240 |
+| 1 | 3 ep | 0.1304 | 0.0907 | 0.1304 |
+| 2 | 1 ep | 0.0838 | 0.0746 | 0.0858 |
+| 2 | 3 ep | 0.0838 | 0.0696 | 0.0882 |
+
+Mean improvement over B: control **0.0021** (1 ep) and **0.0011** (3 ep), against C-joint's 0.0359 and
+the committed threshold of 0.0180 / 0.0179. **The criterion is met at both points: the gain comes from
+the calibration weights, not from whole-row DPO on B's rows as such.** The test-side scores agree:
+the control's target wMAE is 0.1453 / 0.1326 / 0.1001 (1 ep) against B's 0.1464 / 0.1377 / 0.0981 and
+C-joint's 0.0894 / 0.0990 / 0.0856, and its held-out wMAE is 0.1142 / 0.1808 / 0.1490 against B's
+0.1205 / 0.1762 / 0.1405, i.e. no better than B.
+
+**Mix check (CPU).** The lever-check split on every table, Z from the training rows. Weighted mix error
+as a share of B's: C-joint (1 ep) 36% / 65% / 117%, within error 180% / 92% / 99%; the original C
+109% / 103% / 110%; D3 11% / 5% / 30%. C-joint repairs the composition where it is B's main error
+(seeds 0 and 1). On seed 2, where B's mix error was about half as large and where C-joint missed its
+bar, the mix error does not fall and the gain comes from rules with no determining column. Seed 0's
+within error rises at 1 epoch (0.039 -> 0.070).
+
+**Standing of C-joint after both checks.** The improvement is real and is caused by the calibration
+information; the stated mechanism (repairing the composition) explains it on two seeds of three.
+Still EXPLORATORY: designed after seeing Phase 2 results, Gate 2 not GO, Adult only, untuned.
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
@@ -1609,6 +1645,7 @@ Append entries; never edit past ones.
 
 | Date | Decision | By | Notes |
 |---|---|---|---|
+| 2026-10-27 | **C-joint passes its coin-flip control.** Same pairs with a random preferred row improve on B by 0.0021 / 0.0011 on average, against C-joint's 0.0359 and the pre-committed threshold of 0.018, so the gain is due to the calibration weights. The mix check confirms the mechanism on seeds 0 and 1, not on seed 2 | Claude Code | §2.21 |
 | 2026-10-27 | **Coin-flip control for C-joint, criterion fixed before it runs.** Same pairs as C-joint on each seed (same two rows, same strength q), but which row is chosen is decided by a fair coin, so the pairs carry no calibration information; same training (lr 1e-5, 1 and 3 epochs, beta 1.0, lambda_reg 0.1, batch 16) and sampling. On the training-side target wMAE, C-joint improved on B by 0.0359 on average over the three seeds at both points. **C-joint's gain is attributed to the calibration only if the control's mean improvement over B is below half of that, 0.0180 (1 epoch) and 0.0179 (3 epochs).** If the control reaches that, the claim that the raking weights do the work is withdrawn. Also a CPU check, decided in advance: the lever-check decomposition on C-joint's rows should show the mix term shrinking far more than the within term | The user ("start it"), Claude Code (design, run) | `runs/adult/diagnostic/Cjoint_flip_s*/` |
 | 2026-10-27 | **Phase 2 go/no-go recorded as `STOP: precondition failed`** (B's, C's and D2/D3's parse failure above 0.05 on every seed, as at Gate 2), and the beta 0.1 diagnostic on the original C recorded: wMAE 0.3052 against B's 0.1353, so beta does not rescue it | Claude Code | §2.20 |
 | 2026-10-26 | **C-joint result recorded: passes the pre-committed bar on seeds 0 and 1, misses it narrowly on seed 2.** Improves on B on every seed and point (target and held-out wMAE, parse failure), keeps 71-101% of DPO's utility gain, beats the original C everywhere. Seed 2 closes 19% / 30% of the training-side gap against the 33% bar; the bar is not moved. EXPLORATORY: Gate 2 not GO and the method was designed after seeing Phase 2 results. Also corrected: §2.16's "structurally impossible" (D3 works) and §2.18's deleted-support mechanism | Claude Code (runs, analysis); the user authorised the variant ("make C work") | §2.19, `results/ar/adult/diagnostic/cjoint/` |
