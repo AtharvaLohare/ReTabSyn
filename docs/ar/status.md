@@ -1502,6 +1502,19 @@ trained and scored **byte for byte** (sha256 equal) on seeds 0, 1, 2 at 4,000 pa
 live under those names. Adult's Phase 2 is then re-run end to end through the pipeline with the joint
 C (`run_phase2.sh --exploratory`), as the integration's GPU check and Adult's official C-joint numbers.
 
+### 2.25 The confidence-band report for the mentor (2026-10-28)
+
+`python -m assoc.bands --dataset <d> [--thresholds 0.8]` writes `results/ar/<d>/confidence_bands.{json,md}`:
+each finished score run's target and held-out wMAE split by the rule's frozen 1,000-row target t_k
+(default: below and at-or-above 0.8), with the share of B's gap to the floor closed in each band. It is
+a report beside the protocol, not a gate, and it re-scores nothing: it reads the per-rule tables the
+score runs saved, so the test split is not read again. `tests/test_bands.py` checks the band arithmetic
+and that on Adult's real score runs the full band reproduces every reported wMAE exactly. It is
+dataset-generic (the G1 scan passes). The first Adult report is generated once the joint-C re-run
+(§2.24) is scored; the post-hoc preview in `results/ar/adult/diagnostic/cjoint/confidence_bands.txt`
+showed tuned C-joint closing 55-58% of B's gap on rules below 0.8 on every seed, and 99% / 46% / -54%
+on rules at or above 0.8.
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
