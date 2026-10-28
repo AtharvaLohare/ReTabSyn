@@ -30,9 +30,10 @@ squeue                                            # who else is on the node
   (`dgx-p100-01` has been down since 2026-09-26).
 - **Two recorded deviations from vanilla are always on** (protocol §5.2, `status.md` §4.3):
   every B command passes `--allow_degenerate_perturbation`, without which the pair
-  builder raises on Adult, and B runs per-device batch 32 with
-  `--gradient_accumulation_steps 2`, keeping S34's effective batch at 64 while
-  halving the peak memory. Both appear in every B command line and every B
+  builder raises on Adult, and B runs per-device batch 16 with
+  `--gradient_accumulation_steps 4` (since 2026-10-26, `status.md` §2.14; first
+  32 x 2), keeping S34's effective batch at 64 while cutting the peak memory. B
+  also passes `--join_with_separator` (Q16, §2.12-§2.13). Both appear in every B command line and every B
   manifest, and neither changes a threshold or a setting.
 - **The node is shared and does not isolate GPUs.** A device SLURM hands out can
   already be full of another user's process. Every GPU job therefore checks its
@@ -54,6 +55,16 @@ Adult seeds 1 and 2, then any other runnable dataset:
 ./slurm/ar/run_phase1.sh --dataset adult --seeds 0             # the timing run
 # when it has finished and you have read the logs:
 ./slurm/ar/run_phase1.sh --dataset adult --seeds 1 2
+```
+
+**Bank** (CONFIRMED 2026-10-28, `status.md` §2.26-§2.27): Gate 1 passes on every
+seed; its Phase-1 smoke must pass and `phase1-prereg-bank` be tagged before the
+real run:
+
+```bash
+./slurm/ar/run_phase1.sh --dataset bank --seeds 0 --smoke     # the smoke
+git tag phase1-prereg-bank && git push origin phase1-prereg-bank
+./slurm/ar/run_phase1.sh --dataset bank --seeds 0 1 2
 ```
 
 Running `--seeds 0 1 2` in one go also works; the seed-0 chain is simply a
