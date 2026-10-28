@@ -1622,6 +1622,22 @@ thresholds, and is reported in one line beside the results. Done in code and in 
 Unchanged: no threshold moves, no verdict is edited, and no result is presented as having passed a gate
 it failed.
 
+### 2.30 Bank Phase 1: DPO damages the rules here too (ACTUAL; 2026-10-28)
+
+Jobs 43288-43314 (seed 0's B sample resubmitted once after the parser fix, `da9ff08`). Model setting,
+seeds 0 / 1 / 2, from `runs/bank/phase1/scores/*/summary.json`:
+
+| table | target wMAE | held-out wMAE | hardening | utility | parse failure |
+|---|---|---|---|---|---|
+| real data (floor) | 0.039 / 0.063 / 0.039 | 0.068 / 0.065 / 0.043 | 0 / 0 / 0 | 0.711 / 0.706 / 0.704 | - |
+| A | 0.034 / 0.064 / 0.041 | 0.055 / 0.060 / 0.043 | 0 / 0 / 0 | 0.664 / 0.667 / 0.661 | 6.4% / 6.8% / 7.3% |
+| B | **0.170 / 0.135 / 0.127** | **0.096 / 0.242 / 0.184** | **0.340 / 0.190 / 0.292** | 0.666 / 0.684 / 0.692 | 2.0% / 1.2% / 3.8% |
+
+A sits at the real-data floor on every seed; B is 2-5x worse and hardens 19-34% of the target rules
+(Adult: 9-24%). The Adult finding replicates on a second dataset. Gate 2 note: STOP: precondition
+failed, because A's parse failure is above 0.05 (B's is not) -- noted, not blocking (§2.29). Phase 2
+(pool, lever, D1-D3, tuning, joint C, scoring, go/no-go) launched straight after, jobs 43316-43332.
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
