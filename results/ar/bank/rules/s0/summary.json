@@ -1,0 +1,115 @@
+{
+  "dataset": "bank",
+  "seed": 0,
+  "card_status": "CONFIRMED",
+  "card_sha256": "5f97067c489a43c5ae9b53cb13357617dd8200134665e4eb1bf8c20c0064076a",
+  "rows": {
+    "train": 1000,
+    "mining": 500,
+    "validation": 500
+  },
+  "transaction_columns": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "balance",
+    "housing",
+    "loan",
+    "contact",
+    "day",
+    "month",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome",
+    "y"
+  ],
+  "near_constant_excluded": {},
+  "vocabulary_size": 74,
+  "counts": {
+    "candidates": 866,
+    "validated": 195,
+    "hard": 10,
+    "soft": 185,
+    "soft_after_duplicate_removal": 151,
+    "target": 88,
+    "heldout": 63,
+    "forbidden": 31
+  },
+  "consequent_columns": {
+    "target": {
+      "age": 8,
+      "day": 8,
+      "education": 14,
+      "housing": 20,
+      "job": 11,
+      "marital": 11,
+      "month": 16
+    },
+    "heldout": {
+      "contact": 38,
+      "pdays": 4,
+      "poutcome": 20,
+      "previous": 1
+    }
+  },
+  "soft_target_range": [
+    0.4574468085106383,
+    0.9791666666666666
+  ],
+  "gate1": {
+    "count": 154,
+    "min_rules": 20,
+    "target_range": [
+      0.6,
+      0.97
+    ],
+    "passes": true
+  },
+  "settings": {
+    "itemizer": {
+      "n_bins": 5,
+      "point_mass_share": 0.2,
+      "near_constant_share": 0.99
+    },
+    "mining": {
+      "min_support": 0.02,
+      "max_lhs": 2,
+      "min_conf": 0.5,
+      "min_lift": 1.2,
+      "min_improvement": 0.02,
+      "explore_alpha": 0.05
+    },
+    "validation": {
+      "alpha": 0.05,
+      "method": "holm"
+    },
+    "groups": {
+      "hard_threshold": 0.98,
+      "max_jaccard": 0.8,
+      "frac_target": 0.6
+    },
+    "forbidden": {
+      "min_expected": 5.0,
+      "alpha": 0.05
+    },
+    "gate1": {
+      "min_rules": 20,
+      "target_range": [
+        0.6,
+        0.97
+      ]
+    },
+    "metrics": {
+      "soft_max": 0.97,
+      "high_min": 0.7,
+      "hardening_threshold": 0.99
+    },
+    "rake": {
+      "iters": 200,
+      "tol": 0.0001
+    }
+  }
+}

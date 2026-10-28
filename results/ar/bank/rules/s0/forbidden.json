@@ -1,0 +1,283 @@
+{
+  "pairs": [
+    {
+      "pair": [
+        "contact=unknown",
+        "month=apr"
+      ],
+      "E_mine": 8.694,
+      "E_val": 11.808,
+      "p": 7.444760958499321e-06
+    },
+    {
+      "pair": [
+        "contact=unknown",
+        "month=feb"
+      ],
+      "E_mine": 8.05,
+      "E_val": 10.824,
+      "p": 1.991574366648489e-05
+    },
+    {
+      "pair": [
+        "contact=unknown",
+        "month=jan"
+      ],
+      "E_mine": 6.7620000000000005,
+      "E_val": 6.888000000000001,
+      "p": 0.0010199517058630076
+    },
+    {
+      "pair": [
+        "contact=unknown",
+        "pdays=<103"
+      ],
+      "E_mine": 8.05,
+      "E_val": 6.5600000000000005,
+      "p": 0.0014158857103468022
+    },
+    {
+      "pair": [
+        "contact=unknown",
+        "pdays=[103,187)"
+      ],
+      "E_mine": 9.66,
+      "E_val": 4.92,
+      "p": 0.007299130846788583
+    },
+    {
+      "pair": [
+        "contact=unknown",
+        "pdays=[187,332)"
+      ],
+      "E_mine": 8.372,
+      "E_val": 6.231999999999999,
+      "p": 0.0019655169291255942
+    },
+    {
+      "pair": [
+        "contact=unknown",
+        "poutcome=failure"
+      ],
+      "E_mine": 20.286,
+      "E_val": 18.696,
+      "p": 7.593296639363696e-09
+    },
+    {
+      "pair": [
+        "contact=unknown",
+        "poutcome=success"
+      ],
+      "E_mine": 8.05,
+      "E_val": 3.2800000000000002,
+      "p": 0.0376282568071762
+    },
+    {
+      "pair": [
+        "contact=unknown",
+        "previous=>=4"
+      ],
+      "E_mine": 7.406000000000001,
+      "E_val": 7.872000000000001,
+      "p": 0.0003812710570352462
+    },
+    {
+      "pair": [
+        "contact=unknown",
+        "previous=[2,4)"
+      ],
+      "E_mine": 12.88,
+      "E_val": 9.84,
+      "p": 5.327731111854062e-05
+    },
+    {
+      "pair": [
+        "month=jul",
+        "poutcome=failure"
+      ],
+      "E_mine": 9.072000000000001,
+      "E_val": 6.726,
+      "p": 0.0011993206589918425
+    },
+    {
+      "pair": [
+        "pdays=-1",
+        "poutcome=failure"
+      ],
+      "E_mine": 50.4,
+      "E_val": 47.766000000000005,
+      "p": 1.8009007436479228e-21
+    },
+    {
+      "pair": [
+        "pdays=-1",
+        "poutcome=other"
+      ],
+      "E_mine": 9.600000000000001,
+      "E_val": 11.732,
+      "p": 8.03261844776808e-06
+    },
+    {
+      "pair": [
+        "pdays=-1",
+        "poutcome=success"
+      ],
+      "E_mine": 20.000000000000004,
+      "E_val": 8.38,
+      "p": 0.00022940994545549173
+    },
+    {
+      "pair": [
+        "pdays=-1",
+        "previous=>=4"
+      ],
+      "E_mine": 18.4,
+      "E_val": 20.112,
+      "p": 1.8427625599672552e-09
+    },
+    {
+      "pair": [
+        "pdays=-1",
+        "previous=[1,2)"
+      ],
+      "E_mine": 29.6,
+      "E_val": 22.626,
+      "p": 1.4916023278195163e-10
+    },
+    {
+      "pair": [
+        "pdays=-1",
+        "previous=[2,4)"
+      ],
+      "E_mine": 32.0,
+      "E_val": 25.14,
+      "p": 1.2073598371762785e-11
+    },
+    {
+      "pair": [
+        "pdays=<103",
+        "poutcome=unknown"
+      ],
+      "E_mine": 20.000000000000004,
+      "E_val": 16.76,
+      "p": 5.262892307389169e-08
+    },
+    {
+      "pair": [
+        "pdays=<103",
+        "previous=0"
+      ],
+      "E_mine": 20.000000000000004,
+      "E_val": 16.76,
+      "p": 5.262892307389169e-08
+    },
+    {
+      "pair": [
+        "pdays=>=332",
+        "poutcome=unknown"
+      ],
+      "E_mine": 15.2,
+      "E_val": 22.626,
+      "p": 1.4916023278195163e-10
+    },
+    {
+      "pair": [
+        "pdays=>=332",
+        "previous=0"
+      ],
+      "E_mine": 15.2,
+      "E_val": 22.626,
+      "p": 1.4916023278195163e-10
+    },
+    {
+      "pair": [
+        "pdays=[103,187)",
+        "poutcome=unknown"
+      ],
+      "E_mine": 24.0,
+      "E_val": 12.57,
+      "p": 3.47470838657905e-06
+    },
+    {
+      "pair": [
+        "pdays=[103,187)",
+        "previous=0"
+      ],
+      "E_mine": 24.0,
+      "E_val": 12.57,
+      "p": 3.47470838657905e-06
+    },
+    {
+      "pair": [
+        "pdays=[187,332)",
+        "poutcome=unknown"
+      ],
+      "E_mine": 20.8,
+      "E_val": 15.921999999999999,
+      "p": 1.216643272863879e-07
+    },
+    {
+      "pair": [
+        "pdays=[187,332)",
+        "previous=0"
+      ],
+      "E_mine": 20.8,
+      "E_val": 15.921999999999999,
+      "p": 1.216643272863879e-07
+    },
+    {
+      "pair": [
+        "poutcome=failure",
+        "previous=0"
+      ],
+      "E_mine": 50.4,
+      "E_val": 47.766000000000005,
+      "p": 1.8009007436479228e-21
+    },
+    {
+      "pair": [
+        "poutcome=other",
+        "previous=0"
+      ],
+      "E_mine": 9.600000000000001,
+      "E_val": 11.732,
+      "p": 8.03261844776808e-06
+    },
+    {
+      "pair": [
+        "poutcome=success",
+        "previous=0"
+      ],
+      "E_mine": 20.000000000000004,
+      "E_val": 8.38,
+      "p": 0.00022940994545549173
+    },
+    {
+      "pair": [
+        "poutcome=unknown",
+        "previous=>=4"
+      ],
+      "E_mine": 18.4,
+      "E_val": 20.112,
+      "p": 1.8427625599672552e-09
+    },
+    {
+      "pair": [
+        "poutcome=unknown",
+        "previous=[1,2)"
+      ],
+      "E_mine": 29.6,
+      "E_val": 22.626,
+      "p": 1.4916023278195163e-10
+    },
+    {
+      "pair": [
+        "poutcome=unknown",
+        "previous=[2,4)"
+      ],
+      "E_mine": 32.0,
+      "E_val": 25.14,
+      "p": 1.2073598371762785e-11
+    }
+  ]
+}

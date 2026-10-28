@@ -1,0 +1,1264 @@
+{
+  "dataset": "bank",
+  "card": {
+    "path": "/u/student/2023/es23btech11010/ReTabSyn/configs/ar/datasets/bank.yaml",
+    "status": "DRAFT",
+    "sha256": "8b11351e51145f9418715c1a28f02f5865dfee92a5371689a86376ff5e9db4aa",
+    "role": "study"
+  },
+  "label": "PROFILE (flags only; the profiler decides nothing)",
+  "thresholds": {
+    "type_distinct_min": 15,
+    "near_constant_share": 0.99,
+    "dependency_share": 0.99,
+    "dependency_rows_per_value": 5,
+    "determination_score": 0.999,
+    "leakage_score": 0.99,
+    "leakage_bins": 20,
+    "feature_distinct_max": 500
+  },
+  "part_a": {
+    "rows": 45211,
+    "columns": {
+      "age": {
+        "dtype": "int64",
+        "distinct": 77,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 32,
+            "count": 2085,
+            "share": 0.04611709539713787
+          },
+          {
+            "value": 31,
+            "count": 1996,
+            "share": 0.04414854791975404
+          },
+          {
+            "value": 33,
+            "count": 1972,
+            "share": 0.04361770365618987
+          },
+          {
+            "value": 34,
+            "count": 1930,
+            "share": 0.04268872619495256
+          },
+          {
+            "value": 35,
+            "count": 1894,
+            "share": 0.04189245979960629
+          },
+          {
+            "value": 36,
+            "count": 1806,
+            "share": 0.03994603083320431
+          },
+          {
+            "value": 30,
+            "count": 1757,
+            "share": 0.03886222379509412
+          },
+          {
+            "value": 37,
+            "count": 1696,
+            "share": 0.03751299462520183
+          },
+          {
+            "value": 39,
+            "count": 1487,
+            "share": 0.03289022582999712
+          },
+          {
+            "value": 38,
+            "count": 1466,
+            "share": 0.03242573709937847
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 18,
+          "largest_values": [
+            95,
+            94,
+            93,
+            92,
+            90
+          ]
+        }
+      },
+      "job": {
+        "dtype": "object",
+        "distinct": 12,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "blue-collar",
+            "count": 9732,
+            "share": 0.21525734887527373
+          },
+          {
+            "value": "management",
+            "count": 9458,
+            "share": 0.20919687686624935
+          },
+          {
+            "value": "technician",
+            "count": 7597,
+            "share": 0.16803432792904383
+          },
+          {
+            "value": "admin.",
+            "count": 5171,
+            "share": 0.11437482028709828
+          },
+          {
+            "value": "services",
+            "count": 4154,
+            "share": 0.09188029461856628
+          },
+          {
+            "value": "retired",
+            "count": 2264,
+            "share": 0.05007630886288735
+          },
+          {
+            "value": "self-employed",
+            "count": 1579,
+            "share": 0.03492512884032647
+          },
+          {
+            "value": "entrepreneur",
+            "count": 1487,
+            "share": 0.03289022582999712
+          },
+          {
+            "value": "unemployed",
+            "count": 1303,
+            "share": 0.028820419809338436
+          },
+          {
+            "value": "housemaid",
+            "count": 1240,
+            "share": 0.027426953617482472
+          }
+        ]
+      },
+      "marital": {
+        "dtype": "object",
+        "distinct": 3,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "married",
+            "count": 27214,
+            "share": 0.6019331578598128
+          },
+          {
+            "value": "single",
+            "count": 12790,
+            "share": 0.2828957554577426
+          },
+          {
+            "value": "divorced",
+            "count": 5207,
+            "share": 0.11517108668244454
+          }
+        ]
+      },
+      "education": {
+        "dtype": "object",
+        "distinct": 4,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "secondary",
+            "count": 23202,
+            "share": 0.513193691800668
+          },
+          {
+            "value": "tertiary",
+            "count": 13301,
+            "share": 0.29419831456946316
+          },
+          {
+            "value": "primary",
+            "count": 6851,
+            "share": 0.15153391873659064
+          },
+          {
+            "value": "unknown",
+            "count": 1857,
+            "share": 0.04107407489327818
+          }
+        ]
+      },
+      "default": {
+        "dtype": "object",
+        "distinct": 2,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "no",
+            "count": 44396,
+            "share": 0.9819734135497998
+          },
+          {
+            "value": "yes",
+            "count": 815,
+            "share": 0.018026586450200173
+          }
+        ]
+      },
+      "balance": {
+        "dtype": "int64",
+        "distinct": 7168,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 0,
+            "count": 3514,
+            "share": 0.07772444759018823
+          },
+          {
+            "value": 1,
+            "count": 195,
+            "share": 0.004313109641458937
+          },
+          {
+            "value": 2,
+            "count": 156,
+            "share": 0.0034504877131671494
+          },
+          {
+            "value": 4,
+            "count": 139,
+            "share": 0.003074473026475858
+          },
+          {
+            "value": 3,
+            "count": 134,
+            "share": 0.002963880471566654
+          },
+          {
+            "value": 5,
+            "count": 113,
+            "share": 0.0024993917409479992
+          },
+          {
+            "value": 6,
+            "count": 88,
+            "share": 0.001946428966401982
+          },
+          {
+            "value": 8,
+            "count": 81,
+            "share": 0.001791599389529097
+          },
+          {
+            "value": 23,
+            "count": 75,
+            "share": 0.0016588883236380526
+          },
+          {
+            "value": 7,
+            "count": 69,
+            "share": 0.0015261772577470085
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": -8019,
+          "largest_values": [
+            102127,
+            98417,
+            81204,
+            71188,
+            66721
+          ]
+        }
+      },
+      "housing": {
+        "dtype": "object",
+        "distinct": 2,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "yes",
+            "count": 25130,
+            "share": 0.5558381809736569
+          },
+          {
+            "value": "no",
+            "count": 20081,
+            "share": 0.44416181902634316
+          }
+        ]
+      },
+      "loan": {
+        "dtype": "object",
+        "distinct": 2,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "no",
+            "count": 37967,
+            "share": 0.839773506447546
+          },
+          {
+            "value": "yes",
+            "count": 7244,
+            "share": 0.16022649355245405
+          }
+        ]
+      },
+      "contact": {
+        "dtype": "object",
+        "distinct": 3,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "cellular",
+            "count": 29285,
+            "share": 0.647740594103205
+          },
+          {
+            "value": "unknown",
+            "count": 13020,
+            "share": 0.28798301298356593
+          },
+          {
+            "value": "telephone",
+            "count": 2906,
+            "share": 0.06427639291322908
+          }
+        ]
+      },
+      "day": {
+        "dtype": "int64",
+        "distinct": 31,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 20,
+            "count": 2752,
+            "share": 0.060870142222025615
+          },
+          {
+            "value": 18,
+            "count": 2308,
+            "share": 0.05104952334608834
+          },
+          {
+            "value": 21,
+            "count": 2026,
+            "share": 0.04481210324920926
+          },
+          {
+            "value": 17,
+            "count": 1939,
+            "share": 0.04288779279378912
+          },
+          {
+            "value": 6,
+            "count": 1932,
+            "share": 0.042732963216916234
+          },
+          {
+            "value": 5,
+            "count": 1910,
+            "share": 0.042246355975315744
+          },
+          {
+            "value": 14,
+            "count": 1848,
+            "share": 0.04087500829444162
+          },
+          {
+            "value": 8,
+            "count": 1842,
+            "share": 0.04074229722855057
+          },
+          {
+            "value": 28,
+            "count": 1830,
+            "share": 0.040476875096768485
+          },
+          {
+            "value": 7,
+            "count": 1817,
+            "share": 0.040189334454004556
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1,
+          "largest_values": [
+            31,
+            30,
+            29,
+            28,
+            27
+          ]
+        }
+      },
+      "month": {
+        "dtype": "object",
+        "distinct": 12,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "may",
+            "count": 13766,
+            "share": 0.3044834221760191
+          },
+          {
+            "value": "jul",
+            "count": 6895,
+            "share": 0.15250713321979165
+          },
+          {
+            "value": "aug",
+            "count": 6247,
+            "share": 0.13817433810355886
+          },
+          {
+            "value": "jun",
+            "count": 5341,
+            "share": 0.11813496715401119
+          },
+          {
+            "value": "nov",
+            "count": 3970,
+            "share": 0.08781048859790759
+          },
+          {
+            "value": "apr",
+            "count": 2932,
+            "share": 0.06485147419875693
+          },
+          {
+            "value": "feb",
+            "count": 2649,
+            "share": 0.058591935590896024
+          },
+          {
+            "value": "jan",
+            "count": 1403,
+            "share": 0.031032270907522506
+          },
+          {
+            "value": "oct",
+            "count": 738,
+            "share": 0.01632346110459844
+          },
+          {
+            "value": "sep",
+            "count": 579,
+            "share": 0.012806617858485766
+          }
+        ]
+      },
+      "duration": {
+        "dtype": "int64",
+        "distinct": 1573,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 124,
+            "count": 188,
+            "share": 0.004158280064586052
+          },
+          {
+            "value": 90,
+            "count": 184,
+            "share": 0.00406980602065869
+          },
+          {
+            "value": 89,
+            "count": 177,
+            "share": 0.003914976443785805
+          },
+          {
+            "value": 122,
+            "count": 175,
+            "share": 0.003870739421822123
+          },
+          {
+            "value": 114,
+            "count": 175,
+            "share": 0.003870739421822123
+          },
+          {
+            "value": 104,
+            "count": 175,
+            "share": 0.003870739421822123
+          },
+          {
+            "value": 136,
+            "count": 174,
+            "share": 0.003848620910840282
+          },
+          {
+            "value": 139,
+            "count": 174,
+            "share": 0.003848620910840282
+          },
+          {
+            "value": 112,
+            "count": 174,
+            "share": 0.003848620910840282
+          },
+          {
+            "value": 121,
+            "count": 173,
+            "share": 0.0038265023998584414
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 0,
+          "largest_values": [
+            4918,
+            3881,
+            3785,
+            3422,
+            3366
+          ]
+        }
+      },
+      "campaign": {
+        "dtype": "int64",
+        "distinct": 48,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 1,
+            "count": 17544,
+            "share": 0.3880471566654133
+          },
+          {
+            "value": 2,
+            "count": 12505,
+            "share": 0.276591979827918
+          },
+          {
+            "value": 3,
+            "count": 5521,
+            "share": 0.12211629913074251
+          },
+          {
+            "value": 4,
+            "count": 3522,
+            "share": 0.07790139567804295
+          },
+          {
+            "value": 5,
+            "count": 1764,
+            "share": 0.039017053371967
+          },
+          {
+            "value": 6,
+            "count": 1291,
+            "share": 0.028554997677556346
+          },
+          {
+            "value": 7,
+            "count": 735,
+            "share": 0.016257105571652917
+          },
+          {
+            "value": 8,
+            "count": 540,
+            "share": 0.01194399593019398
+          },
+          {
+            "value": 9,
+            "count": 327,
+            "share": 0.0072327530910619095
+          },
+          {
+            "value": 10,
+            "count": 266,
+            "share": 0.005883523921169627
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 1,
+          "largest_values": [
+            63,
+            58,
+            55,
+            51,
+            50
+          ]
+        }
+      },
+      "pdays": {
+        "dtype": "int64",
+        "distinct": 559,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": -1,
+            "count": 36954,
+            "share": 0.8173674548229414
+          },
+          {
+            "value": 182,
+            "count": 167,
+            "share": 0.0036937913339673972
+          },
+          {
+            "value": 92,
+            "count": 147,
+            "share": 0.003251421114330583
+          },
+          {
+            "value": 183,
+            "count": 126,
+            "share": 0.0027869323837119283
+          },
+          {
+            "value": 91,
+            "count": 126,
+            "share": 0.0027869323837119283
+          },
+          {
+            "value": 181,
+            "count": 117,
+            "share": 0.002587865784875362
+          },
+          {
+            "value": 370,
+            "count": 99,
+            "share": 0.0021897325872022293
+          },
+          {
+            "value": 184,
+            "count": 85,
+            "share": 0.0018800734334564596
+          },
+          {
+            "value": 364,
+            "count": 77,
+            "share": 0.001703125345601734
+          },
+          {
+            "value": 95,
+            "count": 74,
+            "share": 0.001636769812656212
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": -1,
+          "largest_values": [
+            871,
+            854,
+            850,
+            842,
+            838
+          ]
+        }
+      },
+      "previous": {
+        "dtype": "int64",
+        "distinct": 41,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": 0,
+            "count": 36954,
+            "share": 0.8173674548229414
+          },
+          {
+            "value": 1,
+            "count": 2772,
+            "share": 0.06131251244166243
+          },
+          {
+            "value": 2,
+            "count": 2106,
+            "share": 0.046581584127756516
+          },
+          {
+            "value": 3,
+            "count": 1142,
+            "share": 0.025259339541262082
+          },
+          {
+            "value": 4,
+            "count": 714,
+            "share": 0.015792616841034262
+          },
+          {
+            "value": 5,
+            "count": 459,
+            "share": 0.010152396540664882
+          },
+          {
+            "value": 6,
+            "count": 277,
+            "share": 0.006126827541969875
+          },
+          {
+            "value": 7,
+            "count": 205,
+            "share": 0.004534294751277344
+          },
+          {
+            "value": 8,
+            "count": 129,
+            "share": 0.002853287916657451
+          },
+          {
+            "value": 9,
+            "count": 92,
+            "share": 0.002034903010329345
+          }
+        ],
+        "numeric": {
+          "parses": 1.0,
+          "min": 0,
+          "largest_values": [
+            275,
+            58,
+            55,
+            51,
+            41
+          ]
+        }
+      },
+      "poutcome": {
+        "dtype": "object",
+        "distinct": 4,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "unknown",
+            "count": 36959,
+            "share": 0.8174780473778506
+          },
+          {
+            "value": "failure",
+            "count": 4901,
+            "share": 0.10840282232200128
+          },
+          {
+            "value": "other",
+            "count": 1840,
+            "share": 0.040698060206586895
+          },
+          {
+            "value": "success",
+            "count": 1511,
+            "share": 0.0334210700935613
+          }
+        ]
+      },
+      "y": {
+        "dtype": "object",
+        "distinct": 2,
+        "missing": 0,
+        "missing_share": 0.0,
+        "top_values": [
+          {
+            "value": "no",
+            "count": 39922,
+            "share": 0.8830151954170445
+          },
+          {
+            "value": "yes",
+            "count": 5289,
+            "share": 0.11698480458295547
+          }
+        ]
+      }
+    },
+    "target": "y",
+    "target_counts": {
+      "no": 39922,
+      "yes": 5289
+    },
+    "note": "whole source file, before cleaning; the only step besides data preparation that sees rows which fall in the test split"
+  },
+  "part_b": {
+    "counts": {
+      "raw_rows": 45211,
+      "rows_with_na": 0,
+      "rows_dropped_by_target_classes": 0,
+      "clean_rows": 45211,
+      "class_counts": {
+        "no": 39922,
+        "yes": 5289
+      },
+      "pool_rows": 36168,
+      "test_rows": 9043
+    },
+    "types": {
+      "age": {
+        "dtype": "int64",
+        "distinct": 77,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "job": {
+        "dtype": "object",
+        "distinct": 12,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "marital": {
+        "dtype": "object",
+        "distinct": 3,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "education": {
+        "dtype": "object",
+        "distinct": 4,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "default": {
+        "dtype": "object",
+        "distinct": 2,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "balance": {
+        "dtype": "int64",
+        "distinct": 6652,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "housing": {
+        "dtype": "object",
+        "distinct": 2,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "loan": {
+        "dtype": "object",
+        "distinct": 2,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "contact": {
+        "dtype": "object",
+        "distinct": 3,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "day": {
+        "dtype": "int64",
+        "distinct": 31,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "month": {
+        "dtype": "object",
+        "distinct": 12,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "campaign": {
+        "dtype": "int64",
+        "distinct": 47,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "pdays": {
+        "dtype": "int64",
+        "distinct": 529,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "previous": {
+        "dtype": "int64",
+        "distinct": 40,
+        "proposed": "numeric",
+        "card": "numeric",
+        "agrees": true
+      },
+      "poutcome": {
+        "dtype": "object",
+        "distinct": 4,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      },
+      "y": {
+        "dtype": "object",
+        "distinct": 2,
+        "proposed": "categorical",
+        "card": "categorical",
+        "agrees": true
+      }
+    },
+    "top_value_shares": {
+      "age": {
+        "share": 0.045952222959522226,
+        "value": 32,
+        "flag": false
+      },
+      "job": {
+        "share": 0.21582614465826144,
+        "value": "blue-collar",
+        "flag": false
+      },
+      "marital": {
+        "share": 0.6028533510285335,
+        "value": "married",
+        "flag": false
+      },
+      "education": {
+        "share": 0.5162021676620216,
+        "value": "secondary",
+        "flag": false
+      },
+      "default": {
+        "share": 0.981281796062818,
+        "value": "no",
+        "flag": false
+      },
+      "balance": {
+        "share": 0.07738885202388852,
+        "value": 0,
+        "flag": false
+      },
+      "housing": {
+        "share": 0.5567075868170759,
+        "value": "yes",
+        "flag": false
+      },
+      "loan": {
+        "share": 0.8386695421366954,
+        "value": "no",
+        "flag": false
+      },
+      "contact": {
+        "share": 0.6487502764875027,
+        "value": "cellular",
+        "flag": false
+      },
+      "day": {
+        "share": 0.06179495686794957,
+        "value": 20,
+        "flag": false
+      },
+      "month": {
+        "share": 0.3031132492811325,
+        "value": "may",
+        "flag": false
+      },
+      "campaign": {
+        "share": 0.3887414288874143,
+        "value": 1,
+        "flag": false
+      },
+      "pdays": {
+        "share": 0.8171864631718646,
+        "value": -1,
+        "flag": false
+      },
+      "previous": {
+        "share": 0.8171864631718646,
+        "value": 0,
+        "flag": false
+      },
+      "poutcome": {
+        "share": 0.8172970581729706,
+        "value": "unknown",
+        "flag": false
+      },
+      "y": {
+        "share": 0.8839305463393055,
+        "value": "no",
+        "flag": false
+      }
+    },
+    "dependencies": [],
+    "determination": {
+      "age": {
+        "metric": "R2",
+        "score": 0.23329336264981326,
+        "flag": false,
+        "features_skipped": []
+      },
+      "job": {
+        "metric": "accuracy",
+        "score": 0.3638022561380226,
+        "flag": false,
+        "features_skipped": []
+      },
+      "marital": {
+        "metric": "accuracy",
+        "score": 0.5826697633266976,
+        "flag": false,
+        "features_skipped": []
+      },
+      "education": {
+        "metric": "accuracy",
+        "score": 0.6079407210794072,
+        "flag": false,
+        "features_skipped": []
+      },
+      "default": {
+        "metric": "accuracy",
+        "score": 0.9754479097544791,
+        "flag": false,
+        "features_skipped": []
+      },
+      "balance": {
+        "metric": "R2",
+        "score": -0.23397040823672,
+        "flag": false,
+        "features_skipped": []
+      },
+      "housing": {
+        "metric": "accuracy",
+        "score": 0.7325812873258128,
+        "flag": false,
+        "features_skipped": []
+      },
+      "loan": {
+        "metric": "accuracy",
+        "score": 0.7824596328245963,
+        "flag": false,
+        "features_skipped": []
+      },
+      "contact": {
+        "metric": "accuracy",
+        "score": 0.8504755585047555,
+        "flag": false,
+        "features_skipped": []
+      },
+      "day": {
+        "metric": "R2",
+        "score": 0.111764924016592,
+        "flag": false,
+        "features_skipped": []
+      },
+      "month": {
+        "metric": "accuracy",
+        "score": 0.6799933642999336,
+        "flag": false,
+        "features_skipped": []
+      },
+      "campaign": {
+        "metric": "R2",
+        "score": -0.041648375618127176,
+        "flag": false,
+        "features_skipped": []
+      },
+      "pdays": {
+        "metric": "R2",
+        "score": 0.7833465815732549,
+        "flag": false,
+        "features_skipped": []
+      },
+      "previous": {
+        "metric": "R2",
+        "score": 0.05499378219493445,
+        "flag": false,
+        "features_skipped": []
+      },
+      "poutcome": {
+        "metric": "accuracy",
+        "score": 0.9244636142446362,
+        "flag": false,
+        "features_skipped": []
+      },
+      "y": {
+        "metric": "accuracy",
+        "score": 0.8682260561822606,
+        "flag": false,
+        "features_skipped": []
+      }
+    },
+    "leakage": {
+      "age": {
+        "metric": "AUROC",
+        "score": 0.5974147951353274,
+        "flag": false
+      },
+      "job": {
+        "metric": "AUROC",
+        "score": 0.6019590781793854,
+        "flag": false
+      },
+      "marital": {
+        "metric": "AUROC",
+        "score": 0.5499177893222014,
+        "flag": false
+      },
+      "education": {
+        "metric": "AUROC",
+        "score": 0.557456575907946,
+        "flag": false
+      },
+      "default": {
+        "metric": "AUROC",
+        "score": 0.5050635473972667,
+        "flag": false
+      },
+      "balance": {
+        "metric": "AUROC",
+        "score": 0.5896612891760872,
+        "flag": false
+      },
+      "housing": {
+        "metric": "AUROC",
+        "score": 0.6087462817615907,
+        "flag": false
+      },
+      "loan": {
+        "metric": "AUROC",
+        "score": 0.5383030377901628,
+        "flag": false
+      },
+      "contact": {
+        "metric": "AUROC",
+        "score": 0.610644131296864,
+        "flag": false
+      },
+      "day": {
+        "metric": "AUROC",
+        "score": 0.5788974835418448,
+        "flag": false
+      },
+      "month": {
+        "metric": "AUROC",
+        "score": 0.6569366744937004,
+        "flag": false
+      },
+      "campaign": {
+        "metric": "AUROC",
+        "score": 0.5533880135363921,
+        "flag": false
+      },
+      "pdays": {
+        "metric": "AUROC",
+        "score": 0.5568932090485617,
+        "flag": false
+      },
+      "previous": {
+        "metric": "AUROC",
+        "score": 0.57531027107804,
+        "flag": false
+      },
+      "poutcome": {
+        "metric": "AUROC",
+        "score": 0.6154424340470454,
+        "flag": false
+      }
+    },
+    "smote": {
+      "as_carded": {
+        "seed": 0,
+        "train_rows": 1000,
+        "smote_rows": 5000,
+        "augmented_rows": 6000,
+        "text_codes_applied": false,
+        "integer_columns": [
+          "age",
+          "balance",
+          "day",
+          "campaign",
+          "pdays",
+          "previous"
+        ],
+        "per_column": {
+          "job": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "marital": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "education": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "default": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "housing": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "loan": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "contact": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "month": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "poutcome": {
+            "unseen_share": 0.0,
+            "examples": []
+          },
+          "y": {
+            "unseen_share": 0.0,
+            "examples": []
+          }
+        },
+        "worst": [
+          "job",
+          0.0
+        ]
+      }
+    },
+    "note": "the pool only; the test rows are never read here",
+    "tokens": {
+      "rows": 6000,
+      "longest_row_tokens": 72,
+      "median_row_tokens": 69.0,
+      "max_length": 94,
+      "gpt2_context": 1024,
+      "fits_context": true,
+      "longest_row_index": 20
+    }
+  },
+  "recommendations": []
+}

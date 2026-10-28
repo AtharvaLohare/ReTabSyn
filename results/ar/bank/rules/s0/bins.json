@@ -1,0 +1,128 @@
+{
+  "numeric_columns": [
+    "age",
+    "balance",
+    "day",
+    "duration",
+    "campaign",
+    "pdays",
+    "previous"
+  ],
+  "transaction_exclude": [],
+  "near_constant_excluded": {},
+  "columns": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "balance",
+    "housing",
+    "loan",
+    "contact",
+    "day",
+    "month",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome",
+    "y"
+  ],
+  "settings": {
+    "n_bins": 5,
+    "point_mass_share": 0.2,
+    "near_constant_share": 0.99
+  },
+  "bins": {
+    "age": {
+      "mode": null,
+      "inner_edges": [
+        32.0,
+        36.0,
+        43.0,
+        51.0
+      ],
+      "labels": [
+        "age=<32",
+        "age=[32,36)",
+        "age=[36,43)",
+        "age=[43,51)",
+        "age=>=51"
+      ]
+    },
+    "balance": {
+      "mode": null,
+      "inner_edges": [
+        19.80000000000001,
+        271.0000000000001,
+        720.8000000000002,
+        1941.200000000001
+      ],
+      "labels": [
+        "balance=<19.8",
+        "balance=[19.8,271)",
+        "balance=[271,720.8)",
+        "balance=[720.8,1941.2)",
+        "balance=>=1941.2"
+      ]
+    },
+    "day": {
+      "mode": null,
+      "inner_edges": [
+        7.0,
+        14.0,
+        18.0,
+        25.0
+      ],
+      "labels": [
+        "day=<7",
+        "day=[7,14)",
+        "day=[14,18)",
+        "day=[18,25)",
+        "day=>=25"
+      ]
+    },
+    "campaign": {
+      "mode": 1.0,
+      "inner_edges": [
+        2.0,
+        3.0,
+        4.0
+      ],
+      "labels": [
+        "campaign=<2",
+        "campaign=[2,3)",
+        "campaign=[3,4)",
+        "campaign=>=4"
+      ]
+    },
+    "pdays": {
+      "mode": -1.0,
+      "inner_edges": [
+        103.0,
+        187.0,
+        332.0
+      ],
+      "labels": [
+        "pdays=<103",
+        "pdays=[103,187)",
+        "pdays=[187,332)",
+        "pdays=>=332"
+      ]
+    },
+    "previous": {
+      "mode": 0.0,
+      "inner_edges": [
+        1.0,
+        2.0,
+        4.0
+      ],
+      "labels": [
+        "previous=<1",
+        "previous=[1,2)",
+        "previous=[2,4)",
+        "previous=>=4"
+      ]
+    }
+  }
+}

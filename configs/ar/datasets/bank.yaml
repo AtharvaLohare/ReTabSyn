@@ -1,11 +1,12 @@
-# Dataset card: bank -- a candidate study dataset (DRAFT, 2026-10-28; status.md §2.26).
+# Dataset card: bank -- a study dataset (status.md §2.26-§2.27).
 #
-# DRAFT: profiling and smoke tests only (§13 G10). UCI Bank Marketing, id 222
-# (Moro, Cortez and Rita 2014), CC BY 4.0: phone marketing campaigns of a Portuguese
-# bank. The decisions marked DECIDE are the user's before the card is CONFIRMED.
+# UCI Bank Marketing, id 222 (Moro, Cortez and Rita 2014), CC BY 4.0: phone marketing
+# campaigns of a Portuguese bank. CONFIRMED by the user on 2026-10-28, accepting the
+# recommended decisions below. CONFIRMED card values are binding settings (§13 G10).
+# Profile: results/ar/bank/profile.md (no flags; types as the profiler proposes them).
 name: bank
 role: study
-status: DRAFT
+status: CONFIRMED
 
 source:
   files:
@@ -15,7 +16,7 @@ source:
   reader:
     header: 0
     sep: ";"
-  na_values: []          # DECIDE: "unknown" (job, education, contact, poutcome) kept as a category
+  na_values: []          # decided: "unknown" (job, education, contact, poutcome) is a category
   value_fixes: []
 
 columns: [age, job, marital, education, default, balance, housing, loan, contact, day, month,
@@ -28,7 +29,7 @@ types:
 target_type: binary
 positive_class: "yes"
 target_classes: null
-drop_columns: [duration]  # DECIDE: UCI says duration is known only after the call and decides y
+drop_columns: [duration]  # decided: UCI says duration is known only after the call and decides y
 transaction_exclude: []
 text_codes: []
 
