@@ -1515,6 +1515,45 @@ dataset-generic (the G1 scan passes). The first Adult report is generated once t
 showed tuned C-joint closing 55-58% of B's gap on rules below 0.8 on every seed, and 99% / 46% / -54%
 on rules at or above 0.8.
 
+### 2.26 New datasets: the search, and a Gate-1 pre-check of two DRAFT cards (SMOKE; 2026-10-28)
+
+**What a new dataset must have.** Gate 1 (S29) needs >= 20 validated soft rules with t in [0.6, 0.97] on
+every seed, found on 500 rows and confirmed by Holm-corrected Fisher tests on the other 500. diabetes_UCI
+(9 / 13 / 14) and BRFSS (12 at seed 0) failed it (§2.7). So the need is strong, frequent links between
+categorical columns, plus at least a few thousand rows, a classification target, an open licence, and a
+format the card reader supports (CSV, plain or inside a zip; a new card field is a stop-and-ask).
+
+**ReTabSyn's own benchmark does not supply them.** Its datasets (arXiv 2603.10823, Table 1) are Adult,
+Bean, Churn-Modelling, HTRU2, Indian Liver Patient, Obesity, Shoppers, Magic, Titanic and Wilt: apart from
+Adult they are numeric-heavy, tiny, or (Obesity) 77% SMOTE-generated. Adult was the exception.
+
+**Candidates found** (UCI unless stated): Bank Marketing (45,211 rows, 9 categorical, CC BY 4.0);
+Mushroom (8,124, all 22 features categorical, CC BY 4.0, the standard association-rule benchmark);
+Census-Income KDD (299,285, ~32 categorical, but the same census domain as Adult and shipped as a tar.gz
+the reader cannot open); Default of Credit Card Clients (30,000, CC BY 4.0, but `.xls`, which the reader
+does not support: a stop-and-ask); Hotel Booking Demand (119,390, rich categoricals, licence not
+confirmed); IBM Telco Churn (7,043, but a fictional company).
+
+**Pre-check (SMOKE, DRAFT cards, the project's own `prepare_data` and `mine_rules`).** Two DRAFT cards,
+`configs/ar/datasets/bank.yaml` and `mushroom.yaml`, with every open decision marked DECIDE:
+
+| dataset | seed | candidates | validated | hard | soft | target / held-out | Gate 1 count (>= 20) |
+|---|---|---|---|---|---|---|---|
+| bank | 0 / 1 / 2 | 866 / 819 / 855 | 195 / 192 / 191 | 10 / 17 / 18 | 185 / 175 / 173 | 88-63 / 77-61 / 85-57 | **154 / 133 / 146 PASS** |
+| mushroom | 0 / 1 / 2 | 7139 / 6515 / 7143 | 4101 / 4000 / 4117 | ~1,500 | ~2,600 | 952-748 / 861-816 / 988-729 | **1936 / 1974 / 2066 PASS** |
+
+These are SMOKE counts on DRAFT cards, not recorded Gate 1 verdicts: the cards still need the user's
+decisions (bank: keep "unknown" as a category, drop the leaky `duration`; mushroom: drop `stalk-root`
+for its 2,480 "?", and whether to map every one-letter code to its UCI word) and then CONFIRMED status.
+Two things to weigh: mushroom has ~900 target rules per seed and a test split of only 1,625 rows, so it
+will run slower and its per-rule truth is noisier; bank looks closest to Adult's scale.
+
+**Fixed on the way (a bug in our code).** `assoc/data.py` formatted every typed numeric column, including
+one already removed by `drop_columns`, so dropping a numeric column raised KeyError; no earlier card
+dropped one. Now skipped, with a test. The G1 scan gained reasoned exceptions for ordinary words that are
+also bank's columns or class (`job`, `default`, `no`, `previous`) where the other sense is meant; the
+mushroom card maps its class codes to `edible` / `poisonous`, which also reads better for an LLM.
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
@@ -1749,6 +1788,7 @@ Append entries; never edit past ones.
 
 | Date | Decision | By | Notes |
 |---|---|---|---|
+| 2026-10-28 | **Dataset search: bank and mushroom drafted, both pass a Gate-1 pre-check (SMOKE).** Gate 1 counts 154 / 133 / 146 (bank) and ~2,000 per seed (mushroom) against the threshold of 20. DRAFT cards with the open decisions marked; confirming them is the user's (roadmap BD). Fixed a drop_columns bug in assoc/data.py | Claude Code (search, pre-check); decisions pending with the user | §2.26 |
 | 2026-10-28 | **C-joint is method C (S71 joint mode, user).** Integrated in `assoc/calibrate.py` with a mode switch (single mode kept for reproduction), C-joint's grid in S74 plus a sampling guard, 13 new tests including a byte-for-byte rebuild of the validated pairs. The confidence range is kept (0.5 mining floor, Gate 1 window [0.6, 0.97]); the >= 0.8 band is reported separately for the mentor. The original C's outputs are preserved under `*_single` names and Adult's Phase 2 is re-run with joint C | The user (decision), Claude Code (implementation) | §2.24, protocol S71/S73/S74/S76, §10.6-§10.7 |
 | 2026-10-27 | **Tuned C-joint passes its coin-flip control (0.0108 < 0.0269), but not cleanly.** About a fifth of the tuned point's training-side gain is reproduced by coin-flip pairs (the untuned point's control reproduced ~6%). Test side: the calibration accounts for ~42 / 34 points of the 54% / 44% target / held-out repair. At the untuned point the calibration costs no utility against its control (88% vs 88%) | Claude Code | §2.23 |
 | 2026-10-27 | **Tuned C-joint recorded, and its coin-flip control fixed before it runs.** Tuned point (12,000 pairs, lr 3e-5, 1 epoch) passes the bar on all three seeds, with a utility trade-off (§2.22). Control: the same 12,000 pairs per seed with the preferred row chosen by a fair coin, same training. The tuned point improved training-side target wMAE on B by 0.0538 on average; its gain is attributed to the calibration only if the control's mean improvement is below half of that, **0.0269** | Claude Code (the user: "do the next natural thing") | §2.22, `runs/adult/diagnostic/Cjoint_tunedflip_s*/` |

@@ -1,0 +1,56 @@
+# Dataset card: mushroom -- a candidate study dataset (DRAFT, 2026-10-28; status.md §2.26).
+#
+# DRAFT: profiling and smoke tests only (§13 G10). UCI Mushroom, id 73 (Schlimmer
+# 1981), CC BY 4.0: 23 species of gilled mushrooms, every column categorical, and the
+# standard benchmark of association-rule mining. Values are the UCI one-letter codes.
+# The decisions marked DECIDE are the user's before the card is CONFIRMED.
+name: mushroom
+role: study
+status: DRAFT
+
+source:
+  files:
+    - path: datasets/mushroom/data/mushroom.zip
+      sha256: face32f32647e0d939f6233f36dd30dd5d619ae9f3f9b8e10bea4ac7e1f60b1a
+      members: [agaricus-lepiota.data]
+  reader:
+    header: none
+    names: [class, cap-shape, cap-surface, cap-color, bruises, odor, gill-attachment,
+            gill-spacing, gill-size, gill-color, stalk-shape, stalk-root,
+            stalk-surface-above-ring, stalk-surface-below-ring, stalk-color-above-ring,
+            stalk-color-below-ring, veil-type, veil-color, ring-number, ring-type,
+            spore-print-color, population, habitat]
+  na_values: ["?"]
+  value_fixes:
+    - {column: class, map: {e: edible, p: poisonous}}   # the UCI words, not one-letter codes
+    # DECIDE: map every feature's one-letter codes to their UCI words too (agaricus-lepiota.names)
+
+columns: [cap-shape, cap-surface, cap-color, bruises, odor, gill-attachment, gill-spacing,
+          gill-size, gill-color, stalk-shape, stalk-root, stalk-surface-above-ring,
+          stalk-surface-below-ring, stalk-color-above-ring, stalk-color-below-ring, veil-type,
+          veil-color, ring-number, ring-type, spore-print-color, population, habitat, class]
+
+types:
+  numeric: []
+  categorical: [cap-shape, cap-surface, cap-color, bruises, odor, gill-attachment, gill-spacing,
+                gill-size, gill-color, stalk-shape, stalk-root, stalk-surface-above-ring,
+                stalk-surface-below-ring, stalk-color-above-ring, stalk-color-below-ring,
+                veil-type, veil-color, ring-number, ring-type, spore-print-color, population,
+                habitat, class]
+
+target_type: binary
+positive_class: "poisonous"
+target_classes: null
+drop_columns: [stalk-root]  # DECIDE: its 2,480 "?" would otherwise drop 31% of the rows
+transaction_exclude: []
+text_codes: []
+
+split: {test_size: 0.2, random_state: 42, n_train: 1000}
+
+expected:
+  raw_rows: 8124
+  rows_with_na: 0           # stalk-root, the only column with "?", is dropped first
+  clean_rows: 8124
+  class_counts: {"edible": 4208, "poisonous": 3916}
+  pool_rows: 6499
+  test_rows: 1625

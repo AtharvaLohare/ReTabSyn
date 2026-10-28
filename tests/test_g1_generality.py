@@ -14,14 +14,31 @@ import pytest
 from assoc.cards import all_cards
 from assoc.paths import REPO
 
-# (file name, literal) -> reason. Every entry is a deliberate exception.
-ALLOW: dict[tuple[str, str], str] = {}
-
 SCAN_PY = sorted((REPO / "assoc").rglob("*.py"))
 SCAN_SH = sorted(
     p for p in (REPO / "slurm" / "ar").rglob("*")
     if p.is_file() and p.suffix in {".sh", ".sbatch", ""}
 )
+
+# Ordinary words that are also some card's column or class (the bank card, 2026-10-28).
+# A literal scan cannot tell these senses apart, so each is allowed where its other sense
+# is the one meant -- and nowhere else in the Python code.
+_JOB_SCRIPT_WORDS = {
+    "job": "SLURM's own word (job script, array job)",
+    "default": "the S40 sampling setting, not a column",
+    "no": "English prose in the comments",
+    "previous": "English prose in the comments",
+}
+
+# (file name, literal) -> reason. Every entry is a deliberate exception.
+ALLOW: dict[tuple[str, str], str] = {
+    ("b5_checks.py", "job"): "a key of SLURM's job record",
+    ("sample.py", "default"): "the S40 sampling setting",
+    ("vanilla.py", "default"): "the S40 sampling setting",
+    ("calibrate.py", "no"): "TRL's save_strategy=\"no\" (S82)",
+    ("vanilla.py", "no"): "the vanilla trainer's --save_strategy no (S82)",
+    **{(p.name, word): why for p in SCAN_SH for word, why in _JOB_SCRIPT_WORDS.items()},
+}
 
 
 def forbidden_tokens() -> dict[str, str]:

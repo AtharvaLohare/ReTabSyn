@@ -165,7 +165,8 @@ def apply_value_representation(df: pd.DataFrame, card: Card) -> pd.DataFrame:
     treats them as categorical. Numeric columns whose values are all whole
     numbers become integers. Everything else is left as it was read.
     """
-    for col in card.text_codes:
+    dropped = set(card.drop_columns)          # typed in the card, already removed in step 2
+    for col in (c for c in card.text_codes if c not in dropped):
         numeric = pd.to_numeric(df[col], errors="coerce")
         if numeric.isna().any():
             bad = df.loc[numeric.isna(), col].unique()[:5]
@@ -177,7 +178,7 @@ def apply_value_representation(df: pd.DataFrame, card: Card) -> pd.DataFrame:
             )
         df[col] = ("c" + numeric.astype("int64").astype(str)).astype(object)
 
-    for col in card.numeric:
+    for col in (c for c in card.numeric if c not in dropped):
         numeric = pd.to_numeric(df[col], errors="coerce")
         if numeric.isna().any():
             bad = df.loc[numeric.isna(), col].unique()[:5]

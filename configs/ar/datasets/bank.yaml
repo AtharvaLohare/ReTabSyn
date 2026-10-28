@@ -1,0 +1,43 @@
+# Dataset card: bank -- a candidate study dataset (DRAFT, 2026-10-28; status.md §2.26).
+#
+# DRAFT: profiling and smoke tests only (§13 G10). UCI Bank Marketing, id 222
+# (Moro, Cortez and Rita 2014), CC BY 4.0: phone marketing campaigns of a Portuguese
+# bank. The decisions marked DECIDE are the user's before the card is CONFIRMED.
+name: bank
+role: study
+status: DRAFT
+
+source:
+  files:
+    - path: datasets/bank/data/bank.zip    # the inner zip of UCI's bank+marketing.zip, byte for byte
+      sha256: 99d7e8eb12401ed278b793984423915411ea8df099e1795f9fefe254f513fe5e
+      members: [bank-full.csv]
+  reader:
+    header: 0
+    sep: ";"
+  na_values: []          # DECIDE: "unknown" (job, education, contact, poutcome) kept as a category
+  value_fixes: []
+
+columns: [age, job, marital, education, default, balance, housing, loan, contact, day, month,
+          duration, campaign, pdays, previous, poutcome, y]
+
+types:
+  numeric: [age, balance, day, duration, campaign, pdays, previous]
+  categorical: [job, marital, education, default, housing, loan, contact, month, poutcome, y]
+
+target_type: binary
+positive_class: "yes"
+target_classes: null
+drop_columns: [duration]  # DECIDE: UCI says duration is known only after the call and decides y
+transaction_exclude: []
+text_codes: []
+
+split: {test_size: 0.2, random_state: 42, n_train: 1000}
+
+expected:
+  raw_rows: 45211
+  rows_with_na: 0
+  clean_rows: 45211
+  class_counts: {"no": 39922, "yes": 5289}
+  pool_rows: 36168
+  test_rows: 9043

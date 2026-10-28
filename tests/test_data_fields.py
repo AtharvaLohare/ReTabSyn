@@ -251,6 +251,15 @@ def test_drop_columns_removes_a_column_entirely(tmp_path):
     assert "junk" not in df.columns and list(df.columns) == ["num_a", "label"]
 
 
+def test_a_dropped_numeric_column_is_not_formatted(tmp_path):
+    """A dropped column is still typed in the card (every column is), so the value step
+    must skip it; dropping a numeric column used to raise KeyError there."""
+    csv = write_csv(tmp_path / "d3.csv", ["num_a", "num_drop", "label"], [[1, 5, "yes"], [2, 6, "no"]])
+    raw = base_card(csv, ["num_a", "num_drop", "label"], ["num_a", "num_drop"], drop_columns=["num_drop"])
+    df, counts = _clean(tmp_path, raw)
+    assert list(df.columns) == ["num_a", "label"] and counts["clean_rows"] == 2
+
+
 def test_drop_columns_happens_before_the_na_drop(tmp_path):
     csv = write_csv(tmp_path / "d2.csv", ["num_a", "junk", "label"], [[1, "?", "yes"]])
     raw = base_card(csv, ["num_a", "junk", "label"], ["num_a"], drop_columns=["junk"])
