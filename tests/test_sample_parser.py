@@ -108,10 +108,19 @@ def test_a_numeric_value_that_is_not_finite_is_a_failure(adult, text):
     assert reason == "numeric_unparsable"
 
 
+@pytest.mark.parametrize("text", ["8_9", "1_000", "4_2E1"])
+def test_digit_separators_are_a_failure(adult, text):
+    """`float("8_9")` is 89 (digit separators), but `pd.to_numeric` refuses it, and job
+    43293 (bank B/model seed 0) crashed building samples.csv on "8_9" (2026-10-28)."""
+    values = dict(ADULT_VALUES, age=text)
+    record, order, reason = parse(adult, serialize(values, ADULT_ORDER))
+    assert reason == "numeric_unparsable"
+
+
 def test_a_table_of_accepted_rows_always_types(adult):
     """What the crash really showed: the parser and `typed_frame` must agree."""
     rows, orders = [], []
-    for text in ("38", "4E2106", "0", "nan", "17"):
+    for text in ("38", "4E2106", "0", "nan", "8_9", "17"):
         values = dict(ADULT_VALUES, age=text)
         record, order, reason = parse(adult, serialize(values, ADULT_ORDER))
         if reason is None:

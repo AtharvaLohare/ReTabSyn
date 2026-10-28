@@ -115,15 +115,13 @@ def parse_text(text: str, columns: Sequence[str], numeric: Iterable[str]) -> tup
     if len(record) != len(known):
         return record, order, "missing_columns"
     for col in numeric:
-        try:
-            value = float(record[col])
-        except (TypeError, ValueError):
-            return record, order, "numeric_unparsable"
-        # `float()` is laxer than the typing of samples.csv: it reads "4E2106"
-        # and "1e400" as inf and "nan" as NaN, which `pd.to_numeric` rejects
-        # and no column of a real table holds. Count them where they belong
-        # rather than accept a row the frame cannot be built from.
-        if not math.isfinite(value):
+        # Accept exactly what `pd.to_numeric` -- the typing of samples.csv in
+        # `typed_frame` -- accepts, and only finite values. `float()` is laxer: it
+        # reads "8_9" as 89 (digit separators), "4E2106" and "1e400" as inf and
+        # "nan" as NaN, none of which a column of a real table holds. Count them
+        # where they belong rather than accept a row the frame cannot be built from.
+        value = pd.to_numeric(record[col], errors="coerce")
+        if value is None or not math.isfinite(float(value)):
             return record, order, "numeric_unparsable"
     return record, order, None
 
