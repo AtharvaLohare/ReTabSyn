@@ -56,8 +56,8 @@ Each phase maps to one prompt in `prompts.md`. Work only on the phase your curre
 **Wait for the user:** yes, for the card decisions.
 
 ## RUN — Experiments (the user, with `docs/ar/RUNBOOK.md`)
-- Phase 1 per dataset with `run_phase1.sh --dataset <d>` (Adult seed 0 first). It ends by writing `docs/ar/<d>/gate2.md`. The user reads the verdict.
-- Phase 2 per dataset with `run_phase2.sh --dataset <d>`. It refuses to run unless that dataset's Gate 2 is GO, stops if the lever check escalates, and ends by writing `docs/ar/<d>/phase2.md`.
+- Phase 1 per dataset with `run_phase1.sh --dataset <d>` (Adult seed 0 first). It ends by writing `docs/ar/<d>/gate2.md`; the verdict is a note beside the results, never a stop (the user, 2026-10-28).
+- Phase 2 per dataset with `run_phase2.sh --dataset <d>`, right after Phase 1 and whatever Gate 2 says. A lever-check escalation is noted and the chain goes on; it ends by writing `docs/ar/<d>/phase2.md` (gates are checks, not deciders; the user, 2026-10-28).
 - A "Mixed" verdict or a lever-check escalation goes to the user (and to Claude Code in Prompt 8) before anything else runs for that dataset.
 
 ## R — Audit and report (Prompt 8)

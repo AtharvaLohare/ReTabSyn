@@ -19,8 +19,9 @@ Three steps, as §10.1 spells them:
    parts add up to the whole gap exactly (:func:`decompose`), which is checked.
 3. **Classify and report.** Each rule is "within", "mix" or "no Z". When the
    "mix" rules carry more than ``escalate_gap_share`` of B's weighted gap, the
-   entry point exits with :data:`ESCALATE_EXIT` so the batch pipeline stops
-   there and the user is asked.
+   result says ``escalate``. Since 2026-10-28 that is a note beside the results,
+   not a stop (gates are checks, not deciders): the entry point exits 0 and the
+   batch pipeline goes on to D1-D3 and C.
 
 The test split is never read here: the truth for this check is the 1,000-row
 target t_k, and the weights are the rules' training-side region shares.
@@ -48,7 +49,7 @@ from .vanilla import POOL, phase2_table_dir, training_csv
 WITHIN = "within"
 MIX = "mix"
 NO_Z = "no Z"
-ESCALATE_EXIT = 3                 # distinct exit code: the pipeline stops and asks the user
+ESCALATE_EXIT = 3                 # the exit code escalation had until 2026-10-28 (read in old job records)
 
 
 class LeverError(ValueError):
@@ -469,7 +470,10 @@ def main(argv=None) -> int:
     except (LeverError, ScoreError, DataError) as exc:
         print(f"[FAIL] {exc}", file=sys.stderr)
         return 1
-    return ESCALATE_EXIT if result["escalate"] else 0
+    if result["escalate"]:
+        print("[note] GATE NOTE: the lever check escalates (mix share above the threshold). "
+              "Noted, not blocking: D1-D3 and C still run.")
+    return 0
 
 
 if __name__ == "__main__":

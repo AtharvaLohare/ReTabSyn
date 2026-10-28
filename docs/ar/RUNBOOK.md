@@ -83,10 +83,11 @@ with `DONE` is never recomputed.
 | 5 | `score` per seed | CPU | the floor and that seed's four tables (§7) |
 | 6 | `gate2` | CPU | re-scores every table and writes the verdict (§9) |
 
-**It refuses to start** when the card is not CONFIRMED (§13 G10), when Gate 1
-failed for any seed (S29, §13 G9), or when S42's `max_length` does not fit
-GPT-2's 1,024-token context (S46, §13 G7). The refusal names the reason and
-submits nothing.
+**It refuses to start** only when the card is not CONFIRMED (§13 G10) or when
+S42's `max_length` does not fit GPT-2's 1,024-token context (S46, §13 G7). The
+refusal names the reason and submits nothing. **Gates never refuse** (the user,
+2026-10-28): a Gate 1 count below S29's threshold is printed as a `GATE NOTE`
+and the run goes ahead.
 
 **Where the results appear**
 
@@ -98,12 +99,13 @@ submits nothing.
 | The floor and the real-data reference | `results/ar/<name>/phase1/floor_and_real/` |
 | **The Gate 2 verdict** | `docs/ar/<name>/gate2.md` and `results/ar/<name>/gate2.json` |
 
-**Then read the verdict.** `gate2.md` lists every condition per seed with its
-artifact paths. `GO` means Phase 2 may run for that dataset. `STOP: no problem`,
-`STOP: sampler only`, `Mixed` or `STOP: precondition failed` all mean: stop,
-and bring the file to me (Prompt 8) before anything else runs for that dataset.
+**Then note the verdict and go on.** `gate2.md` lists every condition per seed
+with its artifact paths. Whatever it says -- `GO`, `STOP: no problem`, `STOP:
+sampler only`, `Mixed` or `STOP: precondition failed` -- Phase 2 runs next, and
+the verdict goes beside the results as a one-line note (gates are checks, not
+deciders; the user, 2026-10-28).
 
-## 2. Phase 2, per dataset (only after a GO)
+## 2. Phase 2, per dataset (whatever Gate 2 says)
 
 ```bash
 ./slurm/ar/run_phase2.sh --dataset <name> [--seeds 0 1 2] [--smoke] [--dry-run]

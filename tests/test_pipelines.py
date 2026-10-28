@@ -257,14 +257,16 @@ def test_a_draft_card_is_refused_but_only_warned_about_in_a_smoke_test(tiny_run_
     assert any("CONFIRMED" in warning for warning in smoked["warnings"])
 
 
-def test_a_failed_gate1_is_refused(tiny_run_tree):
+def test_a_failed_gate1_is_a_note_not_a_refusal(tiny_run_tree):
+    """Gates are checks, not deciders (the user, 2026-10-28): the run goes ahead
+    and the verdict is named as a note."""
     card = tiny_run_tree
     _write_rules(card, 0, count=9, passes=False)
     _write_context(card, 0, max_length=142)
 
     result = plan.preflight(card, [0], phase=1)
-    assert not result["ok"]
-    assert any("Gate 1 fails" in reason for reason in result["refusals"])
+    assert result["ok"] and not result["refusals"]
+    assert any("GATE NOTE" in w and "Gate 1 count 9" in w for w in result["warnings"])
     assert plan.gate1_status(card, [0])["0"] == {
         "state": "recorded", "count": 9, "min_rules": 20, "passes": False
     }
@@ -294,7 +296,9 @@ def test_a_row_that_does_not_fit_the_context_is_refused_even_in_a_smoke_test(tin
         assert any("S46" in reason for reason in result["refusals"])
 
 
-def test_phase2_needs_a_recorded_go(tiny_run_tree):
+def test_phase2_runs_with_or_without_a_go_and_notes_anything_but_go(tiny_run_tree):
+    """Gates are checks, not deciders (the user, 2026-10-28): a missing or non-GO
+    Gate 2 is a note; a GO needs no note."""
     from assoc.gate2 import VERDICT_GO, VERDICT_MIXED
     from assoc.paths import results_root
 
@@ -302,21 +306,21 @@ def test_phase2_needs_a_recorded_go(tiny_run_tree):
     _write_rules(card, 0, count=30, passes=True)
     _write_context(card, 0, max_length=142)
 
+    def notes(result):
+        return [w for w in result["warnings"] if "GATE NOTE" in w]
+
     missing = plan.preflight(card, [0], phase=2)
-    assert not missing["ok"]
-    assert any("Gate 2 is GO" in reason for reason in missing["refusals"])
+    assert missing["ok"] and any("not recorded" in w for w in notes(missing))
 
     folder = results_root() / card.name
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "gate2.json").write_text(json.dumps({"verdict": VERDICT_MIXED}))
-    assert not plan.preflight(card, [0], phase=2)["ok"]
+    mixed = plan.preflight(card, [0], phase=2)
+    assert mixed["ok"] and any(VERDICT_MIXED in w for w in notes(mixed))
 
     (folder / "gate2.json").write_text(json.dumps({"verdict": VERDICT_GO}))
-    assert plan.preflight(card, [0], phase=2)["ok"]
-
-    # A smoke test proves the pipeline, so it may run before any verdict.
-    (folder / "gate2.json").unlink()
-    assert plan.preflight(card, [0], phase=2, smoke=True)["ok"]
+    go = plan.preflight(card, [0], phase=2)
+    assert go["ok"] and not notes(go)
 
 
 def test_the_context_cache_is_keyed_by_the_training_file(tiny_run_tree):
@@ -401,12 +405,11 @@ def test_shell_values_are_quoted(tiny_run_tree):
     assert line == "AR_X='a b'\\''c'"
 
 
-def test_exploratory_runs_phase2_without_a_go_but_never_hides_the_verdict(tiny_run_tree):
-    """The user may run Phase 2 against a non-GO Gate 2 (2026-10-26), labelled.
+def test_phase2_runs_without_a_go_and_names_the_verdict(tiny_run_tree):
+    """Gates are checks, not deciders (the user, 2026-10-28).
 
-    The flag turns the refusal into a warning and nothing else: the recorded
-    verdict is unchanged, it is named in the warning, and the word EXPLORATORY
-    is carried so no output of such a run can be read as a §11 outcome.
+    Phase 2 runs whatever Gate 2 says. The verdict is named in a GATE NOTE, the
+    verdict on disk is never edited, and nothing invents a GO.
     """
     from assoc.gate2 import VERDICT_MIXED
     from assoc.paths import results_root
@@ -418,16 +421,9 @@ def test_exploratory_runs_phase2_without_a_go_but_never_hides_the_verdict(tiny_r
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "gate2.json").write_text(json.dumps({"verdict": VERDICT_MIXED}))
 
-    # without the flag the run is refused, as before
-    assert not plan.preflight(card, [0], phase=2)["ok"]
-
-    result = plan.preflight(card, [0], phase=2, exploratory=True)
-    assert result["ok"]                                   # it runs
-    assert not result["refusals"]
+    result = plan.preflight(card, [0], phase=2)
+    assert result["ok"] and not result["refusals"]              # it runs
     warning = "\n".join(result["warnings"])
-    assert "EXPLORATORY" in warning                       # and says so, loudly
-    assert VERDICT_MIXED in warning                       # naming the real verdict
-    # the verdict on disk is never edited
+    assert "GATE NOTE" in warning and VERDICT_MIXED in warning   # naming the real verdict
     assert json.loads((folder / "gate2.json").read_text())["verdict"] == VERDICT_MIXED
-    # and the flag does not invent a GO
     assert plan.gate2_verdict(card)["is_go"] is False

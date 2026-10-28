@@ -1602,6 +1602,26 @@ gap in both bands. Joint C's gain is steadiest on the softer rules, where B does
 
 The go/no-go (job 43264) is still running; like Gate 2 it will stop on B's parse-failure precondition.
 
+### 2.29 Gates are checks, not deciders (the user, 2026-10-28)
+
+The user's standing instruction: every stage (A, B, C, D) runs on every dataset whatever Gate 1, Gate 2,
+the lever check or the go/no-go says; each verdict is still computed exactly as before, with the same
+thresholds, and is reported in one line beside the results. Done in code and in every document:
+
+- `assoc/plan.py`: a Gate 1 count below S29 and, for Phase 2, any Gate 2 verdict other than GO are
+  `GATE NOTE` warnings, no longer refusals (the card-status and S46 context refusals stay; they are not
+  gates). `--exploratory` is kept for old command lines and has no effect.
+- `assoc/gate2.py`, `assoc/gonogo.py`: a computed verdict exits 0, so a STOP no longer looks like a
+  failed SLURM job; errors still exit 1.
+- `assoc/lever_check.py`: an escalation prints a note and exits 0, so D1-D3, tuning and C still run
+  (before, it killed the rest of the Phase-2 chain). `ESCALATE_EXIT` stays only to read old job records.
+- `assoc/mine_rules.py`: a Gate 1 shortfall is "recorded as a note; the dataset still runs".
+- `CLAUDE.md`, `protocol.md` §9, §10 and §13 G9, `roadmap.md` RUN, `RUNBOOK.md` §1-§2; tests updated to
+  pin the new rule (the run goes ahead, the verdict is named in a note, the verdict on disk is never edited).
+
+Unchanged: no threshold moves, no verdict is edited, and no result is presented as having passed a gate
+it failed.
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
@@ -1836,6 +1856,7 @@ Append entries; never edit past ones.
 
 | Date | Decision | By | Notes |
 |---|---|---|---|
+| 2026-10-28 | **Gates are checks, not deciders.** Every stage runs on every dataset whatever any gate says; verdicts are computed as before and reported as one-line notes beside the results. Thresholds unchanged; verdicts never edited | **The user** | §2.29, CLAUDE.md, protocol §9-§10, §13 G9 |
 | 2026-10-28 | **Adult go/no-go with joint C: `STOP: precondition failed`, now without C among the reasons.** B's parse failure (0.0679 / 0.1454 / 0.0868) and D2/D3's, which reuse B's pool, are above S55's 0.05, and D2 has 149-174 rows; joint C itself passes the precondition on every seed (1.8-2.6%), where the original C did not. No §11 outcome is issued (§9.1) | the protocol | `docs/ar/adult/phase2.md`, `results/ar/adult/phase2/gonogo.json`, §2.28 |
 | 2026-10-28 | **Sampler parser fixed to accept exactly what `pd.to_numeric` accepts; bank seed 0 resubmitted once.** Job 43293 (bank B/model seed 0) crashed building samples.csv on the value "8_9": `float()` reads it as 89 (digit separators), `pd.to_numeric` refuses it. Same class as the "4E2106" fix of 2026-10-25; the parser now validates with the converter `typed_frame` uses, so the two cannot disagree again. No saved table is affected (any such value would have crashed its typing). Failed folder (no DONE) removed; sample 43312 -> score 43313 -> gate2 43314 resubmitted, seeds 1 and 2 untouched | Claude Code (an ordinary cause, one resubmission, CLAUDE.md) | `assoc/sample.py`, `tests/test_sample_parser.py` |
 | 2026-10-28 | **Bank CONFIRMED and its Phase 1 launched.** The user accepted the recommended card decisions. The Phase-1 smoke exposed that drop_columns were not removed from Card.columns and the type lists (0 valid sampled rows); fixed centrally with tests, rules unchanged, smoke re-run and passing. Tag `phase1-prereg-bank` | The user (decisions), Claude Code | §2.27 |

@@ -9,12 +9,13 @@
 protocol: they ask this module for it. It does four things.
 
 * **Preflight (``check``).** The refusals a pipeline must honour before a GPU
-  job starts: the card must be CONFIRMED (§13 G10), Gate 1 must pass for every
-  seed (S29, §13 G9), S42's ``max_length`` must fit GPT-2's context (S46, §13
-  G7), and for Phase 2 that dataset's Gate 2 verdict must be GO (§10). With
-  ``--smoke`` the first two become warnings, because a smoke test proves the
-  pipeline and is never a result; S46 stays a refusal, since the sampler cannot
-  run past it either.
+  job starts: the card must be CONFIRMED (§13 G10) and S42's ``max_length`` must
+  fit GPT-2's context (S46, §13 G7). With ``--smoke`` the first becomes a
+  warning, because a smoke test proves the pipeline and is never a result; S46
+  stays a refusal, since the sampler cannot run past it either. **Gate verdicts
+  are notes, never refusals** (the user, 2026-10-28): a Gate 1 count below S29's
+  threshold, and for Phase 2 any Gate 2 verdict other than GO, are printed as
+  "GATE NOTE" warnings and reported beside the results; the run goes ahead.
 * **Time limits (``env``).** One ``--time`` per job type, scaled by the
   dataset's serialized row length, printed as shell variables.
 * **The matrix (``matrix``).** Every command of the protocol §8.2 / §10.9 run
@@ -327,12 +328,13 @@ def preflight(card: Card, seeds, *, phase: int, smoke: bool = False,
             )
             (refusals if require_rules and not smoke else warnings).append(message)
         elif not entry["passes"]:
-            message = (
-                f"seed {seed}: Gate 1 fails with {entry['count']} rules, below "
-                f"{entry['min_rules']} (S29). §13 G9 stops this dataset; the threshold is "
-                f"never changed for a dataset"
+            # Gates are checks, not deciders (the user, 2026-10-28): the verdict is
+            # reported beside the results and never stops a run. The threshold is
+            # still never changed for a dataset.
+            warnings.append(
+                f"GATE NOTE: seed {seed}: Gate 1 count {entry['count']} is below "
+                f"{entry['min_rules']} (S29). Noted, not blocking"
             )
-            (warnings if smoke else refusals).append(message)
 
     context = context_check(card, seeds, smoke=smoke)
     for seed in seeds:
@@ -349,25 +351,15 @@ def preflight(card: Card, seeds, *, phase: int, smoke: bool = False,
             )
 
     gate2 = gate2_verdict(card) if phase == 2 else None
-    if phase == 2:
-        if not gate2["is_go"]:
-            message = (
-                f"Phase 2 runs only after that dataset's Gate 2 is GO (§10). "
-                f"Recorded verdict: {gate2['verdict'] or 'none'} ({gate2['path']})"
-            )
-            if exploratory:
-                # The user may run Phase 2 against a non-GO Gate 2 as an explicitly
-                # labelled exploratory arm (the user, 2026-10-26). It is never a
-                # silent override: the verdict it ran under is printed here and
-                # carried into every manifest, and the result is EXPLORATORY, not a
-                # §11 go/no-go outcome. The verdict itself is never edited.
-                warnings.append(
-                    f"EXPLORATORY: {message}. Running anyway at the user's explicit "
-                    f"request; every output of this run is labelled EXPLORATORY and "
-                    f"is not a §11 verdict."
-                )
-            else:
-                (warnings if smoke else refusals).append(message)
+    if phase == 2 and not gate2["is_go"]:
+        # Gates are checks, not deciders (the user, 2026-10-28): Phase 2 runs
+        # whatever Gate 2 says, and its verdict is named here and reported beside
+        # the results. The verdict itself is never edited. (`exploratory`, the
+        # 2026-10-26 opt-in for exactly this, is now the default and has no effect.)
+        warnings.append(
+            f"GATE NOTE: Gate 2 is {gate2['verdict'] or 'not recorded'} ({gate2['path']}). "
+            f"Noted, not blocking"
+        )
 
     return {
         "dataset": card.name,
@@ -747,10 +739,9 @@ def main(argv=None) -> int:
     parser.add_argument("--stage", default=None, help="done mode, sample jobs: A, B or C")
     parser.add_argument("--setting", default=None, help="done mode, sample jobs: model or default")
     parser.add_argument("--exploratory", action="store_true",
-                        help="Phase 2 only: run against a non-GO Gate 2 as an "
-                             "explicitly labelled exploratory arm (the user, "
-                             "2026-10-26). The verdict is printed and never edited; "
-                             "the result is not a §11 outcome.")
+                        help="no effect since 2026-10-28: Phase 2 runs whatever Gate 2 "
+                             "says, with the verdict as a note (kept so the commands "
+                             "of earlier runs still work)")
     parser.add_argument("--require-rules", action="store_true",
                         help="a missing rule set is a refusal, not a warning")
     parser.add_argument("--smoke", action="store_true")

@@ -23,6 +23,7 @@ Do not restart the research, redo the repository audit, or change the method. Im
 - Settings with status DECIDED, DEFAULT or CONFIRMED in `protocol.md` §1 are binding. DEFAULT means "recommended after the audit, awaiting the user's confirmation in Prompt 1". Never change a binding setting silently: stop, ask, and record the outcome in the decision log (`status.md` §7). NOT SPECIFIED settings are decided with the user when they are reached.
 - The test split may be read only by data preparation (which creates it) and by `assoc/score.py`. Rule selection, targets, tuning and pair building never read it. Tuning never uses held-out rules either. The profiler's whole-file pass is limited to per-column value counts (`protocol.md` §13 G5).
 - Gate thresholds are fixed before results (tag `phase1-prereg-<dataset>`). Never change a threshold after seeing results, and never change one for a particular dataset.
+- **Gates are checks, not deciders** (the user, 2026-10-28). Every stage (A, B, C, D) runs on every dataset whatever Gate 1, Gate 2, the lever check or the go/no-go says; each verdict is computed as before and reported in one line beside the results ("Gate 2: STOP (B parse 6.8% > 5%) -- noted, not blocking"). Never stop, refuse or ask because a gate failed or narrowly missed, and never present results as having passed a gate they failed.
 
 ## Generality: one codebase, every dataset
 - `assoc/` and `slurm/ar/` contain no dataset names, column names, values or counts. Everything dataset-specific comes from the dataset card `configs/ar/datasets/<name>.yaml` (`datasets.md` §1). Every entry point takes `--dataset <name>`.
@@ -64,13 +65,13 @@ Do without asking:
 
 Stop and ask only when:
 - a binding setting or a CONFIRMED card value would have to change, or a NOT SPECIFIED setting or an open card decision must be settled to continue;
-- a gate is reached that `roadmap.md` marks "wait for the user";
+- a step that `roadmap.md` marks "wait for the user" (a gate verdict is never one: gates are notes, see above);
 - a task fails twice for the same reason, or the fix would change vanilla behaviour, the environment or the method;
 - an action is destructive or outside the plan: deleting anything you did not create, rewriting git history, extra GPUs, runs outside the matrix, new packages.
 
 When blocked (job queue, node down, missing approval), say what is blocked and continue with independent work: first the current phase, then the next phase's CPU-side work.
 
-**Build, then batch.** Prompts 1–6 build and test everything, including the Phase-2 code. During the build, run only tests, checks and `--smoke` pipelines. Full experiments (`run_phase1.sh` / `run_phase2.sh` without `--smoke`) are launched by the user from `docs/ar/RUNBOOK.md`; launch them yourself only if the user asks. Phase 2 for a dataset runs only after its Gate 2 is GO.
+**Build, then batch.** Prompts 1–6 build and test everything, including the Phase-2 code. During the build, run only tests, checks and `--smoke` pipelines. Full experiments (`run_phase1.sh` / `run_phase2.sh` without `--smoke`) are launched by the user from `docs/ar/RUNBOOK.md`; launch them yourself only if the user asks. Phase 2 runs whatever Gate 2 says; its verdict is a note beside the results (2026-10-28).
 
 ## Working style
 - Small, verifiable steps. After each one: run the tests, then commit with a clear message.

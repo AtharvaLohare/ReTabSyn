@@ -571,6 +571,11 @@ Compute in-house, following the SDMetrics definitions:
 
 Gate 2 is applied to each dataset separately (S62).
 
+**Since 2026-10-28 (the user): gates are checks, not deciders.** Gate 1, Gate 2 (including its
+preconditions), the lever check's escalation and the go/no-go are still computed exactly as below,
+with the same thresholds, but none of them stops a run: every stage runs on every dataset, and each
+verdict is reported in one line beside the results. Where the text below says "stop", read "note".
+
 ### 9.1 Preconditions (all must hold)
 - All 12 tables are complete and verified, with exactly 10,000 rows each.
 - The parse-failure rate is below 5% in every table (S55).
@@ -601,7 +606,7 @@ Write `docs/ar/<d>/gate2.md`:
 
 Then wait for the user.
 
-## 10. Phase 2 (per dataset, only after the user confirms GO for that dataset)
+## 10. Phase 2 (per dataset, whatever Gate 2 says; its verdict is a note, §9)
 
 ### 10.1 Lever check (first)
 1. **Find the determining column.** For each target rule A → b, using the training rows only: Z is the column (neither b's column nor an LHS column) that puts P(b | A, Z=z) at ≥ 0.95 or ≤ 0.05 for the largest share of region rows. Only strata with ≥ 5 rows count. Keep Z if that share is ≥ 0.8.
@@ -770,7 +775,7 @@ Outputs follow §3.2, under `runs/<d>/data/` and `results/ar/<d>/data_manifest.j
 **G8. Paths, tags and run matrices.** Everything is per dataset: `runs/<d>/`, `results/ar/<d>/`, `docs/ar/<d>/` and the tag `phase1-prereg-<d>`. The run matrices (§8.2, §10.9) apply to each dataset. `runs/env_check/` and the REFERENCE tests use Adult.
 
 **G9. Gates per dataset (S62).** Gate 1 (S29), the Gate 2 preconditions (§9.1), Gate 2 (§9.2) and the go/no-go (§11) are applied to each dataset separately, with the same thresholds and the same Q2–Q5 answers.
-- If Gate 1 fails for any seed, report it and stop that dataset.
+- If Gate 1 fails for any seed, report it beside that dataset's results; the dataset still runs (§9, 2026-10-28).
 - Never change a threshold for a dataset.
 - Never claim a result from one dataset for another, and never pool metrics across datasets.
 

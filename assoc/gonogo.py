@@ -822,7 +822,9 @@ def main(argv=None) -> int:
     except (GoNoGoError, ScoreError, DataError) as exc:
         print(f"[FAIL] {exc}", file=sys.stderr)
         return 1
-    return 0 if payload["verdict"] != VERDICT_PRECONDITION else 1
+    # A verdict is a note beside the results, not a failure (the user, 2026-10-28):
+    # the job succeeds whatever it says. Errors above still exit 1.
+    return 0
 
 
 if __name__ == "__main__":
