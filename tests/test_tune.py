@@ -17,10 +17,11 @@ from assoc.metrics import training_target_metrics
 from assoc.rules import Rule
 from assoc.tune import SELECTION_KEYS, grid_points, point_id, select
 
-# The grid the user approved once on 2026-10-12 (S74, Q6). It serves every
-# dataset, so a change here is a change to every dataset's Phase 2.
+# The grid the user approved (S74): first on 2026-10-12, then for C-joint on
+# 2026-10-28 (status.md §2.22). It serves every dataset, so a change here is a
+# change to every dataset's Phase 2.
 APPROVED = {
-    "learning_rate": [1.0e-6, 1.0e-5],   # 1.0e-4 dropped 2026-10-26, see phase2.yaml
+    "learning_rate": [1.0e-5, 3.0e-5],
     "epochs": [1, 3],
     "batch_size": [16],
 }
@@ -35,20 +36,44 @@ def test_the_grid_expands_to_four_points():
     points = grid_points(APPROVED)
     assert len(points) == 4
     assert all(set(point) == set(SELECTION_KEYS) for point in points)
-    assert points[0] == {"learning_rate": 1.0e-6, "epochs": 1, "batch_size": 16}
-    assert points[-1] == {"learning_rate": 1.0e-5, "epochs": 3, "batch_size": 16}
+    assert points[0] == {"learning_rate": 1.0e-5, "epochs": 1, "batch_size": 16}
+    assert points[-1] == {"learning_rate": 3.0e-5, "epochs": 3, "batch_size": 16}
 
 
-def test_the_dropped_point_stays_dropped():
+def test_the_diverged_rate_stays_out():
     """1.0e-4 diverged (status.md 2.18); it must not creep back into the grid."""
-    assert 1.0e-4 not in APPROVED["learning_rate"]
-    assert all(p["learning_rate"] <= 1.0e-5 for p in grid_points(APPROVED))
+    assert all(p["learning_rate"] < 1.0e-4 for p in grid_points(APPROVED))
+
+
+def _point(pid, wmae, utility, short):
+    return {"id": pid, "point": {"learning_rate": 1e-5, "epochs": 1, "batch_size": 16},
+            "sample": {"short": short},
+            "measured": {"target_wMAE_training_side": wmae, "primary_utility_on_train_rows": utility}}
+
+
+def test_a_short_sample_is_never_selected():
+    """The sampling guard: a point that broke the row format cannot win, however
+    good the few rows it did produce look."""
+    points = [_point("broken", 0.001, 0.85, True), _point("healthy", 0.05, 0.85, False)]
+    sel = select(points, utility_guard=0.01, baseline_utility=0.85)
+    assert sel["selected_id"] == "healthy"
+    assert points[0]["complete_sample"] is False
+
+
+def test_smoke_runs_may_select_a_short_sample():
+    points = [_point("short", 0.001, 0.85, True), _point("other", 0.05, 0.85, False)]
+    sel = select(points, utility_guard=0.01, baseline_utility=0.85, require_complete=False)
+    assert sel["selected_id"] == "short"
+
+
+def test_the_tuning_has_a_sampling_guard():
+    assert float(load_phase2_config()["tuning"]["max_sample_factor"]) > 1
 
 
 def test_point_ids_are_distinct_and_readable():
     ids = [point_id(point) for point in grid_points(APPROVED)]
     assert len(set(ids)) == len(ids)
-    assert ids[0] == "lr1e-06_ep1_bs16"
+    assert ids[0] == "lr1e-05_ep1_bs16"
 
 
 def test_phase2_config_carries_the_tuning_settings():

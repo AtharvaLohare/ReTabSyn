@@ -30,6 +30,7 @@ SMOKE_SIZE_KEYS = {
     ("pool", "rows"),
     ("baselines", "rows"),
     ("pairs", "max_pairs_per_item"),
+    ("pairs", "n_pairs"),
     ("tuning", "sample_rows"),
 }
 

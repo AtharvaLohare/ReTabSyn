@@ -31,12 +31,20 @@ PHASE2_SCHEMA = {
     "lever_check": {
         "fix_high", "fix_low", "min_stratum_rows", "min_fixed_share", "escalate_gap_share",
     },
-    "pairs": {"beta", "combine", "lam_cap", "min_abs_lambda", "max_pairs_per_item"},
+    "pairs": {
+        "mode", "beta", "lam_cap",
+        "n_pairs", "min_abs_log_weight_diff",                  # joint mode
+        "combine", "min_abs_lambda", "max_pairs_per_item",     # single mode
+    },
     "noise_gate": {"enabled", "z"},
     "loss": {"beta", "lambda_reg"},
-    "tuning": {"seed", "sample_rows", "utility_guard", "grid"},
+    "tuning": {"seed", "sample_rows", "utility_guard", "max_sample_factor", "grid"},
 }
 GRID_KEYS = {"learning_rate", "epochs", "batch_size"}
+# How C builds its pairs (S71). "joint": whole rows of B's pool, preferred by
+# their raking weight (status.md §2.19-§2.24). "single": one consequent value at
+# a real row's context, the original C of §2.18, kept to reproduce its runs.
+PAIR_MODES = ("joint", "single")
 
 
 class ConfigError(ValueError):
@@ -108,4 +116,8 @@ def load_phase2_config(path: str | Path | None = None) -> dict:
         values = grid[key]
         if not isinstance(values, list) or not values:
             raise ConfigError(f"{path}: tuning.grid.{key} must be a non-empty list")
+    if cfg["pairs"]["mode"] not in PAIR_MODES:
+        raise ConfigError(
+            f"{path}: pairs.mode is {cfg['pairs']['mode']!r}; expected one of {PAIR_MODES}"
+        )
     return cfg

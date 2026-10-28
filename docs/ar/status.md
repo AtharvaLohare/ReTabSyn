@@ -1472,6 +1472,36 @@ harder on B's own rows at all; and part of the utility loss is that generic effe
 54% / 44% should be read as roughly 42% / 34% due to the calibration plus a smaller generic effect. Why
 coin-flip pairs help at all at the stronger setting is not tested here.
 
+### 2.24 C-joint becomes method C in the codebase (2026-10-28)
+
+The user decided on 2026-10-28: keep mining the full confidence range (S22 0.5 floor, S29 window
+unchanged) and report the >= 0.8 band separately for the mentor; make C-joint part of the codebase.
+
+**Code.** `assoc/calibrate.py` gains `build_joint_pairs` and a pair-mode switch (`pairs.mode` in
+`configs/ar/phase2.yaml`, S71): **joint** is the default, **single** is the original C, kept so its
+committed runs can be reproduced. Joint mode rakes B's pool on every target rule exactly as D3 does
+(no S76 noise gate), draws `pairs.n_pairs` = 12,000 pairs of pool rows sharing the start column's value,
+chooses the heavier row and sets q = sigmoid(beta * min(|log w_i - log w_j|, lam_cap)); it refuses,
+rather than degrades, when rows cannot share a start value or the weights are flat. `build_pairs_for_seed`
+dispatches on the mode, so `assoc.calibrate` (C's training) and `assoc.tune` (its grid) both use it with
+no other change. It records, per seed, the ESS fraction, the raking deviation, and the share of B's
+rows generated in the card's column order. `assoc/tune.py` gains the sampling guard
+(`tuning.max_sample_factor` = 3): a grid point that comes up short is recorded and never selected;
+smoke runs, short by design, are exempt. The grid is C-joint's: lr {1e-5, 3e-5} x epochs {1, 3} x
+batch {16}. Protocol S71, S73, S74, S76, §10.6 step 0 and §10.7 step 8 updated.
+
+**Correctness.** `tests/test_cjoint.py` (13 tests): the builder's contract on a hand-made pool, and
+that the codebase -- through `build_pairs_for_seed`, from B's real pools -- rebuilds the pairs that were
+trained and scored **byte for byte** (sha256 equal) on seeds 0, 1, 2 at 4,000 pairs and on seed 0 at
+12,000. Full suite: 553 passed. The G1 literal scan passes and the new code carries no dataset names.
+
+**The original C's outputs are preserved, not deleted.** Its committed Phase-2 reports are copied to
+`results/ar/adult/phase2/single/`; its run folders are renamed `runs/adult/phase2/s*/C_single`,
+`runs/adult/phase2/s0/tuning_single` and `runs/adult/phase1/scores/C_single_{model,default}_s*`. Paths in
+§2.15-§2.23 that name `C_model_s*`, `phase2/s*/C` or `phase2/tuning*.json` refer to the original C and now
+live under those names. Adult's Phase 2 is then re-run end to end through the pipeline with the joint
+C (`run_phase2.sh --exploratory`), as the integration's GPU check and Adult's official C-joint numbers.
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
@@ -1706,6 +1736,7 @@ Append entries; never edit past ones.
 
 | Date | Decision | By | Notes |
 |---|---|---|---|
+| 2026-10-28 | **C-joint is method C (S71 joint mode, user).** Integrated in `assoc/calibrate.py` with a mode switch (single mode kept for reproduction), C-joint's grid in S74 plus a sampling guard, 13 new tests including a byte-for-byte rebuild of the validated pairs. The confidence range is kept (0.5 mining floor, Gate 1 window [0.6, 0.97]); the >= 0.8 band is reported separately for the mentor. The original C's outputs are preserved under `*_single` names and Adult's Phase 2 is re-run with joint C | The user (decision), Claude Code (implementation) | §2.24, protocol S71/S73/S74/S76, §10.6-§10.7 |
 | 2026-10-27 | **Tuned C-joint passes its coin-flip control (0.0108 < 0.0269), but not cleanly.** About a fifth of the tuned point's training-side gain is reproduced by coin-flip pairs (the untuned point's control reproduced ~6%). Test side: the calibration accounts for ~42 / 34 points of the 54% / 44% target / held-out repair. At the untuned point the calibration costs no utility against its control (88% vs 88%) | Claude Code | §2.23 |
 | 2026-10-27 | **Tuned C-joint recorded, and its coin-flip control fixed before it runs.** Tuned point (12,000 pairs, lr 3e-5, 1 epoch) passes the bar on all three seeds, with a utility trade-off (§2.22). Control: the same 12,000 pairs per seed with the preferred row chosen by a fair coin, same training. The tuned point improved training-side target wMAE on B by 0.0538 on average; its gain is attributed to the calibration only if the control's mean improvement is below half of that, **0.0269** | Claude Code (the user: "do the next natural thing") | §2.22, `runs/adult/diagnostic/Cjoint_tunedflip_s*/` |
 | 2026-10-27 | **C-joint tuning grid fixed before it runs.** Seed 0 only: pairs {4000, 12000} x lr {1e-5, 3e-5} x epochs {1, 3}, 8 points; beta 1.0, lambda_reg 0.1 (S72, unchanged; beta 1 is also what makes the optimum pi_B * w), batch 16. Sampling guard: --max-batches 300 --allow-short, so a point that cannot give 10,000 valid rows in 30,000 sequences is ineligible. Selection = `assoc.tune.select` unchanged: lowest training-side target wMAE among points whose utility on the training rows is within 0.01 of B's 0.8540; the test split is not read. The selected point is then trained fresh on seeds 0, 1 and 2 and scored; seeds 1 and 2 are the clean test, seed 0 is optimistic because it chose the point. Reported against untuned C-joint (1 epoch) and the unchanged one-third bar | The user ("do the next natural thing"), Claude Code | `runs/adult/diagnostic/Cjoint_tune_s0/` |

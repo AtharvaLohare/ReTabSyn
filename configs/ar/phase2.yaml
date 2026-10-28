@@ -23,9 +23,17 @@ lever_check:               # protocol §10.1
   escalate_gap_share: 0.5  # step 3: stop and ask when "mix" rules carry > 50% of B's gap
 
 pairs:                     # protocol §10.6 step 1, S71
+  # joint (user, 2026-10-28): whole rows of B's pool, preferred by the raking
+  # weight -- the C that works (status.md §2.19-§2.24). single: the original C
+  # of §2.18, kept so its committed runs can be reproduced.
+  mode: joint
   beta: 1.0                # q = sigmoid(beta * |lambda|); S72's beta, used for q too
+  lam_cap: 3.0             # clip |lambda| to 3: lambda_row (single), |log w_i - log w_j| (joint)
+  # joint mode
+  n_pairs: 12000           # per seed; beat 4,000 at three of four grid points (§2.22)
+  min_abs_log_weight_diff: 0.05   # skip a pair whose two rows' weights barely differ
+  # single mode
   combine: sum             # the raking lambdas are a joint solution (S71)
-  lam_cap: 3.0             # clip lambda_row to +-3
   min_abs_lambda: 0.05     # skip a row with |lambda_row| below this
   max_pairs_per_item: 400  # per consequent item
 
@@ -41,14 +49,11 @@ tuning:                    # protocol §10.7, S74 (approved by the user on 2026-
   seed: 0                  # the grid runs on seed 0 only
   sample_rows: 10000       # the fresh model-setting sample each point is judged on
   utility_guard: 0.01      # the primary utility (S58) may not drop by more than this
+  max_sample_factor: 3     # a point that cannot give sample_rows valid rows in 3x as many
+                           # sequences broke the row format: recorded short, never selected
   grid:
-    # 1.0e-4 removed 2026-10-26 (user-authorised): it diverges rather than
-    # calibrating. train_loss 2.112 against 0.47-0.70 at every other point,
-    # and its sample produced 0 valid rows in 331,000 sequences (100%
-    # missing_columns). A point that emits no parseable row is not a
-    # hyperparameter candidate. Recorded in status.md 2.18; the measured
-    # collapse is itself a result, not a reason to retune. S74 otherwise
-    # unchanged, and this grid still serves every dataset.
-    learning_rate: [1.0e-6, 1.0e-5]
+    # C-joint's grid (user, 2026-10-28; status.md §2.22), the pairs fixed at
+    # pairs.n_pairs. Single-mode C ran [1e-6, 1e-5] after 1e-4 diverged (§2.18).
+    learning_rate: [1.0e-5, 3.0e-5]
     epochs: [1, 3]
     batch_size: [16]

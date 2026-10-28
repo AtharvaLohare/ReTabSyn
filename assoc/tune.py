@@ -15,6 +15,10 @@ the model setting, and measure two things.
 * **Guard:** the primary utility (S58) may not drop by more than
   ``tuning.utility_guard`` below B's. Both are measured by training on the
   synthetic table and testing on the **1,000 real training rows**.
+* **Sampling guard:** a point that cannot give ``tuning.sample_rows`` valid
+  rows within ``tuning.max_sample_factor`` times as many sequences has broken
+  the row format; it is recorded as short and is never selected (§2.18: a
+  diverged point once ran 331,000 sequences without a single valid row).
 
 Neither number touches the test split or the held-out rules (§10.7 step 4), so
 no tuning decision can leak the truth the audit is scored against. One round
@@ -25,6 +29,7 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -127,8 +132,14 @@ def selection_payload(card, seed: int, selection: dict, *, grid: dict, source) -
     }
 
 
-def select(points: list[dict], *, utility_guard: float, baseline_utility: float | None) -> dict:
-    """§10.7 steps 2-3: lowest wMAE among the points that pass the utility guard."""
+def select(points: list[dict], *, utility_guard: float, baseline_utility: float | None,
+           require_complete: bool = True) -> dict:
+    """§10.7 steps 2-3: lowest wMAE among the points that pass the utility guard.
+
+    With ``require_complete`` a point whose sample came up short (the sampling
+    guard) is never eligible; smoke runs, whose samples are short by design,
+    turn it off.
+    """
     for entry in points:
         wmae = entry["measured"]["target_wMAE_training_side"]
         utility = entry["measured"]["primary_utility_on_train_rows"]
@@ -138,8 +149,10 @@ def select(points: list[dict], *, utility_guard: float, baseline_utility: float 
         )
         entry["utility_drop_vs_B"] = drop
         entry["passes_guard"] = bool(drop is None or drop <= utility_guard + GUARD_EPS)
+        entry["complete_sample"] = not bool((entry.get("sample") or {}).get("short"))
         entry["wMAE"] = None if wmae is None or not np.isfinite(wmae) else float(wmae)
-    eligible = [e for e in points if e["passes_guard"] and e["wMAE"] is not None]
+    eligible = [e for e in points if e["passes_guard"] and e["wMAE"] is not None
+                and (e["complete_sample"] or not require_complete)]
     best = min(eligible, key=lambda e: e["wMAE"]) if eligible else None
     return {
         "selected": None if best is None else {k: best["point"][k] for k in SELECTION_KEYS},
@@ -248,6 +261,13 @@ def run(
     rows = int(sample_rows if sample_rows is not None else phase2["tuning"]["sample_rows"])
     guard = float(phase2["tuning"]["utility_guard"])
     points = grid_points(phase2["tuning"]["grid"])
+    if max_batches is None:
+        # The sampling guard: a point that breaks the row format is cut short and
+        # recorded, instead of sampling for hours and failing the whole grid.
+        max_batches = math.ceil(
+            float(phase2["tuning"]["max_sample_factor"]) * rows / sampler.GENERATION_BATCH
+        )
+        allow_short = True
     if not card.is_confirmed and not smoke:
         raise DataError(
             f"card {card.path} has status {card.status}; a DRAFT card is for profiling and "
@@ -359,7 +379,8 @@ def run(
             f"{measured['primary_utility_on_train_rows']}"
         )
 
-    selection = select(measured_points, utility_guard=guard, baseline_utility=baseline_utility)
+    selection = select(measured_points, utility_guard=guard, baseline_utility=baseline_utility,
+                       require_complete=not smoke)
     result = {
         "dataset": card.name,
         "card_sha256": card.sha256,
