@@ -93,6 +93,13 @@ class Card:
     # -- columns ------------------------------------------------------------
     @property
     def columns(self) -> list[str]:
+        """Card order without ``drop_columns``: the columns every table has."""
+        dropped = set(self.drop_columns)
+        return [c for c in self.raw["columns"] if c not in dropped]
+
+    @property
+    def source_columns(self) -> list[str]:
+        """Every column the card declares, dropped ones included: the source's columns."""
         return list(self.raw["columns"])
 
     @property
@@ -107,11 +114,13 @@ class Card:
 
     @property
     def numeric(self) -> list[str]:
-        return list(self.raw["types"].get("numeric") or [])
+        dropped = set(self.drop_columns)
+        return [c for c in self.raw["types"].get("numeric") or [] if c not in dropped]
 
     @property
     def categorical(self) -> list[str]:
-        return list(self.raw["types"].get("categorical") or [])
+        dropped = set(self.drop_columns)
+        return [c for c in self.raw["types"].get("categorical") or [] if c not in dropped]
 
     @property
     def drop_columns(self) -> list[str]:

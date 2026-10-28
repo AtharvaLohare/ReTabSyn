@@ -56,7 +56,7 @@ def _reader_options(card: Card) -> dict:
         opts["sep"] = reader["sep"]
     if header in ("none", None):
         opts["header"] = None
-        opts["names"] = list(reader.get("names") or card.columns)
+        opts["names"] = list(reader.get("names") or card.source_columns)
     else:
         opts["header"] = 0
     return opts
@@ -206,7 +206,7 @@ def clean_frame(card: Card, repo: Path = REPO, *, verify_sha256: bool = True) ->
     counts["rows_dropped_by_target_classes"] = int(dropped)
 
     # step 5
-    expected_columns = [c for c in card.columns if c not in set(card.drop_columns)]
+    expected_columns = card.columns            # card order, drop_columns already removed
     missing = [c for c in expected_columns if c not in df.columns]
     extra = [c for c in df.columns if c not in expected_columns]
     if missing or extra:

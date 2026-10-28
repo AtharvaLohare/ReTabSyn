@@ -79,31 +79,6 @@
   ],
   "rules": [
     {
-      "name": "{previous=0} -> {pdays=-1}",
-      "lhs": [
-        "previous=0"
-      ],
-      "rhs": "pdays=-1",
-      "rhs_column": "pdays",
-      "stats": {
-        "conf_mine": 1.0,
-        "lift_mine": 1.2468827930174562,
-        "supp_mine": 0.802,
-        "p_mine": 1.9640551113946697e-107,
-        "nA_val": 400,
-        "conf_val": 1.0,
-        "p_val": 4.897893045871994e-108,
-        "nA_train": 801,
-        "nAb_train": 801,
-        "nb_train": 801,
-        "target": 1.0,
-        "target_lo": 0.9952268868805985,
-        "target_hi": 0.9999999999999998,
-        "kind": "hard",
-        "group": "hard"
-      }
-    },
-    {
       "name": "{pdays=-1} -> {previous=0}",
       "lhs": [
         "pdays=-1"
@@ -129,9 +104,9 @@
       }
     },
     {
-      "name": "{poutcome=unknown} -> {pdays=-1}",
+      "name": "{previous=0} -> {pdays=-1}",
       "lhs": [
-        "poutcome=unknown"
+        "previous=0"
       ],
       "rhs": "pdays=-1",
       "rhs_column": "pdays",
@@ -160,6 +135,31 @@
       ],
       "rhs": "poutcome=unknown",
       "rhs_column": "poutcome",
+      "stats": {
+        "conf_mine": 1.0,
+        "lift_mine": 1.2468827930174562,
+        "supp_mine": 0.802,
+        "p_mine": 1.9640551113946697e-107,
+        "nA_val": 400,
+        "conf_val": 1.0,
+        "p_val": 4.897893045871994e-108,
+        "nA_train": 801,
+        "nAb_train": 801,
+        "nb_train": 801,
+        "target": 1.0,
+        "target_lo": 0.9952268868805985,
+        "target_hi": 0.9999999999999998,
+        "kind": "hard",
+        "group": "hard"
+      }
+    },
+    {
+      "name": "{poutcome=unknown} -> {pdays=-1}",
+      "lhs": [
+        "poutcome=unknown"
+      ],
+      "rhs": "pdays=-1",
+      "rhs_column": "pdays",
       "stats": {
         "conf_mine": 1.0,
         "lift_mine": 1.2468827930174562,
@@ -1352,32 +1352,6 @@
       }
     },
     {
-      "name": "{month=may, poutcome=failure} -> {pdays=>=330}",
-      "lhs": [
-        "month=may",
-        "poutcome=failure"
-      ],
-      "rhs": "pdays=>=330",
-      "rhs_column": "pdays",
-      "stats": {
-        "conf_mine": 0.7619047619047619,
-        "lift_mine": 15.238095238095237,
-        "supp_mine": 0.032,
-        "p_mine": 6.648805394878614e-20,
-        "nA_val": 21,
-        "conf_val": 0.6666666666666666,
-        "p_val": 3.350450232210104e-15,
-        "nA_train": 42,
-        "nAb_train": 30,
-        "nb_train": 52,
-        "target": 0.7142857142857143,
-        "target_lo": 0.5643250392275445,
-        "target_hi": 0.8283314125542434,
-        "kind": "soft",
-        "group": "target"
-      }
-    },
-    {
       "name": "{month=may, pdays=>=330} -> {poutcome=failure}",
       "lhs": [
         "month=may",
@@ -1399,6 +1373,32 @@
         "target": 0.7692307692307693,
         "target_lo": 0.6166343954261704,
         "target_hi": 0.8735433757121625,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{month=may, poutcome=failure} -> {pdays=>=330}",
+      "lhs": [
+        "month=may",
+        "poutcome=failure"
+      ],
+      "rhs": "pdays=>=330",
+      "rhs_column": "pdays",
+      "stats": {
+        "conf_mine": 0.7619047619047619,
+        "lift_mine": 15.238095238095237,
+        "supp_mine": 0.032,
+        "p_mine": 6.648805394878614e-20,
+        "nA_val": 21,
+        "conf_val": 0.6666666666666666,
+        "p_val": 3.350450232210104e-15,
+        "nA_train": 42,
+        "nAb_train": 30,
+        "nb_train": 52,
+        "target": 0.7142857142857143,
+        "target_lo": 0.5643250392275445,
+        "target_hi": 0.8283314125542434,
         "kind": "soft",
         "group": "target"
       }
@@ -1839,32 +1839,6 @@
       }
     },
     {
-      "name": "{age=<31, y=yes} -> {marital=single}",
-      "lhs": [
-        "age=<31",
-        "y=yes"
-      ],
-      "rhs": "marital=single",
-      "rhs_column": "marital",
-      "stats": {
-        "conf_mine": 0.9230769230769231,
-        "lift_mine": 3.0975735673722253,
-        "supp_mine": 0.024,
-        "p_mine": 3.4239196334107656e-06,
-        "nA_val": 12,
-        "conf_val": 0.9166666666666666,
-        "p_val": 4.431440846966813e-06,
-        "nA_train": 25,
-        "nAb_train": 23,
-        "nb_train": 286,
-        "target": 0.92,
-        "target_lo": 0.7503348787704218,
-        "target_hi": 0.977780066308908,
-        "kind": "soft",
-        "group": "target"
-      }
-    },
-    {
       "name": "{marital=single, y=yes} -> {age=<31}",
       "lhs": [
         "marital=single",
@@ -1886,6 +1860,32 @@
         "target": 0.5897435897435898,
         "target_lo": 0.43418348473344903,
         "target_hi": 0.7292091056459952,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{age=<31, y=yes} -> {marital=single}",
+      "lhs": [
+        "age=<31",
+        "y=yes"
+      ],
+      "rhs": "marital=single",
+      "rhs_column": "marital",
+      "stats": {
+        "conf_mine": 0.9230769230769231,
+        "lift_mine": 3.0975735673722253,
+        "supp_mine": 0.024,
+        "p_mine": 3.4239196334107656e-06,
+        "nA_val": 12,
+        "conf_val": 0.9166666666666666,
+        "p_val": 4.431440846966813e-06,
+        "nA_train": 25,
+        "nAb_train": 23,
+        "nb_train": 286,
+        "target": 0.92,
+        "target_lo": 0.7503348787704218,
+        "target_hi": 0.977780066308908,
         "kind": "soft",
         "group": "target"
       }
@@ -2142,32 +2142,6 @@
       }
     },
     {
-      "name": "{contact=unknown, housing=yes} -> {month=may}",
-      "lhs": [
-        "contact=unknown",
-        "housing=yes"
-      ],
-      "rhs": "month=may",
-      "rhs_column": "month",
-      "stats": {
-        "conf_mine": 0.7872340425531914,
-        "lift_mine": 2.733451536643026,
-        "supp_mine": 0.148,
-        "p_mine": 9.3142687291453e-30,
-        "nA_val": 119,
-        "conf_val": 0.7226890756302521,
-        "p_val": 6.574575644724315e-28,
-        "nA_train": 213,
-        "nAb_train": 160,
-        "nb_train": 297,
-        "target": 0.7511737089201878,
-        "target_lo": 0.6890076789396294,
-        "target_hi": 0.8044400727832871,
-        "kind": "soft",
-        "group": "held-out"
-      }
-    },
-    {
       "name": "{contact=unknown, month=may} -> {housing=yes}",
       "lhs": [
         "contact=unknown",
@@ -2191,6 +2165,32 @@
         "target_hi": 0.9637046173354223,
         "kind": "soft",
         "group": "target"
+      }
+    },
+    {
+      "name": "{contact=unknown, housing=yes} -> {month=may}",
+      "lhs": [
+        "contact=unknown",
+        "housing=yes"
+      ],
+      "rhs": "month=may",
+      "rhs_column": "month",
+      "stats": {
+        "conf_mine": 0.7872340425531914,
+        "lift_mine": 2.733451536643026,
+        "supp_mine": 0.148,
+        "p_mine": 9.3142687291453e-30,
+        "nA_val": 119,
+        "conf_val": 0.7226890756302521,
+        "p_val": 6.574575644724315e-28,
+        "nA_train": 213,
+        "nAb_train": 160,
+        "nb_train": 297,
+        "target": 0.7511737089201878,
+        "target_lo": 0.6890076789396294,
+        "target_hi": 0.8044400727832871,
+        "kind": "soft",
+        "group": "held-out"
       }
     },
     {
@@ -2297,31 +2297,6 @@
       }
     },
     {
-      "name": "{education=tertiary} -> {job=management}",
-      "lhs": [
-        "education=tertiary"
-      ],
-      "rhs": "job=management",
-      "rhs_column": "job",
-      "stats": {
-        "conf_mine": 0.5664335664335665,
-        "lift_mine": 2.8899671756814613,
-        "supp_mine": 0.162,
-        "p_mine": 8.30718589559725e-37,
-        "nA_val": 140,
-        "conf_val": 0.6071428571428571,
-        "p_val": 2.0618698820100307e-36,
-        "nA_train": 283,
-        "nAb_train": 166,
-        "nb_train": 207,
-        "target": 0.5865724381625441,
-        "target_lo": 0.5284116100508168,
-        "target_hi": 0.6424143789270719,
-        "kind": "soft",
-        "group": "held-out"
-      }
-    },
-    {
       "name": "{job=management} -> {education=tertiary}",
       "lhs": [
         "job=management"
@@ -2342,6 +2317,31 @@
         "target": 0.8019323671497585,
         "target_lo": 0.7423540696152847,
         "target_hi": 0.8505080600593146,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{education=tertiary} -> {job=management}",
+      "lhs": [
+        "education=tertiary"
+      ],
+      "rhs": "job=management",
+      "rhs_column": "job",
+      "stats": {
+        "conf_mine": 0.5664335664335665,
+        "lift_mine": 2.8899671756814613,
+        "supp_mine": 0.162,
+        "p_mine": 8.30718589559725e-37,
+        "nA_val": 140,
+        "conf_val": 0.6071428571428571,
+        "p_val": 2.0618698820100307e-36,
+        "nA_train": 283,
+        "nAb_train": 166,
+        "nb_train": 207,
+        "target": 0.5865724381625441,
+        "target_lo": 0.5284116100508168,
+        "target_hi": 0.6424143789270719,
         "kind": "soft",
         "group": "held-out"
       }
@@ -2555,32 +2555,6 @@
       }
     },
     {
-      "name": "{age=[31,36), education=tertiary} -> {job=management}",
-      "lhs": [
-        "age=[31,36)",
-        "education=tertiary"
-      ],
-      "rhs": "job=management",
-      "rhs_column": "job",
-      "stats": {
-        "conf_mine": 0.625,
-        "lift_mine": 3.1887755102040813,
-        "supp_mine": 0.04,
-        "p_mine": 3.780318607503384e-08,
-        "nA_val": 37,
-        "conf_val": 0.6486486486486487,
-        "p_val": 4.53261374253025e-09,
-        "nA_train": 69,
-        "nAb_train": 44,
-        "nb_train": 207,
-        "target": 0.6376811594202898,
-        "target_lo": 0.5197955221181357,
-        "target_hi": 0.7410444374653989,
-        "kind": "soft",
-        "group": "held-out"
-      }
-    },
-    {
       "name": "{age=[31,36), job=management} -> {education=tertiary}",
       "lhs": [
         "age=[31,36)",
@@ -2602,6 +2576,32 @@
         "target": 0.88,
         "target_lo": 0.7619492111337642,
         "target_hi": 0.9438247628937535,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{age=[31,36), education=tertiary} -> {job=management}",
+      "lhs": [
+        "age=[31,36)",
+        "education=tertiary"
+      ],
+      "rhs": "job=management",
+      "rhs_column": "job",
+      "stats": {
+        "conf_mine": 0.625,
+        "lift_mine": 3.1887755102040813,
+        "supp_mine": 0.04,
+        "p_mine": 3.780318607503384e-08,
+        "nA_val": 37,
+        "conf_val": 0.6486486486486487,
+        "p_val": 4.53261374253025e-09,
+        "nA_train": 69,
+        "nAb_train": 44,
+        "nb_train": 207,
+        "target": 0.6376811594202898,
+        "target_lo": 0.5197955221181357,
+        "target_hi": 0.7410444374653989,
         "kind": "soft",
         "group": "held-out"
       }
@@ -3226,31 +3226,6 @@
       }
     },
     {
-      "name": "{pdays=<125} -> {poutcome=success}",
-      "lhs": [
-        "pdays=<125"
-      ],
-      "rhs": "poutcome=success",
-      "rhs_column": "poutcome",
-      "stats": {
-        "conf_mine": 0.5,
-        "lift_mine": 12.5,
-        "supp_mine": 0.026,
-        "p_mine": 4.03406743529541e-14,
-        "nA_val": 24,
-        "conf_val": 0.3333333333333333,
-        "p_val": 1.4970061147923e-07,
-        "nA_train": 50,
-        "nAb_train": 21,
-        "nb_train": 37,
-        "target": 0.42,
-        "target_lo": 0.2937479723456693,
-        "target_hi": 0.5576680331222217,
-        "kind": "soft",
-        "group": "target"
-      }
-    },
-    {
       "name": "{poutcome=success} -> {pdays=<125}",
       "lhs": [
         "poutcome=success"
@@ -3271,6 +3246,31 @@
         "target": 0.5675675675675675,
         "target_lo": 0.40913906334200717,
         "target_hi": 0.713285131596487,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{pdays=<125} -> {poutcome=success}",
+      "lhs": [
+        "pdays=<125"
+      ],
+      "rhs": "poutcome=success",
+      "rhs_column": "poutcome",
+      "stats": {
+        "conf_mine": 0.5,
+        "lift_mine": 12.5,
+        "supp_mine": 0.026,
+        "p_mine": 4.03406743529541e-14,
+        "nA_val": 24,
+        "conf_val": 0.3333333333333333,
+        "p_val": 1.4970061147923e-07,
+        "nA_train": 50,
+        "nAb_train": 21,
+        "nb_train": 37,
+        "target": 0.42,
+        "target_lo": 0.2937479723456693,
+        "target_hi": 0.5576680331222217,
         "kind": "soft",
         "group": "target"
       }
@@ -3687,32 +3687,6 @@
       }
     },
     {
-      "name": "{education=tertiary, month=aug} -> {job=management}",
-      "lhs": [
-        "education=tertiary",
-        "month=aug"
-      ],
-      "rhs": "job=management",
-      "rhs_column": "job",
-      "stats": {
-        "conf_mine": 0.6428571428571428,
-        "lift_mine": 3.279883381924198,
-        "supp_mine": 0.036,
-        "p_mine": 1.1029881652706458e-07,
-        "nA_val": 26,
-        "conf_val": 0.7692307692307693,
-        "p_val": 9.626281300659207e-10,
-        "nA_train": 54,
-        "nAb_train": 38,
-        "nb_train": 207,
-        "target": 0.7037037037037037,
-        "target_lo": 0.5717217482621142,
-        "target_hi": 0.8086273430493296,
-        "kind": "soft",
-        "group": "held-out"
-      }
-    },
-    {
       "name": "{job=management, month=aug} -> {education=tertiary}",
       "lhs": [
         "job=management",
@@ -3734,6 +3708,32 @@
         "target": 0.8636363636363636,
         "target_lo": 0.7329026247825904,
         "target_hi": 0.9359713259213994,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{education=tertiary, month=aug} -> {job=management}",
+      "lhs": [
+        "education=tertiary",
+        "month=aug"
+      ],
+      "rhs": "job=management",
+      "rhs_column": "job",
+      "stats": {
+        "conf_mine": 0.6428571428571428,
+        "lift_mine": 3.279883381924198,
+        "supp_mine": 0.036,
+        "p_mine": 1.1029881652706458e-07,
+        "nA_val": 26,
+        "conf_val": 0.7692307692307693,
+        "p_val": 9.626281300659207e-10,
+        "nA_train": 54,
+        "nAb_train": 38,
+        "nb_train": 207,
+        "target": 0.7037037037037037,
+        "target_lo": 0.5717217482621142,
+        "target_hi": 0.8086273430493296,
         "kind": "soft",
         "group": "held-out"
       }
@@ -4047,32 +4047,6 @@
       }
     },
     {
-      "name": "{day=[13,18), housing=yes} -> {month=may}",
-      "lhs": [
-        "day=[13,18)",
-        "housing=yes"
-      ],
-      "rhs": "month=may",
-      "rhs_column": "month",
-      "stats": {
-        "conf_mine": 0.5666666666666668,
-        "lift_mine": 1.967592592592593,
-        "supp_mine": 0.068,
-        "p_mine": 1.2680352900763046e-06,
-        "nA_val": 75,
-        "conf_val": 0.5333333333333333,
-        "p_val": 6.8494294501860075e-06,
-        "nA_train": 135,
-        "nAb_train": 74,
-        "nb_train": 297,
-        "target": 0.5481481481481482,
-        "target_lo": 0.46402181812792126,
-        "target_hi": 0.6296100616545071,
-        "kind": "soft",
-        "group": "held-out"
-      }
-    },
-    {
       "name": "{day=[13,18), month=may} -> {housing=yes}",
       "lhs": [
         "day=[13,18)",
@@ -4096,6 +4070,32 @@
         "target_hi": 0.9927534928693922,
         "kind": "soft",
         "group": "target"
+      }
+    },
+    {
+      "name": "{day=[13,18), housing=yes} -> {month=may}",
+      "lhs": [
+        "day=[13,18)",
+        "housing=yes"
+      ],
+      "rhs": "month=may",
+      "rhs_column": "month",
+      "stats": {
+        "conf_mine": 0.5666666666666668,
+        "lift_mine": 1.967592592592593,
+        "supp_mine": 0.068,
+        "p_mine": 1.2680352900763046e-06,
+        "nA_val": 75,
+        "conf_val": 0.5333333333333333,
+        "p_val": 6.8494294501860075e-06,
+        "nA_train": 135,
+        "nAb_train": 74,
+        "nb_train": 297,
+        "target": 0.5481481481481482,
+        "target_lo": 0.46402181812792126,
+        "target_hi": 0.6296100616545071,
+        "kind": "soft",
+        "group": "held-out"
       }
     },
     {
@@ -4769,32 +4769,6 @@
       }
     },
     {
-      "name": "{age=<31, campaign=1} -> {marital=single}",
-      "lhs": [
-        "age=<31",
-        "campaign=1"
-      ],
-      "rhs": "marital=single",
-      "rhs_column": "marital",
-      "stats": {
-        "conf_mine": 0.7999999999999999,
-        "lift_mine": 2.6845637583892614,
-        "supp_mine": 0.072,
-        "p_mine": 3.246481783351306e-13,
-        "nA_val": 33,
-        "conf_val": 0.7272727272727273,
-        "p_val": 2.4444422309602043e-08,
-        "nA_train": 78,
-        "nAb_train": 60,
-        "nb_train": 286,
-        "target": 0.7692307692307693,
-        "target_lo": 0.6644403349060594,
-        "target_hi": 0.8487461130617223,
-        "kind": "soft",
-        "group": "target"
-      }
-    },
-    {
       "name": "{campaign=1, marital=single} -> {age=<31}",
       "lhs": [
         "campaign=1",
@@ -4816,6 +4790,32 @@
         "target": 0.4918032786885246,
         "target_lo": 0.4047046149214587,
         "target_hi": 0.5794023894395793,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{age=<31, campaign=1} -> {marital=single}",
+      "lhs": [
+        "age=<31",
+        "campaign=1"
+      ],
+      "rhs": "marital=single",
+      "rhs_column": "marital",
+      "stats": {
+        "conf_mine": 0.7999999999999999,
+        "lift_mine": 2.6845637583892614,
+        "supp_mine": 0.072,
+        "p_mine": 3.246481783351306e-13,
+        "nA_val": 33,
+        "conf_val": 0.7272727272727273,
+        "p_val": 2.4444422309602043e-08,
+        "nA_train": 78,
+        "nAb_train": 60,
+        "nb_train": 286,
+        "target": 0.7692307692307693,
+        "target_lo": 0.6644403349060594,
+        "target_hi": 0.8487461130617223,
         "kind": "soft",
         "group": "target"
       }
@@ -5264,10 +5264,10 @@
     "{marital=single, month=nov} -> {day=[18,25)}"
   ],
   "hard": [
-    "{previous=0} -> {pdays=-1}",
     "{pdays=-1} -> {previous=0}",
-    "{poutcome=unknown} -> {pdays=-1}",
+    "{previous=0} -> {pdays=-1}",
     "{pdays=-1} -> {poutcome=unknown}",
+    "{poutcome=unknown} -> {pdays=-1}",
     "{previous=0} -> {poutcome=unknown}",
     "{poutcome=unknown} -> {previous=0}",
     "{marital=married, previous=[2,4)} -> {contact=cellular}",
