@@ -1577,6 +1577,31 @@ seed (same rules, groups, kinds and targets); only the order of entries moved. 5
 (its STOP verdict is a smoke's, on tiny models, and means nothing). `phase1-prereg-bank` is tagged on
 this commit, and Bank's Phase 1 is launched on seeds 0, 1 and 2.
 
+### 2.28 Adult's Phase 2 re-run with joint C through the pipeline (ACTUAL, EXPLORATORY; 2026-10-28)
+
+The integration's GPU check (§2.24): `run_phase2.sh --exploratory`, jobs 43248-43264, everything through
+the codebase. **Tuning** (`results/ar/adult/phase2/tuning.json`) selected the same point as the validated
+grid, lr 3e-5 x 1 epoch at 12,000 pairs: training-side target wMAE 0.0733 / 0.0733 / **0.0534** / 0.0705 for
+lr {1e-5, 3e-5} x epochs {1, 3}, against 0.0742 / 0.0754 / 0.0557 / 0.0694 in §2.22. **C trained and
+scored on every seed** (`runs/adult/phase1/scores/C_model_s*`), with fresh samples:
+
+| seed | target wMAE B / joint C / validated | held-out B / joint C / validated | utility A / B / joint C | parse |
+|---|---|---|---|---|
+| 0 | 0.1464 / **0.0657** / 0.0619 | 0.1205 / **0.0879** / 0.0848 | 0.7993 / 0.8285 / 0.8227 | 0.0185 |
+| 1 | 0.1377 / **0.0853** / 0.0831 | 0.1762 / **0.0960** / 0.0896 | 0.8115 / 0.8289 / 0.8177 | 0.0263 |
+| 2 | 0.0981 / **0.0765** / 0.0768 | 0.1405 / **0.1198** / 0.1143 | 0.7944 / 0.8206 / 0.8020 | 0.0180 |
+
+The pipeline reproduces the validated result within sampling noise. Joint C's parse-failure rate is below
+S55's 0.05 on every seed, against B's 0.0679 / 0.1454 / 0.0868.
+
+**Confidence bands** (`results/ar/adult/confidence_bands.md`, §2.25), share of B's gap to the floor closed,
+seeds 0 / 1 / 2: joint C on target rules below 0.8 **55% / 53% / 56%**, at or above 0.8 95% / 43% / -48%,
+all 69% / 51% / 37%; on held-out rules 34% / 64% / 23% (< 0.8), 43% / 40% / 30% (>= 0.8). The original C
+(`C_single_model`) stays near zero in every band (-10% to 7% on target); D3 closes ~100% of the target
+gap in both bands. Joint C's gain is steadiest on the softer rules, where B does the most damage.
+
+The go/no-go (job 43264) is still running; like Gate 2 it will stop on B's parse-failure precondition.
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):

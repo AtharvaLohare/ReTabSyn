@@ -1,0 +1,1347 @@
+{
+  "dataset": "adult",
+  "thresholds": [
+    0.8
+  ],
+  "label": "a report beside the protocol (status.md \u00a72.25)",
+  "seeds": {
+    "0": {
+      "A_default": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 42,
+            "n_missing": 0,
+            "wMAE": 0.1102825425505068
+          },
+          ">= 0.8": {
+            "n_rules": 25,
+            "n_missing": 0,
+            "wMAE": 0.04660742183580926
+          },
+          "all": {
+            "n_rules": 67,
+            "n_missing": 0,
+            "wMAE": 0.08605181470012323
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 24,
+            "n_missing": 0,
+            "wMAE": 0.08752438731647665
+          },
+          ">= 0.8": {
+            "n_rules": 17,
+            "n_missing": 0,
+            "wMAE": 0.07772370099970888
+          },
+          "all": {
+            "n_rules": 41,
+            "n_missing": 0,
+            "wMAE": 0.08481364051242148
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/A_default_s0"
+      },
+      "A_model": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 42,
+            "n_missing": 0,
+            "wMAE": 0.0491038025033154
+          },
+          ">= 0.8": {
+            "n_rules": 25,
+            "n_missing": 0,
+            "wMAE": 0.013942804198329531
+          },
+          "all": {
+            "n_rules": 67,
+            "n_missing": 0,
+            "wMAE": 0.03572374807525591
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 24,
+            "n_missing": 0,
+            "wMAE": 0.04211914808132476
+          },
+          ">= 0.8": {
+            "n_rules": 17,
+            "n_missing": 0,
+            "wMAE": 0.02122044544027897
+          },
+          "all": {
+            "n_rules": 41,
+            "n_missing": 0,
+            "wMAE": 0.03633882927893728
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/A_model_s0"
+      },
+      "B_default": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 41,
+            "n_missing": 1,
+            "wMAE": 0.1809984057173211
+          },
+          ">= 0.8": {
+            "n_rules": 24,
+            "n_missing": 1,
+            "wMAE": 0.11489556136388852
+          },
+          "all": {
+            "n_rules": 65,
+            "n_missing": 2,
+            "wMAE": 0.15591180120299653
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 24,
+            "n_missing": 0,
+            "wMAE": 0.1650423632860237
+          },
+          ">= 0.8": {
+            "n_rules": 17,
+            "n_missing": 0,
+            "wMAE": 0.11411512002445455
+          },
+          "all": {
+            "n_rules": 41,
+            "n_missing": 0,
+            "wMAE": 0.1509565271059134
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/B_default_s0"
+      },
+      "B_model": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 42,
+            "n_missing": 0,
+            "wMAE": 0.15752736738941925
+          },
+          ">= 0.8": {
+            "n_rules": 24,
+            "n_missing": 1,
+            "wMAE": 0.12807472270959544
+          },
+          "all": {
+            "n_rules": 66,
+            "n_missing": 1,
+            "wMAE": 0.14644631464002195
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 24,
+            "n_missing": 0,
+            "wMAE": 0.12554287657244928
+          },
+          ">= 0.8": {
+            "n_rules": 17,
+            "n_missing": 0,
+            "wMAE": 0.10740400539028884
+          },
+          "all": {
+            "n_rules": 41,
+            "n_missing": 0,
+            "wMAE": 0.12052589250653888
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/B_model_s0"
+      },
+      "C_default": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 42,
+            "n_missing": 0,
+            "wMAE": 0.1345302703147982
+          },
+          ">= 0.8": {
+            "n_rules": 25,
+            "n_missing": 0,
+            "wMAE": 0.03676623385085333
+          },
+          "all": {
+            "n_rules": 67,
+            "n_missing": 0,
+            "wMAE": 0.09732745492121803
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 24,
+            "n_missing": 0,
+            "wMAE": 0.1312503088441136
+          },
+          ">= 0.8": {
+            "n_rules": 17,
+            "n_missing": 0,
+            "wMAE": 0.09632458022450045
+          },
+          "all": {
+            "n_rules": 41,
+            "n_missing": 0,
+            "wMAE": 0.12159029074181618
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/C_default_s0"
+      },
+      "C_model": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 42,
+            "n_missing": 0,
+            "wMAE": 0.08952413938445972
+          },
+          ">= 0.8": {
+            "n_rules": 25,
+            "n_missing": 0,
+            "wMAE": 0.026859352265215828
+          },
+          "all": {
+            "n_rules": 67,
+            "n_missing": 0,
+            "wMAE": 0.06567788066605043
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 24,
+            "n_missing": 0,
+            "wMAE": 0.0927449011163267
+          },
+          ">= 0.8": {
+            "n_rules": 17,
+            "n_missing": 0,
+            "wMAE": 0.07512047783517115
+          },
+          "all": {
+            "n_rules": 41,
+            "n_missing": 0,
+            "wMAE": 0.08787020688180452
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/C_model_s0"
+      },
+      "C_single_default": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 41,
+            "n_missing": 1,
+            "wMAE": 0.19550795152012598
+          },
+          ">= 0.8": {
+            "n_rules": 24,
+            "n_missing": 1,
+            "wMAE": 0.1424490283884634
+          },
+          "all": {
+            "n_rules": 65,
+            "n_missing": 2,
+            "wMAE": 0.1753716285891015
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 24,
+            "n_missing": 0,
+            "wMAE": 0.1716231363146013
+          },
+          ">= 0.8": {
+            "n_rules": 16,
+            "n_missing": 1,
+            "wMAE": 0.11651837203471745
+          },
+          "all": {
+            "n_rules": 40,
+            "n_missing": 1,
+            "wMAE": 0.15659579188224954
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/C_single_default_s0"
+      },
+      "C_single_model": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 42,
+            "n_missing": 0,
+            "wMAE": 0.15708150675165755
+          },
+          ">= 0.8": {
+            "n_rules": 25,
+            "n_missing": 0,
+            "wMAE": 0.159832709413922
+          },
+          "all": {
+            "n_rules": 67,
+            "n_missing": 0,
+            "wMAE": 0.158128440659632
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 24,
+            "n_missing": 0,
+            "wMAE": 0.12179612304954274
+          },
+          ">= 0.8": {
+            "n_rules": 17,
+            "n_missing": 0,
+            "wMAE": 0.10321779038415961
+          },
+          "all": {
+            "n_rules": 41,
+            "n_missing": 0,
+            "wMAE": 0.11665758945407408
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/C_single_model_s0"
+      },
+      "D1": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 42,
+            "n_missing": 0,
+            "wMAE": 0.1477934773747096
+          },
+          ">= 0.8": {
+            "n_rules": 25,
+            "n_missing": 0,
+            "wMAE": 0.1279357594050991
+          },
+          "all": {
+            "n_rules": 67,
+            "n_missing": 0,
+            "wMAE": 0.14023688455712832
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 24,
+            "n_missing": 0,
+            "wMAE": 0.11759199754571412
+          },
+          ">= 0.8": {
+            "n_rules": 17,
+            "n_missing": 0,
+            "wMAE": 0.10155968193901425
+          },
+          "all": {
+            "n_rules": 41,
+            "n_missing": 0,
+            "wMAE": 0.11315766030770748
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/D1_s0"
+      },
+      "D2": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 42,
+            "n_missing": 0,
+            "wMAE": 0.11586515136814636
+          },
+          ">= 0.8": {
+            "n_rules": 25,
+            "n_missing": 0,
+            "wMAE": 0.04184812451163901
+          },
+          "all": {
+            "n_rules": 67,
+            "n_missing": 0,
+            "wMAE": 0.08769894745798106
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 23,
+            "n_missing": 1,
+            "wMAE": 0.14216133643864698
+          },
+          ">= 0.8": {
+            "n_rules": 17,
+            "n_missing": 0,
+            "wMAE": 0.09925547851871987
+          },
+          "all": {
+            "n_rules": 40,
+            "n_missing": 1,
+            "wMAE": 0.13023422480393243
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/D2_s0"
+      },
+      "D3": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 42,
+            "n_missing": 0,
+            "wMAE": 0.038028757177716026
+          },
+          ">= 0.8": {
+            "n_rules": 25,
+            "n_missing": 0,
+            "wMAE": 0.02810381295326919
+          },
+          "all": {
+            "n_rules": 67,
+            "n_missing": 0,
+            "wMAE": 0.03425195047937713
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 24,
+            "n_missing": 0,
+            "wMAE": 0.0625206345097228
+          },
+          ">= 0.8": {
+            "n_rules": 17,
+            "n_missing": 0,
+            "wMAE": 0.07474729798589218
+          },
+          "all": {
+            "n_rules": 41,
+            "n_missing": 0,
+            "wMAE": 0.06590237614199809
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/D3_s0"
+      },
+      "floor_and_real": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 42,
+            "n_missing": 0,
+            "wMAE": 0.03455834515474636
+          },
+          ">= 0.8": {
+            "n_rules": 25,
+            "n_missing": 0,
+            "wMAE": 0.02139558811793455
+          },
+          "all": {
+            "n_rules": 67,
+            "n_missing": 0,
+            "wMAE": 0.029549431470094485
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 24,
+            "n_missing": 0,
+            "wMAE": 0.02813207362128753
+          },
+          ">= 0.8": {
+            "n_rules": 17,
+            "n_missing": 0,
+            "wMAE": 0.032143857929831425
+          },
+          "all": {
+            "n_rules": 41,
+            "n_missing": 0,
+            "wMAE": 0.029241682799813977
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/floor_and_real_s0"
+      }
+    },
+    "1": {
+      "A_default": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 62,
+            "n_missing": 0,
+            "wMAE": 0.09277647541728039
+          },
+          ">= 0.8": {
+            "n_rules": 26,
+            "n_missing": 0,
+            "wMAE": 0.08488977228240194
+          },
+          "all": {
+            "n_rules": 88,
+            "n_missing": 0,
+            "wMAE": 0.09028352452191382
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 20,
+            "n_missing": 0,
+            "wMAE": 0.11445190598810687
+          },
+          ">= 0.8": {
+            "n_rules": 21,
+            "n_missing": 0,
+            "wMAE": 0.0953568058716211
+          },
+          "all": {
+            "n_rules": 41,
+            "n_missing": 0,
+            "wMAE": 0.1078508539085253
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/A_default_s1"
+      },
+      "A_model": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 62,
+            "n_missing": 0,
+            "wMAE": 0.04942063097512347
+          },
+          ">= 0.8": {
+            "n_rules": 26,
+            "n_missing": 0,
+            "wMAE": 0.050375619380479415
+          },
+          "all": {
+            "n_rules": 88,
+            "n_missing": 0,
+            "wMAE": 0.0497224984550427
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 20,
+            "n_missing": 0,
+            "wMAE": 0.050972543371518825
+          },
+          ">= 0.8": {
+            "n_rules": 21,
+            "n_missing": 0,
+            "wMAE": 0.03942618355594535
+          },
+          "all": {
+            "n_rules": 41,
+            "n_missing": 0,
+            "wMAE": 0.04698104178172695
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/A_model_s1"
+      },
+      "B_default": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 62,
+            "n_missing": 0,
+            "wMAE": 0.19658525811697694
+          },
+          ">= 0.8": {
+            "n_rules": 26,
+            "n_missing": 0,
+            "wMAE": 0.09916211999310819
+          },
+          "all": {
+            "n_rules": 88,
+            "n_missing": 0,
+            "wMAE": 0.16579024843273477
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 20,
+            "n_missing": 0,
+            "wMAE": 0.24389397911672406
+          },
+          ">= 0.8": {
+            "n_rules": 21,
+            "n_missing": 0,
+            "wMAE": 0.12039411941340225
+          },
+          "all": {
+            "n_rules": 41,
+            "n_missing": 0,
+            "wMAE": 0.2012008798006952
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/B_default_s1"
+      },
+      "B_model": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 62,
+            "n_missing": 0,
+            "wMAE": 0.1567107450034177
+          },
+          ">= 0.8": {
+            "n_rules": 26,
+            "n_missing": 0,
+            "wMAE": 0.09645142421762767
+          },
+          "all": {
+            "n_rules": 88,
+            "n_missing": 0,
+            "wMAE": 0.13766304850235814
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 20,
+            "n_missing": 0,
+            "wMAE": 0.20979465737079264
+          },
+          ">= 0.8": {
+            "n_rules": 21,
+            "n_missing": 0,
+            "wMAE": 0.11260661285250971
+          },
+          "all": {
+            "n_rules": 41,
+            "n_missing": 0,
+            "wMAE": 0.17619738165795157
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/B_model_s1"
+      },
+      "C_default": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 62,
+            "n_missing": 0,
+            "wMAE": 0.11741097314341938
+          },
+          ">= 0.8": {
+            "n_rules": 25,
+            "n_missing": 1,
+            "wMAE": 0.08293704980097048
+          },
+          "all": {
+            "n_rules": 87,
+            "n_missing": 1,
+            "wMAE": 0.10659840384544786
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 20,
+            "n_missing": 0,
+            "wMAE": 0.14602602573867687
+          },
+          ">= 0.8": {
+            "n_rules": 21,
+            "n_missing": 0,
+            "wMAE": 0.0996304951732443
+          },
+          "all": {
+            "n_rules": 41,
+            "n_missing": 0,
+            "wMAE": 0.12998739218064545
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/C_default_s1"
+      },
+      "C_model": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 62,
+            "n_missing": 0,
+            "wMAE": 0.09231515451409694
+          },
+          ">= 0.8": {
+            "n_rules": 26,
+            "n_missing": 0,
+            "wMAE": 0.07003185527845172
+          },
+          "all": {
+            "n_rules": 88,
+            "n_missing": 0,
+            "wMAE": 0.08527150524377604
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 20,
+            "n_missing": 0,
+            "wMAE": 0.10453688966680767
+          },
+          ">= 0.8": {
+            "n_rules": 21,
+            "n_missing": 0,
+            "wMAE": 0.07979845856351203
+          },
+          "all": {
+            "n_rules": 41,
+            "n_missing": 0,
+            "wMAE": 0.09598497472088864
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/C_model_s1"
+      },
+      "C_single_default": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 62,
+            "n_missing": 0,
+            "wMAE": 0.1812669539165524
+          },
+          ">= 0.8": {
+            "n_rules": 26,
+            "n_missing": 0,
+            "wMAE": 0.10168651321134456
+          },
+          "all": {
+            "n_rules": 88,
+            "n_missing": 0,
+            "wMAE": 0.15611193951866661
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 20,
+            "n_missing": 0,
+            "wMAE": 0.2357245513217402
+          },
+          ">= 0.8": {
+            "n_rules": 21,
+            "n_missing": 0,
+            "wMAE": 0.11861514495623998
+          },
+          "all": {
+            "n_rules": 41,
+            "n_missing": 0,
+            "wMAE": 0.19524059021592038
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/C_single_default_s1"
+      },
+      "C_single_model": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 62,
+            "n_missing": 0,
+            "wMAE": 0.15031309963274053
+          },
+          ">= 0.8": {
+            "n_rules": 26,
+            "n_missing": 0,
+            "wMAE": 0.10022769933662795
+          },
+          "all": {
+            "n_rules": 88,
+            "n_missing": 0,
+            "wMAE": 0.13448133300254972
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 20,
+            "n_missing": 0,
+            "wMAE": 0.2013855062151797
+          },
+          ">= 0.8": {
+            "n_rules": 21,
+            "n_missing": 0,
+            "wMAE": 0.11312420313116398
+          },
+          "all": {
+            "n_rules": 41,
+            "n_missing": 0,
+            "wMAE": 0.17087414703323353
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/C_single_model_s1"
+      },
+      "D1": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 62,
+            "n_missing": 0,
+            "wMAE": 0.1558826040934034
+          },
+          ">= 0.8": {
+            "n_rules": 26,
+            "n_missing": 0,
+            "wMAE": 0.09751615503464578
+          },
+          "all": {
+            "n_rules": 88,
+            "n_missing": 0,
+            "wMAE": 0.1374332357132351
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 20,
+            "n_missing": 0,
+            "wMAE": 0.22456689901055807
+          },
+          ">= 0.8": {
+            "n_rules": 21,
+            "n_missing": 0,
+            "wMAE": 0.11098702375671701
+          },
+          "all": {
+            "n_rules": 41,
+            "n_missing": 0,
+            "wMAE": 0.1853030738842532
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/D1_s1"
+      },
+      "D2": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 61,
+            "n_missing": 1,
+            "wMAE": 0.09178324139905761
+          },
+          ">= 0.8": {
+            "n_rules": 25,
+            "n_missing": 1,
+            "wMAE": 0.06360885483891672
+          },
+          "all": {
+            "n_rules": 86,
+            "n_missing": 2,
+            "wMAE": 0.08286930012358588
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 18,
+            "n_missing": 2,
+            "wMAE": 0.07799405873486902
+          },
+          ">= 0.8": {
+            "n_rules": 21,
+            "n_missing": 0,
+            "wMAE": 0.08335757163732954
+          },
+          "all": {
+            "n_rules": 39,
+            "n_missing": 2,
+            "wMAE": 0.07989281183521206
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/D2_s1"
+      },
+      "D3": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 62,
+            "n_missing": 0,
+            "wMAE": 0.033797617686451356
+          },
+          ">= 0.8": {
+            "n_rules": 25,
+            "n_missing": 1,
+            "wMAE": 0.0355948558286025
+          },
+          "all": {
+            "n_rules": 87,
+            "n_missing": 1,
+            "wMAE": 0.03436131221474543
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 20,
+            "n_missing": 0,
+            "wMAE": 0.06378195712494071
+          },
+          ">= 0.8": {
+            "n_rules": 21,
+            "n_missing": 0,
+            "wMAE": 0.06325914253761543
+          },
+          "all": {
+            "n_rules": 41,
+            "n_missing": 0,
+            "wMAE": 0.06360122351800246
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/D3_s1"
+      },
+      "floor_and_real": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 62,
+            "n_missing": 0,
+            "wMAE": 0.03447959694401813
+          },
+          ">= 0.8": {
+            "n_rules": 26,
+            "n_missing": 0,
+            "wMAE": 0.0353619232243089
+          },
+          "all": {
+            "n_rules": 88,
+            "n_missing": 0,
+            "wMAE": 0.03475849625756384
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 20,
+            "n_missing": 0,
+            "wMAE": 0.04581040167477115
+          },
+          ">= 0.8": {
+            "n_rules": 21,
+            "n_missing": 0,
+            "wMAE": 0.03152225280576357
+          },
+          "all": {
+            "n_rules": 41,
+            "n_missing": 0,
+            "wMAE": 0.04087108141827745
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/floor_and_real_s1"
+      }
+    },
+    "2": {
+      "A_default": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 62,
+            "n_missing": 0,
+            "wMAE": 0.1056032612276587
+          },
+          ">= 0.8": {
+            "n_rules": 35,
+            "n_missing": 0,
+            "wMAE": 0.0740934891623284
+          },
+          "all": {
+            "n_rules": 97,
+            "n_missing": 0,
+            "wMAE": 0.09419117167983664
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 20,
+            "n_missing": 0,
+            "wMAE": 0.10573109422579678
+          },
+          ">= 0.8": {
+            "n_rules": 3,
+            "n_missing": 0,
+            "wMAE": 0.10849408630723108
+          },
+          "all": {
+            "n_rules": 23,
+            "n_missing": 0,
+            "wMAE": 0.1059292457053447
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/A_default_s2"
+      },
+      "A_model": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 62,
+            "n_missing": 0,
+            "wMAE": 0.05381344924293061
+          },
+          ">= 0.8": {
+            "n_rules": 35,
+            "n_missing": 0,
+            "wMAE": 0.02956863653310325
+          },
+          "all": {
+            "n_rules": 97,
+            "n_missing": 0,
+            "wMAE": 0.04503255507647758
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 20,
+            "n_missing": 0,
+            "wMAE": 0.06172694352385083
+          },
+          ">= 0.8": {
+            "n_rules": 3,
+            "n_missing": 0,
+            "wMAE": 0.06151287229824654
+          },
+          "all": {
+            "n_rules": 23,
+            "n_missing": 0,
+            "wMAE": 0.06171159113454536
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/A_model_s2"
+      },
+      "B_default": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 62,
+            "n_missing": 0,
+            "wMAE": 0.1422039532318904
+          },
+          ">= 0.8": {
+            "n_rules": 35,
+            "n_missing": 0,
+            "wMAE": 0.07416463913250232
+          },
+          "all": {
+            "n_rules": 97,
+            "n_missing": 0,
+            "wMAE": 0.11756173291799138
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 20,
+            "n_missing": 0,
+            "wMAE": 0.16592488883472342
+          },
+          ">= 0.8": {
+            "n_rules": 3,
+            "n_missing": 0,
+            "wMAE": 0.04483165990719421
+          },
+          "all": {
+            "n_rules": 23,
+            "n_missing": 0,
+            "wMAE": 0.1572405344218183
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/B_default_s2"
+      },
+      "B_model": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 62,
+            "n_missing": 0,
+            "wMAE": 0.12108178077536344
+          },
+          ">= 0.8": {
+            "n_rules": 35,
+            "n_missing": 0,
+            "wMAE": 0.057689000983983024
+          },
+          "all": {
+            "n_rules": 97,
+            "n_missing": 0,
+            "wMAE": 0.09812242460596116
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 20,
+            "n_missing": 0,
+            "wMAE": 0.14961933904728134
+          },
+          ">= 0.8": {
+            "n_rules": 3,
+            "n_missing": 0,
+            "wMAE": 0.022220523793388583
+          },
+          "all": {
+            "n_rules": 23,
+            "n_missing": 0,
+            "wMAE": 0.1404827715178849
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/B_model_s2"
+      },
+      "C_default": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 62,
+            "n_missing": 0,
+            "wMAE": 0.11902846749769311
+          },
+          ">= 0.8": {
+            "n_rules": 34,
+            "n_missing": 1,
+            "wMAE": 0.0905111583878955
+          },
+          "all": {
+            "n_rules": 96,
+            "n_missing": 1,
+            "wMAE": 0.10874129461290113
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 20,
+            "n_missing": 0,
+            "wMAE": 0.15894433021779025
+          },
+          ">= 0.8": {
+            "n_rules": 3,
+            "n_missing": 0,
+            "wMAE": 0.07576282134843347
+          },
+          "all": {
+            "n_rules": 23,
+            "n_missing": 0,
+            "wMAE": 0.15297886286656429
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/C_default_s2"
+      },
+      "C_model": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 62,
+            "n_missing": 0,
+            "wMAE": 0.07913870467676576
+          },
+          ">= 0.8": {
+            "n_rules": 35,
+            "n_missing": 0,
+            "wMAE": 0.07186278670303496
+          },
+          "all": {
+            "n_rules": 97,
+            "n_missing": 0,
+            "wMAE": 0.07650354034467645
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 20,
+            "n_missing": 0,
+            "wMAE": 0.12636195941967338
+          },
+          ">= 0.8": {
+            "n_rules": 3,
+            "n_missing": 0,
+            "wMAE": 0.035516305695234736
+          },
+          "all": {
+            "n_rules": 23,
+            "n_missing": 0,
+            "wMAE": 0.11984684820493126
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/C_model_s2"
+      },
+      "C_single_default": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 62,
+            "n_missing": 0,
+            "wMAE": 0.1311060649084498
+          },
+          ">= 0.8": {
+            "n_rules": 35,
+            "n_missing": 0,
+            "wMAE": 0.08019766521784669
+          },
+          "all": {
+            "n_rules": 97,
+            "n_missing": 0,
+            "wMAE": 0.11266825409849116
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 20,
+            "n_missing": 0,
+            "wMAE": 0.15505982866326762
+          },
+          ">= 0.8": {
+            "n_rules": 3,
+            "n_missing": 0,
+            "wMAE": 0.06142385299918611
+          },
+          "all": {
+            "n_rules": 23,
+            "n_missing": 0,
+            "wMAE": 0.1483446059735522
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/C_single_default_s2"
+      },
+      "C_single_model": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 62,
+            "n_missing": 0,
+            "wMAE": 0.11586932797131677
+          },
+          ">= 0.8": {
+            "n_rules": 35,
+            "n_missing": 0,
+            "wMAE": 0.0641562299615382
+          },
+          "all": {
+            "n_rules": 97,
+            "n_missing": 0,
+            "wMAE": 0.09714007458099386
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 20,
+            "n_missing": 0,
+            "wMAE": 0.1426268029666247
+          },
+          ">= 0.8": {
+            "n_rules": 3,
+            "n_missing": 0,
+            "wMAE": 0.04191203696492577
+          },
+          "all": {
+            "n_rules": 23,
+            "n_missing": 0,
+            "wMAE": 0.13540391585462103
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/C_single_model_s2"
+      },
+      "D1": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 62,
+            "n_missing": 0,
+            "wMAE": 0.12696256746747409
+          },
+          ">= 0.8": {
+            "n_rules": 35,
+            "n_missing": 0,
+            "wMAE": 0.0596416315754502
+          },
+          "all": {
+            "n_rules": 97,
+            "n_missing": 0,
+            "wMAE": 0.10258052664375501
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 20,
+            "n_missing": 0,
+            "wMAE": 0.15805910825239763
+          },
+          ">= 0.8": {
+            "n_rules": 3,
+            "n_missing": 0,
+            "wMAE": 0.02999138689090382
+          },
+          "all": {
+            "n_rules": 23,
+            "n_missing": 0,
+            "wMAE": 0.1488745692735749
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/D1_s2"
+      },
+      "D2": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 62,
+            "n_missing": 0,
+            "wMAE": 0.059904827990799395
+          },
+          ">= 0.8": {
+            "n_rules": 34,
+            "n_missing": 1,
+            "wMAE": 0.038807207657738006
+          },
+          "all": {
+            "n_rules": 96,
+            "n_missing": 1,
+            "wMAE": 0.05229419169309418
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 20,
+            "n_missing": 0,
+            "wMAE": 0.18674115381767326
+          },
+          ">= 0.8": {
+            "n_rules": 3,
+            "n_missing": 0,
+            "wMAE": 0.11914976599063963
+          },
+          "all": {
+            "n_rules": 23,
+            "n_missing": 0,
+            "wMAE": 0.18189375175936845
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/D2_s2"
+      },
+      "D3": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 62,
+            "n_missing": 0,
+            "wMAE": 0.045204569694593806
+          },
+          ">= 0.8": {
+            "n_rules": 35,
+            "n_missing": 0,
+            "wMAE": 0.027211225215557844
+          },
+          "all": {
+            "n_rules": 97,
+            "n_missing": 0,
+            "wMAE": 0.038687808543995
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 20,
+            "n_missing": 0,
+            "wMAE": 0.09891752367370225
+          },
+          ">= 0.8": {
+            "n_rules": 3,
+            "n_missing": 0,
+            "wMAE": 0.018398818129999373
+          },
+          "all": {
+            "n_rules": 23,
+            "n_missing": 0,
+            "wMAE": 0.09314302263840202
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/D3_s2"
+      },
+      "floor_and_real": {
+        "target": {
+          "< 0.8": {
+            "n_rules": 62,
+            "n_missing": 0,
+            "wMAE": 0.045657126046041455
+          },
+          ">= 0.8": {
+            "n_rules": 35,
+            "n_missing": 0,
+            "wMAE": 0.028221104386532418
+          },
+          "all": {
+            "n_rules": 97,
+            "n_missing": 0,
+            "wMAE": 0.03934221395707024
+          }
+        },
+        "heldout": {
+          "< 0.8": {
+            "n_rules": 20,
+            "n_missing": 0,
+            "wMAE": 0.05024307551765657
+          },
+          ">= 0.8": {
+            "n_rules": 3,
+            "n_missing": 0,
+            "wMAE": 0.06661971358533483
+          },
+          "all": {
+            "n_rules": 23,
+            "n_missing": 0,
+            "wMAE": 0.051417546876056854
+          }
+        },
+        "source": "/u/student/2023/es23btech11010/ReTabSyn/runs/adult/phase1/scores/floor_and_real_s2"
+      }
+    }
+  }
+}

@@ -24,13 +24,13 @@ split), so the two must not be compared with each other.
 
 | point | learning rate | epochs | batch | pairs | loss first | loss last | rows sampled | target wMAE (training-side) | utility on train rows | utility drop vs B | passes guard | selected |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| lr1e-06_ep1_bs16 | 0.0000 | 1 | 16 | 1213 | 0.5929 | 0.4890 | 10000 | 0.1439 | 0.8551 | -0.0011 | True | False |
-| lr1e-06_ep3_bs16 | 0.0000 | 3 | 16 | 1213 | 0.5932 | 0.4432 | 10000 | 0.1498 | 0.8580 | -0.0040 | True | False |
-| lr1e-05_ep1_bs16 | 0.0000 | 1 | 16 | 1213 | 0.9735 | 0.5722 | 10000 | 0.1436 | 0.8567 | -0.0026 | True | True |
-| lr1e-05_ep3_bs16 | 0.0000 | 3 | 16 | 1213 | 0.9913 | 0.5502 | 10000 | 0.1582 | 0.8556 | -0.0016 | True | False |
+| lr1e-05_ep1_bs16 | 0.0000 | 1 | 16 | 12000 | 0.7066 | 0.6727 | 10000 | 0.0733 | 0.8622 | -0.0081 | True | False |
+| lr1e-05_ep3_bs16 | 0.0000 | 3 | 16 | 12000 | 0.7067 | 0.6286 | 10000 | 0.0733 | 0.8591 | -0.0050 | True | False |
+| lr3e-05_ep1_bs16 | 0.0000 | 1 | 16 | 12000 | 0.9292 | 0.9049 | 10000 | 0.0534 | 0.8567 | -0.0027 | True | True |
+| lr3e-05_ep3_bs16 | 0.0000 | 3 | 16 | 12000 | 0.9302 | 0.6967 | 10000 | 0.0705 | 0.8494 | 0.0046 | True | False |
 
 ## Selected
 
-- **lr1e-05_ep1_bs16**: {"learning_rate": 1e-05, "epochs": 1, "batch_size": 16}
+- **lr3e-05_ep1_bs16**: {"learning_rate": 3e-05, "epochs": 1, "batch_size": 16}
 - eligible points: 4 of 4
 

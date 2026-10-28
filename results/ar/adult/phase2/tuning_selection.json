@@ -2,19 +2,19 @@
   "dataset": "adult",
   "seed": 0,
   "selected": {
-    "learning_rate": 1e-05,
+    "learning_rate": 3e-05,
     "epochs": 1,
     "batch_size": 16
   },
-  "selected_id": "lr1e-05_ep1_bs16",
-  "selected_wMAE": 0.14358062608297797,
+  "selected_id": "lr3e-05_ep1_bs16",
+  "selected_wMAE": 0.05336154885739991,
   "rule": "lowest target-rule wMAE against the 1,000-row targets, among the points whose primary utility is within the guard of B's (\u00a710.7)",
   "utility_guard": 0.01,
   "baseline_utility": 0.8540124447146554,
   "grid": {
     "learning_rate": [
-      1e-06,
-      1e-05
+      1e-05,
+      3e-05
     ],
     "epochs": [
       1,
