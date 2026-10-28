@@ -1638,6 +1638,46 @@ A sits at the real-data floor on every seed; B is 2-5x worse and hardens 19-34% 
 failed, because A's parse failure is above 0.05 (B's is not) -- noted, not blocking (§2.29). Phase 2
 (pool, lever, D1-D3, tuning, joint C, scoring, go/no-go) launched straight after, jobs 43316-43332.
 
+### 2.31 Bank Phase 2: joint C repairs half of B's damage on the target rules, none on held-out (ACTUAL; 2026-10-28)
+
+Jobs 43316-43332, no failures, no resubmissions. Every C sample has `DONE` and 10,000 rows.
+**Tuning** (`results/ar/bank/phase2/tuning.json`, seed 0, training side) selected lr 3e-5 x 1 epoch, as on
+Adult: target wMAE 0.1240 / 0.1206 / **0.1045** / 0.1163 for lr {1e-5, 3e-5} x epochs {1, 3}; the last
+point is excluded by the utility guard (0.7316 < B's 0.7666 - 0.01). Lever check: no escalation.
+
+Model setting, seeds 0 / 1 / 2, from `runs/bank/phase1/scores/*_s*/score.json`:
+
+| table | target wMAE | held-out wMAE | hardening | utility | parse failure |
+|---|---|---|---|---|---|
+| real data (floor) | 0.039 / 0.063 / 0.039 | 0.068 / 0.065 / 0.043 | 0 / 0 / 0 | 0.711 / 0.706 / 0.704 | - |
+| A | 0.034 / 0.064 / 0.041 | 0.055 / 0.060 / 0.043 | 0 / 0 / 0 | 0.664 / 0.667 / 0.661 | 6.4% / 6.8% / 7.3% |
+| B | 0.170 / 0.135 / 0.127 | 0.096 / 0.242 / 0.184 | 0.340 / 0.190 / 0.292 | 0.666 / 0.684 / 0.692 | 2.0% / 1.2% / 3.8% |
+| **joint C** | **0.119 / 0.079 / 0.084** | 0.092 / 0.242 / 0.178 | **0.120 / 0.071 / 0.125** | 0.675 / 0.670 / 0.684 | **1.3% / 0.7% / 1.1%** |
+| D1 | 0.169 / 0.128 / 0.124 | 0.101 / 0.243 / 0.196 | 0.300 / 0.214 / 0.229 | 0.661 / 0.682 / 0.684 | - |
+| D2 (62 / 164 / 233 rows) | 0.115 / 0.125 / 0.081 | 0.159 / 0.257 / 0.212 | 0.422 / 0.486 / 0.213 | 0.581 / 0.624 / 0.669 | - |
+| D3 | 0.049 / 0.068 / 0.039 | 0.096 / 0.236 / 0.173 | 0.060 / 0.048 / 0.021 | 0.672 / 0.672 / 0.689 | - |
+
+Share of B's gap to the floor closed: joint C **39% / 78% / 49%** on target rules (mean 55%; Adult
+69% / 51% / 37%), 13% / 0% / 4% on held-out (Adult 39% mean). D3 closes 93% / 94% / 100% of the target gap
+and 0% / 3% / 8% of the held-out gap. Default setting: joint C 0.141 / 0.088 / 0.108 against B's
+0.190 / 0.152 / 0.139.
+
+Reading: on Bank the held-out failure is not joint C's: D3, which matches every target rule exactly,
+leaves held-out error where B put it too. Fixing the target rules does not carry over to the other
+rules on this dataset. Joint C keeps B's small utility change (both within 0.03 of A) and has the lowest
+parse-failure rate of any model. D2 is unusable here (acceptance 0.2-0.8%, S44 short on every seed).
+
+**Confidence bands** (`results/ar/bank/confidence_bands.md`), share of B's target gap closed by joint C:
+46% / 86% / 62% below 0.8, 21% / 65% / 30% at or above 0.8; D3 91-103% in both. Held-out: joint C
+64% / 1% / 6% (< 0.8) and 3% / -15% / -19% (>= 0.8). As on Adult, joint C helps most on the softer rules.
+
+Go/no-go note (job 43332, `results/ar/bank/phase2/gonogo.json`, `docs/ar/bank/phase2.md`): STOP:
+precondition failed, only because D2 is short (62 / 164 / 233 rows, S44 wants 10,000); B, C and D3 pass
+the precondition (12 of 12 tables verified) -- noted, not blocking (§2.29). Gate 2: STOP on A's parse rate
+(§2.30) -- noted, not blocking.
+
+Next: a third dataset (Mushroom's DRAFT card has two open decisions, §2.26), or the write-up.
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):

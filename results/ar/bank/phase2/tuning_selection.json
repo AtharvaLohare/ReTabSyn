@@ -1,0 +1,28 @@
+{
+  "dataset": "bank",
+  "seed": 0,
+  "selected": {
+    "learning_rate": 3e-05,
+    "epochs": 1,
+    "batch_size": 16
+  },
+  "selected_id": "lr3e-05_ep1_bs16",
+  "selected_wMAE": 0.10453994027425956,
+  "rule": "lowest target-rule wMAE against the 1,000-row targets, among the points whose primary utility is within the guard of B's (\u00a710.7)",
+  "utility_guard": 0.01,
+  "baseline_utility": 0.766619109856232,
+  "grid": {
+    "learning_rate": [
+      1e-05,
+      3e-05
+    ],
+    "epochs": [
+      1,
+      3
+    ],
+    "batch_size": [
+      16
+    ]
+  },
+  "source": "/u/student/2023/es23btech11010/ReTabSyn/results/ar/bank/phase2/tuning.json"
+}
