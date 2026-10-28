@@ -1554,6 +1554,29 @@ dropped one. Now skipped, with a test. The G1 scan gained reasoned exceptions fo
 also bank's columns or class (`job`, `default`, `no`, `previous`) where the other sense is meant; the
 mushroom card maps its class codes to `edible` / `poisonous`, which also reads better for an LLM.
 
+### 2.27 Bank: CONFIRMED, its smoke found two drop_columns bugs, and its Phase 1 starts (2026-10-28)
+
+**Card.** The user accepted the recommended decisions on 2026-10-28 ("unknown" is a category; `duration`
+is dropped, since UCI notes it is known only after the call and decides y) and the card became CONFIRMED
+(`9d9cb44`). Profile: no flags, every type as the profiler proposes it, longest row 72 tokens, S42
+`max_length` 94. Data prepared (45,211 clean rows, pool 36,168, test 9,043) and rules mined for real:
+**Gate 1 154 / 133 / 146 PASS** (target / held-out rules 88/63, 77/61, 85/57).
+
+**The Phase-1 smoke did its job.** Bank is the first card with a `drop_columns` entry, and the dropped
+column was still in `Card.columns` and the type lists after data preparation. The first smoke (jobs
+43268-43276) trained A and B, but its four tables had **0 valid rows of 2,000**: the sampler rejected
+every generated row as missing `duration`, and smoke mode allows short tables, so those jobs reported
+success; scoring then failed (`KeyError: 'duration'`) in the utility design matrix. A real run would
+have ground every sampling job to its cap. Fixed centrally in `5d19f05`: `Card.columns`, `numeric` and
+`categorical` leave dropped columns out, and `Card.source_columns` keeps the declared list for the two
+places that read the raw source (`tests/test_drop_columns.py`). An earlier, narrower instance of the same
+bug was fixed in `f49abd8` (data formatting). Re-mined with the fix, bank's rule sets are identical on every
+seed (same rules, groups, kinds and targets); only the order of entries moved. 566 tests pass.
+
+**The smoke passes** (jobs 43277-43285): all four tables 200 of 200 valid rows, scoring and Gate 2 ran
+(its STOP verdict is a smoke's, on tiny models, and means nothing). `phase1-prereg-bank` is tagged on
+this commit, and Bank's Phase 1 is launched on seeds 0, 1 and 2.
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
@@ -1788,6 +1811,7 @@ Append entries; never edit past ones.
 
 | Date | Decision | By | Notes |
 |---|---|---|---|
+| 2026-10-28 | **Bank CONFIRMED and its Phase 1 launched.** The user accepted the recommended card decisions. The Phase-1 smoke exposed that drop_columns were not removed from Card.columns and the type lists (0 valid sampled rows); fixed centrally with tests, rules unchanged, smoke re-run and passing. Tag `phase1-prereg-bank` | The user (decisions), Claude Code | §2.27 |
 | 2026-10-28 | **Dataset search: bank and mushroom drafted, both pass a Gate-1 pre-check (SMOKE).** Gate 1 counts 154 / 133 / 146 (bank) and ~2,000 per seed (mushroom) against the threshold of 20. DRAFT cards with the open decisions marked; confirming them is the user's (roadmap BD). Fixed a drop_columns bug in assoc/data.py | Claude Code (search, pre-check); decisions pending with the user | §2.26 |
 | 2026-10-28 | **C-joint is method C (S71 joint mode, user).** Integrated in `assoc/calibrate.py` with a mode switch (single mode kept for reproduction), C-joint's grid in S74 plus a sampling guard, 13 new tests including a byte-for-byte rebuild of the validated pairs. The confidence range is kept (0.5 mining floor, Gate 1 window [0.6, 0.97]); the >= 0.8 band is reported separately for the mentor. The original C's outputs are preserved under `*_single` names and Adult's Phase 2 is re-run with joint C | The user (decision), Claude Code (implementation) | §2.24, protocol S71/S73/S74/S76, §10.6-§10.7 |
 | 2026-10-27 | **Tuned C-joint passes its coin-flip control (0.0108 < 0.0269), but not cleanly.** About a fifth of the tuned point's training-side gain is reproduced by coin-flip pairs (the untuned point's control reproduced ~6%). Test side: the calibration accounts for ~42 / 34 points of the 54% / 44% target / held-out repair. At the untuned point the calibration costs no utility against its control (88% vs 88%) | Claude Code | §2.23 |
