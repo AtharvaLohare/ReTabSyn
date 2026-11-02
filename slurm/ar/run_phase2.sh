@@ -77,6 +77,13 @@ TRAIN_C="$(ar_pipeline_submit train_C train_C.sbatch "${AR_TIME_TRAIN_C}" "${TUN
 for variant in "${AR_C_VARIANTS[@]}"; do
   name="${variant%%=*}"
   config="${variant#*=}"
+  # The jobs run on a compute node, which sees the repository and runs/ (NFS)
+  # but not the login node's /tmp (job 43898 failed exactly that way).
+  case "$(cd "${REPO}" && realpath -m "${config}")" in
+    "${REPO}"/*|"${RUNS}"/*) ;;
+    *) echo "[refuse] --c-variant ${name}: ${config} is outside the repository and runs/;" \
+            "compute nodes cannot read it" >&2; exit 2 ;;
+  esac
   vid="$(ar_pipeline_submit "train_${name}" train_C.sbatch "${AR_TIME_TRAIN_C}" "${TUNE}" \
     "${AR_ARRAY}" "${AR_DATASET}" auto - \
     --stage-name "${name}" --config "${config}" \
