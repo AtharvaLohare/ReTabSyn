@@ -51,15 +51,50 @@ LEVER="$(ar_pipeline_submit lever lever.sbatch "${AR_TIME_LEVER}" "${POOL}" - \
 D123="$(ar_pipeline_submit d123 d123.sbatch "${AR_TIME_D123}" "${LEVER}" - \
   "${AR_DATASET}" "${AR_SEEDS_CSV}" - "${AR_CONFIG_ARGS[@]}" "${AR_SMOKE_ARGS[@]}")"
 
-# 4. the tuning grid, on the tuning seed only (§10.7, S74).
-TUNE="$(ar_pipeline_submit tune tune.sbatch "${AR_TIME_TUNE}" "${LEVER}" - \
-  "${AR_DATASET}" "${AR_TUNING_SEED}" "$(ar_pipeline_tolerate_path "${AR_SMOKE_TUNING_JSON:--}")" \
-  "${AR_CONFIG_ARGS[@]}" "${AR_SHORT_ARGS[@]}" "${AR_SMOKE_ARGS[@]}")"
+# 4. the tuning grid, on the tuning seed only (§10.7, S74). --c-selection skips
+#    it and hands C an existing selection instead (user, 2026-11-02).
+SELECTION_ARGS=()
+if [ -n "${AR_C_SELECTION}" ]; then
+  if [ ! -r "${REPO}/${AR_C_SELECTION}" ] && [ ! -r "${AR_C_SELECTION}" ]; then
+    echo "[refuse] --c-selection ${AR_C_SELECTION}: no such file" >&2; exit 2
+  fi
+  TUNE="${LEVER}"
+  SELECTION_ARGS=(--selection "${AR_C_SELECTION}")
+  echo "tuning:     skipped; C uses ${AR_C_SELECTION}" >&2
+else
+  TUNE="$(ar_pipeline_submit tune tune.sbatch "${AR_TIME_TUNE}" "${LEVER}" - \
+    "${AR_DATASET}" "${AR_TUNING_SEED}" "$(ar_pipeline_tolerate_path "${AR_SMOKE_TUNING_JSON:--}")" \
+    "${AR_CONFIG_ARGS[@]}" "${AR_SHORT_ARGS[@]}" "${AR_SMOKE_ARGS[@]}")"
+fi
 
 # 5. C for every seed, with the selected grid point (§10.6).
 TRAIN_C="$(ar_pipeline_submit train_C train_C.sbatch "${AR_TIME_TRAIN_C}" "${TUNE}" \
   "${AR_ARRAY}" "${AR_DATASET}" auto - \
-  "${AR_CONFIG_ARGS[@]}" "${AR_C_POINT_ARGS[@]}" "${AR_SMOKE_ARGS[@]}")"
+  "${AR_CONFIG_ARGS[@]}" "${SELECTION_ARGS[@]}" "${AR_C_POINT_ARGS[@]}" "${AR_SMOKE_ARGS[@]}")"
+
+# 5b. every C variant: C trained with another Phase-2 config, in its own folder
+#     beside C, then sampled and scored exactly as C is (user, 2026-11-02).
+for variant in "${AR_C_VARIANTS[@]}"; do
+  name="${variant%%=*}"
+  config="${variant#*=}"
+  vid="$(ar_pipeline_submit "train_${name}" train_C.sbatch "${AR_TIME_TRAIN_C}" "${TUNE}" \
+    "${AR_ARRAY}" "${AR_DATASET}" auto - \
+    --stage-name "${name}" --config "${config}" \
+    "${SELECTION_ARGS[@]}" "${AR_C_POINT_ARGS[@]}" "${AR_SMOKE_ARGS[@]}")"
+  for seed in "${AR_SEED_ARGS[@]}"; do
+    VSAMPLES=()
+    for setting in model default; do
+      id="$(ar_pipeline_submit "sample_${name}_${setting}_s${seed}" sample.sbatch \
+        "${AR_TIME_SAMPLE}" "${vid}" - \
+        "${AR_DATASET}" "${seed}" - "${name}" "${setting}" "${AR_SAMPLE_ROWS}" \
+        "${AR_SHORT_ARGS[@]}" "${AR_SMOKE_ARGS[@]}")"
+      VSAMPLES+=("${id}")
+    done
+    ar_pipeline_submit "score_${name}_s${seed}" score.sbatch "${AR_TIME_SCORE}" \
+      "$(ar_pipeline_join "${VSAMPLES[@]}")" - \
+      "${AR_DATASET}" "${seed}" - "${name}" "${AR_SMOKE_ARGS[@]}" > /dev/null
+  done
+done
 
 # 6. C's two tables per seed, then scoring for that seed (§10.6 step 4, §7).
 SCORE_IDS=()

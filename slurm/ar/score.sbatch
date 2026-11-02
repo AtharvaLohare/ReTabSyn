@@ -7,12 +7,13 @@
 #SBATCH --error=slurm/ar_score-%j.err
 #
 # Scoring for one seed (CPU), protocol §7. Phase 1 scores the floor and the four
-# tables of that seed; phase 2 scores D1, D2, D3 and C in both settings. Only
-# this entry point may read the test split (CLAUDE.md).
+# tables of that seed; phase 2 scores D1, D2, D3 and C in both settings; a C
+# variant name (C_top20) scores that variant's two tables. Only this entry point
+# may read the test split (CLAUDE.md).
 #
 # Pipeline job convention (roadmap B5), the same for every script here:
 #
-#   sbatch slurm/ar/score.sbatch <dataset> <seeds> <tolerate> <phase> [--smoke ...]
+#   sbatch slurm/ar/score.sbatch <dataset> <seeds> <tolerate> <1|2|C_<name>> [--smoke ...]
 #
 #   <dataset>   the card name; this file carries nothing dataset-specific (G1)
 #   <seeds>     "auto" for the array task id, or a comma-separated list
@@ -38,7 +39,7 @@ fi
 # shellcheck disable=SC1090
 source "${AR_COMMON}"
 
-USAGE="usage: sbatch slurm/ar/score.sbatch <dataset> <seeds> <tolerate> <phase> [--smoke ...]"
+USAGE="usage: sbatch slurm/ar/score.sbatch <dataset> <seeds> <tolerate> <1|2|C_<name>> [--smoke ...]"
 DATASET="${1:?${USAGE}}"
 SEEDS="${2:?${USAGE}}"
 TOLERATE="${3:?${USAGE}}"
@@ -75,6 +76,12 @@ if [ "${PHASE}" = "1" ]; then
       python -m assoc.score --dataset "${DATASET}" --seed "${SEED}" \
         --stage "${stage}" --setting "${setting}" "$@"
     done
+  done
+elif [ "${PHASE}" != "2" ]; then
+  # A C variant's two tables (C_<name>, e.g. C_top20), on the same rules as C.
+  for setting in model default; do
+    python -m assoc.score --dataset "${DATASET}" --seed "${SEED}" \
+      --stage "${PHASE}" --setting "${setting}" "$@"
   done
 else
   for table in D1 D2 D3; do

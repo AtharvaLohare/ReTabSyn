@@ -35,6 +35,7 @@ PHASE2_SCHEMA = {
         "mode", "beta", "lam_cap",
         "n_pairs", "min_abs_log_weight_diff",                  # joint mode
         "combine", "min_abs_lambda", "max_pairs_per_item",     # single mode
+        "top_k", "top_k_rank",                                 # C's rule subset (C_top20)
     },
     "noise_gate": {"enabled", "z"},
     "loss": {"beta", "lambda_reg"},
@@ -45,6 +46,9 @@ GRID_KEYS = {"learning_rate", "epochs", "batch_size"}
 # their raking weight (status.md §2.19-§2.24). "single": one consequent value at
 # a real row's context, the original C of §2.18, kept to reproduce its runs.
 PAIR_MODES = ("joint", "single")
+# How C ranks the target rules when pairs.top_k keeps only the first k (user,
+# 2026-11-02): leverage = supp(A u b) - supp(A) supp(b) on the training rows.
+TOP_K_RANKS = ("leverage",)
 
 
 class ConfigError(ValueError):
@@ -116,6 +120,13 @@ def load_phase2_config(path: str | Path | None = None) -> dict:
         values = grid[key]
         if not isinstance(values, list) or not values:
             raise ConfigError(f"{path}: tuning.grid.{key} must be a non-empty list")
+    top_k = cfg["pairs"]["top_k"]
+    if top_k is not None and (not isinstance(top_k, int) or isinstance(top_k, bool) or top_k < 1):
+        raise ConfigError(f"{path}: pairs.top_k must be null (every target rule) or a positive integer")
+    if cfg["pairs"]["top_k_rank"] not in TOP_K_RANKS:
+        raise ConfigError(
+            f"{path}: pairs.top_k_rank is {cfg['pairs']['top_k_rank']!r}; expected one of {TOP_K_RANKS}"
+        )
     if cfg["pairs"]["mode"] not in PAIR_MODES:
         raise ConfigError(
             f"{path}: pairs.mode is {cfg['pairs']['mode']!r}; expected one of {PAIR_MODES}"

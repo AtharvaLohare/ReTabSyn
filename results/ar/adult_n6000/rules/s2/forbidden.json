@@ -1,0 +1,166 @@
+{
+  "pairs": [
+    {
+      "pair": [
+        "age=<26",
+        "education=Doctorate"
+      ],
+      "E_mine": 6.6850000000000005,
+      "E_val": 9.116666666666665,
+      "p": 0.0001098201350179396
+    },
+    {
+      "pair": [
+        "age=<26",
+        "education=Prof-school"
+      ],
+      "E_mine": 7.64,
+      "E_val": 7.111,
+      "p": 0.0008160785054243047
+    },
+    {
+      "pair": [
+        "age=<26",
+        "marital-status=Widowed"
+      ],
+      "E_mine": 15.662,
+      "E_val": 17.503999999999998,
+      "p": 2.500975220357029e-08
+    },
+    {
+      "pair": [
+        "education=9th",
+        "occupation=Prof-specialty"
+      ],
+      "E_mine": 5.489666666666667,
+      "E_val": 5.985,
+      "p": 0.0025162137184786704
+    },
+    {
+      "pair": [
+        "education=Doctorate",
+        "occupation=Craft-repair"
+      ],
+      "E_mine": 5.168333333333334,
+      "E_val": 6.716666666666667,
+      "p": 0.0012105667184486217
+    },
+    {
+      "pair": [
+        "education=Doctorate",
+        "relationship=Own-child"
+      ],
+      "E_mine": 5.366666666666667,
+      "E_val": 7.233333333333333,
+      "p": 0.0007221098142532979
+    },
+    {
+      "pair": [
+        "marital-status=Divorced",
+        "relationship=Husband"
+      ],
+      "E_mine": 172.50000000000003,
+      "E_val": 181.86666666666667,
+      "p": 1.0382698061929067e-79
+    },
+    {
+      "pair": [
+        "marital-status=Divorced",
+        "relationship=Wife"
+      ],
+      "E_mine": 17.388,
+      "E_val": 18.333333333333332,
+      "p": 1.0912757346491217e-08
+    },
+    {
+      "pair": [
+        "marital-status=Married-civ-spouse",
+        "relationship=Unmarried"
+      ],
+      "E_mine": 152.43666666666664,
+      "E_val": 141.066,
+      "p": 5.442702745088216e-62
+    },
+    {
+      "pair": [
+        "marital-status=Married-spouse-absent",
+        "relationship=Husband"
+      ],
+      "E_mine": 16.25,
+      "E_val": 15.706666666666667,
+      "p": 1.5089725432492602e-07
+    },
+    {
+      "pair": [
+        "marital-status=Never-married",
+        "relationship=Husband"
+      ],
+      "E_mine": 405.8333333333333,
+      "E_val": 389.77333333333337,
+      "p": 5.291662536753964e-170
+    },
+    {
+      "pair": [
+        "marital-status=Never-married",
+        "relationship=Wife"
+      ],
+      "E_mine": 40.908,
+      "E_val": 39.291666666666664,
+      "p": 8.626725554750784e-18
+    },
+    {
+      "pair": [
+        "marital-status=Separated",
+        "relationship=Husband"
+      ],
+      "E_mine": 41.66666666666667,
+      "E_val": 39.68,
+      "p": 5.850526597696858e-18
+    },
+    {
+      "pair": [
+        "marital-status=Widowed",
+        "relationship=Husband"
+      ],
+      "E_mine": 34.16666666666667,
+      "E_val": 39.68,
+      "p": 5.850526597696858e-18
+    },
+    {
+      "pair": [
+        "native-country=China",
+        "race=White"
+      ],
+      "E_mine": 5.166,
+      "E_val": 5.182,
+      "p": 0.005616761650087824
+    },
+    {
+      "pair": [
+        "native-country=Philippines",
+        "race=White"
+      ],
+      "E_mine": 17.220000000000002,
+      "E_val": 15.546,
+      "p": 1.7719766075844686e-07
+    },
+    {
+      "pair": [
+        "occupation=Handlers-cleaners",
+        "workclass=Self-emp-inc"
+      ],
+      "E_mine": 5.5680000000000005,
+      "E_val": 5.04,
+      "p": 0.006473748318289405
+    },
+    {
+      "pair": [
+        "relationship=Husband",
+        "sex=Female"
+      ],
+      "E_mine": 394.16666666666674,
+      "E_val": 398.03999999999996,
+      "p": 1.3596415352317349e-173
+    }
+  ]
+}

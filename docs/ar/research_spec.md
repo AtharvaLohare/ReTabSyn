@@ -265,3 +265,31 @@ The contribution is the calibration construction and the audit, not the rule-sha
   - Tajwar et al., ICML 2024: on-policy data and negative gradients.
   - Razin et al., ICLR 2025: likelihood displacement.
 - **Novelty.** No paper was found that uses validated association statistics as DPO calibration targets for a tabular generator. That is search evidence only, not proof of novelty.
+
+### 9.1 Where the metrics come from (added 2026-11-02, after the professor's question)
+
+Two kinds of metric are used. Say plainly which is which in the write-up.
+
+**Standard pieces, used as defined in the literature:**
+- **Support, confidence and lift:** Agrawal, Imieliński and Swami, SIGMOD 1993. Lift as "interest": Brin, Motwani, Ullman and Tsur, SIGMOD 1997. Leverage, which ranks C_top20's rules: Piatetsky-Shapiro 1991, and the default ranking in k-optimal rule discovery (Webb and Zhang, DMKD 10:39-79, 2005). Surveys of rule-interest measures: Tan, Kumar and Srivastava 2004; Geng and Hamilton, ACM Computing Surveys 2006.
+- **Mining and validation:**
+  - FP-growth (Han, Pei and Yin, SIGMOD 2000).
+  - Finding rules on one half and testing them on the other with a Fisher test and a multiple-comparison correction (Webb, "Discovering significant patterns", Machine Learning 68:1-33, 2007); Holm 1979; the Wilson interval (1927).
+  - A two-condition rule must beat its one-condition parts, the "minimum improvement" constraint (Bayardo, Agrawal and Gunopulos, DMKD 2000).
+  - Closed itemsets (Pasquier et al. 1999; Zaki, KDD 2000) were considered and not used: on a 500-row mining half they mostly cut rules by chance (`status.md` §2.33).
+- **Utility:** train on synthetic, test on real (Esteban, Hyland and Rätsch 2017); ECE (Naeini, Cooper and Hauskrecht, AAAI 2015; Guo et al., ICML 2017); the Brier score (1950).
+- **Privacy:** distance to closest record (Park et al., PVLDB 2018, table-GAN); the exact-copy share.
+- **Fidelity:** Shape and Trend as defined in SDMetrics (KS statistic, total variation distance).
+- **Re-weighting:** raking / iterative proportional fitting (Deming and Stephan 1940); the effective sample size (Kish 1965).
+
+**Our own metrics, built from those pieces:**
+- **wMAE of rule confidence** is a calibration error in which each rule's region plays the role of a probability bin: |synthetic % − real %|, weighted by the share of rows in the region, as ECE weights its bins. The closest theory is multicalibration (Hébert-Johnson, Kim, Reingold and Rothblum, ICML 2018): calibration on many overlapping subgroups at once.
+- **The logit slope** is the calibration slope of clinical prediction models (Cox 1958; Van Calster et al. 2019).
+- **Exaggeration** (signed error, with the sign set by the direction of the association), **exception retention**, the **hardening rate** and the **floor** as a named yardstick are defined here. They are motivated by DPO's known tendency to make preferences deterministic (Azar et al. 2024) and to reduce diversity (Kirk et al. 2024).
+
+**Prior evaluation of synthetic data with association rules:**
+- Baowaly et al., JAMIA 2019 (medWGAN / medBGAN), used association-rule mining as one evaluation of synthetic health records.
+- That family of evaluations mines rules on real and on synthetic data and reports how many appear in both (overlap, precision and recall of the rule sets).
+- Closest and newest: Yang, Yang, Bai and Wang, "Explain the Synth: Interpretable Evaluation of LLM Data Synthesis", ACL 2026. It compares rules from real and LLM-generated tables and labels relationships preserved, weakened, removed or introduced. Only its abstract was read (2026-11-02). It must be cited and compared with in the related work.
+
+**Why new metrics were needed:** a presence test asks "is the rule still there?". Under it, a rule that goes from 89% to 100% still passes, even though every exception has been erased. Ours asks whether the percentage is right compared with what the real training rows achieve, which is exactly what DPO breaks.

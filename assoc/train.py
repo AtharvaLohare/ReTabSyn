@@ -83,9 +83,11 @@ def run(
     batch_size: int | None = None,
     learning_rate: float | None = None,
     llm: str = LLM,
-    n_aug: int = N_AUG,
+    n_aug: int | None = None,
 ) -> dict:
-    """Train one stage for one seed."""
+    """Train one stage for one seed. ``n_aug`` defaults to the card's (S33)."""
+    if n_aug is None:
+        n_aug = card.n_aug
     if stage not in (STAGE_A, STAGE_B, STAGE_B_LIB):
         raise TrainError(f"unknown stage {stage!r}")
     if not card.is_confirmed and not smoke:
@@ -251,7 +253,7 @@ def main(argv=None) -> int:
     parser.add_argument("--epochs", type=int, default=None, help="override S32/S34 (smokes only)")
     parser.add_argument("--batch-size", type=int, default=None)
     parser.add_argument("--learning-rate", type=float, default=None)
-    parser.add_argument("--n-aug", type=int, default=N_AUG)
+    parser.add_argument("--n-aug", type=int, default=None, help="default: the card's split.n_aug")
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args(argv)

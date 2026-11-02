@@ -70,8 +70,8 @@ def stage_dir(card: Card, seed: int, stage: str, *, smoke: bool = False) -> Path
 
 def samples_dir(card: Card, seed: int, stage: str, setting: str, *, smoke: bool = False) -> Path:
     """Where one stage's sampled table lives. C is Phase 2, so it sits elsewhere (§2.2)."""
-    if stage == STAGE_C:
-        return c_samples_dir(card, seed, setting, smoke=smoke)
+    if is_c_stage(stage):
+        return c_samples_dir(card, seed, setting, smoke=smoke, name=stage)
     return phase1_dir(card, seed, smoke=smoke) / "samples" / f"{stage}_{setting}"
 
 
@@ -95,14 +95,24 @@ def phase2_table_dir(card: Card, seed: int, name: str, *, smoke: bool = False) -
     return phase2_dir(card, seed, smoke=smoke) / name
 
 
-def c_model_dir(card: Card, seed: int, *, smoke: bool = False) -> Path:
-    """Where C's trained model is saved, and what the sampler loads."""
-    return phase2_table_dir(card, seed, STAGE_C, smoke=smoke) / "model"
+def is_c_stage(stage: str) -> bool:
+    """``C`` or a C variant ``C_<name>`` (e.g. ``C_top20``, user 2026-11-02).
+
+    A variant is C trained with another Phase-2 config; it has its own folder
+    beside ``C`` and the same layout inside it.
+    """
+    return stage == STAGE_C or stage.startswith(STAGE_C + "_")
 
 
-def c_samples_dir(card: Card, seed: int, setting: str, *, smoke: bool = False) -> Path:
-    """C's two evaluation tables (§10.6 step 4)."""
-    return phase2_table_dir(card, seed, STAGE_C, smoke=smoke) / "samples" / setting
+def c_model_dir(card: Card, seed: int, *, smoke: bool = False, name: str = STAGE_C) -> Path:
+    """Where C's (or a C variant's) trained model is saved, and what the sampler loads."""
+    return phase2_table_dir(card, seed, name, smoke=smoke) / "model"
+
+
+def c_samples_dir(card: Card, seed: int, setting: str, *, smoke: bool = False,
+                  name: str = STAGE_C) -> Path:
+    """C's (or a C variant's) two evaluation tables (§10.6 step 4)."""
+    return phase2_table_dir(card, seed, name, smoke=smoke) / "samples" / setting
 
 
 def model_dir_for(card: Card, seed: int, stage: str, *, smoke: bool = False,
@@ -119,8 +129,8 @@ def model_dir_for(card: Card, seed: int, stage: str, *, smoke: bool = False,
         return stage_root / checkpoint_names(data_name, int(seed), llm)[1]
     if stage == STAGE_B:
         return stage_root / "model"
-    if stage == STAGE_C:
-        return c_model_dir(card, seed, smoke=smoke)
+    if is_c_stage(stage):
+        return c_model_dir(card, seed, smoke=smoke, name=stage)
     raise ValueError(f"no default model folder for stage {stage!r}; pass --model-dir")
 
 

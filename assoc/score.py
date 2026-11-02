@@ -29,7 +29,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .augment import DYNAMIC_N_AUG, augmented_frame, vanilla_training_frame
+from .augment import augmented_frame, vanilla_training_frame
 from .cards import Card, load_card
 from .config import load_rules_config
 from .data import DataError, read_table
@@ -302,7 +302,7 @@ def read_splits(card: Card, seed: int, *, smoke: bool = False) -> tuple[pd.DataF
             )
     test = read_table(test_path, card)
     train = read_table(train_path, card)
-    augmented, _ = augmented_frame(vanilla_training_frame(train_path), seed, DYNAMIC_N_AUG)
+    augmented, _ = augmented_frame(vanilla_training_frame(train_path), seed, card.n_aug)
     return train, test, augmented
 
 

@@ -37,6 +37,8 @@ pairs:                     # protocol §10.6 step 1, S71
   combine: sum
   min_abs_lambda: 0.05
   max_pairs_per_item: 25   # SMOKE size
+  top_k: null             # as phase2.yaml
+  top_k_rank: leverage
 
 noise_gate:                # protocol §10.7 step 7, S76 -- unchanged
   enabled: true

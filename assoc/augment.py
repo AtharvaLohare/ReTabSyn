@@ -16,10 +16,10 @@ from typing import Sequence
 import numpy as np
 import pandas as pd
 
+from .cards import DYNAMIC_N_AUG  # the vanilla flag value for the dynamic strategy (S33)
 from .paths import REPO
 
 INTEGER_DTYPES = ("int64", "int32", "int16", "int8")
-DYNAMIC_N_AUG = -114514          # the vanilla flag value for the dynamic strategy (S33)
 SERIALIZED_SEPARATOR = ", "
 MAX_LENGTH_FACTOR = 1.3          # S42
 GPT2_CONTEXT = 1024              # S46

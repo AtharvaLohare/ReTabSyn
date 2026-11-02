@@ -63,10 +63,12 @@ from .itemize import item_column
 from .metrics import confidences
 from .paths import REPO, results_root
 from .posthoc import raking_deviations, read_pool
-from .rules import region_mask, wilson
+from .rules import region_mask, top_k_rules, wilson
 from .runs import RunRecorder, is_done, seed_all, write_json
 from .score import ScoreError, load_rule_sets
-from .vanilla import LLM, STAGE_B, STAGE_C, c_model_dir, model_dir_for, phase2_table_dir, training_csv
+from .vanilla import (
+    LLM, STAGE_B, STAGE_C, c_model_dir, is_c_stage, model_dir_for, phase2_table_dir, training_csv,
+)
 
 PAIR_FIELDS = ("prompt", "chosen", "rejected", "pref_prob", "rule_item", "lam")
 # The rule_item a joint pair records: it is about the whole row, not one rule.
@@ -677,6 +679,11 @@ def build_pairs_for_seed(
     oh_pool = itemizer.onehot(pool, vocab)
 
     pairs_cfg = dict(phase2["pairs"])
+    rule_selection = None
+    if pairs_cfg.get("top_k") is not None:
+        rules, rule_selection = top_k_rules(
+            rules, int(pairs_cfg["top_k"]), n_rows=len(train), rank=str(pairs_cfg["top_k_rank"])
+        )
     mode = str(pairs_cfg["mode"])
     if mode not in PAIR_MODES:
         raise CalibrateError(f"unknown pair mode {mode!r}; expected one of {PAIR_MODES}")
@@ -761,6 +768,7 @@ def build_pairs_for_seed(
             "settings": rules_cfg["rake"],
         },
         "pair_mode": mode,
+        "rule_selection": rule_selection,
         "joint": joint_stats,
         "pairs": pairs,
         "pair_summary": pair_summary(pairs),
@@ -785,15 +793,18 @@ def run(
     epochs: float | None = None,
     batch_size: int | None = None,
     selection_path: Path | None = None,
+    stage_name: str = STAGE_C,
 ) -> dict:
     seed = int(seed)
+    if not is_c_stage(stage_name):
+        raise CalibrateError(f"stage name {stage_name!r} is neither C nor a C variant C_<name>")
     phase2 = load_phase2_config(config_path)
     if not card.is_confirmed and not smoke:
         raise DataError(
             f"card {card.path} has status {card.status}; a DRAFT card is for profiling and "
             f"smoke tests only (§13 G10). Re-run with --smoke, or confirm the card."
         )
-    run_dir = Path(out_dir) if out_dir else phase2_table_dir(card, seed, STAGE_C, smoke=smoke)
+    run_dir = Path(out_dir) if out_dir else phase2_table_dir(card, seed, stage_name, smoke=smoke)
     if is_done(run_dir) and not force:
         print(f"[skip] {run_dir} already has DONE; nothing recomputed (CLAUDE.md).")
         return json.loads((run_dir / "c_train.json").read_text())
@@ -835,7 +846,8 @@ def run(
         card=card,
         config={
             "seed": seed,
-            "stage": STAGE_C,
+            "stage": stage_name,
+            "phase2_config": str(config_path) if config_path else None,
             "smoke": smoke,
             "pairs_only": pairs_only,
             "pool": built["pool"],
@@ -866,8 +878,9 @@ def run(
     result: dict = {
         "dataset": card.name,
         "seed": seed,
-        "stage": STAGE_C,
+        "stage": stage_name,
         "label": "SMOKE" if smoke else "ACTUAL (C training)",
+        "rule_selection": built.get("rule_selection"),
         "pairs": pairs_path.name,
         "pair_summary": summary,
         "noise_gate": {k: v for k, v in built["noise_gate"].items() if k != "rules"},
@@ -882,7 +895,8 @@ def run(
         training = train_pairs(
             built["pairs"],
             model_dir=source,
-            output_dir=Path(out_dir) / "model" if out_dir else c_model_dir(card, seed, smoke=smoke),
+            output_dir=Path(out_dir) / "model" if out_dir else c_model_dir(
+                card, seed, smoke=smoke, name=stage_name),
             learning_rate=float(resolved["learning_rate"]),
             epochs=float(resolved["epochs"]),
             batch_size=int(resolved["batch_size"]),
@@ -927,6 +941,8 @@ def main(argv=None) -> int:
     parser.add_argument("--learning-rate", type=float, default=None)
     parser.add_argument("--epochs", type=float, default=None)
     parser.add_argument("--batch-size", type=int, default=None)
+    parser.add_argument("--stage-name", default=STAGE_C,
+                        help="C, or a C variant C_<name> with its own folder (use with --config)")
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args(argv)
@@ -936,6 +952,7 @@ def main(argv=None) -> int:
         run(
             card,
             args.seed,
+            stage_name=args.stage_name,
             smoke=args.smoke,
             force=args.force,
             pairs_only=args.pairs_only,

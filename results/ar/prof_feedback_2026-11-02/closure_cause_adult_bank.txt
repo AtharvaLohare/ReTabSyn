@@ -1,0 +1,6 @@
+adult 0 rules=118 nonclosed=92 caused_only_by_items_with_share>=0.85=25 [('capital-gain=0', 37, 0.938), ('income=<=50K', 33, 0.776), ('native-country=United-States', 30, 0.914), ('capital-loss=0', 26, 0.952)]
+adult 1 rules=135 nonclosed=112 caused_only_by_items_with_share>=0.85=33 [('capital-gain=0', 45, 0.908), ('income=<=50K', 44, 0.778), ('capital-loss=0', 36, 0.962), ('native-country=United-States', 31, 0.924)]
+adult 2 rules=131 nonclosed=109 caused_only_by_items_with_share>=0.85=24 [('capital-gain=0', 58, 0.938), ('income=<=50K', 53, 0.77), ('native-country=United-States', 37, 0.924), ('capital-loss=0', 33, 0.95)]
+bank 0 rules=161 nonclosed=123 caused_only_by_items_with_share>=0.85=57 [('default=no', 95, 0.984), ('y=no', 44, 0.884), ('pdays=-1', 40, 0.8), ('poutcome=unknown', 38, 0.8)]
+bank 1 rules=155 nonclosed=130 caused_only_by_items_with_share>=0.85=58 [('default=no', 92, 0.99), ('poutcome=unknown', 44, 0.824), ('previous=0', 42, 0.824), ('pdays=-1', 39, 0.824)]
+bank 2 rules=160 nonclosed=150 caused_only_by_items_with_share>=0.85=75 [('default=no', 129, 0.992), ('pdays=-1', 49, 0.802), ('poutcome=unknown', 47, 0.802), ('previous=0', 47, 0.802)]

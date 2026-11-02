@@ -1,5 +1,7 @@
 # Status, evidence and decision log
 
+Last updated: 2026-11-02. **v2 arms built on branch `exp/ar-v2` (§2.33): `adult_n6000` (6,000 real rows, no SMOTE) and the C variant `C_top20`; rules mined, Gate 1 PASS; GPU runs next.** Today's Adult and Bank results are tagged `results-v1-adult-bank` and unchanged.
+
 Last updated: 2026-10-25. **The first real run is done: Adult Phase 1, seed 0, ACTUAL.** Gate 2's verdict is `STOP: precondition failed` -- B's two tables have parse-failure rates of 0.8005 and 0.6343, far above the 5% limit (S55), so §9.1 forbids interpreting the calibration comparison. B5 is complete; the run exposed four bugs in our own code, all fixed with tests. pytest 523. **Q16 settled and acted on 2026-10-26: the `", "` junction flag is in, B was retrained, and the parse-failure rate fell from 0.8005 to 0.0707 (§2.13). Gate 2 still reads `STOP: precondition failed`, now on one table and by a small margin, for a different reason: ReTabSyn's DPO degrades the high-entropy and point-mass numeric columns (`capital-loss` 0.980 → 0.617, `fnlwgt` 0.429 → 0.318), which is a finding, not a bug. Next is the user's call.** pytest 534.
 Update this file at the end of every Claude Code session: the snapshot, the checklist and the decision log.
 
@@ -1690,6 +1692,27 @@ the test split is not read. The hand-written preface (`docs/ar/results_preface.m
 and the caveats (D3 is closer on target rules; held-out transfer 39% on Adult but 6% on Bank; the
 coin-flip control has been run on Adult only). Tests: `tests/test_summary.py`.
 
+### 2.33 The professor's feedback, and the v2 arms built for it (2026-11-02)
+
+**Feedback (2026-10-30):** (1) train on 6,000 original rows instead of 1,000 + 5,000 SMOTE; (2) use fewer rules (closed itemsets, top-K interesting rules); (3) say where the metrics come from.
+
+**CPU checks behind the plan (real rows and B's existing pools only; the test split was not read; no model trained).** Scripts and outputs are in `results/ar/prof_feedback_2026-11-02/`.
+- **SMOTE adds no new category combinations.** It copies every categorical value from a real row. 61-67% of the 6,000-row training frame is exact copies of real rows (`results/ar/{adult,bank}/phase1/floor_and_real/s*.json`, `privacy.reference.smote_augmented_exact_copy_share`).
+- **6,000 rows halve the floor.** Target-rule floor wMAE, against the unused pool rows: Adult 0.032 / 0.035 / 0.040 → 0.016 / 0.016 / 0.017; Bank 0.036 / 0.057 / 0.038 → 0.018 / 0.021 / 0.020. Validated rules double: Adult 137-157 → 279-288 (`whatif_n_adult_bank.json`). At N = 1,000 the check reproduces the committed counts exactly.
+- **Closed itemsets: not used.** Only 22-26 (Adult) and 10-38 (Bank) of 118-161 rules come from closed itemsets on the mining half. The other rules fail mostly because a near-universal value (capital-gain=0, native-country=United-States, default=no) happens to cover their small region in 500 rows (`closure_cause_adult_bank.txt`).
+- **Top 20 by leverage.** Raking B's pool on these 20 instead of on all target rules raises the ESS fraction from 14/14/18% (Adult) and 4/18/15% (Bank) to 42/36/64% and 16/26/31%. It brings the training-side wMAE of all target rules from 0.127/0.129/0.087 and 0.153/0.131/0.104 down to 0.041/0.050/0.049 and 0.047/0.052/0.037. The top 20 by lift do far less (`rules_k_adult_bank.json`).
+- **Caveat:** across the six existing C runs, ESS does not predict C's repair. Only 100-505 of 12,000 pairs hit the λ cap (`runs/<d>/phase2/s*/C/pair_stats.json`). So C_top20 is a test, not a predicted win.
+
+**Built (user's go-ahead, 2026-11-02; branch `exp/ar-v2`; today's results tagged `results-v1-adult-bank`):**
+- **Card field `split.n_aug`:** absent = vanilla's dynamic count, so every existing card is unchanged; 0 = no SMOTE. It reaches A's and B's command lines, the sampler's start frame, the scorer's SMOTE reference and the S42 length check, whose cache is keyed on it.
+- **Card `adult_n6000`:** CONFIRMED, 6,000 rows, `n_aug: 0`. Its `test.csv` and `clean.csv` are byte-identical to adult's (sha256 `3c188512...` and `d8911d12...`).
+- **Rules for `adult_n6000`:** ACTUAL rule mining, 279 / 279 / 288 validated, Gate 1 PASS 200 / 199 / 210 (`results/ar/adult_n6000/rules/`).
+- **`pairs.top_k` / `top_k_rank` in the Phase-2 config:** `null` in `phase2.yaml`, so C is unchanged. `configs/ar/phase2_top20.yaml` differs only in `top_k: 20`, and a test pins that.
+- **C variants `C_<name>`:** their own folder beside C (`--stage-name`), sampled and scored exactly as C, on every rule.
+- **`run_phase2.sh` options:** `--c-variant NAME=CONFIG`, and `--c-selection PATH`, which skips the tuning grid and reuses `adult`'s selected point (lr 3e-5, 1 epoch, batch 16).
+- **Tests:** `tests/test_v2_arms.py`.
+- **Metric sources:** `research_spec.md` §9.1.
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
@@ -1924,6 +1947,8 @@ Append entries; never edit past ones.
 
 | Date | Decision | By | Notes |
 |---|---|---|---|
+| 2026-11-02 | **v2 arms approved (the professor's feedback): `adult_n6000` and the C variant `C_top20`.** One extra arm beside `adult`, which is unchanged and tagged `results-v1-adult-bank`. The arm has 6,000 real training rows and no SMOTE (S05, S06, S33 via the new card field `split.n_aug: 0`), with the full Phase 1 and Phase 2 pipeline. C is trained twice from the same B: all target rules (C) and the 20 with the largest training-side leverage (`C_top20`, S71 `pairs.top_k`). Both are scored on every rule. C reuses adult's selected point (lr 3e-5, 1 epoch, batch 16); no new tuning grid (S74). Closed itemsets rejected (§2.33). Bank waits for Adult's result. Work on branch `exp/ar-v2` | User | §2.33; protocol S05, S33, S71, S74; `datasets.md` §1, §2.1a |
+| 2026-11-02 | **New card field `split.n_aug`** (a protocol change, approved with the arm above). Absent = vanilla's dynamic -114514, so adult, bank and every other card behave exactly as before; all 573 earlier tests pass unchanged | User + Claude Code | `assoc/cards.py`, `tests/test_v2_arms.py` |
 | 2026-10-28 | **Gates are checks, not deciders.** Every stage runs on every dataset whatever any gate says; verdicts are computed as before and reported as one-line notes beside the results. Thresholds unchanged; verdicts never edited | **The user** | §2.29, CLAUDE.md, protocol §9-§10, §13 G9 |
 | 2026-10-28 | **Adult go/no-go with joint C: `STOP: precondition failed`, now without C among the reasons.** B's parse failure (0.0679 / 0.1454 / 0.0868) and D2/D3's, which reuse B's pool, are above S55's 0.05, and D2 has 149-174 rows; joint C itself passes the precondition on every seed (1.8-2.6%), where the original C did not. No §11 outcome is issued (§9.1) | the protocol | `docs/ar/adult/phase2.md`, `results/ar/adult/phase2/gonogo.json`, §2.28 |
 | 2026-10-28 | **Sampler parser fixed to accept exactly what `pd.to_numeric` accepts; bank seed 0 resubmitted once.** Job 43293 (bank B/model seed 0) crashed building samples.csv on the value "8_9": `float()` reads it as 89 (digit separators), `pd.to_numeric` refuses it. Same class as the "4E2106" fix of 2026-10-25; the parser now validates with the converter `typed_frame` uses, so the two cannot disagree again. No saved table is affected (any such value would have crashed its typing). Failed folder (no DONE) removed; sample 43312 -> score 43313 -> gate2 43314 resubmitted, seeds 1 and 2 untouched | Claude Code (an ordinary cause, one resubmission, CLAUDE.md) | `assoc/sample.py`, `tests/test_sample_parser.py` |

@@ -203,23 +203,27 @@ def context_check(card: Card, seeds, *, smoke: bool = False, use_cache: bool = T
                 payload = json.loads(cache.read_text())
             except ValueError:
                 payload = {}
-            if payload.get("csv_sha256") == digest and payload.get("entry"):
+            # The frame depends on the card's split.n_aug too; a cache from before
+            # that field existed was measured with vanilla's dynamic count.
+            if (payload.get("csv_sha256") == digest and payload.get("entry")
+                    and payload.get("card_n_aug", DYNAMIC_N_AUG) == card.n_aug):
                 out[str(seed)] = dict(payload["entry"], state="cached")
                 continue
         train = vanilla_training_frame(path)
-        aug, _ = augmented_frame(train, int(seed), DYNAMIC_N_AUG)
+        aug, _ = augmented_frame(train, int(seed), card.n_aug)
         report = token_report(aug)
         entry = {
             "state": "measured",
             "rows": int(len(aug)),
-            "n_aug": int(n_aug_for(len(train), DYNAMIC_N_AUG)),
+            "n_aug": int(n_aug_for(len(train), card.n_aug)),
             "longest_row_tokens": int(report["longest_row_tokens"]),
             "max_length": int(report["max_length"]),
             "context": int(GPT2_CONTEXT),
             "fits": bool(report["fits_context"]),
         }
         out[str(seed)] = entry
-        write_json(cache, {"csv": str(path), "csv_sha256": digest, "entry": entry})
+        write_json(cache, {"csv": str(path), "csv_sha256": digest, "card_n_aug": card.n_aug,
+                           "entry": entry})
     return out
 
 
@@ -510,7 +514,8 @@ def job_folder(card: Card, seed: int, job: str, *, stage: str | None = None,
     if job == "B":
         return stage_dir(card, seed, STAGE_B, smoke=smoke)
     if job == "C":
-        return phase2_table_dir(card, seed, STAGE_C, smoke=smoke)
+        # --stage names a C variant (C_<name>), which has its own folder.
+        return phase2_table_dir(card, seed, stage or STAGE_C, smoke=smoke)
     if job == "pool":
         return phase2_table_dir(card, seed, POOL, smoke=smoke)
     if job == "sample":
@@ -573,7 +578,7 @@ def phase1_matrix(card: Card, seeds, *, smoke: bool = False) -> list[str]:
                     checkpoint_dir=stage_dir(card, seed, STAGE_A, smoke=smoke),
                     epochs=epochs if smoke else A_EPOCHS,
                     batch_size=A_BATCH_SIZE,
-                    n_aug=DYNAMIC_N_AUG,
+                    n_aug=card.n_aug,
                     python="python",
                 )
             else:
@@ -586,7 +591,7 @@ def phase1_matrix(card: Card, seeds, *, smoke: bool = False) -> list[str]:
                     output_dir=run_dir / "model", synth_data_dir=run_dir / "synth",
                     epochs=epochs if smoke else B_EPOCHS,
                     batch_size=B_BATCH_SIZE, learning_rate=B_LEARNING_RATE,
-                    n_aug=DYNAMIC_N_AUG, python="python",
+                    n_aug=card.n_aug, python="python",
                 )
             lines.append("      §5.3: " + shlex.join(command))
         lines.append("")

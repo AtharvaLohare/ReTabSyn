@@ -292,6 +292,35 @@ def build_rule_sets(
     )
 
 
+def leverage(rule: Rule, n_rows: int) -> float:
+    """supp(A u b) - supp(A) supp(b) on the training rows (the S24 counts)."""
+    st, n = rule.stats, float(n_rows)
+    return st["nAb_train"] / n - (st["nA_train"] / n) * (st["nb_train"] / n)
+
+
+def top_k_rules(rules: Sequence[Rule], k: int, *, n_rows: int,
+                rank: str = "leverage") -> tuple[list[Rule], dict]:
+    """The ``k`` rules ranked highest by ``rank``, in their original order.
+
+    C's rule subset (``pairs.top_k``, user 2026-11-02). Ties keep the earlier
+    rule. Returns the kept rules and a record of the selection for the manifest.
+    """
+    if rank != "leverage":
+        raise ValueError(f"unknown top-k rank {rank!r}; expected 'leverage'")
+    if int(k) < 1:
+        raise ValueError("top_k must be at least 1")
+    scores = [leverage(r, n_rows) for r in rules]
+    order = sorted(range(len(rules)), key=lambda i: -scores[i])
+    keep = sorted(order[: int(k)])
+    return [rules[i] for i in keep], {
+        "top_k": int(k),
+        "rank": rank,
+        "n_rules": len(rules),
+        "n_kept": len(keep),
+        "kept": [{"rule": rules[i].name(), "score": float(scores[i])} for i in keep],
+    }
+
+
 def gate1(rule_sets: dict, min_rules: int = 20, target_range=(0.6, 0.97)) -> dict:
     """Gate 1 (S29, §4.7): validated soft rules, before duplicate removal, in the window."""
     lo, hi = float(target_range[0]), float(target_range[1])

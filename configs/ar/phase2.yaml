@@ -36,6 +36,11 @@ pairs:                     # protocol §10.6 step 1, S71
   combine: sum             # the raking lambdas are a joint solution (S71)
   min_abs_lambda: 0.05     # skip a row with |lambda_row| below this
   max_pairs_per_item: 400  # per consequent item
+  # C's rule subset (user, 2026-11-02; status.md §7). null: every target rule,
+  # as above. k: only the k target rules ranked highest by top_k_rank on the
+  # training rows (configs/ar/phase2_top20.yaml). Scoring always uses every rule.
+  top_k: null
+  top_k_rank: leverage     # supp(A u b) - supp(A) supp(b), training rows
 
 noise_gate:                # protocol §10.7 step 7, S76
   enabled: true

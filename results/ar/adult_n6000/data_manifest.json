@@ -1,0 +1,207 @@
+{
+  "dataset": "adult_n6000",
+  "card_sha256": "1f1f0f7af4de7a3df6e11b38ff575eb1574ae2ff8a14751bedae99d29f5abcd3",
+  "card_status": "CONFIRMED",
+  "git": {
+    "commit": "edb6a0bff8e11748fcd4249e06c1054bb3926cca",
+    "dirty": true,
+    "branch": "exp/ar-v2"
+  },
+  "command": [
+    "/u/student/2023/es23btech11010/.conda/envs/retabsyn_ar/bin/python",
+    "/u/student/2023/es23btech11010/ReTabSyn/assoc/prepare_data.py",
+    "--dataset",
+    "adult_n6000"
+  ],
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "smoke": false,
+    "card": "/u/student/2023/es23btech11010/ReTabSyn/configs/ar/datasets/adult_n6000.yaml",
+    "split": {
+      "test_size": 0.2,
+      "random_state": 42,
+      "n_train": 6000,
+      "n_aug": 0
+    },
+    "verify_sha256": true
+  },
+  "inputs": {
+    "datasets/adult/data/adult.zip": "7537312dd56c2b98035880805ce99e68183a30ee468aa5329d6df0fbb3cc21bb"
+  },
+  "env_lock_sha256": "a5a42cb62820e3cb5b910b45bac72dde8e4d39ab81ae1506a904039aeef9b672",
+  "versions": {
+    "python": "3.10.21",
+    "platform": "Linux-5.15.0-168-generic-x86_64-with-glibc2.35",
+    "torch": "2.6.0+cu118",
+    "transformers": "4.48.0",
+    "trl": "0.13.0",
+    "be-great": "0.0.9",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  },
+  "slurm": {
+    "job_id": null,
+    "array_task_id": null,
+    "node": "slurm-login00",
+    "gpu": null
+  },
+  "seeds": {
+    "seed_all": {
+      "python": 0,
+      "pythonhashseed": 0,
+      "numpy": 0,
+      "torch": 0
+    },
+    "data_seeds": [
+      0,
+      1,
+      2
+    ],
+    "split_random_state": 42
+  },
+  "started": "2026-11-02T16:20:22+0530",
+  "finished": "2026-11-02T16:20:24+0530",
+  "duration_s": 1.997,
+  "outputs": [
+    {
+      "path": "runs/adult_n6000/data/clean.csv",
+      "sha256": "d8911d123a345b625f456cdaf00b09e3a66abbb9775796897b17f300e8af7866",
+      "rows": 45222,
+      "bytes": 4944546
+    },
+    {
+      "path": "runs/adult_n6000/data/test.csv",
+      "sha256": "3c188512fc737aa42679afc71355b0ac034b5b449d99ce2ce0d9d7c1caa3f8fc",
+      "rows": 9045,
+      "bytes": 989170
+    },
+    {
+      "path": "runs/adult_n6000/data/s0/adult_n6000_n6000_s0.csv",
+      "sha256": "438b5a97f18997e2fa43cd6a849c6fe9ff478e1dddf92ee69d2ae7626e3d3792",
+      "rows": 6000,
+      "bytes": 692463
+    },
+    {
+      "path": "runs/adult_n6000/data/s0/mine_idx.json",
+      "sha256": "c2e92fb3e1eedb801c0bb5c3ea15bee065400eac559a85081d9896f358ba9a98",
+      "rows": 3000,
+      "bytes": 23441
+    },
+    {
+      "path": "runs/adult_n6000/data/s0/val_idx.json",
+      "sha256": "39777c1d9707b64e89e9d7a5ff4161268a083ee9c15e5894ce04f7afa04194c7",
+      "rows": 3000,
+      "bytes": 23455
+    },
+    {
+      "path": "runs/adult_n6000/data/s1/adult_n6000_n6000_s1.csv",
+      "sha256": "d265660d425c2987c67383395092f11afb7c80c06c730e9010fbf75a7d70e82d",
+      "rows": 6000,
+      "bytes": 691822
+    },
+    {
+      "path": "runs/adult_n6000/data/s1/mine_idx.json",
+      "sha256": "690ca69b9f27292fe312d55ed47517f7a5df7a137d1aa6b4abca672b5e21f45f",
+      "rows": 3000,
+      "bytes": 23451
+    },
+    {
+      "path": "runs/adult_n6000/data/s1/val_idx.json",
+      "sha256": "1cda105398ff91a8cde2a3c342027c3ac8fec4f5026f23f9a4fe402bdbfbf89b",
+      "rows": 3000,
+      "bytes": 23445
+    },
+    {
+      "path": "runs/adult_n6000/data/s2/adult_n6000_n6000_s2.csv",
+      "sha256": "41b424703affb452f8e4e8df3d0ac092d235e735fec6bf55bcf97728882a0744",
+      "rows": 6000,
+      "bytes": 692041
+    },
+    {
+      "path": "runs/adult_n6000/data/s2/mine_idx.json",
+      "sha256": "15ac646e62090407ca2e83d779577a4a17d7e9b43a18b9fe3d21087ea483776b",
+      "rows": 3000,
+      "bytes": 23493
+    },
+    {
+      "path": "runs/adult_n6000/data/s2/val_idx.json",
+      "sha256": "826ed30a312d5afc2a873c468661ff2e0145c98f8573d6636a493c95d241d195",
+      "rows": 3000,
+      "bytes": 23403
+    }
+  ],
+  "data": {
+    "counts": {
+      "raw_rows": 48842,
+      "rows_with_na": 3620,
+      "rows_dropped_by_target_classes": 0,
+      "clean_rows": 45222,
+      "class_counts": {
+        "<=50K": 34014,
+        ">50K": 11208
+      },
+      "pool_rows": 36177,
+      "test_rows": 9045
+    },
+    "per_seed": {
+      "0": {
+        "train_rows": 6000,
+        "mining_rows": 3000,
+        "validation_rows": 3000,
+        "train_file": "s0/adult_n6000_n6000_s0.csv"
+      },
+      "1": {
+        "train_rows": 6000,
+        "mining_rows": 3000,
+        "validation_rows": 3000,
+        "train_file": "s1/adult_n6000_n6000_s1.csv"
+      },
+      "2": {
+        "train_rows": 6000,
+        "mining_rows": 3000,
+        "validation_rows": 3000,
+        "train_file": "s2/adult_n6000_n6000_s2.csv"
+      }
+    },
+    "columns": [
+      "age",
+      "workclass",
+      "fnlwgt",
+      "education",
+      "education-num",
+      "marital-status",
+      "occupation",
+      "relationship",
+      "race",
+      "sex",
+      "capital-gain",
+      "capital-loss",
+      "hours-per-week",
+      "native-country",
+      "income"
+    ],
+    "dtypes": {
+      "age": "int64",
+      "workclass": "object",
+      "fnlwgt": "int64",
+      "education": "object",
+      "education-num": "int64",
+      "marital-status": "object",
+      "occupation": "object",
+      "relationship": "object",
+      "race": "object",
+      "sex": "object",
+      "capital-gain": "int64",
+      "capital-loss": "int64",
+      "hours-per-week": "int64",
+      "native-country": "object",
+      "income": "object"
+    },
+    "label": "ACTUAL (data preparation)"
+  }
+}

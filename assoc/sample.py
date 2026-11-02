@@ -291,7 +291,7 @@ def run(
     model_dir: Path | None = None,
     train_csv: Path | None = None,
     out_dir: Path | None = None,
-    n_aug: int = DYNAMIC_N_AUG,
+    n_aug: int | None = None,
     sampling_seed_value: int | None = None,
     device: str = "cuda",
     smoke: bool = False,
@@ -303,6 +303,8 @@ def run(
     label: str | None = None,
 ) -> dict:
     """Sample one table and write protocol §6 step 6's outputs."""
+    if n_aug is None:
+        n_aug = card.n_aug                       # S33, from the card
     if setting not in SETTING_VALUES:
         raise SampleError(f"unknown setting {setting!r}; expected one of {sorted(SETTING_VALUES)}")
     if not card.is_confirmed and not smoke:
@@ -452,7 +454,7 @@ def main(argv=None) -> int:
     parser.add_argument("--model-dir", default=None)
     parser.add_argument("--train-csv", default=None)
     parser.add_argument("--out", default=None, dest="out_dir")
-    parser.add_argument("--n-aug", type=int, default=DYNAMIC_N_AUG)
+    parser.add_argument("--n-aug", type=int, default=None, help="default: the card's split.n_aug")
     parser.add_argument("--sampling-seed", type=int, default=None)
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--max-batches", type=int, default=None)

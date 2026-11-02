@@ -16,6 +16,8 @@ AR_SEED_ARGS=()
 AR_SMOKE=0
 AR_DRY=0
 AR_EXPLORATORY=0
+AR_C_SELECTION=""
+AR_C_VARIANTS=()
 
 ar_pipeline_usage() {
   cat >&2 <<USAGE
@@ -28,6 +30,11 @@ usage: ${1} --dataset <name> [--seeds 0 1 2] [--smoke] [--dry-run] [--explorator
   --exploratory   run even though the preflight refuses. Every output is labelled
                   EXPLORATORY and is not a §11 verdict. The gate's own verdict is
                   left exactly as it stands.
+  --c-selection   Phase 2 only: train C (and every --c-variant) with the grid point
+                  in this tuning_selection.json, and skip the tuning grid
+  --c-variant     Phase 2 only, repeatable: NAME=CONFIG, a C variant C_<name>
+                  trained with that Phase-2 config beside C, sampled and scored
+                  the same way (e.g. C_top20=configs/ar/phase2_top20.yaml)
 USAGE
 }
 
@@ -45,6 +52,12 @@ ar_pipeline_parse() {
       --smoke) AR_SMOKE=1; shift ;;
       --dry-run) AR_DRY=1; shift ;;
       --exploratory) AR_EXPLORATORY=1; shift ;;
+      --c-selection) AR_C_SELECTION="${2:?--c-selection needs a path}"; shift 2 ;;
+      --c-variant)
+        if [[ ! "${2:-}" =~ ^C_[A-Za-z0-9]+=.+ ]]; then
+          echo "--c-variant needs C_<name>=<phase-2 config>, got '${2:-}'" >&2; exit 2
+        fi
+        AR_C_VARIANTS+=("${2}"); shift 2 ;;
       -h|--help) ar_pipeline_usage "${who}"; exit 0 ;;
       *) echo "unknown argument: ${1}" >&2; ar_pipeline_usage "${who}"; exit 2 ;;
     esac

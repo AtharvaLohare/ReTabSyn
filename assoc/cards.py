@@ -28,7 +28,11 @@ SOURCE_FIELDS = {"files", "reader", "na_values", "value_fixes"}
 FILE_FIELDS = {"path", "sha256", "members"}
 READER_FIELDS = {"header", "skipinitialspace", "skip_first_line", "names", "sep"}
 FIX_FIELDS = {"column", "strip_suffix", "map"}
-SPLIT_FIELDS = {"test_size", "random_state", "n_train"}
+SPLIT_FIELDS = {"test_size", "random_state", "n_train", "n_aug"}
+SPLIT_REQUIRED = {"test_size", "random_state", "n_train"}
+# split.n_aug: the SMOTE rows vanilla adds (its --N_aug). Absent: vanilla's own
+# dynamic count (S33). 0: no SMOTE at all (user, 2026-11-02; status.md §7).
+DYNAMIC_N_AUG = -114514
 
 ROLES = {"reference", "study", "pipeline-check"}
 STATUSES = {"DRAFT", "CONFIRMED"}
@@ -211,6 +215,11 @@ class Card:
         return self.split["n_train"]
 
     @property
+    def n_aug(self) -> int:
+        """The ``--N_aug`` vanilla is given (S33); absent means its dynamic count."""
+        return int(self.split.get("n_aug", DYNAMIC_N_AUG))
+
+    @property
     def expected(self) -> dict:
         return dict(self.raw.get("expected") or {})
 
@@ -299,7 +308,13 @@ def validate(raw: dict, where: str = "card") -> None:
             )
 
     # split
-    _check_keys(raw["split"], SPLIT_FIELDS, SPLIT_FIELDS, f"{where}.split")
+    _check_keys(raw["split"], SPLIT_FIELDS, SPLIT_REQUIRED, f"{where}.split")
+    n_aug = raw["split"].get("n_aug", DYNAMIC_N_AUG)
+    if not isinstance(n_aug, int) or isinstance(n_aug, bool) or (n_aug < 0 and n_aug != DYNAMIC_N_AUG):
+        raise CardError(
+            f"{where}.split.n_aug: expected 0 (no SMOTE), a positive row count, or absent "
+            f"(vanilla's dynamic count), got {n_aug!r}"
+        )
     if not 0 < raw["split"]["test_size"] < 1:
         raise CardError(f"{where}.split.test_size must be between 0 and 1")
     if int(raw["split"]["n_train"]) < 2:

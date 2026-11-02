@@ -54,14 +54,19 @@ SEED="${SEED_LIST%% *}"
 trap 'ar_walltime ar_train_C' EXIT
 
 # The --smoke flag, picked out of the trailing arguments for the helper calls.
+# A C variant (--stage-name C_<name>) has its own folder, so its DONE is checked there.
 SMOKE_FLAG=()
+STAGE_NAME="C"
+prev=""
 for arg in "$@"; do
   if [ "${arg}" = "--smoke" ]; then SMOKE_FLAG=(--smoke); fi
+  if [ "${prev}" = "--stage-name" ]; then STAGE_NAME="${arg}"; fi
+  prev="${arg}"
 done
 
-ar_banner "AR train C: ${DATASET}, seed ${SEED}"
-ar_skip_if_done "${DATASET}" "${SEED}" C "${SMOKE_FLAG[@]}" && exit 0
+ar_banner "AR train ${STAGE_NAME}: ${DATASET}, seed ${SEED}"
+ar_skip_if_done "${DATASET}" "${SEED}" C --stage "${STAGE_NAME}" "${SMOKE_FLAG[@]}" && exit 0
 ar_gpu_report 12000
-ar_workdir "${RUNS}/${DATASET}/jobs/C_s${SEED}"
+ar_workdir "${RUNS}/${DATASET}/jobs/${STAGE_NAME}_s${SEED}"
 
 python -m assoc.calibrate --dataset "${DATASET}" --seed "${SEED}" "$@"

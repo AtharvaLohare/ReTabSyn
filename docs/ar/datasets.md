@@ -19,7 +19,7 @@ Facts below come from `markdowns/main_repo_audit.md` §3–§4 unless marked oth
 | `drop_columns` | Columns removed from the dataset entirely (leakage, identifiers) | none |
 | `transaction_exclude` | Columns kept in the generator table but left out of the transaction view (weights, recodings, derived columns) | `fnlwgt`, `education-num` |
 | `text_codes` | Categorical columns stored as numbers that are written as text codes (`c2` for 2.0) in every table, so that the vanilla code treats them as categorical (protocol S17, §13 G2) | none (Adult's categorical columns are already text) |
-| `split` | `test_size`, `random_state`, `n_train` | 0.2, 42, 1,000 |
+| `split` | `test_size`, `random_state`, `n_train`, and optionally `n_aug`: the SMOTE rows vanilla adds (its `--N_aug`; absent = the dynamic -114514 of S33, 0 = no SMOTE). `n_aug` was added on 2026-11-02 for `adult_n6000` (user) | 0.2, 42, 1,000 (no `n_aug`) |
 | `expected` | Counts checked at data preparation, plus REFERENCE values where they exist | protocol §3.3 and §4.8 |
 
 **Adult card, as YAML** (field names as above; Claude Code may adjust the nesting, but keeps the field names):
@@ -76,6 +76,12 @@ DRAFT cards may be used only for profiling and smoke tests.
 - **Values:** the YAML above (protocol S01–S08 and S10).
 - **REFERENCE checks:** the exact regression targets in protocol §4.8, `status.md` §2.1 and the profiler check in protocol §13 G5. They prove the generic code is correct, and they must keep passing after every change.
 - **Open decisions:** none beyond Prompt 1's confirmation list.
+
+### 2.1a adult_n6000: Adult with 6,000 training rows and no SMOTE (extra arm)
+- **Status:** CONFIRMED on 2026-11-02 by the user's go-ahead for the professor's suggestion (`status.md` §7). Binding.
+- **Values:** the adult card with four changes: `name: adult_n6000`, `role: study`, `split.n_train: 6000`, `split.n_aug: 0`. Same source, cleaning, columns, types, test split (the same 9,045 rows, byte-identical `test.csv`) and expected counts.
+- **Why:** to test whether B's rule damage is a SMOTE or small-data effect. The 1,000 + 5,000 SMOTE input of `adult` is 61-67% exact copies of real rows (`results/ar/adult/phase1/floor_and_real/s*.json`); this arm gives the generator 6,000 distinct real rows at the same row count.
+- **Rules (ACTUAL rule mining, 2026-11-02):** validated 279 / 279 / 288, target 151 / 89 / 229, held-out 92 / 150 / 23, Gate 1 PASS (200 / 199 / 210). `results/ar/adult_n6000/rules/`.
 
 ### 2.2 diabetes_UCI: study dataset (recommended second dataset)
 **Facts**
