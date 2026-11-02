@@ -59,7 +59,8 @@ if [ -n "${AR_C_SELECTION}" ]; then
     echo "[refuse] --c-selection ${AR_C_SELECTION}: no such file" >&2; exit 2
   fi
   TUNE="${LEVER}"
-  SELECTION_ARGS=(--selection "${AR_C_SELECTION}")
+  # Absolute and /u/-spelled: every job runs in its own working directory (job 43943).
+  SELECTION_ARGS=(--selection "$(cd "${REPO}" && realpath -m "${AR_C_SELECTION}")")
   echo "tuning:     skipped; C uses ${AR_C_SELECTION}" >&2
 else
   TUNE="$(ar_pipeline_submit tune tune.sbatch "${AR_TIME_TUNE}" "${LEVER}" - \

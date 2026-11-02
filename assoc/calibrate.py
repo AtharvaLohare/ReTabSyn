@@ -621,9 +621,19 @@ def train_pairs(
 # --------------------------------------------------------------- the entry point
 def selected_grid_point(card: Card, *, path: Path | None = None) -> dict | None:
     """The tuning grid point selected on seed 0 (§10.7), if it has been written."""
-    path = Path(path) if path else results_root() / card.name / "phase2" / TUNING_SELECTION
-    if not path.exists():
-        return None
+    if path:
+        # An explicit selection must exist: jobs run in their own working
+        # directory, so a relative path is resolved against the repository,
+        # and a missing file is an error, never "not tuned yet" (job 43943).
+        path = Path(path)
+        if not path.is_absolute() and not path.exists() and (REPO / path).exists():
+            path = REPO / path
+        if not path.exists():
+            raise CalibrateError(f"no tuning selection at {path} (given with --selection)")
+    else:
+        path = results_root() / card.name / "phase2" / TUNING_SELECTION
+        if not path.exists():
+            return None
     # Stamped with where it was read, so C's manifest records the actual file.
     return {**json.loads(path.read_text()), "path": str(path)}
 

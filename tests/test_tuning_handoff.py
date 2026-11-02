@@ -109,7 +109,9 @@ def test_flags_win_over_the_file_and_are_recorded_as_flags(tmp_path, tiny_run_tr
 
 def test_without_a_selection_and_without_flags_c_has_nothing_to_train_with(tmp_path, tiny_run_tree):
     card = tiny_run_tree
-    assert selected_grid_point(card, path=tmp_path / "absent.json") is None
+    # Nothing tuned yet at the default location. (An explicit --selection that is
+    # missing is an error instead: tests/test_v2_arms.py, job 43943.)
+    assert selected_grid_point(card) is None
     resolved, missing, _ = resolve_grid_point(None)
     assert missing == list(SELECTION_KEYS)
     assert all(value is None for value in resolved.values())

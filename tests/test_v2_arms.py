@@ -150,3 +150,19 @@ def test_c_variants_have_their_own_folders_beside_c(tiny, tmp_path, monkeypatch)
     assert samples_dir(card, 0, "C_top20", "default") == v / "samples" / "default"
     assert plan.job_folder(card, 0, "C") == c
     assert plan.job_folder(card, 0, "C", stage="C_top20") == v
+
+
+# ------------------------------------------------- an explicit --selection (job 43943)
+def test_an_explicit_selection_resolves_against_the_repository(tmp_path, monkeypatch):
+    from assoc.calibrate import selected_grid_point
+    monkeypatch.chdir(tmp_path)                           # a job's own working directory
+    point = selected_grid_point(load_card("adult"),
+                                path="results/ar/adult/phase2/tuning_selection.json")
+    assert point["selected"]["learning_rate"] == pytest.approx(3e-5)
+    assert point["selected"]["epochs"] == 1
+
+
+def test_a_missing_explicit_selection_is_an_error_not_untuned(tmp_path):
+    from assoc.calibrate import CalibrateError, selected_grid_point
+    with pytest.raises(CalibrateError, match="no tuning selection"):
+        selected_grid_point(load_card("adult"), path=tmp_path / "nope.json")
