@@ -1712,6 +1712,11 @@ coin-flip control has been run on Adult only). Tests: `tests/test_summary.py`.
 - **`run_phase2.sh` options:** `--c-variant NAME=CONFIG`, and `--c-selection PATH`, which skips the tuning grid and reuses `adult`'s selected point (lr 3e-5, 1 epoch, batch 16).
 - **Tests:** `tests/test_v2_arms.py`.
 - **Metric sources:** `research_spec.md` §9.1.
+- **Smoke (SMOKE, seed 0, 2026-11-02):**
+  - Phase 1: jobs 43884-43892. A's manifest records `--N_aug 0`, `n_aug_resolved 0` and 6,000 rows.
+  - Phase 2: jobs 43894-43905, with C_top20 as 43910-43913. C_top20 raked 20 of the 151 target rules, C raked all 151; both were scored on every rule.
+  - Every folder has DONE and a manifest; 12 score folders.
+  - Two C_top20 attempts failed for my own path mistake: job 43898 (config in the login node's /tmp) and job 43906 (a `/home/...` spelling). `run_phase2.sh` now refuses such a path and hands the job the resolved `/u/...` path.
 
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
