@@ -79,7 +79,9 @@ for variant in "${AR_C_VARIANTS[@]}"; do
   config="${variant#*=}"
   # The jobs run on a compute node, which sees the repository and runs/ (NFS)
   # but not the login node's /tmp (job 43898 failed exactly that way).
-  case "$(cd "${REPO}" && realpath -m "${config}")" in
+  # The resolved path is what the job gets, so a /home/... spelling becomes /u/....
+  config="$(cd "${REPO}" && realpath -m "${config}")"
+  case "${config}" in
     "${REPO}"/*|"${RUNS}"/*) ;;
     *) echo "[refuse] --c-variant ${name}: ${config} is outside the repository and runs/;" \
             "compute nodes cannot read it" >&2; exit 2 ;;
