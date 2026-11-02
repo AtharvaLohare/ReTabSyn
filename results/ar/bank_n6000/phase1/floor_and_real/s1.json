@@ -1,0 +1,6900 @@
+{
+  "dataset": "bank_n6000",
+  "card_sha256": "ec34a3a4138eb764fd3123c2ee74a3112c47a6d32bc3a6423a99f7d766b22a40",
+  "seed": 1,
+  "label": "floor_and_real",
+  "rows": 6000,
+  "test_rows": 9043,
+  "train_rows": 6000,
+  "rules_folder": "/u/student/2023/es23btech11010/ReTabSyn/results/ar/bank_n6000/rules/s1",
+  "association": {
+    "target": {
+      "n_rules_total": 244,
+      "n_rules": 244,
+      "MAE": 0.02960342217470375,
+      "wMAE": 0.02464144701491308,
+      "exaggeration": 0.007477400423808112,
+      "exception_retention": 0.9398740172397462,
+      "hardening_rate": 0.0,
+      "logit_slope": 1.0095337287535002,
+      "rules_missing_in_syn": 0,
+      "rules_missing_in_real": 0
+    },
+    "heldout": {
+      "n_rules_total": 132,
+      "n_rules": 132,
+      "MAE": 0.022900426501399687,
+      "wMAE": 0.022221307551757427,
+      "exaggeration": 0.005614529021155712,
+      "exception_retention": 0.9057904411764705,
+      "hardening_rate": 0.0,
+      "logit_slope": 1.075860361676229,
+      "rules_missing_in_syn": 0,
+      "rules_missing_in_real": 0
+    },
+    "hard": {
+      "n_rules_total": 22,
+      "n_rules": 22,
+      "MAE": 0.005576116431048348,
+      "wMAE": 0.0007514860021294062,
+      "exaggeration": 0.0002728558866576914,
+      "exception_retention": 0.35864978902953476,
+      "hardening_rate": 0.0,
+      "logit_slope": 0.8792521632484986,
+      "rules_missing_in_syn": 0,
+      "rules_missing_in_real": 0
+    }
+  },
+  "per_rule": {
+    "target": [
+      {
+        "rule": "{month=may} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.8695652173913043,
+        "test": {
+          "nA": 2803,
+          "nAb": 2467,
+          "conf": 0.8801284338209062,
+          "w": 0.3099635076855026,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 1748,
+          "nAb": 1520,
+          "conf": 0.8695652173913043
+        }
+      },
+      {
+        "rule": "{contact=unknown} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7012522361359571,
+        "test": {
+          "nA": 2635,
+          "nAb": 1912,
+          "conf": 0.7256166982922201,
+          "w": 0.2913856021231892,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 1677,
+          "nAb": 1176,
+          "conf": 0.7012522361359571
+        }
+      },
+      {
+        "rule": "{contact=unknown} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.5778175313059034,
+        "test": {
+          "nA": 2635,
+          "nAb": 1655,
+          "conf": 0.6280834914611005,
+          "w": 0.2913856021231892,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 1677,
+          "nAb": 969,
+          "conf": 0.5778175313059034
+        }
+      },
+      {
+        "rule": "{age=>=50} -> {marital=married}",
+        "rhs_column": "marital",
+        "target_train": 0.756797583081571,
+        "test": {
+          "nA": 2050,
+          "nAb": 1534,
+          "conf": 0.7482926829268293,
+          "w": 0.22669468096870507,
+          "base": 0.598252792214973
+        },
+        "table": {
+          "nA": 1324,
+          "nAb": 1002,
+          "conf": 0.756797583081571
+        }
+      },
+      {
+        "rule": "{age=>=50} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.6321752265861027,
+        "test": {
+          "nA": 2050,
+          "nAb": 1257,
+          "conf": 0.6131707317073171,
+          "w": 0.22669468096870507,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 1324,
+          "nAb": 837,
+          "conf": 0.6321752265861027
+        }
+      },
+      {
+        "rule": "{job=management} -> {education=tertiary}",
+        "rhs_column": "education",
+        "target_train": 0.8373205741626795,
+        "test": {
+          "nA": 1958,
+          "nAb": 1600,
+          "conf": 0.8171603677221655,
+          "w": 0.2165210660179144,
+          "base": 0.3054296140661285
+        },
+        "table": {
+          "nA": 1254,
+          "nAb": 1050,
+          "conf": 0.8373205741626795
+        }
+      },
+      {
+        "rule": "{job=blue-collar} -> {marital=married}",
+        "rhs_column": "marital",
+        "target_train": 0.739516129032258,
+        "test": {
+          "nA": 1926,
+          "nAb": 1364,
+          "conf": 0.7082035306334372,
+          "w": 0.21298241733937853,
+          "base": 0.598252792214973
+        },
+        "table": {
+          "nA": 1240,
+          "nAb": 917,
+          "conf": 0.739516129032258
+        }
+      },
+      {
+        "rule": "{job=blue-collar} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7314516129032258,
+        "test": {
+          "nA": 1926,
+          "nAb": 1396,
+          "conf": 0.7248182762201454,
+          "w": 0.21298241733937853,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 1240,
+          "nAb": 907,
+          "conf": 0.7314516129032258
+        }
+      },
+      {
+        "rule": "{age=<32} -> {marital=single}",
+        "rhs_column": "marital",
+        "target_train": 0.6484899328859061,
+        "test": {
+          "nA": 1768,
+          "nAb": 1140,
+          "conf": 0.6447963800904978,
+          "w": 0.1955103394891076,
+          "base": 0.28408713922370893
+        },
+        "table": {
+          "nA": 1192,
+          "nAb": 773,
+          "conf": 0.6484899328859061
+        }
+      },
+      {
+        "rule": "{job=technician} -> {education=secondary}",
+        "rhs_column": "education",
+        "target_train": 0.6923809523809524,
+        "test": {
+          "nA": 1501,
+          "nAb": 999,
+          "conf": 0.6655562958027982,
+          "w": 0.16598473957757381,
+          "base": 0.5011611190976446
+        },
+        "table": {
+          "nA": 1050,
+          "nAb": 727,
+          "conf": 0.6923809523809524
+        }
+      },
+      {
+        "rule": "{education=primary} -> {marital=married}",
+        "rhs_column": "marital",
+        "target_train": 0.7782909930715936,
+        "test": {
+          "nA": 1375,
+          "nAb": 1036,
+          "conf": 0.7534545454545455,
+          "w": 0.15205131040583877,
+          "base": 0.598252792214973
+        },
+        "table": {
+          "nA": 866,
+          "nAb": 674,
+          "conf": 0.7782909930715936
+        }
+      },
+      {
+        "rule": "{month=aug} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.8408551068883611,
+        "test": {
+          "nA": 1281,
+          "nAb": 1052,
+          "conf": 0.8212334113973458,
+          "w": 0.1416565299126396,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 842,
+          "nAb": 708,
+          "conf": 0.8408551068883611
+        }
+      },
+      {
+        "rule": "{month=jun} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.5851351351351352,
+        "test": {
+          "nA": 1023,
+          "nAb": 610,
+          "conf": 0.5962854349951124,
+          "w": 0.11312617494194405,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 740,
+          "nAb": 433,
+          "conf": 0.5851351351351352
+        }
+      },
+      {
+        "rule": "{y=yes} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.6367461430575035,
+        "test": {
+          "nA": 1091,
+          "nAb": 686,
+          "conf": 0.6287809349220899,
+          "w": 0.1206458033838328,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 713,
+          "nAb": 454,
+          "conf": 0.6367461430575035
+        }
+      },
+      {
+        "rule": "{job=admin.} -> {education=secondary}",
+        "rhs_column": "education",
+        "target_train": 0.826647564469914,
+        "test": {
+          "nA": 1034,
+          "nAb": 832,
+          "conf": 0.804642166344294,
+          "w": 0.11434258542519075,
+          "base": 0.5011611190976446
+        },
+        "table": {
+          "nA": 698,
+          "nAb": 577,
+          "conf": 0.826647564469914
+        }
+      },
+      {
+        "rule": "{poutcome=failure} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7197549770290965,
+        "test": {
+          "nA": 1000,
+          "nAb": 705,
+          "conf": 0.705,
+          "w": 0.11058277120424638,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 653,
+          "nAb": 470,
+          "conf": 0.7197549770290965
+        }
+      },
+      {
+        "rule": "{job=services} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.6715328467153284,
+        "test": {
+          "nA": 804,
+          "nAb": 535,
+          "conf": 0.6654228855721394,
+          "w": 0.08890854804821409,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 548,
+          "nAb": 368,
+          "conf": 0.6715328467153284
+        }
+      },
+      {
+        "rule": "{job=services} -> {education=secondary}",
+        "rhs_column": "education",
+        "target_train": 0.822992700729927,
+        "test": {
+          "nA": 804,
+          "nAb": 675,
+          "conf": 0.8395522388059702,
+          "w": 0.08890854804821409,
+          "base": 0.5011611190976446
+        },
+        "table": {
+          "nA": 548,
+          "nAb": 451,
+          "conf": 0.822992700729927
+        }
+      },
+      {
+        "rule": "{month=nov} -> {campaign=1}",
+        "rhs_column": "campaign",
+        "target_train": 0.5185873605947955,
+        "test": {
+          "nA": 797,
+          "nAb": 405,
+          "conf": 0.5081555834378921,
+          "w": 0.08813446864978436,
+          "base": 0.3852703748755944
+        },
+        "table": {
+          "nA": 538,
+          "nAb": 279,
+          "conf": 0.5185873605947955
+        }
+      },
+      {
+        "rule": "{month=apr} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7364532019704434,
+        "test": {
+          "nA": 588,
+          "nAb": 406,
+          "conf": 0.6904761904761905,
+          "w": 0.06502266946809687,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 406,
+          "nAb": 299,
+          "conf": 0.7364532019704434
+        }
+      },
+      {
+        "rule": "{previous=[1,2)} -> {campaign=1}",
+        "rhs_column": "campaign",
+        "target_train": 0.5301837270341208,
+        "test": {
+          "nA": 552,
+          "nAb": 304,
+          "conf": 0.5507246376811594,
+          "w": 0.061041689704744,
+          "base": 0.3852703748755944
+        },
+        "table": {
+          "nA": 381,
+          "nAb": 202,
+          "conf": 0.5301837270341208
+        }
+      },
+      {
+        "rule": "{contact=telephone} -> {age=>=50}",
+        "rhs_column": "age",
+        "target_train": 0.48556430446194226,
+        "test": {
+          "nA": 587,
+          "nAb": 275,
+          "conf": 0.4684838160136286,
+          "w": 0.06491208669689262,
+          "base": 0.22669468096870507
+        },
+        "table": {
+          "nA": 381,
+          "nAb": 185,
+          "conf": 0.48556430446194226
+        }
+      },
+      {
+        "rule": "{contact=telephone} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.6220472440944882,
+        "test": {
+          "nA": 587,
+          "nAb": 359,
+          "conf": 0.6115843270868825,
+          "w": 0.06491208669689262,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 381,
+          "nAb": 237,
+          "conf": 0.6220472440944882
+        }
+      },
+      {
+        "rule": "{month=feb} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.5891238670694864,
+        "test": {
+          "nA": 537,
+          "nAb": 318,
+          "conf": 0.5921787709497207,
+          "w": 0.059382948136680304,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 331,
+          "nAb": 195,
+          "conf": 0.5891238670694864
+        }
+      },
+      {
+        "rule": "{job=retired} -> {age=>=50}",
+        "rhs_column": "age",
+        "target_train": 0.9391025641025641,
+        "test": {
+          "nA": 449,
+          "nAb": 423,
+          "conf": 0.9420935412026726,
+          "w": 0.04965166427070662,
+          "base": 0.22669468096870507
+        },
+        "table": {
+          "nA": 312,
+          "nAb": 293,
+          "conf": 0.9391025641025641
+        }
+      },
+      {
+        "rule": "{job=retired} -> {marital=married}",
+        "rhs_column": "marital",
+        "target_train": 0.7564102564102564,
+        "test": {
+          "nA": 449,
+          "nAb": 344,
+          "conf": 0.7661469933184856,
+          "w": 0.04965166427070662,
+          "base": 0.598252792214973
+        },
+        "table": {
+          "nA": 312,
+          "nAb": 236,
+          "conf": 0.7564102564102564
+        }
+      },
+      {
+        "rule": "{job=retired} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.7884615384615384,
+        "test": {
+          "nA": 449,
+          "nAb": 358,
+          "conf": 0.7973273942093542,
+          "w": 0.04965166427070662,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 312,
+          "nAb": 246,
+          "conf": 0.7884615384615384
+        }
+      },
+      {
+        "rule": "{pdays=>=325} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.8467153284671532,
+        "test": {
+          "nA": 440,
+          "nAb": 369,
+          "conf": 0.8386363636363636,
+          "w": 0.04865641932986841,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 274,
+          "nAb": 232,
+          "conf": 0.8467153284671532
+        }
+      },
+      {
+        "rule": "{pdays=>=325} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.6496350364963503,
+        "test": {
+          "nA": 440,
+          "nAb": 291,
+          "conf": 0.6613636363636364,
+          "w": 0.04865641932986841,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 274,
+          "nAb": 178,
+          "conf": 0.6496350364963503
+        }
+      },
+      {
+        "rule": "{pdays=<127.25} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.6457564575645757,
+        "test": {
+          "nA": 394,
+          "nAb": 269,
+          "conf": 0.682741116751269,
+          "w": 0.04356961185447307,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 271,
+          "nAb": 175,
+          "conf": 0.6457564575645757
+        }
+      },
+      {
+        "rule": "{pdays=<127.25} -> {campaign=1}",
+        "rhs_column": "campaign",
+        "target_train": 0.5498154981549815,
+        "test": {
+          "nA": 394,
+          "nAb": 219,
+          "conf": 0.5558375634517766,
+          "w": 0.04356961185447307,
+          "base": 0.3852703748755944
+        },
+        "table": {
+          "nA": 271,
+          "nAb": 149,
+          "conf": 0.5498154981549815
+        }
+      },
+      {
+        "rule": "{pdays=[195,325)} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.8134328358208955,
+        "test": {
+          "nA": 387,
+          "nAb": 292,
+          "conf": 0.7545219638242894,
+          "w": 0.042795532456043346,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 268,
+          "nAb": 218,
+          "conf": 0.8134328358208955
+        }
+      },
+      {
+        "rule": "{job=self-employed} -> {education=tertiary}",
+        "rhs_column": "education",
+        "target_train": 0.5336322869955157,
+        "test": {
+          "nA": 293,
+          "nAb": 161,
+          "conf": 0.5494880546075085,
+          "w": 0.03240075196284419,
+          "base": 0.3054296140661285
+        },
+        "table": {
+          "nA": 223,
+          "nAb": 119,
+          "conf": 0.5336322869955157
+        }
+      },
+      {
+        "rule": "{poutcome=success} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.7,
+        "test": {
+          "nA": 301,
+          "nAb": 223,
+          "conf": 0.7408637873754153,
+          "w": 0.03328541413247816,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 200,
+          "nAb": 140,
+          "conf": 0.7
+        }
+      },
+      {
+        "rule": "{job=unemployed} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.6744186046511628,
+        "test": {
+          "nA": 280,
+          "nAb": 152,
+          "conf": 0.5428571428571428,
+          "w": 0.030963175937188985,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 172,
+          "nAb": 116,
+          "conf": 0.6744186046511628
+        }
+      },
+      {
+        "rule": "{contact=cellular, poutcome=unknown} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.5489996609020007,
+        "test": {
+          "nA": 4322,
+          "nAb": 2411,
+          "conf": 0.5578435909301249,
+          "w": 0.4779387371447528,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 2949,
+          "nAb": 1619,
+          "conf": 0.5489996609020007
+        }
+      },
+      {
+        "rule": "{contact=cellular, education=tertiary} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.5695167286245353,
+        "test": {
+          "nA": 2078,
+          "nAb": 1181,
+          "conf": 0.568334937439846,
+          "w": 0.22979099856242396,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 1345,
+          "nAb": 766,
+          "conf": 0.5695167286245353
+        }
+      },
+      {
+        "rule": "{contact=unknown, housing=yes} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.7414965986394558,
+        "test": {
+          "nA": 1912,
+          "nAb": 1499,
+          "conf": 0.7839958158995816,
+          "w": 0.21143425854251907,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 1176,
+          "nAb": 872,
+          "conf": 0.7414965986394558
+        }
+      },
+      {
+        "rule": "{campaign=[2,3), contact=cellular} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.5317115551694179,
+        "test": {
+          "nA": 1659,
+          "nAb": 875,
+          "conf": 0.5274261603375527,
+          "w": 0.18345681742784475,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 1151,
+          "nAb": 612,
+          "conf": 0.5317115551694179
+        }
+      },
+      {
+        "rule": "{balance=>=1905.2, loan=no} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.5591497227356746,
+        "test": {
+          "nA": 1599,
+          "nAb": 857,
+          "conf": 0.5359599749843652,
+          "w": 0.17682185115558996,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 1082,
+          "nAb": 605,
+          "conf": 0.5591497227356746
+        }
+      },
+      {
+        "rule": "{age=>=50, marital=married} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.6497005988023952,
+        "test": {
+          "nA": 1534,
+          "nAb": 965,
+          "conf": 0.6290743155149935,
+          "w": 0.16963397102731395,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 1002,
+          "nAb": 651,
+          "conf": 0.6497005988023952
+        }
+      },
+      {
+        "rule": "{day=>=24, loan=no} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.542,
+        "test": {
+          "nA": 1593,
+          "nAb": 824,
+          "conf": 0.517263025737602,
+          "w": 0.17615835452836448,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 1000,
+          "nAb": 542,
+          "conf": 0.542
+        }
+      },
+      {
+        "rule": "{contact=unknown, month=may} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.8998968008255934,
+        "test": {
+          "nA": 1655,
+          "nAb": 1499,
+          "conf": 0.9057401812688822,
+          "w": 0.18301448634302775,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 969,
+          "nAb": 872,
+          "conf": 0.8998968008255934
+        }
+      },
+      {
+        "rule": "{contact=unknown, education=secondary} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.735357917570499,
+        "test": {
+          "nA": 1446,
+          "nAb": 1092,
+          "conf": 0.7551867219917012,
+          "w": 0.15990268716134026,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 922,
+          "nAb": 678,
+          "conf": 0.735357917570499
+        }
+      },
+      {
+        "rule": "{contact=cellular, job=management} -> {education=tertiary}",
+        "rhs_column": "education",
+        "target_train": 0.8702290076335878,
+        "test": {
+          "nA": 1455,
+          "nAb": 1229,
+          "conf": 0.8446735395189003,
+          "w": 0.16089793210217848,
+          "base": 0.3054296140661285
+        },
+        "table": {
+          "nA": 917,
+          "nAb": 798,
+          "conf": 0.8702290076335878
+        }
+      },
+      {
+        "rule": "{contact=cellular, job=management} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.5561613958560524,
+        "test": {
+          "nA": 1455,
+          "nAb": 843,
+          "conf": 0.5793814432989691,
+          "w": 0.16089793210217848,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 917,
+          "nAb": 510,
+          "conf": 0.5561613958560524
+        }
+      },
+      {
+        "rule": "{housing=yes, marital=single} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.49562363238512036,
+        "test": {
+          "nA": 1365,
+          "nAb": 717,
+          "conf": 0.5252747252747253,
+          "w": 0.15094548269379632,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 914,
+          "nAb": 453,
+          "conf": 0.49562363238512036
+        }
+      },
+      {
+        "rule": "{housing=yes, job=blue-collar} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.565600882028666,
+        "test": {
+          "nA": 1396,
+          "nAb": 820,
+          "conf": 0.5873925501432665,
+          "w": 0.15437354860112795,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 907,
+          "nAb": 513,
+          "conf": 0.565600882028666
+        }
+      },
+      {
+        "rule": "{education=secondary, marital=single} -> {age=<32}",
+        "rhs_column": "age",
+        "target_train": 0.4836829836829837,
+        "test": {
+          "nA": 1295,
+          "nAb": 595,
+          "conf": 0.4594594594594595,
+          "w": 0.14320468870949907,
+          "base": 0.1955103394891076
+        },
+        "table": {
+          "nA": 858,
+          "nAb": 415,
+          "conf": 0.4836829836829837
+        }
+      },
+      {
+        "rule": "{day=[14,18), y=no} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.6856465005931198,
+        "test": {
+          "nA": 1220,
+          "nAb": 841,
+          "conf": 0.6893442622950819,
+          "w": 0.13491098086918057,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 843,
+          "nAb": 578,
+          "conf": 0.6856465005931198
+        }
+      },
+      {
+        "rule": "{age=<32, contact=cellular} -> {marital=single}",
+        "rhs_column": "marital",
+        "target_train": 0.669047619047619,
+        "test": {
+          "nA": 1202,
+          "nAb": 790,
+          "conf": 0.6572379367720466,
+          "w": 0.13292049098750414,
+          "base": 0.28408713922370893
+        },
+        "table": {
+          "nA": 840,
+          "nAb": 562,
+          "conf": 0.669047619047619
+        }
+      },
+      {
+        "rule": "{age=>=50, housing=no} -> {marital=married}",
+        "rhs_column": "marital",
+        "target_train": 0.7777777777777778,
+        "test": {
+          "nA": 1257,
+          "nAb": 965,
+          "conf": 0.7677008750994431,
+          "w": 0.1390025434037377,
+          "base": 0.598252792214973
+        },
+        "table": {
+          "nA": 837,
+          "nAb": 651,
+          "conf": 0.7777777777777778
+        }
+      },
+      {
+        "rule": "{balance=>=1905.2, contact=cellular} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.559322033898305,
+        "test": {
+          "nA": 1180,
+          "nAb": 668,
+          "conf": 0.5661016949152542,
+          "w": 0.13048767002101072,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 826,
+          "nAb": 462,
+          "conf": 0.559322033898305
+        }
+      },
+      {
+        "rule": "{age=>=50, contact=cellular} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.6654501216545012,
+        "test": {
+          "nA": 1226,
+          "nAb": 829,
+          "conf": 0.6761827079934747,
+          "w": 0.13557447749640605,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 822,
+          "nAb": 547,
+          "conf": 0.6654501216545012
+        }
+      },
+      {
+        "rule": "{contact=cellular, day=>=24} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.6475716064757161,
+        "test": {
+          "nA": 1144,
+          "nAb": 760,
+          "conf": 0.6643356643356644,
+          "w": 0.12650669025765784,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 803,
+          "nAb": 520,
+          "conf": 0.6475716064757161
+        }
+      },
+      {
+        "rule": "{housing=no, marital=single} -> {age=<32}",
+        "rhs_column": "age",
+        "target_train": 0.46675031367628605,
+        "test": {
+          "nA": 1204,
+          "nAb": 569,
+          "conf": 0.47259136212624586,
+          "w": 0.13314165652991264,
+          "base": 0.1955103394891076
+        },
+        "table": {
+          "nA": 797,
+          "nAb": 372,
+          "conf": 0.46675031367628605
+        }
+      },
+      {
+        "rule": "{day=[7,14), housing=yes} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.6838440111420613,
+        "test": {
+          "nA": 1186,
+          "nAb": 802,
+          "conf": 0.6762225969645869,
+          "w": 0.1311511666482362,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 718,
+          "nAb": 491,
+          "conf": 0.6838440111420613
+        }
+      },
+      {
+        "rule": "{age=<32, housing=yes} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.5234708392603129,
+        "test": {
+          "nA": 1041,
+          "nAb": 593,
+          "conf": 0.5696445725264169,
+          "w": 0.11511666482362048,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 703,
+          "nAb": 368,
+          "conf": 0.5234708392603129
+        }
+      },
+      {
+        "rule": "{job=management, marital=married} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.5402298850574713,
+        "test": {
+          "nA": 1120,
+          "nAb": 587,
+          "conf": 0.5241071428571429,
+          "w": 0.12385270374875594,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 696,
+          "nAb": 376,
+          "conf": 0.5402298850574713
+        }
+      },
+      {
+        "rule": "{education=secondary, job=blue-collar} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7485549132947977,
+        "test": {
+          "nA": 1024,
+          "nAb": 769,
+          "conf": 0.7509765625,
+          "w": 0.1132367577131483,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 692,
+          "nAb": 518,
+          "conf": 0.7485549132947977
+        }
+      },
+      {
+        "rule": "{balance=[21,280), housing=yes} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.5344070278184481,
+        "test": {
+          "nA": 1062,
+          "nAb": 590,
+          "conf": 0.5555555555555556,
+          "w": 0.11743890301890965,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 683,
+          "nAb": 365,
+          "conf": 0.5344070278184481
+        }
+      },
+      {
+        "rule": "{balance=<21, housing=yes} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.5201192250372578,
+        "test": {
+          "nA": 1039,
+          "nAb": 537,
+          "conf": 0.5168431183830606,
+          "w": 0.11489549928121198,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 671,
+          "nAb": 349,
+          "conf": 0.5201192250372578
+        }
+      },
+      {
+        "rule": "{day=[14,18), housing=yes} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.48966613672496023,
+        "test": {
+          "nA": 913,
+          "nAb": 457,
+          "conf": 0.5005476451259584,
+          "w": 0.10096207010947694,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 629,
+          "nAb": 308,
+          "conf": 0.48966613672496023
+        }
+      },
+      {
+        "rule": "{contact=cellular, day=<7} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.5526742301458671,
+        "test": {
+          "nA": 957,
+          "nAb": 515,
+          "conf": 0.5381400208986415,
+          "w": 0.10582771204246379,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 617,
+          "nAb": 341,
+          "conf": 0.5526742301458671
+        }
+      },
+      {
+        "rule": "{age=[32,36), marital=married} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7093425605536332,
+        "test": {
+          "nA": 840,
+          "nAb": 577,
+          "conf": 0.6869047619047619,
+          "w": 0.09288952781156695,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 578,
+          "nAb": 410,
+          "conf": 0.7093425605536332
+        }
+      },
+      {
+        "rule": "{job=blue-collar, month=may} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.9226618705035972,
+        "test": {
+          "nA": 889,
+          "nAb": 820,
+          "conf": 0.922384701912261,
+          "w": 0.09830808360057502,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 556,
+          "nAb": 513,
+          "conf": 0.9226618705035972
+        }
+      },
+      {
+        "rule": "{day=[7,14), month=may} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.8894927536231884,
+        "test": {
+          "nA": 881,
+          "nAb": 802,
+          "conf": 0.9103291713961408,
+          "w": 0.09742342143094106,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 552,
+          "nAb": 491,
+          "conf": 0.8894927536231884
+        }
+      },
+      {
+        "rule": "{job=technician, marital=married} -> {education=secondary}",
+        "rhs_column": "education",
+        "target_train": 0.730072463768116,
+        "test": {
+          "nA": 812,
+          "nAb": 551,
+          "conf": 0.6785714285714286,
+          "w": 0.08979321021784806,
+          "base": 0.5011611190976446
+        },
+        "table": {
+          "nA": 552,
+          "nAb": 403,
+          "conf": 0.730072463768116
+        }
+      },
+      {
+        "rule": "{age=[32,36), education=secondary} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7024029574861368,
+        "test": {
+          "nA": 810,
+          "nAb": 569,
+          "conf": 0.7024691358024692,
+          "w": 0.08957204467543957,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 541,
+          "nAb": 380,
+          "conf": 0.7024029574861368
+        }
+      },
+      {
+        "rule": "{marital=single, month=may} -> {age=<32}",
+        "rhs_column": "age",
+        "target_train": 0.48507462686567165,
+        "test": {
+          "nA": 831,
+          "nAb": 407,
+          "conf": 0.4897713598074609,
+          "w": 0.09189428287072875,
+          "base": 0.1955103394891076
+        },
+        "table": {
+          "nA": 536,
+          "nAb": 260,
+          "conf": 0.48507462686567165
+        }
+      },
+      {
+        "rule": "{age=[42,50), housing=no} -> {marital=married}",
+        "rhs_column": "marital",
+        "target_train": 0.7348484848484849,
+        "test": {
+          "nA": 817,
+          "nAb": 583,
+          "conf": 0.7135862913096696,
+          "w": 0.09034612407386929,
+          "base": 0.598252792214973
+        },
+        "table": {
+          "nA": 528,
+          "nAb": 388,
+          "conf": 0.7348484848484849
+        }
+      },
+      {
+        "rule": "{age=<32, campaign=1} -> {marital=single}",
+        "rhs_column": "marital",
+        "target_train": 0.6717557251908397,
+        "test": {
+          "nA": 762,
+          "nAb": 525,
+          "conf": 0.6889763779527559,
+          "w": 0.08426407165763573,
+          "base": 0.28408713922370893
+        },
+        "table": {
+          "nA": 524,
+          "nAb": 352,
+          "conf": 0.6717557251908397
+        }
+      },
+      {
+        "rule": "{contact=unknown, housing=no} -> {month=jun}",
+        "rhs_column": "month",
+        "target_train": 0.7125748502994012,
+        "test": {
+          "nA": 723,
+          "nAb": 493,
+          "conf": 0.681881051175657,
+          "w": 0.07995134358067013,
+          "base": 0.11312617494194405
+        },
+        "table": {
+          "nA": 501,
+          "nAb": 357,
+          "conf": 0.7125748502994012
+        }
+      },
+      {
+        "rule": "{day=[14,18), education=secondary} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.6927710843373494,
+        "test": {
+          "nA": 706,
+          "nAb": 505,
+          "conf": 0.7152974504249292,
+          "w": 0.07807143647019794,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 498,
+          "nAb": 345,
+          "conf": 0.6927710843373494
+        }
+      },
+      {
+        "rule": "{contact=unknown, job=blue-collar} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.8080808080808081,
+        "test": {
+          "nA": 808,
+          "nAb": 655,
+          "conf": 0.8106435643564357,
+          "w": 0.08935087913303108,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 495,
+          "nAb": 400,
+          "conf": 0.8080808080808081
+        }
+      },
+      {
+        "rule": "{contact=unknown, job=blue-collar} -> {marital=married}",
+        "rhs_column": "marital",
+        "target_train": 0.7575757575757576,
+        "test": {
+          "nA": 808,
+          "nAb": 576,
+          "conf": 0.7128712871287128,
+          "w": 0.08935087913303108,
+          "base": 0.598252792214973
+        },
+        "table": {
+          "nA": 495,
+          "nAb": 375,
+          "conf": 0.7575757575757576
+        }
+      },
+      {
+        "rule": "{contact=unknown, job=blue-collar} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.6626262626262627,
+        "test": {
+          "nA": 808,
+          "nAb": 542,
+          "conf": 0.6707920792079208,
+          "w": 0.08935087913303108,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 495,
+          "nAb": 328,
+          "conf": 0.6626262626262627
+        }
+      },
+      {
+        "rule": "{education=primary, housing=yes} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.5673469387755102,
+        "test": {
+          "nA": 792,
+          "nAb": 450,
+          "conf": 0.5681818181818182,
+          "w": 0.08758155479376313,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 490,
+          "nAb": 278,
+          "conf": 0.5673469387755102
+        }
+      },
+      {
+        "rule": "{age=<32, housing=no} -> {marital=single}",
+        "rhs_column": "marital",
+        "target_train": 0.7607361963190185,
+        "test": {
+          "nA": 727,
+          "nAb": 569,
+          "conf": 0.782668500687758,
+          "w": 0.08039367466548712,
+          "base": 0.28408713922370893
+        },
+        "table": {
+          "nA": 489,
+          "nAb": 372,
+          "conf": 0.7607361963190185
+        }
+      },
+      {
+        "rule": "{marital=married, month=jun} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.5991561181434599,
+        "test": {
+          "nA": 629,
+          "nAb": 382,
+          "conf": 0.6073131955484896,
+          "w": 0.06955656308747098,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 474,
+          "nAb": 284,
+          "conf": 0.5991561181434599
+        }
+      },
+      {
+        "rule": "{contact=unknown, marital=single} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7704918032786885,
+        "test": {
+          "nA": 692,
+          "nAb": 517,
+          "conf": 0.7471098265895953,
+          "w": 0.0765232776733385,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 427,
+          "nAb": 329,
+          "conf": 0.7704918032786885
+        }
+      },
+      {
+        "rule": "{contact=unknown, marital=single} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.6182669789227166,
+        "test": {
+          "nA": 692,
+          "nAb": 451,
+          "conf": 0.6517341040462428,
+          "w": 0.0765232776733385,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 427,
+          "nAb": 264,
+          "conf": 0.6182669789227166
+        }
+      },
+      {
+        "rule": "{campaign=[2,3), contact=unknown} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7264150943396226,
+        "test": {
+          "nA": 689,
+          "nAb": 527,
+          "conf": 0.7648766328011611,
+          "w": 0.07619152935972576,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 424,
+          "nAb": 308,
+          "conf": 0.7264150943396226
+        }
+      },
+      {
+        "rule": "{campaign=[2,3), contact=unknown} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.6367924528301887,
+        "test": {
+          "nA": 689,
+          "nAb": 468,
+          "conf": 0.6792452830188679,
+          "w": 0.07619152935972576,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 424,
+          "nAb": 270,
+          "conf": 0.6367924528301887
+        }
+      },
+      {
+        "rule": "{age=<32, month=may} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.8761904761904762,
+        "test": {
+          "nA": 676,
+          "nAb": 593,
+          "conf": 0.8772189349112426,
+          "w": 0.07475395333407055,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 420,
+          "nAb": 368,
+          "conf": 0.8761904761904762
+        }
+      },
+      {
+        "rule": "{balance=>=1905.2, education=tertiary} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.5875299760191847,
+        "test": {
+          "nA": 641,
+          "nAb": 363,
+          "conf": 0.5663026521060842,
+          "w": 0.07088355634192192,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 417,
+          "nAb": 245,
+          "conf": 0.5875299760191847
+        }
+      },
+      {
+        "rule": "{age=<32, education=tertiary} -> {marital=single}",
+        "rhs_column": "marital",
+        "target_train": 0.7230392156862745,
+        "test": {
+          "nA": 623,
+          "nAb": 435,
+          "conf": 0.6982343499197432,
+          "w": 0.0688930664602455,
+          "base": 0.28408713922370893
+        },
+        "table": {
+          "nA": 408,
+          "nAb": 295,
+          "conf": 0.7230392156862745
+        }
+      },
+      {
+        "rule": "{job=management, marital=single} -> {education=tertiary}",
+        "rhs_column": "education",
+        "target_train": 0.9111111111111111,
+        "test": {
+          "nA": 605,
+          "nAb": 520,
+          "conf": 0.859504132231405,
+          "w": 0.06690257657856906,
+          "base": 0.3054296140661285
+        },
+        "table": {
+          "nA": 405,
+          "nAb": 369,
+          "conf": 0.9111111111111111
+        }
+      },
+      {
+        "rule": "{day=>=24, education=tertiary} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.5806451612903226,
+        "test": {
+          "nA": 591,
+          "nAb": 335,
+          "conf": 0.5668358714043993,
+          "w": 0.06535441778170961,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 403,
+          "nAb": 234,
+          "conf": 0.5806451612903226
+        }
+      },
+      {
+        "rule": "{age=[36,42), month=may} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.8883248730964467,
+        "test": {
+          "nA": 585,
+          "nAb": 521,
+          "conf": 0.8905982905982905,
+          "w": 0.06469092115448413,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 394,
+          "nAb": 350,
+          "conf": 0.8883248730964467
+        }
+      },
+      {
+        "rule": "{balance=<21, month=may} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.8880407124681934,
+        "test": {
+          "nA": 606,
+          "nAb": 537,
+          "conf": 0.8861386138613861,
+          "w": 0.06701315934977331,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 393,
+          "nAb": 349,
+          "conf": 0.8880407124681934
+        }
+      },
+      {
+        "rule": "{age=<32, marital=married} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7146529562982005,
+        "test": {
+          "nA": 563,
+          "nAb": 425,
+          "conf": 0.7548845470692718,
+          "w": 0.06225810018799071,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 389,
+          "nAb": 278,
+          "conf": 0.7146529562982005
+        }
+      },
+      {
+        "rule": "{marital=married, poutcome=failure} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7487046632124352,
+        "test": {
+          "nA": 593,
+          "nAb": 421,
+          "conf": 0.7099494097807757,
+          "w": 0.0655755833241181,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 386,
+          "nAb": 289,
+          "conf": 0.7487046632124352
+        }
+      },
+      {
+        "rule": "{contact=unknown, day=<7} -> {month=jun}",
+        "rhs_column": "month",
+        "target_train": 0.6780104712041884,
+        "test": {
+          "nA": 552,
+          "nAb": 330,
+          "conf": 0.5978260869565217,
+          "w": 0.061041689704744,
+          "base": 0.11312617494194405
+        },
+        "table": {
+          "nA": 382,
+          "nAb": 259,
+          "conf": 0.6780104712041884
+        }
+      },
+      {
+        "rule": "{campaign=1, job=technician} -> {education=secondary}",
+        "rhs_column": "education",
+        "target_train": 0.7041884816753927,
+        "test": {
+          "nA": 539,
+          "nAb": 368,
+          "conf": 0.6827458256029685,
+          "w": 0.0596041136790888,
+          "base": 0.5011611190976446
+        },
+        "table": {
+          "nA": 382,
+          "nAb": 269,
+          "conf": 0.7041884816753927
+        }
+      },
+      {
+        "rule": "{education=primary, housing=no} -> {age=>=50}",
+        "rhs_column": "age",
+        "target_train": 0.5851063829787234,
+        "test": {
+          "nA": 583,
+          "nAb": 313,
+          "conf": 0.5368782161234992,
+          "w": 0.06446975561207564,
+          "base": 0.22669468096870507
+        },
+        "table": {
+          "nA": 376,
+          "nAb": 220,
+          "conf": 0.5851063829787234
+        }
+      },
+      {
+        "rule": "{balance=[21,280), marital=single} -> {age=<32}",
+        "rhs_column": "age",
+        "target_train": 0.45989304812834225,
+        "test": {
+          "nA": 554,
+          "nAb": 258,
+          "conf": 0.4657039711191336,
+          "w": 0.06126285524715249,
+          "base": 0.1955103394891076
+        },
+        "table": {
+          "nA": 374,
+          "nAb": 172,
+          "conf": 0.45989304812834225
+        }
+      },
+      {
+        "rule": "{campaign=1, day=[14,18)} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.6890080428954424,
+        "test": {
+          "nA": 567,
+          "nAb": 397,
+          "conf": 0.7001763668430335,
+          "w": 0.0627004312728077,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 373,
+          "nAb": 257,
+          "conf": 0.6890080428954424
+        }
+      },
+      {
+        "rule": "{housing=yes, job=services} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.4945652173913043,
+        "test": {
+          "nA": 535,
+          "nAb": 300,
+          "conf": 0.5607476635514018,
+          "w": 0.059161782594271815,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 368,
+          "nAb": 182,
+          "conf": 0.4945652173913043
+        }
+      },
+      {
+        "rule": "{age=>=50, balance=>=1905.2} -> {marital=married}",
+        "rhs_column": "marital",
+        "target_train": 0.7771739130434783,
+        "test": {
+          "nA": 522,
+          "nAb": 399,
+          "conf": 0.764367816091954,
+          "w": 0.05772420656861661,
+          "base": 0.598252792214973
+        },
+        "table": {
+          "nA": 368,
+          "nAb": 286,
+          "conf": 0.7771739130434783
+        }
+      },
+      {
+        "rule": "{day=>=24, marital=single} -> {age=<32}",
+        "rhs_column": "age",
+        "target_train": 0.4822888283378747,
+        "test": {
+          "nA": 551,
+          "nAb": 267,
+          "conf": 0.484573502722323,
+          "w": 0.06093110693353975,
+          "base": 0.1955103394891076
+        },
+        "table": {
+          "nA": 367,
+          "nAb": 177,
+          "conf": 0.4822888283378747
+        }
+      },
+      {
+        "rule": "{housing=no, loan=yes} -> {month=jul}",
+        "rhs_column": "month",
+        "target_train": 0.49318801089918257,
+        "test": {
+          "nA": 582,
+          "nAb": 266,
+          "conf": 0.4570446735395189,
+          "w": 0.06435917284087139,
+          "base": 0.15017140329536657
+        },
+        "table": {
+          "nA": 367,
+          "nAb": 181,
+          "conf": 0.49318801089918257
+        }
+      },
+      {
+        "rule": "{campaign=[2,3), job=management} -> {education=tertiary}",
+        "rhs_column": "education",
+        "target_train": 0.8818681318681318,
+        "test": {
+          "nA": 540,
+          "nAb": 454,
+          "conf": 0.8407407407407408,
+          "w": 0.059714696450293044,
+          "base": 0.3054296140661285
+        },
+        "table": {
+          "nA": 364,
+          "nAb": 321,
+          "conf": 0.8818681318681318
+        }
+      },
+      {
+        "rule": "{housing=yes, marital=divorced} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.4888888888888889,
+        "test": {
+          "nA": 583,
+          "nAb": 305,
+          "conf": 0.5231560891938251,
+          "w": 0.06446975561207564,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 360,
+          "nAb": 176,
+          "conf": 0.4888888888888889
+        }
+      },
+      {
+        "rule": "{balance=[280,717), month=may} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.8870056497175142,
+        "test": {
+          "nA": 617,
+          "nAb": 548,
+          "conf": 0.8881685575364667,
+          "w": 0.06822956983302002,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 354,
+          "nAb": 314,
+          "conf": 0.8870056497175142
+        }
+      },
+      {
+        "rule": "{balance=[21,280), contact=unknown} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7337110481586402,
+        "test": {
+          "nA": 557,
+          "nAb": 424,
+          "conf": 0.7612208258527827,
+          "w": 0.06159460356076523,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 353,
+          "nAb": 259,
+          "conf": 0.7337110481586402
+        }
+      },
+      {
+        "rule": "{balance=[21,280), contact=unknown} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.6713881019830028,
+        "test": {
+          "nA": 557,
+          "nAb": 393,
+          "conf": 0.7055655296229802,
+          "w": 0.06159460356076523,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 353,
+          "nAb": 237,
+          "conf": 0.6713881019830028
+        }
+      },
+      {
+        "rule": "{education=secondary, poutcome=failure} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7507082152974505,
+        "test": {
+          "nA": 486,
+          "nAb": 360,
+          "conf": 0.7407407407407407,
+          "w": 0.05374322680526374,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 353,
+          "nAb": 265,
+          "conf": 0.7507082152974505
+        }
+      },
+      {
+        "rule": "{contact=unknown, education=tertiary} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.5722543352601156,
+        "test": {
+          "nA": 540,
+          "nAb": 332,
+          "conf": 0.6148148148148148,
+          "w": 0.059714696450293044,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 346,
+          "nAb": 198,
+          "conf": 0.5722543352601156
+        }
+      },
+      {
+        "rule": "{education=secondary, y=yes} -> {campaign=1}",
+        "rhs_column": "campaign",
+        "target_train": 0.5290697674418605,
+        "test": {
+          "nA": 484,
+          "nAb": 252,
+          "conf": 0.5206611570247934,
+          "w": 0.05352206126285525,
+          "base": 0.3852703748755944
+        },
+        "table": {
+          "nA": 344,
+          "nAb": 182,
+          "conf": 0.5290697674418605
+        }
+      },
+      {
+        "rule": "{contact=cellular, job=services} -> {education=secondary}",
+        "rhs_column": "education",
+        "target_train": 0.8421052631578947,
+        "test": {
+          "nA": 479,
+          "nAb": 403,
+          "conf": 0.8413361169102297,
+          "w": 0.05296914740683401,
+          "base": 0.5011611190976446
+        },
+        "table": {
+          "nA": 342,
+          "nAb": 288,
+          "conf": 0.8421052631578947
+        }
+      },
+      {
+        "rule": "{campaign=1, y=yes} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.6568047337278107,
+        "test": {
+          "nA": 546,
+          "nAb": 355,
+          "conf": 0.6501831501831502,
+          "w": 0.06037819307751852,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 338,
+          "nAb": 222,
+          "conf": 0.6568047337278107
+        }
+      },
+      {
+        "rule": "{day=[14,18), month=may} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.913946587537092,
+        "test": {
+          "nA": 505,
+          "nAb": 457,
+          "conf": 0.904950495049505,
+          "w": 0.05584429945814442,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 337,
+          "nAb": 308,
+          "conf": 0.913946587537092
+        }
+      },
+      {
+        "rule": "{age=>=50, education=primary} -> {marital=married}",
+        "rhs_column": "marital",
+        "target_train": 0.8273809523809523,
+        "test": {
+          "nA": 506,
+          "nAb": 393,
+          "conf": 0.7766798418972332,
+          "w": 0.05595488222934867,
+          "base": 0.598252792214973
+        },
+        "table": {
+          "nA": 336,
+          "nAb": 278,
+          "conf": 0.8273809523809523
+        }
+      },
+      {
+        "rule": "{contact=unknown, day=[7,14)} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.6388059701492538,
+        "test": {
+          "nA": 553,
+          "nAb": 404,
+          "conf": 0.7305605786618445,
+          "w": 0.06115227247594825,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 335,
+          "nAb": 214,
+          "conf": 0.6388059701492538
+        }
+      },
+      {
+        "rule": "{age=>=50, campaign=[2,3)} -> {marital=married}",
+        "rhs_column": "marital",
+        "target_train": 0.8053892215568862,
+        "test": {
+          "nA": 592,
+          "nAb": 436,
+          "conf": 0.7364864864864865,
+          "w": 0.06546500055291386,
+          "base": 0.598252792214973
+        },
+        "table": {
+          "nA": 334,
+          "nAb": 269,
+          "conf": 0.8053892215568862
+        }
+      },
+      {
+        "rule": "{age=>=50, campaign=[2,3)} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.6736526946107785,
+        "test": {
+          "nA": 592,
+          "nAb": 363,
+          "conf": 0.6131756756756757,
+          "w": 0.06546500055291386,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 334,
+          "nAb": 225,
+          "conf": 0.6736526946107785
+        }
+      },
+      {
+        "rule": "{campaign=>=4, contact=unknown} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7378048780487805,
+        "test": {
+          "nA": 532,
+          "nAb": 406,
+          "conf": 0.7631578947368421,
+          "w": 0.058830034280659076,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 328,
+          "nAb": 242,
+          "conf": 0.7378048780487805
+        }
+      },
+      {
+        "rule": "{campaign=[2,3), job=blue-collar} -> {marital=married}",
+        "rhs_column": "marital",
+        "target_train": 0.7962962962962963,
+        "test": {
+          "nA": 551,
+          "nAb": 395,
+          "conf": 0.7168784029038112,
+          "w": 0.06093110693353975,
+          "base": 0.598252792214973
+        },
+        "table": {
+          "nA": 324,
+          "nAb": 258,
+          "conf": 0.7962962962962963
+        }
+      },
+      {
+        "rule": "{campaign=[2,3), job=blue-collar} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7376543209876543,
+        "test": {
+          "nA": 551,
+          "nAb": 423,
+          "conf": 0.7676950998185118,
+          "w": 0.06093110693353975,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 324,
+          "nAb": 239,
+          "conf": 0.7376543209876543
+        }
+      },
+      {
+        "rule": "{contact=unknown, day=>=24} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.9276729559748428,
+        "test": {
+          "nA": 566,
+          "nAb": 512,
+          "conf": 0.9045936395759717,
+          "w": 0.06258984850160346,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 318,
+          "nAb": 295,
+          "conf": 0.9276729559748428
+        }
+      },
+      {
+        "rule": "{contact=unknown, day=>=24} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.8553459119496856,
+        "test": {
+          "nA": 566,
+          "nAb": 487,
+          "conf": 0.8604240282685512,
+          "w": 0.06258984850160346,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 318,
+          "nAb": 272,
+          "conf": 0.8553459119496856
+        }
+      },
+      {
+        "rule": "{balance=[280,717), contact=unknown} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7760252365930599,
+        "test": {
+          "nA": 545,
+          "nAb": 427,
+          "conf": 0.7834862385321101,
+          "w": 0.06026761030631428,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 317,
+          "nAb": 246,
+          "conf": 0.7760252365930599
+        }
+      },
+      {
+        "rule": "{age=>=50, contact=unknown} -> {month=jun}",
+        "rhs_column": "month",
+        "target_train": 0.5236593059936908,
+        "test": {
+          "nA": 549,
+          "nAb": 235,
+          "conf": 0.42805100182149364,
+          "w": 0.06070994139113126,
+          "base": 0.11312617494194405
+        },
+        "table": {
+          "nA": 317,
+          "nAb": 166,
+          "conf": 0.5236593059936908
+        }
+      },
+      {
+        "rule": "{month=apr, y=no} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.821656050955414,
+        "test": {
+          "nA": 486,
+          "nAb": 373,
+          "conf": 0.7674897119341564,
+          "w": 0.05374322680526374,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 314,
+          "nAb": 258,
+          "conf": 0.821656050955414
+        }
+      },
+      {
+        "rule": "{campaign=>=4, month=may} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.8785942492012779,
+        "test": {
+          "nA": 501,
+          "nAb": 440,
+          "conf": 0.8782435129740519,
+          "w": 0.055401968373327434,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 313,
+          "nAb": 275,
+          "conf": 0.8785942492012779
+        }
+      },
+      {
+        "rule": "{day=[7,14), job=blue-collar} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.603225806451613,
+        "test": {
+          "nA": 493,
+          "nAb": 286,
+          "conf": 0.5801217038539553,
+          "w": 0.054517306203693466,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 310,
+          "nAb": 187,
+          "conf": 0.603225806451613
+        }
+      },
+      {
+        "rule": "{education=primary, month=may} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.9235880398671097,
+        "test": {
+          "nA": 496,
+          "nAb": 450,
+          "conf": 0.907258064516129,
+          "w": 0.054849054517306206,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 301,
+          "nAb": 278,
+          "conf": 0.9235880398671097
+        }
+      },
+      {
+        "rule": "{previous=[1,2), y=no} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7266666666666667,
+        "test": {
+          "nA": 434,
+          "nAb": 314,
+          "conf": 0.7235023041474654,
+          "w": 0.04799292270264293,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 300,
+          "nAb": 218,
+          "conf": 0.7266666666666667
+        }
+      },
+      {
+        "rule": "{age=<32, contact=unknown} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.8833333333333333,
+        "test": {
+          "nA": 497,
+          "nAb": 432,
+          "conf": 0.869215291750503,
+          "w": 0.05495963728851045,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 300,
+          "nAb": 265,
+          "conf": 0.8833333333333333
+        }
+      },
+      {
+        "rule": "{age=<32, contact=unknown} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.7,
+        "test": {
+          "nA": 497,
+          "nAb": 365,
+          "conf": 0.7344064386317908,
+          "w": 0.05495963728851045,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 300,
+          "nAb": 210,
+          "conf": 0.7
+        }
+      },
+      {
+        "rule": "{age=>=50, day=[7,14)} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.6521739130434783,
+        "test": {
+          "nA": 495,
+          "nAb": 303,
+          "conf": 0.6121212121212121,
+          "w": 0.054738471746101955,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 299,
+          "nAb": 195,
+          "conf": 0.6521739130434783
+        }
+      },
+      {
+        "rule": "{age=>=50, day=[18,24)} -> {marital=married}",
+        "rhs_column": "marital",
+        "target_train": 0.7972972972972973,
+        "test": {
+          "nA": 415,
+          "nAb": 314,
+          "conf": 0.7566265060240964,
+          "w": 0.04589185004976225,
+          "base": 0.598252792214973
+        },
+        "table": {
+          "nA": 296,
+          "nAb": 236,
+          "conf": 0.7972972972972973
+        }
+      },
+      {
+        "rule": "{age=[36,42), job=blue-collar} -> {marital=married}",
+        "rhs_column": "marital",
+        "target_train": 0.8141891891891891,
+        "test": {
+          "nA": 447,
+          "nAb": 338,
+          "conf": 0.756152125279642,
+          "w": 0.04943049872829813,
+          "base": 0.598252792214973
+        },
+        "table": {
+          "nA": 296,
+          "nAb": 241,
+          "conf": 0.8141891891891891
+        }
+      },
+      {
+        "rule": "{age=[36,42), job=blue-collar} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7702702702702703,
+        "test": {
+          "nA": 447,
+          "nAb": 339,
+          "conf": 0.7583892617449665,
+          "w": 0.04943049872829813,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 296,
+          "nAb": 228,
+          "conf": 0.7702702702702703
+        }
+      },
+      {
+        "rule": "{campaign=[2,3), month=aug} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.8605442176870748,
+        "test": {
+          "nA": 439,
+          "nAb": 361,
+          "conf": 0.8223234624145785,
+          "w": 0.04854583655866416,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 294,
+          "nAb": 253,
+          "conf": 0.8605442176870748
+        }
+      },
+      {
+        "rule": "{campaign=1, month=jun} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.6496598639455783,
+        "test": {
+          "nA": 406,
+          "nAb": 279,
+          "conf": 0.687192118226601,
+          "w": 0.04489660510892403,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 294,
+          "nAb": 191,
+          "conf": 0.6496598639455783
+        }
+      },
+      {
+        "rule": "{day=[18,24), job=blue-collar} -> {marital=married}",
+        "rhs_column": "marital",
+        "target_train": 0.7876712328767124,
+        "test": {
+          "nA": 431,
+          "nAb": 302,
+          "conf": 0.7006960556844548,
+          "w": 0.04766117438903019,
+          "base": 0.598252792214973
+        },
+        "table": {
+          "nA": 292,
+          "nAb": 230,
+          "conf": 0.7876712328767124
+        }
+      },
+      {
+        "rule": "{age=[42,50), job=blue-collar} -> {marital=married}",
+        "rhs_column": "marital",
+        "target_train": 0.8281786941580757,
+        "test": {
+          "nA": 455,
+          "nAb": 367,
+          "conf": 0.8065934065934066,
+          "w": 0.0503151608979321,
+          "base": 0.598252792214973
+        },
+        "table": {
+          "nA": 291,
+          "nAb": 241,
+          "conf": 0.8281786941580757
+        }
+      },
+      {
+        "rule": "{day=[18,24), month=may} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.903448275862069,
+        "test": {
+          "nA": 457,
+          "nAb": 416,
+          "conf": 0.9102844638949672,
+          "w": 0.0505363264403406,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 290,
+          "nAb": 262,
+          "conf": 0.903448275862069
+        }
+      },
+      {
+        "rule": "{age=>=50, day=>=24} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.6631205673758865,
+        "test": {
+          "nA": 450,
+          "nAb": 293,
+          "conf": 0.6511111111111111,
+          "w": 0.04976224704191087,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 282,
+          "nAb": 187,
+          "conf": 0.6631205673758865
+        }
+      },
+      {
+        "rule": "{loan=yes, month=may} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.9359430604982206,
+        "test": {
+          "nA": 397,
+          "nAb": 366,
+          "conf": 0.9219143576826196,
+          "w": 0.04390136016808581,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 281,
+          "nAb": 263,
+          "conf": 0.9359430604982206
+        }
+      },
+      {
+        "rule": "{balance=[21,280), day=[7,14)} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.5448028673835126,
+        "test": {
+          "nA": 523,
+          "nAb": 250,
+          "conf": 0.4780114722753346,
+          "w": 0.057834789339820857,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 279,
+          "nAb": 152,
+          "conf": 0.5448028673835126
+        }
+      },
+      {
+        "rule": "{balance=[21,280), job=blue-collar} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.5215827338129496,
+        "test": {
+          "nA": 407,
+          "nAb": 220,
+          "conf": 0.5405405405405406,
+          "w": 0.04500718788012827,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 278,
+          "nAb": 145,
+          "conf": 0.5215827338129496
+        }
+      },
+      {
+        "rule": "{contact=unknown, loan=yes} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7589928057553957,
+        "test": {
+          "nA": 404,
+          "nAb": 293,
+          "conf": 0.7252475247524752,
+          "w": 0.04467543956651554,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 278,
+          "nAb": 211,
+          "conf": 0.7589928057553957
+        }
+      },
+      {
+        "rule": "{contact=unknown, loan=yes} -> {education=secondary}",
+        "rhs_column": "education",
+        "target_train": 0.6834532374100719,
+        "test": {
+          "nA": 404,
+          "nAb": 253,
+          "conf": 0.6262376237623762,
+          "w": 0.04467543956651554,
+          "base": 0.5011611190976446
+        },
+        "table": {
+          "nA": 278,
+          "nAb": 190,
+          "conf": 0.6834532374100719
+        }
+      },
+      {
+        "rule": "{job=management, month=aug} -> {education=tertiary}",
+        "rhs_column": "education",
+        "target_train": 0.8981818181818182,
+        "test": {
+          "nA": 414,
+          "nAb": 373,
+          "conf": 0.9009661835748792,
+          "w": 0.045781267278558004,
+          "base": 0.3054296140661285
+        },
+        "table": {
+          "nA": 275,
+          "nAb": 247,
+          "conf": 0.8981818181818182
+        }
+      },
+      {
+        "rule": "{day=>=24, job=management} -> {education=tertiary}",
+        "rhs_column": "education",
+        "target_train": 0.8461538461538461,
+        "test": {
+          "nA": 398,
+          "nAb": 330,
+          "conf": 0.8291457286432161,
+          "w": 0.04401194293929006,
+          "base": 0.3054296140661285
+        },
+        "table": {
+          "nA": 273,
+          "nAb": 231,
+          "conf": 0.8461538461538461
+        }
+      },
+      {
+        "rule": "{contact=unknown, day=[14,18)} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.6236162361623616,
+        "test": {
+          "nA": 400,
+          "nAb": 270,
+          "conf": 0.675,
+          "w": 0.04423310848169855,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 271,
+          "nAb": 169,
+          "conf": 0.6236162361623616
+        }
+      },
+      {
+        "rule": "{age=[36,42), day=[7,14)} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.5131086142322098,
+        "test": {
+          "nA": 416,
+          "nAb": 198,
+          "conf": 0.47596153846153844,
+          "w": 0.04600243282096649,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 267,
+          "nAb": 137,
+          "conf": 0.5131086142322098
+        }
+      },
+      {
+        "rule": "{education=secondary, month=nov} -> {campaign=1}",
+        "rhs_column": "campaign",
+        "target_train": 0.550561797752809,
+        "test": {
+          "nA": 351,
+          "nAb": 186,
+          "conf": 0.5299145299145299,
+          "w": 0.03881455269269048,
+          "base": 0.3852703748755944
+        },
+        "table": {
+          "nA": 267,
+          "nAb": 147,
+          "conf": 0.550561797752809
+        }
+      },
+      {
+        "rule": "{age=<32, day=>=24} -> {marital=single}",
+        "rhs_column": "marital",
+        "target_train": 0.6654135338345865,
+        "test": {
+          "nA": 397,
+          "nAb": 267,
+          "conf": 0.672544080604534,
+          "w": 0.04390136016808581,
+          "base": 0.28408713922370893
+        },
+        "table": {
+          "nA": 266,
+          "nAb": 177,
+          "conf": 0.6654135338345865
+        }
+      },
+      {
+        "rule": "{marital=single, y=yes} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.6716981132075471,
+        "test": {
+          "nA": 403,
+          "nAb": 254,
+          "conf": 0.630272952853598,
+          "w": 0.04456485679531129,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 265,
+          "nAb": 178,
+          "conf": 0.6716981132075471
+        }
+      },
+      {
+        "rule": "{marital=single, y=yes} -> {education=tertiary}",
+        "rhs_column": "education",
+        "target_train": 0.49433962264150944,
+        "test": {
+          "nA": 403,
+          "nAb": 188,
+          "conf": 0.4665012406947891,
+          "w": 0.04456485679531129,
+          "base": 0.3054296140661285
+        },
+        "table": {
+          "nA": 265,
+          "nAb": 131,
+          "conf": 0.49433962264150944
+        }
+      },
+      {
+        "rule": "{marital=single, y=yes} -> {age=<32}",
+        "rhs_column": "age",
+        "target_train": 0.5056603773584906,
+        "test": {
+          "nA": 403,
+          "nAb": 223,
+          "conf": 0.5533498759305211,
+          "w": 0.04456485679531129,
+          "base": 0.1955103394891076
+        },
+        "table": {
+          "nA": 265,
+          "nAb": 134,
+          "conf": 0.5056603773584906
+        }
+      },
+      {
+        "rule": "{contact=telephone, marital=married} -> {age=>=50}",
+        "rhs_column": "age",
+        "target_train": 0.5576923076923077,
+        "test": {
+          "nA": 423,
+          "nAb": 222,
+          "conf": 0.524822695035461,
+          "w": 0.046776512219396216,
+          "base": 0.22669468096870507
+        },
+        "table": {
+          "nA": 260,
+          "nAb": 145,
+          "conf": 0.5576923076923077
+        }
+      },
+      {
+        "rule": "{balance=>=1905.2, day=[7,14)} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.6538461538461539,
+        "test": {
+          "nA": 350,
+          "nAb": 207,
+          "conf": 0.5914285714285714,
+          "w": 0.03870396992148623,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 260,
+          "nAb": 170,
+          "conf": 0.6538461538461539
+        }
+      },
+      {
+        "rule": "{balance=[280,717), job=blue-collar} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7992277992277992,
+        "test": {
+          "nA": 402,
+          "nAb": 309,
+          "conf": 0.7686567164179104,
+          "w": 0.044454274024107045,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 259,
+          "nAb": 207,
+          "conf": 0.7992277992277992
+        }
+      },
+      {
+        "rule": "{education=tertiary, y=yes} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.6911196911196911,
+        "test": {
+          "nA": 426,
+          "nAb": 284,
+          "conf": 0.6666666666666666,
+          "w": 0.047108260533008955,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 259,
+          "nAb": 179,
+          "conf": 0.6911196911196911
+        }
+      },
+      {
+        "rule": "{balance=[717,1905.2), job=blue-collar} -> {marital=married}",
+        "rhs_column": "marital",
+        "target_train": 0.7915057915057915,
+        "test": {
+          "nA": 363,
+          "nAb": 268,
+          "conf": 0.7382920110192838,
+          "w": 0.040141545947141435,
+          "base": 0.598252792214973
+        },
+        "table": {
+          "nA": 259,
+          "nAb": 205,
+          "conf": 0.7915057915057915
+        }
+      },
+      {
+        "rule": "{age=<32, day=[7,14)} -> {marital=single}",
+        "rhs_column": "marital",
+        "target_train": 0.694980694980695,
+        "test": {
+          "nA": 405,
+          "nAb": 257,
+          "conf": 0.6345679012345679,
+          "w": 0.044786022337719784,
+          "base": 0.28408713922370893
+        },
+        "table": {
+          "nA": 259,
+          "nAb": 180,
+          "conf": 0.694980694980695
+        }
+      },
+      {
+        "rule": "{day=[18,24), job=technician} -> {education=secondary}",
+        "rhs_column": "education",
+        "target_train": 0.7104247104247104,
+        "test": {
+          "nA": 356,
+          "nAb": 237,
+          "conf": 0.6657303370786517,
+          "w": 0.03936746654871171,
+          "base": 0.5011611190976446
+        },
+        "table": {
+          "nA": 259,
+          "nAb": 184,
+          "conf": 0.7104247104247104
+        }
+      },
+      {
+        "rule": "{age=>=50, month=aug} -> {marital=married}",
+        "rhs_column": "marital",
+        "target_train": 0.8443579766536965,
+        "test": {
+          "nA": 353,
+          "nAb": 306,
+          "conf": 0.8668555240793201,
+          "w": 0.03903571823509897,
+          "base": 0.598252792214973
+        },
+        "table": {
+          "nA": 257,
+          "nAb": 217,
+          "conf": 0.8443579766536965
+        }
+      },
+      {
+        "rule": "{age=[42,50), balance=<21} -> {marital=married}",
+        "rhs_column": "marital",
+        "target_train": 0.7665369649805448,
+        "test": {
+          "nA": 347,
+          "nAb": 235,
+          "conf": 0.6772334293948127,
+          "w": 0.03837222160787349,
+          "base": 0.598252792214973
+        },
+        "table": {
+          "nA": 257,
+          "nAb": 197,
+          "conf": 0.7665369649805448
+        }
+      },
+      {
+        "rule": "{age=[42,50), day=[18,24)} -> {marital=married}",
+        "rhs_column": "marital",
+        "target_train": 0.7391304347826086,
+        "test": {
+          "nA": 415,
+          "nAb": 289,
+          "conf": 0.6963855421686747,
+          "w": 0.04589185004976225,
+          "base": 0.598252792214973
+        },
+        "table": {
+          "nA": 253,
+          "nAb": 187,
+          "conf": 0.7391304347826086
+        }
+      },
+      {
+        "rule": "{job=technician, month=aug} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.8253968253968254,
+        "test": {
+          "nA": 367,
+          "nAb": 300,
+          "conf": 0.8174386920980926,
+          "w": 0.04058387703195842,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 252,
+          "nAb": 208,
+          "conf": 0.8253968253968254
+        }
+      },
+      {
+        "rule": "{age=[32,36), job=management} -> {education=tertiary}",
+        "rhs_column": "education",
+        "target_train": 0.8955823293172691,
+        "test": {
+          "nA": 416,
+          "nAb": 367,
+          "conf": 0.8822115384615384,
+          "w": 0.04600243282096649,
+          "base": 0.3054296140661285
+        },
+        "table": {
+          "nA": 249,
+          "nAb": 223,
+          "conf": 0.8955823293172691
+        }
+      },
+      {
+        "rule": "{housing=no, job=retired} -> {age=>=50}",
+        "rhs_column": "age",
+        "target_train": 0.9471544715447154,
+        "test": {
+          "nA": 358,
+          "nAb": 337,
+          "conf": 0.9413407821229051,
+          "w": 0.0395886320911202,
+          "base": 0.22669468096870507
+        },
+        "table": {
+          "nA": 246,
+          "nAb": 233,
+          "conf": 0.9471544715447154
+        }
+      },
+      {
+        "rule": "{age=[42,50), job=technician} -> {education=secondary}",
+        "rhs_column": "education",
+        "target_train": 0.7560975609756098,
+        "test": {
+          "nA": 292,
+          "nAb": 202,
+          "conf": 0.6917808219178082,
+          "w": 0.03229016919163994,
+          "base": 0.5011611190976446
+        },
+        "table": {
+          "nA": 246,
+          "nAb": 186,
+          "conf": 0.7560975609756098
+        }
+      },
+      {
+        "rule": "{job=blue-collar, marital=single} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7306122448979592,
+        "test": {
+          "nA": 391,
+          "nAb": 264,
+          "conf": 0.6751918158567775,
+          "w": 0.04323786354086034,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 245,
+          "nAb": 179,
+          "conf": 0.7306122448979592
+        }
+      },
+      {
+        "rule": "{job=blue-collar, marital=single} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.5142857142857142,
+        "test": {
+          "nA": 391,
+          "nAb": 176,
+          "conf": 0.45012787723785164,
+          "w": 0.04323786354086034,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 245,
+          "nAb": 126,
+          "conf": 0.5142857142857142
+        }
+      },
+      {
+        "rule": "{job=technician, month=may} -> {education=secondary}",
+        "rhs_column": "education",
+        "target_train": 0.7306122448979592,
+        "test": {
+          "nA": 423,
+          "nAb": 284,
+          "conf": 0.6713947990543735,
+          "w": 0.046776512219396216,
+          "base": 0.5011611190976446
+        },
+        "table": {
+          "nA": 245,
+          "nAb": 179,
+          "conf": 0.7306122448979592
+        }
+      },
+      {
+        "rule": "{contact=unknown, job=technician} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7355371900826446,
+        "test": {
+          "nA": 398,
+          "nAb": 299,
+          "conf": 0.7512562814070352,
+          "w": 0.04401194293929006,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 242,
+          "nAb": 178,
+          "conf": 0.7355371900826446
+        }
+      },
+      {
+        "rule": "{age=[32,36), contact=unknown} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.8049792531120332,
+        "test": {
+          "nA": 433,
+          "nAb": 360,
+          "conf": 0.8314087759815243,
+          "w": 0.04788233993143868,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 241,
+          "nAb": 194,
+          "conf": 0.8049792531120332
+        }
+      },
+      {
+        "rule": "{age=[32,36), contact=unknown} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.6970954356846473,
+        "test": {
+          "nA": 433,
+          "nAb": 332,
+          "conf": 0.766743648960739,
+          "w": 0.04788233993143868,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 241,
+          "nAb": 168,
+          "conf": 0.6970954356846473
+        }
+      },
+      {
+        "rule": "{contact=telephone, housing=no} -> {age=>=50}",
+        "rhs_column": "age",
+        "target_train": 0.5654008438818565,
+        "test": {
+          "nA": 359,
+          "nAb": 202,
+          "conf": 0.5626740947075209,
+          "w": 0.03969921486232445,
+          "base": 0.22669468096870507
+        },
+        "table": {
+          "nA": 237,
+          "nAb": 134,
+          "conf": 0.5654008438818565
+        }
+      },
+      {
+        "rule": "{job=retired, marital=married} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.7966101694915254,
+        "test": {
+          "nA": 344,
+          "nAb": 278,
+          "conf": 0.8081395348837209,
+          "w": 0.03804047329426075,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 236,
+          "nAb": 188,
+          "conf": 0.7966101694915254
+        }
+      },
+      {
+        "rule": "{balance=<21, job=blue-collar} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7542372881355932,
+        "test": {
+          "nA": 445,
+          "nAb": 321,
+          "conf": 0.7213483146067415,
+          "w": 0.04920933318588964,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 236,
+          "nAb": 178,
+          "conf": 0.7542372881355932
+        }
+      },
+      {
+        "rule": "{balance=<21, job=blue-collar} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.538135593220339,
+        "test": {
+          "nA": 445,
+          "nAb": 221,
+          "conf": 0.4966292134831461,
+          "w": 0.04920933318588964,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 236,
+          "nAb": 127,
+          "conf": 0.538135593220339
+        }
+      },
+      {
+        "rule": "{loan=yes, marital=single} -> {age=<32}",
+        "rhs_column": "age",
+        "target_train": 0.5063829787234042,
+        "test": {
+          "nA": 326,
+          "nAb": 140,
+          "conf": 0.4294478527607362,
+          "w": 0.03604998341258432,
+          "base": 0.1955103394891076
+        },
+        "table": {
+          "nA": 235,
+          "nAb": 119,
+          "conf": 0.5063829787234042
+        }
+      },
+      {
+        "rule": "{age=>=50, day=<7} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.6666666666666666,
+        "test": {
+          "nA": 362,
+          "nAb": 242,
+          "conf": 0.6685082872928176,
+          "w": 0.04003096317593719,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 231,
+          "nAb": 154,
+          "conf": 0.6666666666666666
+        }
+      },
+      {
+        "rule": "{day=[14,18), job=blue-collar} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.8484848484848485,
+        "test": {
+          "nA": 373,
+          "nAb": 300,
+          "conf": 0.8042895442359249,
+          "w": 0.0412473736591839,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 231,
+          "nAb": 196,
+          "conf": 0.8484848484848485
+        }
+      },
+      {
+        "rule": "{age=<32, balance=[717,1905.2)} -> {marital=single}",
+        "rhs_column": "marital",
+        "target_train": 0.6724890829694323,
+        "test": {
+          "nA": 345,
+          "nAb": 228,
+          "conf": 0.6608695652173913,
+          "w": 0.038151056065465,
+          "base": 0.28408713922370893
+        },
+        "table": {
+          "nA": 229,
+          "nAb": 154,
+          "conf": 0.6724890829694323
+        }
+      },
+      {
+        "rule": "{age=<32, job=management} -> {education=tertiary}",
+        "rhs_column": "education",
+        "target_train": 0.925764192139738,
+        "test": {
+          "nA": 351,
+          "nAb": 319,
+          "conf": 0.9088319088319088,
+          "w": 0.03881455269269048,
+          "base": 0.3054296140661285
+        },
+        "table": {
+          "nA": 229,
+          "nAb": 212,
+          "conf": 0.925764192139738
+        }
+      },
+      {
+        "rule": "{age=>=50, month=jul} -> {previous=0}",
+        "rhs_column": "previous",
+        "target_train": 0.9780701754385965,
+        "test": {
+          "nA": 324,
+          "nAb": 308,
+          "conf": 0.9506172839506173,
+          "w": 0.035828817870175826,
+          "base": 0.8180913413690147
+        },
+        "table": {
+          "nA": 228,
+          "nAb": 223,
+          "conf": 0.9780701754385965
+        }
+      },
+      {
+        "rule": "{age=[32,36), job=blue-collar} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.831858407079646,
+        "test": {
+          "nA": 353,
+          "nAb": 293,
+          "conf": 0.830028328611898,
+          "w": 0.03903571823509897,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 226,
+          "nAb": 188,
+          "conf": 0.831858407079646
+        }
+      },
+      {
+        "rule": "{age=[32,36), job=blue-collar} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.4911504424778761,
+        "test": {
+          "nA": 353,
+          "nAb": 194,
+          "conf": 0.5495750708215298,
+          "w": 0.03903571823509897,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 226,
+          "nAb": 111,
+          "conf": 0.4911504424778761
+        }
+      },
+      {
+        "rule": "{previous=>=4, y=no} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7288888888888889,
+        "test": {
+          "nA": 332,
+          "nAb": 223,
+          "conf": 0.6716867469879518,
+          "w": 0.0367134800398098,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 225,
+          "nAb": 164,
+          "conf": 0.7288888888888889
+        }
+      },
+      {
+        "rule": "{age=<32, job=blue-collar} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7777777777777778,
+        "test": {
+          "nA": 332,
+          "nAb": 268,
+          "conf": 0.8072289156626506,
+          "w": 0.0367134800398098,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 225,
+          "nAb": 175,
+          "conf": 0.7777777777777778
+        }
+      },
+      {
+        "rule": "{age=<32, job=blue-collar} -> {education=secondary}",
+        "rhs_column": "education",
+        "target_train": 0.6977777777777778,
+        "test": {
+          "nA": 332,
+          "nAb": 223,
+          "conf": 0.6716867469879518,
+          "w": 0.0367134800398098,
+          "base": 0.5011611190976446
+        },
+        "table": {
+          "nA": 225,
+          "nAb": 157,
+          "conf": 0.6977777777777778
+        }
+      },
+      {
+        "rule": "{month=feb, poutcome=unknown} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.7130044843049327,
+        "test": {
+          "nA": 350,
+          "nAb": 229,
+          "conf": 0.6542857142857142,
+          "w": 0.03870396992148623,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 223,
+          "nAb": 159,
+          "conf": 0.7130044843049327
+        }
+      },
+      {
+        "rule": "{education=secondary, month=apr} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7937219730941704,
+        "test": {
+          "nA": 314,
+          "nAb": 232,
+          "conf": 0.7388535031847133,
+          "w": 0.03472299015813336,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 223,
+          "nAb": 177,
+          "conf": 0.7937219730941704
+        }
+      },
+      {
+        "rule": "{balance=<21, job=technician} -> {education=secondary}",
+        "rhs_column": "education",
+        "target_train": 0.751131221719457,
+        "test": {
+          "nA": 306,
+          "nAb": 212,
+          "conf": 0.6928104575163399,
+          "w": 0.033838327988499395,
+          "base": 0.5011611190976446
+        },
+        "table": {
+          "nA": 221,
+          "nAb": 166,
+          "conf": 0.751131221719457
+        }
+      },
+      {
+        "rule": "{day=>=24, month=aug} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.8669724770642202,
+        "test": {
+          "nA": 306,
+          "nAb": 256,
+          "conf": 0.8366013071895425,
+          "w": 0.033838327988499395,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 218,
+          "nAb": 189,
+          "conf": 0.8669724770642202
+        }
+      },
+      {
+        "rule": "{day=>=24, month=aug} -> {campaign=>=4}",
+        "rhs_column": "campaign",
+        "target_train": 0.6238532110091743,
+        "test": {
+          "nA": 306,
+          "nAb": 196,
+          "conf": 0.6405228758169934,
+          "w": 0.033838327988499395,
+          "base": 0.21497290722105497
+        },
+        "table": {
+          "nA": 218,
+          "nAb": 136,
+          "conf": 0.6238532110091743
+        }
+      },
+      {
+        "rule": "{age=[36,42), loan=yes} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7110091743119266,
+        "test": {
+          "nA": 272,
+          "nAb": 181,
+          "conf": 0.6654411764705882,
+          "w": 0.030078513767555014,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 218,
+          "nAb": 155,
+          "conf": 0.7110091743119266
+        }
+      },
+      {
+        "rule": "{age=[36,42), loan=yes} -> {education=secondary}",
+        "rhs_column": "education",
+        "target_train": 0.6513761467889908,
+        "test": {
+          "nA": 272,
+          "nAb": 165,
+          "conf": 0.6066176470588235,
+          "w": 0.030078513767555014,
+          "base": 0.5011611190976446
+        },
+        "table": {
+          "nA": 218,
+          "nAb": 142,
+          "conf": 0.6513761467889908
+        }
+      },
+      {
+        "rule": "{age=<32, loan=yes} -> {education=secondary}",
+        "rhs_column": "education",
+        "target_train": 0.7018348623853211,
+        "test": {
+          "nA": 281,
+          "nAb": 170,
+          "conf": 0.604982206405694,
+          "w": 0.031073758708393233,
+          "base": 0.5011611190976446
+        },
+        "table": {
+          "nA": 218,
+          "nAb": 153,
+          "conf": 0.7018348623853211
+        }
+      },
+      {
+        "rule": "{age=<32, job=technician} -> {marital=single}",
+        "rhs_column": "marital",
+        "target_train": 0.7004608294930875,
+        "test": {
+          "nA": 288,
+          "nAb": 212,
+          "conf": 0.7361111111111112,
+          "w": 0.03184783810682296,
+          "base": 0.28408713922370893
+        },
+        "table": {
+          "nA": 217,
+          "nAb": 152,
+          "conf": 0.7004608294930875
+        }
+      },
+      {
+        "rule": "{balance=>=1905.2, y=yes} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.6869158878504673,
+        "test": {
+          "nA": 309,
+          "nAb": 217,
+          "conf": 0.7022653721682848,
+          "w": 0.03417007630211213,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 214,
+          "nAb": 147,
+          "conf": 0.6869158878504673
+        }
+      },
+      {
+        "rule": "{age=[36,42), job=technician} -> {education=secondary}",
+        "rhs_column": "education",
+        "target_train": 0.719626168224299,
+        "test": {
+          "nA": 319,
+          "nAb": 227,
+          "conf": 0.7115987460815048,
+          "w": 0.0352759040141546,
+          "base": 0.5011611190976446
+        },
+        "table": {
+          "nA": 214,
+          "nAb": 154,
+          "conf": 0.719626168224299
+        }
+      },
+      {
+        "rule": "{marital=single, month=jul} -> {age=<32}",
+        "rhs_column": "age",
+        "target_train": 0.5046728971962616,
+        "test": {
+          "nA": 341,
+          "nAb": 149,
+          "conf": 0.436950146627566,
+          "w": 0.03770872498064801,
+          "base": 0.1955103394891076
+        },
+        "table": {
+          "nA": 214,
+          "nAb": 108,
+          "conf": 0.5046728971962616
+        }
+      },
+      {
+        "rule": "{balance=[280,717), day=[14,18)} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7298578199052133,
+        "test": {
+          "nA": 279,
+          "nAb": 206,
+          "conf": 0.7383512544802867,
+          "w": 0.03085259316598474,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 211,
+          "nAb": 154,
+          "conf": 0.7298578199052133
+        }
+      },
+      {
+        "rule": "{balance=[717,1905.2), job=technician} -> {education=secondary}",
+        "rhs_column": "education",
+        "target_train": 0.6904761904761905,
+        "test": {
+          "nA": 290,
+          "nAb": 176,
+          "conf": 0.6068965517241379,
+          "w": 0.03206900364923145,
+          "base": 0.5011611190976446
+        },
+        "table": {
+          "nA": 210,
+          "nAb": 145,
+          "conf": 0.6904761904761905
+        }
+      },
+      {
+        "rule": "{balance=>=1905.2, day=>=24} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.5933014354066986,
+        "test": {
+          "nA": 338,
+          "nAb": 189,
+          "conf": 0.5591715976331361,
+          "w": 0.037376976667035273,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 209,
+          "nAb": 124,
+          "conf": 0.5933014354066986
+        }
+      },
+      {
+        "rule": "{age=>=50, job=blue-collar} -> {marital=married}",
+        "rhs_column": "marital",
+        "target_train": 0.8762376237623762,
+        "test": {
+          "nA": 339,
+          "nAb": 270,
+          "conf": 0.7964601769911505,
+          "w": 0.037487559438239525,
+          "base": 0.598252792214973
+        },
+        "table": {
+          "nA": 202,
+          "nAb": 177,
+          "conf": 0.8762376237623762
+        }
+      },
+      {
+        "rule": "{job=services, month=may} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.91,
+        "test": {
+          "nA": 322,
+          "nAb": 300,
+          "conf": 0.9316770186335404,
+          "w": 0.03560765232776733,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 200,
+          "nAb": 182,
+          "conf": 0.91
+        }
+      },
+      {
+        "rule": "{marital=divorced, month=may} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.88,
+        "test": {
+          "nA": 357,
+          "nAb": 305,
+          "conf": 0.8543417366946778,
+          "w": 0.039478049319915956,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 200,
+          "nAb": 176,
+          "conf": 0.88
+        }
+      },
+      {
+        "rule": "{balance=[21,280), job=technician} -> {education=secondary}",
+        "rhs_column": "education",
+        "target_train": 0.7272727272727273,
+        "test": {
+          "nA": 320,
+          "nAb": 219,
+          "conf": 0.684375,
+          "w": 0.03538648678535884,
+          "base": 0.5011611190976446
+        },
+        "table": {
+          "nA": 198,
+          "nAb": 144,
+          "conf": 0.7272727272727273
+        }
+      },
+      {
+        "rule": "{marital=single, month=aug} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.8527918781725888,
+        "test": {
+          "nA": 326,
+          "nAb": 268,
+          "conf": 0.8220858895705522,
+          "w": 0.03604998341258432,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 197,
+          "nAb": 168,
+          "conf": 0.8527918781725888
+        }
+      },
+      {
+        "rule": "{marital=single, month=aug} -> {education=tertiary}",
+        "rhs_column": "education",
+        "target_train": 0.649746192893401,
+        "test": {
+          "nA": 326,
+          "nAb": 171,
+          "conf": 0.5245398773006135,
+          "w": 0.03604998341258432,
+          "base": 0.3054296140661285
+        },
+        "table": {
+          "nA": 197,
+          "nAb": 128,
+          "conf": 0.649746192893401
+        }
+      },
+      {
+        "rule": "{balance=[21,280), month=aug} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.8652849740932642,
+        "test": {
+          "nA": 299,
+          "nAb": 255,
+          "conf": 0.8528428093645485,
+          "w": 0.033064248590069664,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 193,
+          "nAb": 167,
+          "conf": 0.8652849740932642
+        }
+      },
+      {
+        "rule": "{contact=unknown, job=admin.} -> {education=secondary}",
+        "rhs_column": "education",
+        "target_train": 0.8848167539267016,
+        "test": {
+          "nA": 311,
+          "nAb": 259,
+          "conf": 0.8327974276527331,
+          "w": 0.03439124184452062,
+          "base": 0.5011611190976446
+        },
+        "table": {
+          "nA": 191,
+          "nAb": 169,
+          "conf": 0.8848167539267016
+        }
+      },
+      {
+        "rule": "{contact=unknown, job=admin.} -> {month=may}",
+        "rhs_column": "month",
+        "target_train": 0.6020942408376964,
+        "test": {
+          "nA": 311,
+          "nAb": 204,
+          "conf": 0.6559485530546624,
+          "w": 0.03439124184452062,
+          "base": 0.3099635076855026
+        },
+        "table": {
+          "nA": 191,
+          "nAb": 115,
+          "conf": 0.6020942408376964
+        }
+      },
+      {
+        "rule": "{poutcome=other, y=no} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7473684210526316,
+        "test": {
+          "nA": 291,
+          "nAb": 205,
+          "conf": 0.7044673539518901,
+          "w": 0.032179586420435696,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 190,
+          "nAb": 142,
+          "conf": 0.7473684210526316
+        }
+      },
+      {
+        "rule": "{day=[18,24), education=primary} -> {marital=married}",
+        "rhs_column": "marital",
+        "target_train": 0.8263157894736842,
+        "test": {
+          "nA": 301,
+          "nAb": 230,
+          "conf": 0.7641196013289037,
+          "w": 0.03328541413247816,
+          "base": 0.598252792214973
+        },
+        "table": {
+          "nA": 190,
+          "nAb": 157,
+          "conf": 0.8263157894736842
+        }
+      },
+      {
+        "rule": "{job=technician, loan=yes} -> {education=secondary}",
+        "rhs_column": "education",
+        "target_train": 0.7606382978723404,
+        "test": {
+          "nA": 264,
+          "nAb": 187,
+          "conf": 0.7083333333333334,
+          "w": 0.029193851597921042,
+          "base": 0.5011611190976446
+        },
+        "table": {
+          "nA": 188,
+          "nAb": 143,
+          "conf": 0.7606382978723404
+        }
+      },
+      {
+        "rule": "{age=>=50, contact=telephone} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.7243243243243244,
+        "test": {
+          "nA": 275,
+          "nAb": 202,
+          "conf": 0.7345454545454545,
+          "w": 0.030410262081167753,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 185,
+          "nAb": 134,
+          "conf": 0.7243243243243244
+        }
+      },
+      {
+        "rule": "{age=>=50, y=yes} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.8206521739130435,
+        "test": {
+          "nA": 288,
+          "nAb": 225,
+          "conf": 0.78125,
+          "w": 0.03184783810682296,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 184,
+          "nAb": 151,
+          "conf": 0.8206521739130435
+        }
+      },
+      {
+        "rule": "{contact=cellular, job=retired} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.8315217391304348,
+        "test": {
+          "nA": 260,
+          "nAb": 225,
+          "conf": 0.8653846153846154,
+          "w": 0.02875152051310406,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 184,
+          "nAb": 153,
+          "conf": 0.8315217391304348
+        }
+      },
+      {
+        "rule": "{age=>=50, month=jun} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.7704918032786885,
+        "test": {
+          "nA": 281,
+          "nAb": 216,
+          "conf": 0.7686832740213523,
+          "w": 0.031073758708393233,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 183,
+          "nAb": 141,
+          "conf": 0.7704918032786885
+        }
+      },
+      {
+        "rule": "{job=management, month=jul} -> {education=tertiary}",
+        "rhs_column": "education",
+        "target_train": 0.850828729281768,
+        "test": {
+          "nA": 287,
+          "nAb": 221,
+          "conf": 0.7700348432055749,
+          "w": 0.03173725533561871,
+          "base": 0.3054296140661285
+        },
+        "table": {
+          "nA": 181,
+          "nAb": 154,
+          "conf": 0.850828729281768
+        }
+      },
+      {
+        "rule": "{month=may, pdays=>=325} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.9325842696629213,
+        "test": {
+          "nA": 291,
+          "nAb": 269,
+          "conf": 0.9243986254295533,
+          "w": 0.032179586420435696,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 178,
+          "nAb": 166,
+          "conf": 0.9325842696629213
+        }
+      },
+      {
+        "rule": "{pdays=[195,325), poutcome=failure} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.864406779661017,
+        "test": {
+          "nA": 277,
+          "nAb": 221,
+          "conf": 0.7978339350180506,
+          "w": 0.030631427623576245,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 177,
+          "nAb": 153,
+          "conf": 0.864406779661017
+        }
+      },
+      {
+        "rule": "{contact=unknown, job=services} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7670454545454546,
+        "test": {
+          "nA": 286,
+          "nAb": 210,
+          "conf": 0.7342657342657343,
+          "w": 0.03162667256441446,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 176,
+          "nAb": 135,
+          "conf": 0.7670454545454546
+        }
+      },
+      {
+        "rule": "{age=<32, y=yes} -> {marital=single}",
+        "rhs_column": "marital",
+        "target_train": 0.783625730994152,
+        "test": {
+          "nA": 279,
+          "nAb": 223,
+          "conf": 0.7992831541218638,
+          "w": 0.03085259316598474,
+          "base": 0.28408713922370893
+        },
+        "table": {
+          "nA": 171,
+          "nAb": 134,
+          "conf": 0.783625730994152
+        }
+      },
+      {
+        "rule": "{job=management, y=yes} -> {education=tertiary}",
+        "rhs_column": "education",
+        "target_train": 0.8690476190476191,
+        "test": {
+          "nA": 285,
+          "nAb": 250,
+          "conf": 0.8771929824561403,
+          "w": 0.03151608979321022,
+          "base": 0.3054296140661285
+        },
+        "table": {
+          "nA": 168,
+          "nAb": 146,
+          "conf": 0.8690476190476191
+        }
+      },
+      {
+        "rule": "{age=[32,36), day=[14,18)} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.8098159509202454,
+        "test": {
+          "nA": 194,
+          "nAb": 148,
+          "conf": 0.7628865979381443,
+          "w": 0.0214530576136238,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 163,
+          "nAb": 132,
+          "conf": 0.8098159509202454
+        }
+      },
+      {
+        "rule": "{education=secondary, pdays=>=325} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.8703703703703703,
+        "test": {
+          "nA": 245,
+          "nAb": 211,
+          "conf": 0.8612244897959184,
+          "w": 0.027092778945040363,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 162,
+          "nAb": 141,
+          "conf": 0.8703703703703703
+        }
+      },
+      {
+        "rule": "{day=[18,24), job=admin.} -> {education=secondary}",
+        "rhs_column": "education",
+        "target_train": 0.8509316770186336,
+        "test": {
+          "nA": 212,
+          "nAb": 174,
+          "conf": 0.8207547169811321,
+          "w": 0.023443547495300233,
+          "base": 0.5011611190976446
+        },
+        "table": {
+          "nA": 161,
+          "nAb": 137,
+          "conf": 0.8509316770186336
+        }
+      },
+      {
+        "rule": "{age=[36,42), education=primary} -> {marital=married}",
+        "rhs_column": "marital",
+        "target_train": 0.8625,
+        "test": {
+          "nA": 256,
+          "nAb": 203,
+          "conf": 0.79296875,
+          "w": 0.028309189428287074,
+          "base": 0.598252792214973
+        },
+        "table": {
+          "nA": 160,
+          "nAb": 138,
+          "conf": 0.8625
+        }
+      },
+      {
+        "rule": "{age=[36,42), education=primary} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.76875,
+        "test": {
+          "nA": 256,
+          "nAb": 184,
+          "conf": 0.71875,
+          "w": 0.028309189428287074,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 160,
+          "nAb": 123,
+          "conf": 0.76875
+        }
+      },
+      {
+        "rule": "{marital=married, pdays=>=325} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.8805031446540881,
+        "test": {
+          "nA": 241,
+          "nAb": 211,
+          "conf": 0.8755186721991701,
+          "w": 0.026650447860223376,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 159,
+          "nAb": 140,
+          "conf": 0.8805031446540881
+        }
+      },
+      {
+        "rule": "{balance=[280,717), month=aug} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.8481012658227848,
+        "test": {
+          "nA": 259,
+          "nAb": 213,
+          "conf": 0.8223938223938224,
+          "w": 0.02864093774189981,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 158,
+          "nAb": 134,
+          "conf": 0.8481012658227848
+        }
+      },
+      {
+        "rule": "{age=[32,36), month=aug} -> {housing=no}",
+        "rhs_column": "housing",
+        "target_train": 0.8291139240506329,
+        "test": {
+          "nA": 255,
+          "nAb": 194,
+          "conf": 0.7607843137254902,
+          "w": 0.028198606657082827,
+          "base": 0.44763905783478936
+        },
+        "table": {
+          "nA": 158,
+          "nAb": 131,
+          "conf": 0.8291139240506329
+        }
+      },
+      {
+        "rule": "{day=[14,18), month=apr} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.8717948717948718,
+        "test": {
+          "nA": 227,
+          "nAb": 191,
+          "conf": 0.8414096916299559,
+          "w": 0.02510228906336393,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 156,
+          "nAb": 136,
+          "conf": 0.8717948717948718
+        }
+      },
+      {
+        "rule": "{job=management, marital=divorced} -> {education=tertiary}",
+        "rhs_column": "education",
+        "target_train": 0.8627450980392157,
+        "test": {
+          "nA": 233,
+          "nAb": 196,
+          "conf": 0.8412017167381974,
+          "w": 0.025765785690589404,
+          "base": 0.3054296140661285
+        },
+        "table": {
+          "nA": 153,
+          "nAb": 132,
+          "conf": 0.8627450980392157
+        }
+      },
+      {
+        "rule": "{age=[32,36), poutcome=failure} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7635135135135135,
+        "test": {
+          "nA": 214,
+          "nAb": 157,
+          "conf": 0.7336448598130841,
+          "w": 0.023664713037708725,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 148,
+          "nAb": 113,
+          "conf": 0.7635135135135135
+        }
+      },
+      {
+        "rule": "{day=[14,18), poutcome=failure} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.7913669064748201,
+        "test": {
+          "nA": 191,
+          "nAb": 155,
+          "conf": 0.8115183246073299,
+          "w": 0.02112130930001106,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 139,
+          "nAb": 110,
+          "conf": 0.7913669064748201
+        }
+      },
+      {
+        "rule": "{day=[14,18), job=admin.} -> {education=secondary}",
+        "rhs_column": "education",
+        "target_train": 0.8560606060606061,
+        "test": {
+          "nA": 154,
+          "nAb": 127,
+          "conf": 0.8246753246753247,
+          "w": 0.01702974676545394,
+          "base": 0.5011611190976446
+        },
+        "table": {
+          "nA": 132,
+          "nAb": 113,
+          "conf": 0.8560606060606061
+        }
+      },
+      {
+        "rule": "{campaign=>=4, job=admin.} -> {education=secondary}",
+        "rhs_column": "education",
+        "target_train": 0.875968992248062,
+        "test": {
+          "nA": 176,
+          "nAb": 147,
+          "conf": 0.8352272727272727,
+          "w": 0.019462567731947364,
+          "base": 0.5011611190976446
+        },
+        "table": {
+          "nA": 129,
+          "nAb": 113,
+          "conf": 0.875968992248062
+        }
+      },
+      {
+        "rule": "{job=admin., loan=yes} -> {education=secondary}",
+        "rhs_column": "education",
+        "target_train": 0.8604651162790697,
+        "test": {
+          "nA": 195,
+          "nAb": 175,
+          "conf": 0.8974358974358975,
+          "w": 0.021563640384828043,
+          "base": 0.5011611190976446
+        },
+        "table": {
+          "nA": 129,
+          "nAb": 111,
+          "conf": 0.8604651162790697
+        }
+      },
+      {
+        "rule": "{job=blue-collar, poutcome=failure} -> {housing=yes}",
+        "rhs_column": "housing",
+        "target_train": 0.9069767441860465,
+        "test": {
+          "nA": 223,
+          "nAb": 196,
+          "conf": 0.8789237668161435,
+          "w": 0.02465995797854694,
+          "base": 0.5523609421652107
+        },
+        "table": {
+          "nA": 129,
+          "nAb": 117,
+          "conf": 0.9069767441860465
+        }
+      },
+      {
+        "rule": "{age=<32, job=services} -> {education=secondary}",
+        "rhs_column": "education",
+        "target_train": 0.890625,
+        "test": {
+          "nA": 191,
+          "nAb": 167,
+          "conf": 0.8743455497382199,
+          "w": 0.02112130930001106,
+          "base": 0.5011611190976446
+        },
+        "table": {
+          "nA": 128,
+          "nAb": 114,
+          "conf": 0.890625
+        }
+      }
+    ],
+    "heldout": [
+      {
+        "rule": "{education=tertiary} -> {job=management}",
+        "rhs_column": "job",
+        "target_train": 0.5928853754940712,
+        "test": {
+          "nA": 2762,
+          "nAb": 1600,
+          "conf": 0.5792903692976105,
+          "w": 0.3054296140661285,
+          "base": 0.2165210660179144
+        },
+        "table": {
+          "nA": 1771,
+          "nAb": 1050,
+          "conf": 0.5928853754940712
+        }
+      },
+      {
+        "rule": "{month=may} -> {contact=unknown}",
+        "rhs_column": "contact",
+        "target_train": 0.5543478260869565,
+        "test": {
+          "nA": 2803,
+          "nAb": 1655,
+          "conf": 0.5904388155547627,
+          "w": 0.3099635076855026,
+          "base": 0.2913856021231892
+        },
+        "table": {
+          "nA": 1748,
+          "nAb": 969,
+          "conf": 0.5543478260869565
+        }
+      },
+      {
+        "rule": "{month=jul} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.823721436343852,
+        "test": {
+          "nA": 1358,
+          "nAb": 1122,
+          "conf": 0.8262150220913107,
+          "w": 0.15017140329536657,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 919,
+          "nAb": 757,
+          "conf": 0.823721436343852
+        }
+      },
+      {
+        "rule": "{education=primary} -> {job=blue-collar}",
+        "rhs_column": "job",
+        "target_train": 0.5369515011547344,
+        "test": {
+          "nA": 1375,
+          "nAb": 777,
+          "conf": 0.5650909090909091,
+          "w": 0.15205131040583877,
+          "base": 0.21298241733937853
+        },
+        "table": {
+          "nA": 866,
+          "nAb": 465,
+          "conf": 0.5369515011547344
+        }
+      },
+      {
+        "rule": "{month=aug} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9584323040380047,
+        "test": {
+          "nA": 1281,
+          "nAb": 1213,
+          "conf": 0.9469164715066355,
+          "w": 0.1416565299126396,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 842,
+          "nAb": 807,
+          "conf": 0.9584323040380047
+        }
+      },
+      {
+        "rule": "{month=jun} -> {contact=unknown}",
+        "rhs_column": "contact",
+        "target_train": 0.8594594594594595,
+        "test": {
+          "nA": 1023,
+          "nAb": 865,
+          "conf": 0.8455522971652004,
+          "w": 0.11312617494194405,
+          "base": 0.2913856021231892
+        },
+        "table": {
+          "nA": 740,
+          "nAb": 636,
+          "conf": 0.8594594594594595
+        }
+      },
+      {
+        "rule": "{y=yes} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8513323983169705,
+        "test": {
+          "nA": 1091,
+          "nAb": 890,
+          "conf": 0.8157653528872594,
+          "w": 0.1206458033838328,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 713,
+          "nAb": 607,
+          "conf": 0.8513323983169705
+        }
+      },
+      {
+        "rule": "{poutcome=failure} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9310872894333844,
+        "test": {
+          "nA": 1000,
+          "nAb": 924,
+          "conf": 0.924,
+          "w": 0.11058277120424638,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 653,
+          "nAb": 608,
+          "conf": 0.9310872894333844
+        }
+      },
+      {
+        "rule": "{month=nov} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.912639405204461,
+        "test": {
+          "nA": 797,
+          "nAb": 703,
+          "conf": 0.8820577164366374,
+          "w": 0.08813446864978436,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 538,
+          "nAb": 491,
+          "conf": 0.912639405204461
+        }
+      },
+      {
+        "rule": "{month=nov} -> {day=[18,24)}",
+        "rhs_column": "day",
+        "target_train": 0.7695167286245354,
+        "test": {
+          "nA": 797,
+          "nAb": 591,
+          "conf": 0.7415307402760352,
+          "w": 0.08813446864978436,
+          "base": 0.23023332964724097
+        },
+        "table": {
+          "nA": 538,
+          "nAb": 414,
+          "conf": 0.7695167286245354
+        }
+      },
+      {
+        "rule": "{month=apr} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9458128078817734,
+        "test": {
+          "nA": 588,
+          "nAb": 550,
+          "conf": 0.935374149659864,
+          "w": 0.06502266946809687,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 406,
+          "nAb": 384,
+          "conf": 0.9458128078817734
+        }
+      },
+      {
+        "rule": "{previous=[2,4)} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9382716049382716,
+        "test": {
+          "nA": 656,
+          "nAb": 593,
+          "conf": 0.9039634146341463,
+          "w": 0.07254229790998562,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 405,
+          "nAb": 380,
+          "conf": 0.9382716049382716
+        }
+      },
+      {
+        "rule": "{previous=[2,4)} -> {poutcome=failure}",
+        "rhs_column": "poutcome",
+        "target_train": 0.6518518518518519,
+        "test": {
+          "nA": 656,
+          "nAb": 413,
+          "conf": 0.6295731707317073,
+          "w": 0.07254229790998562,
+          "base": 0.11058277120424638
+        },
+        "table": {
+          "nA": 405,
+          "nAb": 264,
+          "conf": 0.6518518518518519
+        }
+      },
+      {
+        "rule": "{previous=[1,2)} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.931758530183727,
+        "test": {
+          "nA": 552,
+          "nAb": 512,
+          "conf": 0.927536231884058,
+          "w": 0.061041689704744,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 381,
+          "nAb": 355,
+          "conf": 0.931758530183727
+        }
+      },
+      {
+        "rule": "{previous=[1,2)} -> {poutcome=failure}",
+        "rhs_column": "poutcome",
+        "target_train": 0.6115485564304461,
+        "test": {
+          "nA": 552,
+          "nAb": 350,
+          "conf": 0.6340579710144928,
+          "w": 0.061041689704744,
+          "base": 0.11058277120424638
+        },
+        "table": {
+          "nA": 381,
+          "nAb": 233,
+          "conf": 0.6115485564304461
+        }
+      },
+      {
+        "rule": "{month=feb} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8761329305135952,
+        "test": {
+          "nA": 537,
+          "nAb": 481,
+          "conf": 0.8957169459962756,
+          "w": 0.059382948136680304,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 331,
+          "nAb": 290,
+          "conf": 0.8761329305135952
+        }
+      },
+      {
+        "rule": "{month=feb} -> {day=<7}",
+        "rhs_column": "day",
+        "target_train": 0.7371601208459214,
+        "test": {
+          "nA": 537,
+          "nAb": 400,
+          "conf": 0.74487895716946,
+          "w": 0.059382948136680304,
+          "base": 0.17660068561318146
+        },
+        "table": {
+          "nA": 331,
+          "nAb": 244,
+          "conf": 0.7371601208459214
+        }
+      },
+      {
+        "rule": "{previous=>=4} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.875,
+        "test": {
+          "nA": 437,
+          "nAb": 395,
+          "conf": 0.9038901601830663,
+          "w": 0.04832467101625567,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 296,
+          "nAb": 259,
+          "conf": 0.875
+        }
+      },
+      {
+        "rule": "{previous=>=4} -> {poutcome=failure}",
+        "rhs_column": "poutcome",
+        "target_train": 0.527027027027027,
+        "test": {
+          "nA": 437,
+          "nAb": 237,
+          "conf": 0.5423340961098398,
+          "w": 0.04832467101625567,
+          "base": 0.11058277120424638
+        },
+        "table": {
+          "nA": 296,
+          "nAb": 156,
+          "conf": 0.527027027027027
+        }
+      },
+      {
+        "rule": "{pdays=>=325} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8941605839416058,
+        "test": {
+          "nA": 440,
+          "nAb": 398,
+          "conf": 0.9045454545454545,
+          "w": 0.04865641932986841,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 274,
+          "nAb": 245,
+          "conf": 0.8941605839416058
+        }
+      },
+      {
+        "rule": "{pdays=>=325} -> {poutcome=failure}",
+        "rhs_column": "poutcome",
+        "target_train": 0.708029197080292,
+        "test": {
+          "nA": 440,
+          "nAb": 299,
+          "conf": 0.6795454545454546,
+          "w": 0.04865641932986841,
+          "base": 0.11058277120424638
+        },
+        "table": {
+          "nA": 274,
+          "nAb": 194,
+          "conf": 0.708029197080292
+        }
+      },
+      {
+        "rule": "{pdays=<127.25} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9261992619926199,
+        "test": {
+          "nA": 394,
+          "nAb": 348,
+          "conf": 0.883248730964467,
+          "w": 0.04356961185447307,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 271,
+          "nAb": 251,
+          "conf": 0.9261992619926199
+        }
+      },
+      {
+        "rule": "{pdays=<127.25} -> {poutcome=failure}",
+        "rhs_column": "poutcome",
+        "target_train": 0.45018450184501846,
+        "test": {
+          "nA": 394,
+          "nAb": 169,
+          "conf": 0.4289340101522843,
+          "w": 0.04356961185447307,
+          "base": 0.11058277120424638
+        },
+        "table": {
+          "nA": 271,
+          "nAb": 122,
+          "conf": 0.45018450184501846
+        }
+      },
+      {
+        "rule": "{pdays=[127.25,195)} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9182156133828996,
+        "test": {
+          "nA": 424,
+          "nAb": 392,
+          "conf": 0.9245283018867925,
+          "w": 0.04688709499060047,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 269,
+          "nAb": 247,
+          "conf": 0.9182156133828996
+        }
+      },
+      {
+        "rule": "{pdays=[127.25,195)} -> {poutcome=failure}",
+        "rhs_column": "poutcome",
+        "target_train": 0.5947955390334573,
+        "test": {
+          "nA": 424,
+          "nAb": 255,
+          "conf": 0.6014150943396226,
+          "w": 0.04688709499060047,
+          "base": 0.11058277120424638
+        },
+        "table": {
+          "nA": 269,
+          "nAb": 160,
+          "conf": 0.5947955390334573
+        }
+      },
+      {
+        "rule": "{pdays=[195,325)} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9365671641791045,
+        "test": {
+          "nA": 387,
+          "nAb": 362,
+          "conf": 0.9354005167958657,
+          "w": 0.042795532456043346,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 268,
+          "nAb": 251,
+          "conf": 0.9365671641791045
+        }
+      },
+      {
+        "rule": "{pdays=[195,325)} -> {poutcome=failure}",
+        "rhs_column": "poutcome",
+        "target_train": 0.6604477611940298,
+        "test": {
+          "nA": 387,
+          "nAb": 277,
+          "conf": 0.7157622739018088,
+          "w": 0.042795532456043346,
+          "base": 0.11058277120424638
+        },
+        "table": {
+          "nA": 268,
+          "nAb": 177,
+          "conf": 0.6604477611940298
+        }
+      },
+      {
+        "rule": "{poutcome=other} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8903508771929824,
+        "test": {
+          "nA": 343,
+          "nAb": 305,
+          "conf": 0.8892128279883382,
+          "w": 0.03792989052305651,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 228,
+          "nAb": 203,
+          "conf": 0.8903508771929824
+        }
+      },
+      {
+        "rule": "{poutcome=success} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.91,
+        "test": {
+          "nA": 301,
+          "nAb": 270,
+          "conf": 0.8970099667774086,
+          "w": 0.03328541413247816,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 200,
+          "nAb": 182,
+          "conf": 0.91
+        }
+      },
+      {
+        "rule": "{month=jan} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9119170984455959,
+        "test": {
+          "nA": 268,
+          "nAb": 235,
+          "conf": 0.8768656716417911,
+          "w": 0.02963618268273803,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 193,
+          "nAb": 176,
+          "conf": 0.9119170984455959
+        }
+      },
+      {
+        "rule": "{month=jan} -> {day=>=24}",
+        "rhs_column": "day",
+        "target_train": 0.8911917098445595,
+        "test": {
+          "nA": 268,
+          "nAb": 246,
+          "conf": 0.917910447761194,
+          "w": 0.02963618268273803,
+          "base": 0.20579453721110252
+        },
+        "table": {
+          "nA": 193,
+          "nAb": 172,
+          "conf": 0.8911917098445595
+        }
+      },
+      {
+        "rule": "{marital=married, month=may} -> {contact=unknown}",
+        "rhs_column": "contact",
+        "target_train": 0.5859683794466403,
+        "test": {
+          "nA": 1615,
+          "nAb": 996,
+          "conf": 0.6167182662538699,
+          "w": 0.1785911754948579,
+          "base": 0.2913856021231892
+        },
+        "table": {
+          "nA": 1012,
+          "nAb": 593,
+          "conf": 0.5859683794466403
+        }
+      },
+      {
+        "rule": "{education=tertiary, housing=no} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8281081081081081,
+        "test": {
+          "nA": 1418,
+          "nAb": 1181,
+          "conf": 0.8328631875881524,
+          "w": 0.15680636956762137,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 925,
+          "nAb": 766,
+          "conf": 0.8281081081081081
+        }
+      },
+      {
+        "rule": "{education=tertiary, marital=married} -> {job=management}",
+        "rhs_column": "job",
+        "target_train": 0.6210407239819005,
+        "test": {
+          "nA": 1471,
+          "nAb": 884,
+          "conf": 0.600951733514616,
+          "w": 0.16266725644144642,
+          "base": 0.2165210660179144
+        },
+        "table": {
+          "nA": 884,
+          "nAb": 549,
+          "conf": 0.6210407239819005
+        }
+      },
+      {
+        "rule": "{housing=no, marital=single} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8067754077791719,
+        "test": {
+          "nA": 1204,
+          "nAb": 955,
+          "conf": 0.7931893687707641,
+          "w": 0.13314165652991264,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 797,
+          "nAb": 643,
+          "conf": 0.8067754077791719
+        }
+      },
+      {
+        "rule": "{housing=no, job=management} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.7981220657276995,
+        "test": {
+          "nA": 1013,
+          "nAb": 843,
+          "conf": 0.8321816386969397,
+          "w": 0.11202034722990158,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 639,
+          "nAb": 510,
+          "conf": 0.7981220657276995
+        }
+      },
+      {
+        "rule": "{day=>=24, housing=no} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8201892744479495,
+        "test": {
+          "nA": 944,
+          "nAb": 760,
+          "conf": 0.8050847457627118,
+          "w": 0.10439013601680858,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 634,
+          "nAb": 520,
+          "conf": 0.8201892744479495
+        }
+      },
+      {
+        "rule": "{day=<7, housing=yes} -> {contact=unknown}",
+        "rhs_column": "contact",
+        "target_train": 0.4793536804308797,
+        "test": {
+          "nA": 827,
+          "nAb": 361,
+          "conf": 0.4365175332527207,
+          "w": 0.09145195178591176,
+          "base": 0.2913856021231892
+        },
+        "table": {
+          "nA": 557,
+          "nAb": 267,
+          "conf": 0.4793536804308797
+        }
+      },
+      {
+        "rule": "{job=blue-collar, month=may} -> {contact=unknown}",
+        "rhs_column": "contact",
+        "target_train": 0.5899280575539568,
+        "test": {
+          "nA": 889,
+          "nAb": 542,
+          "conf": 0.609673790776153,
+          "w": 0.09830808360057502,
+          "base": 0.2913856021231892
+        },
+        "table": {
+          "nA": 556,
+          "nAb": 328,
+          "conf": 0.5899280575539568
+        }
+      },
+      {
+        "rule": "{campaign=[2,3), education=tertiary} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.7796610169491526,
+        "test": {
+          "nA": 775,
+          "nAb": 604,
+          "conf": 0.7793548387096774,
+          "w": 0.08570164768329094,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 531,
+          "nAb": 414,
+          "conf": 0.7796610169491526
+        }
+      },
+      {
+        "rule": "{education=secondary, month=jul} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8433734939759037,
+        "test": {
+          "nA": 696,
+          "nAb": 575,
+          "conf": 0.8261494252873564,
+          "w": 0.07696560875815547,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 498,
+          "nAb": 420,
+          "conf": 0.8433734939759037
+        }
+      },
+      {
+        "rule": "{housing=no, job=technician} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8137651821862348,
+        "test": {
+          "nA": 702,
+          "nAb": 573,
+          "conf": 0.8162393162393162,
+          "w": 0.07762910538538095,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 494,
+          "nAb": 402,
+          "conf": 0.8137651821862348
+        }
+      },
+      {
+        "rule": "{education=primary, housing=yes} -> {job=blue-collar}",
+        "rhs_column": "job",
+        "target_train": 0.6857142857142857,
+        "test": {
+          "nA": 792,
+          "nAb": 559,
+          "conf": 0.7058080808080808,
+          "w": 0.08758155479376313,
+          "base": 0.21298241733937853
+        },
+        "table": {
+          "nA": 490,
+          "nAb": 336,
+          "conf": 0.6857142857142857
+        }
+      },
+      {
+        "rule": "{age=<32, housing=no} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.852760736196319,
+        "test": {
+          "nA": 727,
+          "nAb": 620,
+          "conf": 0.8528198074277854,
+          "w": 0.08039367466548712,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 489,
+          "nAb": 417,
+          "conf": 0.852760736196319
+        }
+      },
+      {
+        "rule": "{marital=married, month=jun} -> {contact=unknown}",
+        "rhs_column": "contact",
+        "target_train": 0.8839662447257384,
+        "test": {
+          "nA": 629,
+          "nAb": 548,
+          "conf": 0.8712241653418124,
+          "w": 0.06955656308747098,
+          "base": 0.2913856021231892
+        },
+        "table": {
+          "nA": 474,
+          "nAb": 419,
+          "conf": 0.8839662447257384
+        }
+      },
+      {
+        "rule": "{housing=yes, poutcome=failure} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9446808510638298,
+        "test": {
+          "nA": 705,
+          "nAb": 661,
+          "conf": 0.9375886524822695,
+          "w": 0.07796085369899369,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 470,
+          "nAb": 444,
+          "conf": 0.9446808510638298
+        }
+      },
+      {
+        "rule": "{campaign=[2,3), month=may} -> {contact=unknown}",
+        "rhs_column": "contact",
+        "target_train": 0.5869565217391305,
+        "test": {
+          "nA": 788,
+          "nAb": 468,
+          "conf": 0.5939086294416244,
+          "w": 0.08713922370894614,
+          "base": 0.2913856021231892
+        },
+        "table": {
+          "nA": 460,
+          "nAb": 270,
+          "conf": 0.5869565217391305
+        }
+      },
+      {
+        "rule": "{housing=no, y=yes} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8788546255506607,
+        "test": {
+          "nA": 686,
+          "nAb": 591,
+          "conf": 0.8615160349854227,
+          "w": 0.07585978104611302,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 454,
+          "nAb": 399,
+          "conf": 0.8788546255506607
+        }
+      },
+      {
+        "rule": "{housing=yes, month=jul} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8824833702882483,
+        "test": {
+          "nA": 643,
+          "nAb": 553,
+          "conf": 0.8600311041990669,
+          "w": 0.07110472188433042,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 451,
+          "nAb": 398,
+          "conf": 0.8824833702882483
+        }
+      },
+      {
+        "rule": "{day=[18,24), education=tertiary} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.7831050228310502,
+        "test": {
+          "nA": 691,
+          "nAb": 549,
+          "conf": 0.7945007235890015,
+          "w": 0.07641269490213425,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 438,
+          "nAb": 343,
+          "conf": 0.7831050228310502
+        }
+      },
+      {
+        "rule": "{balance=>=1905.2, education=tertiary} -> {job=management}",
+        "rhs_column": "job",
+        "target_train": 0.6426858513189448,
+        "test": {
+          "nA": 641,
+          "nAb": 379,
+          "conf": 0.5912636505460218,
+          "w": 0.07088355634192192,
+          "base": 0.2165210660179144
+        },
+        "table": {
+          "nA": 417,
+          "nAb": 268,
+          "conf": 0.6426858513189448
+        }
+      },
+      {
+        "rule": "{day=[18,24), month=nov} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9420289855072463,
+        "test": {
+          "nA": 591,
+          "nAb": 540,
+          "conf": 0.9137055837563451,
+          "w": 0.06535441778170961,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 414,
+          "nAb": 390,
+          "conf": 0.9420289855072463
+        }
+      },
+      {
+        "rule": "{age=[36,42), month=may} -> {contact=unknown}",
+        "rhs_column": "contact",
+        "target_train": 0.5786802030456852,
+        "test": {
+          "nA": 585,
+          "nAb": 338,
+          "conf": 0.5777777777777777,
+          "w": 0.06469092115448413,
+          "base": 0.2913856021231892
+        },
+        "table": {
+          "nA": 394,
+          "nAb": 228,
+          "conf": 0.5786802030456852
+        }
+      },
+      {
+        "rule": "{balance=<21, month=may} -> {contact=unknown}",
+        "rhs_column": "contact",
+        "target_train": 0.6005089058524173,
+        "test": {
+          "nA": 606,
+          "nAb": 359,
+          "conf": 0.5924092409240924,
+          "w": 0.06701315934977331,
+          "base": 0.2913856021231892
+        },
+        "table": {
+          "nA": 393,
+          "nAb": 236,
+          "conf": 0.6005089058524173
+        }
+      },
+      {
+        "rule": "{age=[32,36), education=tertiary} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8273195876288659,
+        "test": {
+          "nA": 616,
+          "nAb": 490,
+          "conf": 0.7954545454545454,
+          "w": 0.06811898706181577,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 388,
+          "nAb": 321,
+          "conf": 0.8273195876288659
+        }
+      },
+      {
+        "rule": "{campaign=>=4, education=tertiary} -> {job=management}",
+        "rhs_column": "job",
+        "target_train": 0.6105263157894737,
+        "test": {
+          "nA": 631,
+          "nAb": 396,
+          "conf": 0.6275752773375595,
+          "w": 0.06977772862987947,
+          "base": 0.2165210660179144
+        },
+        "table": {
+          "nA": 380,
+          "nAb": 232,
+          "conf": 0.6105263157894737
+        }
+      },
+      {
+        "rule": "{age=[32,36), housing=no} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8469656992084432,
+        "test": {
+          "nA": 578,
+          "nAb": 483,
+          "conf": 0.8356401384083045,
+          "w": 0.0639168417560544,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 379,
+          "nAb": 321,
+          "conf": 0.8469656992084432
+        }
+      },
+      {
+        "rule": "{month=nov, pdays=-1} -> {day=[18,24)}",
+        "rhs_column": "day",
+        "target_train": 0.798941798941799,
+        "test": {
+          "nA": 551,
+          "nAb": 426,
+          "conf": 0.7731397459165155,
+          "w": 0.06093110693353975,
+          "base": 0.23023332964724097
+        },
+        "table": {
+          "nA": 378,
+          "nAb": 302,
+          "conf": 0.798941798941799
+        }
+      },
+      {
+        "rule": "{education=secondary, month=jun} -> {contact=unknown}",
+        "rhs_column": "contact",
+        "target_train": 0.8726790450928382,
+        "test": {
+          "nA": 489,
+          "nAb": 427,
+          "conf": 0.8732106339468303,
+          "w": 0.05407497511887648,
+          "base": 0.2913856021231892
+        },
+        "table": {
+          "nA": 377,
+          "nAb": 329,
+          "conf": 0.8726790450928382
+        }
+      },
+      {
+        "rule": "{day=[7,14), education=tertiary} -> {job=management}",
+        "rhs_column": "job",
+        "target_train": 0.6196808510638298,
+        "test": {
+          "nA": 631,
+          "nAb": 372,
+          "conf": 0.589540412044374,
+          "w": 0.06977772862987947,
+          "base": 0.2165210660179144
+        },
+        "table": {
+          "nA": 376,
+          "nAb": 233,
+          "conf": 0.6196808510638298
+        }
+      },
+      {
+        "rule": "{education=tertiary, month=aug} -> {job=management}",
+        "rhs_column": "job",
+        "target_train": 0.660427807486631,
+        "test": {
+          "nA": 562,
+          "nAb": 373,
+          "conf": 0.6637010676156584,
+          "w": 0.062147517416786466,
+          "base": 0.2165210660179144
+        },
+        "table": {
+          "nA": 374,
+          "nAb": 247,
+          "conf": 0.660427807486631
+        }
+      },
+      {
+        "rule": "{age=[36,42), education=tertiary} -> {job=management}",
+        "rhs_column": "job",
+        "target_train": 0.6083333333333333,
+        "test": {
+          "nA": 563,
+          "nAb": 342,
+          "conf": 0.6074600355239786,
+          "w": 0.06225810018799071,
+          "base": 0.2165210660179144
+        },
+        "table": {
+          "nA": 360,
+          "nAb": 219,
+          "conf": 0.6083333333333333
+        }
+      },
+      {
+        "rule": "{day=>=24, month=may} -> {contact=unknown}",
+        "rhs_column": "contact",
+        "target_train": 0.8526011560693642,
+        "test": {
+          "nA": 584,
+          "nAb": 512,
+          "conf": 0.8767123287671232,
+          "w": 0.06458033838327988,
+          "base": 0.2913856021231892
+        },
+        "table": {
+          "nA": 346,
+          "nAb": 295,
+          "conf": 0.8526011560693642
+        }
+      },
+      {
+        "rule": "{age=[42,50), month=may} -> {contact=unknown}",
+        "rhs_column": "contact",
+        "target_train": 0.653179190751445,
+        "test": {
+          "nA": 536,
+          "nAb": 326,
+          "conf": 0.6082089552238806,
+          "w": 0.05927236536547606,
+          "base": 0.2913856021231892
+        },
+        "table": {
+          "nA": 346,
+          "nAb": 226,
+          "conf": 0.653179190751445
+        }
+      },
+      {
+        "rule": "{previous=[2,4), y=no} -> {poutcome=failure}",
+        "rhs_column": "poutcome",
+        "target_train": 0.7421383647798742,
+        "test": {
+          "nA": 502,
+          "nAb": 355,
+          "conf": 0.7071713147410359,
+          "w": 0.05551255114453168,
+          "base": 0.11058277120424638
+        },
+        "table": {
+          "nA": 318,
+          "nAb": 236,
+          "conf": 0.7421383647798742
+        }
+      },
+      {
+        "rule": "{contact=unknown, education=primary} -> {job=blue-collar}",
+        "rhs_column": "job",
+        "target_train": 0.592948717948718,
+        "test": {
+          "nA": 527,
+          "nAb": 354,
+          "conf": 0.6717267552182163,
+          "w": 0.05827712042463784,
+          "base": 0.21298241733937853
+        },
+        "table": {
+          "nA": 312,
+          "nAb": 185,
+          "conf": 0.592948717948718
+        }
+      },
+      {
+        "rule": "{housing=yes, month=jun} -> {contact=unknown}",
+        "rhs_column": "contact",
+        "target_train": 0.9087947882736156,
+        "test": {
+          "nA": 413,
+          "nAb": 372,
+          "conf": 0.9007263922518159,
+          "w": 0.04567068450735375,
+          "base": 0.2913856021231892
+        },
+        "table": {
+          "nA": 307,
+          "nAb": 279,
+          "conf": 0.9087947882736156
+        }
+      },
+      {
+        "rule": "{housing=yes, month=jun} -> {day=<7}",
+        "rhs_column": "day",
+        "target_train": 0.6384364820846905,
+        "test": {
+          "nA": 413,
+          "nAb": 233,
+          "conf": 0.5641646489104116,
+          "w": 0.04567068450735375,
+          "base": 0.17660068561318146
+        },
+        "table": {
+          "nA": 307,
+          "nAb": 196,
+          "conf": 0.6384364820846905
+        }
+      },
+      {
+        "rule": "{housing=yes, month=nov} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9401993355481728,
+        "test": {
+          "nA": 434,
+          "nAb": 391,
+          "conf": 0.9009216589861752,
+          "w": 0.04799292270264293,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 301,
+          "nAb": 283,
+          "conf": 0.9401993355481728
+        }
+      },
+      {
+        "rule": "{housing=yes, month=nov} -> {day=[18,24)}",
+        "rhs_column": "day",
+        "target_train": 0.8039867109634552,
+        "test": {
+          "nA": 434,
+          "nAb": 353,
+          "conf": 0.8133640552995391,
+          "w": 0.04799292270264293,
+          "base": 0.23023332964724097
+        },
+        "table": {
+          "nA": 301,
+          "nAb": 242,
+          "conf": 0.8039867109634552
+        }
+      },
+      {
+        "rule": "{education=primary, month=may} -> {job=blue-collar}",
+        "rhs_column": "job",
+        "target_train": 0.6976744186046512,
+        "test": {
+          "nA": 496,
+          "nAb": 372,
+          "conf": 0.75,
+          "w": 0.054849054517306206,
+          "base": 0.21298241733937853
+        },
+        "table": {
+          "nA": 301,
+          "nAb": 210,
+          "conf": 0.6976744186046512
+        }
+      },
+      {
+        "rule": "{previous=[1,2), y=no} -> {poutcome=failure}",
+        "rhs_column": "poutcome",
+        "target_train": 0.6733333333333333,
+        "test": {
+          "nA": 434,
+          "nAb": 314,
+          "conf": 0.7235023041474654,
+          "w": 0.04799292270264293,
+          "base": 0.11058277120424638
+        },
+        "table": {
+          "nA": 300,
+          "nAb": 202,
+          "conf": 0.6733333333333333
+        }
+      },
+      {
+        "rule": "{age=[42,50), education=tertiary} -> {job=management}",
+        "rhs_column": "job",
+        "target_train": 0.6889632107023411,
+        "test": {
+          "nA": 451,
+          "nAb": 287,
+          "conf": 0.6363636363636364,
+          "w": 0.04987282981311512,
+          "base": 0.2165210660179144
+        },
+        "table": {
+          "nA": 299,
+          "nAb": 206,
+          "conf": 0.6889632107023411
+        }
+      },
+      {
+        "rule": "{day=[18,24), month=may} -> {contact=unknown}",
+        "rhs_column": "contact",
+        "target_train": 0.6931034482758621,
+        "test": {
+          "nA": 457,
+          "nAb": 307,
+          "conf": 0.6717724288840262,
+          "w": 0.0505363264403406,
+          "base": 0.2913856021231892
+        },
+        "table": {
+          "nA": 290,
+          "nAb": 201,
+          "conf": 0.6931034482758621
+        }
+      },
+      {
+        "rule": "{job=management, month=aug} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9745454545454545,
+        "test": {
+          "nA": 414,
+          "nAb": 401,
+          "conf": 0.9685990338164251,
+          "w": 0.045781267278558004,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 275,
+          "nAb": 268,
+          "conf": 0.9745454545454545
+        }
+      },
+      {
+        "rule": "{marital=single, y=yes} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8905660377358491,
+        "test": {
+          "nA": 403,
+          "nAb": 342,
+          "conf": 0.8486352357320099,
+          "w": 0.04456485679531129,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 265,
+          "nAb": 236,
+          "conf": 0.8905660377358491
+        }
+      },
+      {
+        "rule": "{campaign=>=4, month=jul} -> {day=>=24}",
+        "rhs_column": "day",
+        "target_train": 0.6162790697674418,
+        "test": {
+          "nA": 390,
+          "nAb": 203,
+          "conf": 0.5205128205128206,
+          "w": 0.043127280769656086,
+          "base": 0.20579453721110252
+        },
+        "table": {
+          "nA": 258,
+          "nAb": 159,
+          "conf": 0.6162790697674418
+        }
+      },
+      {
+        "rule": "{education=tertiary, month=jul} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.889763779527559,
+        "test": {
+          "nA": 387,
+          "nAb": 343,
+          "conf": 0.8863049095607235,
+          "w": 0.042795532456043346,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 254,
+          "nAb": 226,
+          "conf": 0.889763779527559
+        }
+      },
+      {
+        "rule": "{job=technician, month=aug} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9761904761904762,
+        "test": {
+          "nA": 367,
+          "nAb": 357,
+          "conf": 0.9727520435967303,
+          "w": 0.04058387703195842,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 252,
+          "nAb": 246,
+          "conf": 0.9761904761904762
+        }
+      },
+      {
+        "rule": "{housing=yes, previous=[2,4)} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9523809523809523,
+        "test": {
+          "nA": 406,
+          "nAb": 378,
+          "conf": 0.9310344827586207,
+          "w": 0.04489660510892403,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 252,
+          "nAb": 240,
+          "conf": 0.9523809523809523
+        }
+      },
+      {
+        "rule": "{housing=yes, previous=[2,4)} -> {poutcome=failure}",
+        "rhs_column": "poutcome",
+        "target_train": 0.75,
+        "test": {
+          "nA": 406,
+          "nAb": 289,
+          "conf": 0.7118226600985221,
+          "w": 0.04489660510892403,
+          "base": 0.11058277120424638
+        },
+        "table": {
+          "nA": 252,
+          "nAb": 189,
+          "conf": 0.75
+        }
+      },
+      {
+        "rule": "{age=[32,36), job=management} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8152610441767069,
+        "test": {
+          "nA": 416,
+          "nAb": 321,
+          "conf": 0.7716346153846154,
+          "w": 0.04600243282096649,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 249,
+          "nAb": 203,
+          "conf": 0.8152610441767069
+        }
+      },
+      {
+        "rule": "{housing=yes, previous=[1,2)} -> {poutcome=failure}",
+        "rhs_column": "poutcome",
+        "target_train": 0.6693877551020408,
+        "test": {
+          "nA": 354,
+          "nAb": 263,
+          "conf": 0.7429378531073446,
+          "w": 0.039146301006303216,
+          "base": 0.11058277120424638
+        },
+        "table": {
+          "nA": 245,
+          "nAb": 164,
+          "conf": 0.6693877551020408
+        }
+      },
+      {
+        "rule": "{day=[7,14), education=primary} -> {job=blue-collar}",
+        "rhs_column": "job",
+        "target_train": 0.5617021276595745,
+        "test": {
+          "nA": 332,
+          "nAb": 186,
+          "conf": 0.5602409638554217,
+          "w": 0.0367134800398098,
+          "base": 0.21298241733937853
+        },
+        "table": {
+          "nA": 235,
+          "nAb": 132,
+          "conf": 0.5617021276595745
+        }
+      },
+      {
+        "rule": "{age=>=50, month=jul} -> {poutcome=unknown}",
+        "rhs_column": "poutcome",
+        "target_train": 0.9780701754385965,
+        "test": {
+          "nA": 324,
+          "nAb": 308,
+          "conf": 0.9506172839506173,
+          "w": 0.035828817870175826,
+          "base": 0.818201924140219
+        },
+        "table": {
+          "nA": 228,
+          "nAb": 223,
+          "conf": 0.9780701754385965
+        }
+      },
+      {
+        "rule": "{age=>=50, month=jul} -> {pdays=-1}",
+        "rhs_column": "pdays",
+        "target_train": 0.9780701754385965,
+        "test": {
+          "nA": 324,
+          "nAb": 308,
+          "conf": 0.9506172839506173,
+          "w": 0.035828817870175826,
+          "base": 0.8180913413690147
+        },
+        "table": {
+          "nA": 228,
+          "nAb": 223,
+          "conf": 0.9780701754385965
+        }
+      },
+      {
+        "rule": "{previous=>=4, y=no} -> {poutcome=failure}",
+        "rhs_column": "poutcome",
+        "target_train": 0.5911111111111111,
+        "test": {
+          "nA": 332,
+          "nAb": 208,
+          "conf": 0.6265060240963856,
+          "w": 0.0367134800398098,
+          "base": 0.11058277120424638
+        },
+        "table": {
+          "nA": 225,
+          "nAb": 133,
+          "conf": 0.5911111111111111
+        }
+      },
+      {
+        "rule": "{age=[32,36), job=technician} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.820627802690583,
+        "test": {
+          "nA": 307,
+          "nAb": 237,
+          "conf": 0.7719869706840391,
+          "w": 0.03394891075970364,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 223,
+          "nAb": 183,
+          "conf": 0.820627802690583
+        }
+      },
+      {
+        "rule": "{day=[7,14), month=jul} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8545454545454545,
+        "test": {
+          "nA": 367,
+          "nAb": 319,
+          "conf": 0.8692098092643051,
+          "w": 0.04058387703195842,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 220,
+          "nAb": 188,
+          "conf": 0.8545454545454545
+        }
+      },
+      {
+        "rule": "{marital=single, month=jul} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8878504672897196,
+        "test": {
+          "nA": 341,
+          "nAb": 296,
+          "conf": 0.8680351906158358,
+          "w": 0.03770872498064801,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 214,
+          "nAb": 190,
+          "conf": 0.8878504672897196
+        }
+      },
+      {
+        "rule": "{marital=married, previous=[1,2)} -> {poutcome=failure}",
+        "rhs_column": "poutcome",
+        "target_train": 0.647887323943662,
+        "test": {
+          "nA": 303,
+          "nAb": 191,
+          "conf": 0.6303630363036303,
+          "w": 0.033506579674886655,
+          "base": 0.11058277120424638
+        },
+        "table": {
+          "nA": 213,
+          "nAb": 138,
+          "conf": 0.647887323943662
+        }
+      },
+      {
+        "rule": "{age=[36,42), month=jun} -> {contact=unknown}",
+        "rhs_column": "contact",
+        "target_train": 0.9282296650717703,
+        "test": {
+          "nA": 265,
+          "nAb": 240,
+          "conf": 0.9056603773584906,
+          "w": 0.02930443436912529,
+          "base": 0.2913856021231892
+        },
+        "table": {
+          "nA": 209,
+          "nAb": 194,
+          "conf": 0.9282296650717703
+        }
+      },
+      {
+        "rule": "{balance=[21,280), month=jul} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8516746411483254,
+        "test": {
+          "nA": 316,
+          "nAb": 261,
+          "conf": 0.8259493670886076,
+          "w": 0.03494415570054186,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 209,
+          "nAb": 178,
+          "conf": 0.8516746411483254
+        }
+      },
+      {
+        "rule": "{month=may, poutcome=failure} -> {pdays=>=325}",
+        "rhs_column": "pdays",
+        "target_train": 0.5980861244019139,
+        "test": {
+          "nA": 336,
+          "nAb": 200,
+          "conf": 0.5952380952380952,
+          "w": 0.037155811124626785,
+          "base": 0.04865641932986841
+        },
+        "table": {
+          "nA": 209,
+          "nAb": 125,
+          "conf": 0.5980861244019139
+        }
+      },
+      {
+        "rule": "{age=[42,50), education=primary} -> {job=blue-collar}",
+        "rhs_column": "job",
+        "target_train": 0.6262135922330098,
+        "test": {
+          "nA": 344,
+          "nAb": 217,
+          "conf": 0.6308139534883721,
+          "w": 0.03804047329426075,
+          "base": 0.21298241733937853
+        },
+        "table": {
+          "nA": 206,
+          "nAb": 129,
+          "conf": 0.6262135922330098
+        }
+      },
+      {
+        "rule": "{age=[42,50), month=aug} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9753694581280788,
+        "test": {
+          "nA": 293,
+          "nAb": 283,
+          "conf": 0.9658703071672355,
+          "w": 0.03240075196284419,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 203,
+          "nAb": 198,
+          "conf": 0.9753694581280788
+        }
+      },
+      {
+        "rule": "{marital=divorced, month=may} -> {contact=unknown}",
+        "rhs_column": "contact",
+        "target_train": 0.56,
+        "test": {
+          "nA": 357,
+          "nAb": 208,
+          "conf": 0.5826330532212886,
+          "w": 0.039478049319915956,
+          "base": 0.2913856021231892
+        },
+        "table": {
+          "nA": 200,
+          "nAb": 112,
+          "conf": 0.56
+        }
+      },
+      {
+        "rule": "{education=tertiary, month=nov} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9447236180904522,
+        "test": {
+          "nA": 328,
+          "nAb": 289,
+          "conf": 0.8810975609756098,
+          "w": 0.03627114895499281,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 199,
+          "nAb": 188,
+          "conf": 0.9447236180904522
+        }
+      },
+      {
+        "rule": "{education=tertiary, month=nov} -> {day=[18,24)}",
+        "rhs_column": "day",
+        "target_train": 0.7688442211055276,
+        "test": {
+          "nA": 328,
+          "nAb": 233,
+          "conf": 0.7103658536585366,
+          "w": 0.03627114895499281,
+          "base": 0.23023332964724097
+        },
+        "table": {
+          "nA": 199,
+          "nAb": 153,
+          "conf": 0.7688442211055276
+        }
+      },
+      {
+        "rule": "{campaign=1, previous=[2,4)} -> {poutcome=failure}",
+        "rhs_column": "poutcome",
+        "target_train": 0.6852791878172588,
+        "test": {
+          "nA": 319,
+          "nAb": 209,
+          "conf": 0.6551724137931034,
+          "w": 0.0352759040141546,
+          "base": 0.11058277120424638
+        },
+        "table": {
+          "nA": 197,
+          "nAb": 135,
+          "conf": 0.6852791878172588
+        }
+      },
+      {
+        "rule": "{balance=[21,280), education=primary} -> {job=blue-collar}",
+        "rhs_column": "job",
+        "target_train": 0.6051282051282051,
+        "test": {
+          "nA": 309,
+          "nAb": 172,
+          "conf": 0.5566343042071198,
+          "w": 0.03417007630211213,
+          "base": 0.21298241733937853
+        },
+        "table": {
+          "nA": 195,
+          "nAb": 118,
+          "conf": 0.6051282051282051
+        }
+      },
+      {
+        "rule": "{housing=yes, previous=>=4} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8848167539267016,
+        "test": {
+          "nA": 253,
+          "nAb": 233,
+          "conf": 0.9209486166007905,
+          "w": 0.027977441114674335,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 191,
+          "nAb": 169,
+          "conf": 0.8848167539267016
+        }
+      },
+      {
+        "rule": "{marital=single, poutcome=failure} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9319371727748691,
+        "test": {
+          "nA": 300,
+          "nAb": 284,
+          "conf": 0.9466666666666667,
+          "w": 0.033174831361273915,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 191,
+          "nAb": 178,
+          "conf": 0.9319371727748691
+        }
+      },
+      {
+        "rule": "{day=[18,24), education=primary} -> {job=blue-collar}",
+        "rhs_column": "job",
+        "target_train": 0.5947368421052631,
+        "test": {
+          "nA": 301,
+          "nAb": 180,
+          "conf": 0.5980066445182725,
+          "w": 0.03328541413247816,
+          "base": 0.21298241733937853
+        },
+        "table": {
+          "nA": 190,
+          "nAb": 113,
+          "conf": 0.5947368421052631
+        }
+      },
+      {
+        "rule": "{campaign=[2,3), poutcome=failure} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9682539682539683,
+        "test": {
+          "nA": 284,
+          "nAb": 263,
+          "conf": 0.926056338028169,
+          "w": 0.03140550702200597,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 189,
+          "nAb": 183,
+          "conf": 0.9682539682539683
+        }
+      },
+      {
+        "rule": "{education=secondary, previous=[1,2)} -> {poutcome=failure}",
+        "rhs_column": "poutcome",
+        "target_train": 0.6338797814207651,
+        "test": {
+          "nA": 290,
+          "nAb": 182,
+          "conf": 0.6275862068965518,
+          "w": 0.03206900364923145,
+          "base": 0.11058277120424638
+        },
+        "table": {
+          "nA": 183,
+          "nAb": 116,
+          "conf": 0.6338797814207651
+        }
+      },
+      {
+        "rule": "{age=<32, month=jul} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9180327868852459,
+        "test": {
+          "nA": 275,
+          "nAb": 239,
+          "conf": 0.8690909090909091,
+          "w": 0.030410262081167753,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 183,
+          "nAb": 168,
+          "conf": 0.9180327868852459
+        }
+      },
+      {
+        "rule": "{job=management, month=jul} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8784530386740331,
+        "test": {
+          "nA": 287,
+          "nAb": 247,
+          "conf": 0.8606271777003485,
+          "w": 0.03173725533561871,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 181,
+          "nAb": 159,
+          "conf": 0.8784530386740331
+        }
+      },
+      {
+        "rule": "{age=[32,36), balance=>=1905.2} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8324022346368715,
+        "test": {
+          "nA": 281,
+          "nAb": 218,
+          "conf": 0.7758007117437722,
+          "w": 0.031073758708393233,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 179,
+          "nAb": 149,
+          "conf": 0.8324022346368715
+        }
+      },
+      {
+        "rule": "{campaign=>=4, month=jun} -> {contact=unknown}",
+        "rhs_column": "contact",
+        "target_train": 0.9310344827586207,
+        "test": {
+          "nA": 242,
+          "nAb": 226,
+          "conf": 0.9338842975206612,
+          "w": 0.026761030631427624,
+          "base": 0.2913856021231892
+        },
+        "table": {
+          "nA": 174,
+          "nAb": 162,
+          "conf": 0.9310344827586207
+        }
+      },
+      {
+        "rule": "{day=[18,24), month=jul} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8505747126436781,
+        "test": {
+          "nA": 251,
+          "nAb": 225,
+          "conf": 0.896414342629482,
+          "w": 0.02775627557226584,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 174,
+          "nAb": 148,
+          "conf": 0.8505747126436781
+        }
+      },
+      {
+        "rule": "{age=[36,42), month=jul} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8690476190476191,
+        "test": {
+          "nA": 251,
+          "nAb": 205,
+          "conf": 0.8167330677290837,
+          "w": 0.02775627557226584,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 168,
+          "nAb": 146,
+          "conf": 0.8690476190476191
+        }
+      },
+      {
+        "rule": "{age=[42,50), month=jun} -> {contact=unknown}",
+        "rhs_column": "contact",
+        "target_train": 0.874251497005988,
+        "test": {
+          "nA": 228,
+          "nAb": 209,
+          "conf": 0.9166666666666666,
+          "w": 0.025212871834568173,
+          "base": 0.2913856021231892
+        },
+        "table": {
+          "nA": 167,
+          "nAb": 146,
+          "conf": 0.874251497005988
+        }
+      },
+      {
+        "rule": "{age=[32,36), day=[14,18)} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8220858895705522,
+        "test": {
+          "nA": 194,
+          "nAb": 157,
+          "conf": 0.8092783505154639,
+          "w": 0.0214530576136238,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 163,
+          "nAb": 134,
+          "conf": 0.8220858895705522
+        }
+      },
+      {
+        "rule": "{day=[18,24), month=jun} -> {contact=unknown}",
+        "rhs_column": "contact",
+        "target_train": 0.9691358024691358,
+        "test": {
+          "nA": 252,
+          "nAb": 239,
+          "conf": 0.9484126984126984,
+          "w": 0.027866858343470087,
+          "base": 0.2913856021231892
+        },
+        "table": {
+          "nA": 162,
+          "nAb": 157,
+          "conf": 0.9691358024691358
+        }
+      },
+      {
+        "rule": "{education=secondary, pdays=>=325} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9197530864197531,
+        "test": {
+          "nA": 245,
+          "nAb": 225,
+          "conf": 0.9183673469387755,
+          "w": 0.027092778945040363,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 162,
+          "nAb": 149,
+          "conf": 0.9197530864197531
+        }
+      },
+      {
+        "rule": "{job=blue-collar, month=jun} -> {contact=unknown}",
+        "rhs_column": "contact",
+        "target_train": 0.9627329192546584,
+        "test": {
+          "nA": 252,
+          "nAb": 242,
+          "conf": 0.9603174603174603,
+          "w": 0.027866858343470087,
+          "base": 0.2913856021231892
+        },
+        "table": {
+          "nA": 161,
+          "nAb": 155,
+          "conf": 0.9627329192546584
+        }
+      },
+      {
+        "rule": "{age=[36,42), education=primary} -> {job=blue-collar}",
+        "rhs_column": "job",
+        "target_train": 0.7,
+        "test": {
+          "nA": 256,
+          "nAb": 177,
+          "conf": 0.69140625,
+          "w": 0.028309189428287074,
+          "base": 0.21298241733937853
+        },
+        "table": {
+          "nA": 160,
+          "nAb": 112,
+          "conf": 0.7
+        }
+      },
+      {
+        "rule": "{housing=yes, poutcome=other} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8980891719745223,
+        "test": {
+          "nA": 230,
+          "nAb": 207,
+          "conf": 0.9,
+          "w": 0.025434037376976668,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 157,
+          "nAb": 141,
+          "conf": 0.8980891719745223
+        }
+      },
+      {
+        "rule": "{balance=>=1905.2, poutcome=failure} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9391891891891891,
+        "test": {
+          "nA": 237,
+          "nAb": 218,
+          "conf": 0.919831223628692,
+          "w": 0.026208116775406392,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 148,
+          "nAb": 139,
+          "conf": 0.9391891891891891
+        }
+      },
+      {
+        "rule": "{campaign=[2,3), month=nov} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9440559440559441,
+        "test": {
+          "nA": 215,
+          "nAb": 196,
+          "conf": 0.9116279069767442,
+          "w": 0.02377529580891297,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 143,
+          "nAb": 135,
+          "conf": 0.9440559440559441
+        }
+      },
+      {
+        "rule": "{age=[32,36), month=jul} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.8992805755395683,
+        "test": {
+          "nA": 208,
+          "nAb": 189,
+          "conf": 0.9086538461538461,
+          "w": 0.023001216410483246,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 139,
+          "nAb": 125,
+          "conf": 0.8992805755395683
+        }
+      },
+      {
+        "rule": "{day=[14,18), poutcome=failure} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9640287769784173,
+        "test": {
+          "nA": 191,
+          "nAb": 180,
+          "conf": 0.9424083769633508,
+          "w": 0.02112130930001106,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 139,
+          "nAb": 134,
+          "conf": 0.9640287769784173
+        }
+      },
+      {
+        "rule": "{balance=<21, month=jun} -> {contact=unknown}",
+        "rhs_column": "contact",
+        "target_train": 0.9411764705882353,
+        "test": {
+          "nA": 189,
+          "nAb": 179,
+          "conf": 0.9470899470899471,
+          "w": 0.020900143757602567,
+          "base": 0.2913856021231892
+        },
+        "table": {
+          "nA": 136,
+          "nAb": 128,
+          "conf": 0.9411764705882353
+        }
+      },
+      {
+        "rule": "{housing=yes, month=feb} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9338235294117647,
+        "test": {
+          "nA": 219,
+          "nAb": 203,
+          "conf": 0.9269406392694064,
+          "w": 0.024217626893729957,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 136,
+          "nAb": 127,
+          "conf": 0.9338235294117647
+        }
+      },
+      {
+        "rule": "{education=primary, month=jun} -> {contact=unknown}",
+        "rhs_column": "contact",
+        "target_train": 0.9776119402985075,
+        "test": {
+          "nA": 223,
+          "nAb": 214,
+          "conf": 0.9596412556053812,
+          "w": 0.02465995797854694,
+          "base": 0.2913856021231892
+        },
+        "table": {
+          "nA": 134,
+          "nAb": 131,
+          "conf": 0.9776119402985075
+        }
+      },
+      {
+        "rule": "{age=[32,36), month=nov} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.946969696969697,
+        "test": {
+          "nA": 169,
+          "nAb": 159,
+          "conf": 0.9408284023668639,
+          "w": 0.018688488333517637,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 132,
+          "nAb": 125,
+          "conf": 0.946969696969697
+        }
+      },
+      {
+        "rule": "{age=[32,36), month=nov} -> {day=[18,24)}",
+        "rhs_column": "day",
+        "target_train": 0.8409090909090909,
+        "test": {
+          "nA": 169,
+          "nAb": 139,
+          "conf": 0.8224852071005917,
+          "w": 0.018688488333517637,
+          "base": 0.23023332964724097
+        },
+        "table": {
+          "nA": 132,
+          "nAb": 111,
+          "conf": 0.8409090909090909
+        }
+      },
+      {
+        "rule": "{job=technician, poutcome=failure} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9763779527559056,
+        "test": {
+          "nA": 149,
+          "nAb": 142,
+          "conf": 0.9530201342281879,
+          "w": 0.01647683290943271,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 127,
+          "nAb": 124,
+          "conf": 0.9763779527559056
+        }
+      },
+      {
+        "rule": "{age=<32, poutcome=failure} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9435483870967742,
+        "test": {
+          "nA": 170,
+          "nAb": 162,
+          "conf": 0.9529411764705882,
+          "w": 0.018799071104721884,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 124,
+          "nAb": 117,
+          "conf": 0.9435483870967742
+        }
+      },
+      {
+        "rule": "{marital=single, previous=[1,2)} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9416666666666667,
+        "test": {
+          "nA": 191,
+          "nAb": 180,
+          "conf": 0.9424083769633508,
+          "w": 0.02112130930001106,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 120,
+          "nAb": 113,
+          "conf": 0.9416666666666667
+        }
+      },
+      {
+        "rule": "{campaign=1, month=jan} -> {day=>=24}",
+        "rhs_column": "day",
+        "target_train": 0.9017857142857143,
+        "test": {
+          "nA": 134,
+          "nAb": 120,
+          "conf": 0.8955223880597015,
+          "w": 0.014818091341369015,
+          "base": 0.20579453721110252
+        },
+        "table": {
+          "nA": 112,
+          "nAb": 101,
+          "conf": 0.9017857142857143
+        }
+      }
+    ],
+    "hard": [
+      {
+        "rule": "{age=[32,36), month=aug} -> {contact=cellular}",
+        "rhs_column": "contact",
+        "target_train": 0.9873417721518988,
+        "test": {
+          "nA": 255,
+          "nAb": 246,
+          "conf": 0.9647058823529412,
+          "w": 0.028198606657082827,
+          "base": 0.6437023111799182
+        },
+        "table": {
+          "nA": 158,
+          "nAb": 156,
+          "conf": 0.9873417721518988
+        }
+      },
+      {
+        "rule": "{previous=0} -> {poutcome=unknown}",
+        "rhs_column": "poutcome",
+        "target_train": 1.0,
+        "test": {
+          "nA": 7398,
+          "nAb": 7398,
+          "conf": 1.0,
+          "w": 0.8180913413690147,
+          "base": 0.818201924140219
+        },
+        "table": {
+          "nA": 4918,
+          "nAb": 4918,
+          "conf": 1.0
+        }
+      },
+      {
+        "rule": "{poutcome=unknown} -> {previous=0}",
+        "rhs_column": "previous",
+        "target_train": 0.9997967066476926,
+        "test": {
+          "nA": 7399,
+          "nAb": 7398,
+          "conf": 0.999864846600892,
+          "w": 0.818201924140219,
+          "base": 0.8180913413690147
+        },
+        "table": {
+          "nA": 4919,
+          "nAb": 4918,
+          "conf": 0.9997967066476926
+        }
+      },
+      {
+        "rule": "{pdays=-1} -> {previous=0}",
+        "rhs_column": "previous",
+        "target_train": 1.0,
+        "test": {
+          "nA": 7398,
+          "nAb": 7398,
+          "conf": 1.0,
+          "w": 0.8180913413690147,
+          "base": 0.8180913413690147
+        },
+        "table": {
+          "nA": 4918,
+          "nAb": 4918,
+          "conf": 1.0
+        }
+      },
+      {
+        "rule": "{previous=0} -> {pdays=-1}",
+        "rhs_column": "pdays",
+        "target_train": 1.0,
+        "test": {
+          "nA": 7398,
+          "nAb": 7398,
+          "conf": 1.0,
+          "w": 0.8180913413690147,
+          "base": 0.8180913413690147
+        },
+        "table": {
+          "nA": 4918,
+          "nAb": 4918,
+          "conf": 1.0
+        }
+      },
+      {
+        "rule": "{pdays=-1} -> {poutcome=unknown}",
+        "rhs_column": "poutcome",
+        "target_train": 1.0,
+        "test": {
+          "nA": 7398,
+          "nAb": 7398,
+          "conf": 1.0,
+          "w": 0.8180913413690147,
+          "base": 0.818201924140219
+        },
+        "table": {
+          "nA": 4918,
+          "nAb": 4918,
+          "conf": 1.0
+        }
+      },
+      {
+        "rule": "{poutcome=unknown} -> {pdays=-1}",
+        "rhs_column": "pdays",
+        "target_train": 0.9997967066476926,
+        "test": {
+          "nA": 7399,
+          "nAb": 7398,
+          "conf": 0.999864846600892,
+          "w": 0.818201924140219,
+          "base": 0.8180913413690147
+        },
+        "table": {
+          "nA": 4919,
+          "nAb": 4918,
+          "conf": 0.9997967066476926
+        }
+      },
+      {
+        "rule": "{contact=unknown} -> {pdays=-1}",
+        "rhs_column": "pdays",
+        "target_train": 0.9922480620155039,
+        "test": {
+          "nA": 2635,
+          "nAb": 2618,
+          "conf": 0.9935483870967742,
+          "w": 0.2913856021231892,
+          "base": 0.8180913413690147
+        },
+        "table": {
+          "nA": 1677,
+          "nAb": 1664,
+          "conf": 0.9922480620155039
+        }
+      },
+      {
+        "rule": "{contact=unknown} -> {previous=0}",
+        "rhs_column": "previous",
+        "target_train": 0.9922480620155039,
+        "test": {
+          "nA": 2635,
+          "nAb": 2618,
+          "conf": 0.9935483870967742,
+          "w": 0.2913856021231892,
+          "base": 0.8180913413690147
+        },
+        "table": {
+          "nA": 1677,
+          "nAb": 1664,
+          "conf": 0.9922480620155039
+        }
+      },
+      {
+        "rule": "{contact=unknown} -> {poutcome=unknown}",
+        "rhs_column": "poutcome",
+        "target_train": 0.9922480620155039,
+        "test": {
+          "nA": 2635,
+          "nAb": 2618,
+          "conf": 0.9935483870967742,
+          "w": 0.2913856021231892,
+          "base": 0.818201924140219
+        },
+        "table": {
+          "nA": 1677,
+          "nAb": 1664,
+          "conf": 0.9922480620155039
+        }
+      },
+      {
+        "rule": "{balance=<21, month=jun} -> {poutcome=unknown}",
+        "rhs_column": "poutcome",
+        "target_train": 1.0,
+        "test": {
+          "nA": 189,
+          "nAb": 186,
+          "conf": 0.9841269841269841,
+          "w": 0.020900143757602567,
+          "base": 0.818201924140219
+        },
+        "table": {
+          "nA": 136,
+          "nAb": 136,
+          "conf": 1.0
+        }
+      },
+      {
+        "rule": "{balance=<21, month=jun} -> {previous=0}",
+        "rhs_column": "previous",
+        "target_train": 1.0,
+        "test": {
+          "nA": 189,
+          "nAb": 186,
+          "conf": 0.9841269841269841,
+          "w": 0.020900143757602567,
+          "base": 0.8180913413690147
+        },
+        "table": {
+          "nA": 136,
+          "nAb": 136,
+          "conf": 1.0
+        }
+      },
+      {
+        "rule": "{balance=<21, month=jun} -> {pdays=-1}",
+        "rhs_column": "pdays",
+        "target_train": 1.0,
+        "test": {
+          "nA": 189,
+          "nAb": 186,
+          "conf": 0.9841269841269841,
+          "w": 0.020900143757602567,
+          "base": 0.8180913413690147
+        },
+        "table": {
+          "nA": 136,
+          "nAb": 136,
+          "conf": 1.0
+        }
+      },
+      {
+        "rule": "{job=blue-collar, month=jun} -> {poutcome=unknown}",
+        "rhs_column": "poutcome",
+        "target_train": 0.9813664596273292,
+        "test": {
+          "nA": 252,
+          "nAb": 248,
+          "conf": 0.9841269841269841,
+          "w": 0.027866858343470087,
+          "base": 0.818201924140219
+        },
+        "table": {
+          "nA": 161,
+          "nAb": 158,
+          "conf": 0.9813664596273292
+        }
+      },
+      {
+        "rule": "{job=blue-collar, month=jun} -> {previous=0}",
+        "rhs_column": "previous",
+        "target_train": 0.9813664596273292,
+        "test": {
+          "nA": 252,
+          "nAb": 248,
+          "conf": 0.9841269841269841,
+          "w": 0.027866858343470087,
+          "base": 0.8180913413690147
+        },
+        "table": {
+          "nA": 161,
+          "nAb": 158,
+          "conf": 0.9813664596273292
+        }
+      },
+      {
+        "rule": "{job=blue-collar, month=jun} -> {pdays=-1}",
+        "rhs_column": "pdays",
+        "target_train": 0.9813664596273292,
+        "test": {
+          "nA": 252,
+          "nAb": 248,
+          "conf": 0.9841269841269841,
+          "w": 0.027866858343470087,
+          "base": 0.8180913413690147
+        },
+        "table": {
+          "nA": 161,
+          "nAb": 158,
+          "conf": 0.9813664596273292
+        }
+      },
+      {
+        "rule": "{loan=yes, month=jul} -> {poutcome=unknown}",
+        "rhs_column": "poutcome",
+        "target_train": 0.9927536231884058,
+        "test": {
+          "nA": 402,
+          "nAb": 396,
+          "conf": 0.9850746268656716,
+          "w": 0.044454274024107045,
+          "base": 0.818201924140219
+        },
+        "table": {
+          "nA": 276,
+          "nAb": 274,
+          "conf": 0.9927536231884058
+        }
+      },
+      {
+        "rule": "{loan=yes, month=jul} -> {previous=0}",
+        "rhs_column": "previous",
+        "target_train": 0.9927536231884058,
+        "test": {
+          "nA": 402,
+          "nAb": 396,
+          "conf": 0.9850746268656716,
+          "w": 0.044454274024107045,
+          "base": 0.8180913413690147
+        },
+        "table": {
+          "nA": 276,
+          "nAb": 274,
+          "conf": 0.9927536231884058
+        }
+      },
+      {
+        "rule": "{loan=yes, month=jul} -> {pdays=-1}",
+        "rhs_column": "pdays",
+        "target_train": 0.9927536231884058,
+        "test": {
+          "nA": 402,
+          "nAb": 396,
+          "conf": 0.9850746268656716,
+          "w": 0.044454274024107045,
+          "base": 0.8180913413690147
+        },
+        "table": {
+          "nA": 276,
+          "nAb": 274,
+          "conf": 0.9927536231884058
+        }
+      },
+      {
+        "rule": "{job=blue-collar, month=jul} -> {poutcome=unknown}",
+        "rhs_column": "poutcome",
+        "target_train": 0.994535519125683,
+        "test": {
+          "nA": 269,
+          "nAb": 266,
+          "conf": 0.9888475836431226,
+          "w": 0.029746765453942274,
+          "base": 0.818201924140219
+        },
+        "table": {
+          "nA": 183,
+          "nAb": 182,
+          "conf": 0.994535519125683
+        }
+      },
+      {
+        "rule": "{job=blue-collar, month=jul} -> {previous=0}",
+        "rhs_column": "previous",
+        "target_train": 0.994535519125683,
+        "test": {
+          "nA": 269,
+          "nAb": 266,
+          "conf": 0.9888475836431226,
+          "w": 0.029746765453942274,
+          "base": 0.8180913413690147
+        },
+        "table": {
+          "nA": 183,
+          "nAb": 182,
+          "conf": 0.994535519125683
+        }
+      },
+      {
+        "rule": "{job=blue-collar, month=jul} -> {pdays=-1}",
+        "rhs_column": "pdays",
+        "target_train": 0.994535519125683,
+        "test": {
+          "nA": 269,
+          "nAb": 266,
+          "conf": 0.9888475836431226,
+          "w": 0.029746765453942274,
+          "base": 0.8180913413690147
+        },
+        "table": {
+          "nA": 183,
+          "nAb": 182,
+          "conf": 0.994535519125683
+        }
+      }
+    ]
+  },
+  "forbidden": {
+    "n_pairs": 24,
+    "rate": 0.0,
+    "real_test_rate": 0.0005529138560212319
+  },
+  "unseen_items": {
+    "table": [],
+    "test": []
+  },
+  "utility": {
+    "target_type": "binary",
+    "metric": "auroc",
+    "classes": [
+      "yes",
+      "no"
+    ],
+    "class_order_source": "card positive_class first",
+    "rows": {
+      "train_used": 6000,
+      "train_dropped_bad_label": 0,
+      "test_used": 9043,
+      "test_dropped_bad_label": 0
+    },
+    "train_class_counts": {
+      "yes": 713,
+      "no": 5287
+    },
+    "models": {
+      "logistic_regression": {
+        "auroc": 0.7488459630376207,
+        "ece": 0.019413771419698675,
+        "brier": 0.0884962682768839
+      },
+      "gaussian_nb": {
+        "auroc": 0.7378127610760807
+      },
+      "decision_tree": {
+        "auroc": 0.58877814319464
+      },
+      "random_forest": {
+        "auroc": 0.7589204452194377
+      },
+      "xgboost": {
+        "auroc": 0.7497568476855634,
+        "ece": 0.04485934970785688,
+        "brier": 0.09442094544879219
+      },
+      "catboost": {
+        "auroc": 0.7800885284207537
+      }
+    },
+    "primary": 0.7273671147723494,
+    "flags": []
+  },
+  "privacy": {
+    "dcr": {
+      "median": 0.0,
+      "p5": 0.0,
+      "mean": 3.804763158162435e-09,
+      "zero_share": 0.9361666666666667,
+      "rows": 6000
+    },
+    "exact_copy_share": 1.0,
+    "train_rows": 6000,
+    "reference": {
+      "holdout_dcr": {
+        "median": 0.18180057662451377,
+        "p5": 0.030802561185539448,
+        "mean": 0.5570407928440009,
+        "zero_share": 0.0,
+        "rows": 9043
+      },
+      "holdout_exact_copy_share": 0.0,
+      "smote_augmented_exact_copy_share": 1.0
+    }
+  },
+  "table_path": null,
+  "source": "the seed's 1,000 real training rows"
+}

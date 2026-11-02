@@ -51,3 +51,43 @@ new arm: 6,000 real rows and no SMOTE, the same sealed test split (byte-identica
    - **Go/no-go: STOP, precondition failed.** D2 keeps only 103 / 385 / 125 rows of 10,000, and the lever check escalated (`results/ar/adult_n6000/phase2/gonogo.json`).
    - None of these stopped a stage.
 
+
+## Bank, the same experiment (v2)
+
+ACTUAL, means over seeds 0 / 1 / 2, model setting. `bank` is the original (1,000 rows + 5,000 SMOTE
+rows); `bank_n6000` has 6,000 real rows and no SMOTE, with the same sealed test split (byte-identical `test.csv`).
+
+| | bank (1,000 + SMOTE) | bank_n6000 (6,000 real, no SMOTE) |
+|---|---:|---:|
+| real training rows (the floor), target wMAE | 0.047 | **0.022** |
+| A: GReaT | 0.046 | 0.033 |
+| B: ReTabSyn DPO | 0.144 | **0.160** |
+| B, hardened soft rules | 27% | **49%** |
+| B, exception retention (floor 0.842 / 0.924) | 0.236 | **0.065** |
+| C: calibration DPO on all target rules | 0.094 (closes 55%) | 0.139 (closes **16%**) |
+| C_top20 | – | 0.126 (closes **26%**) |
+| D3: post-hoc raking of B | 0.052 (96%) | 0.039 (88%) |
+
+1. **On Bank, DPO's damage grows with real data.**
+   - B is 7.3× the floor; on `bank` it was 3.1×.
+   - It hardens half of the soft rules (49%).
+   - It keeps only 6.5% of the real exceptions. A keeps all of them (1.019).
+   - So the SMOTE rows were, if anything, softening the damage here.
+2. **C repairs little of it: 16% (12 / 15 / 20%). C_top20 does better on every seed: 26% (19 / 26 / 32%).**
+   - Neither moves the held-out rules (C −7%, C_top20 +1%), the exaggeration (B +0.065, C +0.069, C_top20 +0.065) or the exceptions (C 0.179, C_top20 0.185).
+3. **Why C struggles here: B's samples hardly contain the rows C would need.**
+   - Raking B's 30,000-row pool on all 244-285 target rules leaves 0.9 / 2.8 / 3.7% of it effectively counting, with 13-58 rules unreachable and 2,406-7,493 of the 12,000 pairs capped.
+   - Even 20 rules leave only 4.4 / 5.8 / 15.7% (24-439 capped).
+   - C learns from B's own rows, and B no longer writes the exceptions (`runs/bank_n6000/phase2/s*/{C,C_top20}/pair_stats.json`).
+4. **D3 still reaches 88% on target rules, but only by reusing the few exception rows B did write.** 80 / 48 / 58% of its rows are duplicates, and held-out closes only 9% (`results/ar/bank_n6000/phase2/posthoc_efficiency.csv`).
+5. **Utility is flat:** A 0.670, B 0.668, C 0.670, C_top20 0.668, D3 0.651; the real rows score 0.729.
+6. **Privacy:** A's median DCR 0.195 is at the hold-out's (0.178-0.186); B 0.090, C 0.095, C_top20 0.099.
+7. **Gate notes (checks, not deciders):**
+   - Gate 2: STOP, precondition failed. A's model-setting parse failure is 7.0 / 7.1 / 7.3%, over 5%, as on `bank` (6.8%) (`results/ar/bank_n6000/gate2.json`).
+   - Lever check: no escalation (mix share 0.001-0.003).
+   - Go/no-go: STOP, precondition failed (D2 keeps 46 / 39 / 109 of 10,000 rows).
+   - None of these stopped a stage.
+
+## Across both datasets, in one paragraph
+
+Without SMOTE and with six times the real data, ReTabSyn's DPO still damages the association rules on both datasets: B is 5× (Adult) and 7× (Bank) the real-data floor. The damage is not a SMOTE artifact. Training-time calibration repairs part of it: C closes 33% (Adult) and 16% (Bank). Aiming it at the 20 highest-leverage rules is better on target rules on both datasets: 43% and 26%, better on 2 of 3 Adult seeds and all 3 Bank seeds. On Adult it also keeps more exceptions and exaggerates less. It does not improve the held-out rules. Post-hoc raking (D3) stays closest on target rules, but it pays in duplicated rows and does poorly on held-out rules. At 6,000 rows C repairs less than it did at 1,000 rows (52% / 55%). The more rules there are and the harder B collapses, the less of B's own output C has to learn from.
