@@ -1,0 +1,46 @@
+# Dataset card: bank_n6000 -- bank with 6,000 training rows and no SMOTE.
+#
+# The professor's suggestion, run as an extra arm beside bank (the user,
+# 2026-11-02; docs/ar/status.md §7), the twin of adult_n6000. Exactly the bank
+# card except: the name, split.n_train 6000 (S05) and split.n_aug 0 (S33: no
+# SMOTE rows). The source, columns, types, drop_columns, cleaning, test split and
+# expected counts are bank's, so the sealed test split is the same 9,043 rows.
+# CONFIRMED card values are binding settings, like protocol.md §1 (§13 G10).
+name: bank_n6000
+role: study
+status: CONFIRMED
+
+source:
+  files:
+    - path: datasets/bank/data/bank.zip    # the inner zip of UCI's bank+marketing.zip, byte for byte
+      sha256: 99d7e8eb12401ed278b793984423915411ea8df099e1795f9fefe254f513fe5e
+      members: [bank-full.csv]
+  reader:
+    header: 0
+    sep: ";"
+  na_values: []          # decided: "unknown" (job, education, contact, poutcome) is a category
+  value_fixes: []
+
+columns: [age, job, marital, education, default, balance, housing, loan, contact, day, month,
+          duration, campaign, pdays, previous, poutcome, y]
+
+types:
+  numeric: [age, balance, day, duration, campaign, pdays, previous]
+  categorical: [job, marital, education, default, housing, loan, contact, month, poutcome, y]
+
+target_type: binary
+positive_class: "yes"
+target_classes: null
+drop_columns: [duration]  # decided: UCI says duration is known only after the call and decides y
+transaction_exclude: []
+text_codes: []
+
+split: {test_size: 0.2, random_state: 42, n_train: 6000, n_aug: 0}
+
+expected:
+  raw_rows: 45211
+  rows_with_na: 0
+  clean_rows: 45211
+  class_counts: {"no": 39922, "yes": 5289}
+  pool_rows: 36168
+  test_rows: 9043

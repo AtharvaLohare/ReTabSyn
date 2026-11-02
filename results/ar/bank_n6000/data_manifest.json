@@ -1,0 +1,209 @@
+{
+  "dataset": "bank_n6000",
+  "card_sha256": "ec34a3a4138eb764fd3123c2ee74a3112c47a6d32bc3a6423a99f7d766b22a40",
+  "card_status": "CONFIRMED",
+  "git": {
+    "commit": "39fb99314bfd469e0498c2b0b6d3573479e174cd",
+    "dirty": true,
+    "branch": "exp/ar-v2"
+  },
+  "command": [
+    "/u/student/2023/es23btech11010/.conda/envs/retabsyn_ar/bin/python",
+    "/u/student/2023/es23btech11010/ReTabSyn/assoc/prepare_data.py",
+    "--dataset",
+    "bank_n6000"
+  ],
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "smoke": false,
+    "card": "/u/student/2023/es23btech11010/ReTabSyn/configs/ar/datasets/bank_n6000.yaml",
+    "split": {
+      "test_size": 0.2,
+      "random_state": 42,
+      "n_train": 6000,
+      "n_aug": 0
+    },
+    "verify_sha256": true
+  },
+  "inputs": {
+    "datasets/bank/data/bank.zip": "99d7e8eb12401ed278b793984423915411ea8df099e1795f9fefe254f513fe5e"
+  },
+  "env_lock_sha256": "a5a42cb62820e3cb5b910b45bac72dde8e4d39ab81ae1506a904039aeef9b672",
+  "versions": {
+    "python": "3.10.21",
+    "platform": "Linux-5.15.0-168-generic-x86_64-with-glibc2.35",
+    "torch": "2.6.0+cu118",
+    "transformers": "4.48.0",
+    "trl": "0.13.0",
+    "be-great": "0.0.9",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  },
+  "slurm": {
+    "job_id": null,
+    "array_task_id": null,
+    "node": "slurm-login00",
+    "gpu": null
+  },
+  "seeds": {
+    "seed_all": {
+      "python": 0,
+      "pythonhashseed": 0,
+      "numpy": 0,
+      "torch": 0
+    },
+    "data_seeds": [
+      0,
+      1,
+      2
+    ],
+    "split_random_state": 42
+  },
+  "started": "2026-11-02T21:31:20+0530",
+  "finished": "2026-11-02T21:31:23+0530",
+  "duration_s": 2.635,
+  "outputs": [
+    {
+      "path": "runs/bank_n6000/data/clean.csv",
+      "sha256": "a78d2754fdc337f204cd36a15f46d611ec33211f4e8ef90ece3798221954daab",
+      "rows": 45211,
+      "bytes": 3535244
+    },
+    {
+      "path": "runs/bank_n6000/data/test.csv",
+      "sha256": "ce9ab5f4917da947468b93e31abbd8b84efd68ab6e65d5d07a066fec1a95e484",
+      "rows": 9043,
+      "bytes": 706977
+    },
+    {
+      "path": "runs/bank_n6000/data/s0/bank_n6000_n6000_s0.csv",
+      "sha256": "9f9d0a802186eaca4f04533bb232fe54b84c45562ee5ddec8fd066f1c2f0a044",
+      "rows": 6000,
+      "bytes": 505197
+    },
+    {
+      "path": "runs/bank_n6000/data/s0/mine_idx.json",
+      "sha256": "c2e92fb3e1eedb801c0bb5c3ea15bee065400eac559a85081d9896f358ba9a98",
+      "rows": 3000,
+      "bytes": 23441
+    },
+    {
+      "path": "runs/bank_n6000/data/s0/val_idx.json",
+      "sha256": "39777c1d9707b64e89e9d7a5ff4161268a083ee9c15e5894ce04f7afa04194c7",
+      "rows": 3000,
+      "bytes": 23455
+    },
+    {
+      "path": "runs/bank_n6000/data/s1/bank_n6000_n6000_s1.csv",
+      "sha256": "5d51bbdea69747577282121342eaa1588e6e072ecb9b80d74516bdbd00a7282c",
+      "rows": 6000,
+      "bytes": 505279
+    },
+    {
+      "path": "runs/bank_n6000/data/s1/mine_idx.json",
+      "sha256": "690ca69b9f27292fe312d55ed47517f7a5df7a137d1aa6b4abca672b5e21f45f",
+      "rows": 3000,
+      "bytes": 23451
+    },
+    {
+      "path": "runs/bank_n6000/data/s1/val_idx.json",
+      "sha256": "1cda105398ff91a8cde2a3c342027c3ac8fec4f5026f23f9a4fe402bdbfbf89b",
+      "rows": 3000,
+      "bytes": 23445
+    },
+    {
+      "path": "runs/bank_n6000/data/s2/bank_n6000_n6000_s2.csv",
+      "sha256": "245ca5aa3c6922b9c0ef08e9144587c947f4ff91af53acb0f3bcbe3ff9468dfd",
+      "rows": 6000,
+      "bytes": 505282
+    },
+    {
+      "path": "runs/bank_n6000/data/s2/mine_idx.json",
+      "sha256": "15ac646e62090407ca2e83d779577a4a17d7e9b43a18b9fe3d21087ea483776b",
+      "rows": 3000,
+      "bytes": 23493
+    },
+    {
+      "path": "runs/bank_n6000/data/s2/val_idx.json",
+      "sha256": "826ed30a312d5afc2a873c468661ff2e0145c98f8573d6636a493c95d241d195",
+      "rows": 3000,
+      "bytes": 23403
+    }
+  ],
+  "data": {
+    "counts": {
+      "raw_rows": 45211,
+      "rows_with_na": 0,
+      "rows_dropped_by_target_classes": 0,
+      "clean_rows": 45211,
+      "class_counts": {
+        "no": 39922,
+        "yes": 5289
+      },
+      "pool_rows": 36168,
+      "test_rows": 9043
+    },
+    "per_seed": {
+      "0": {
+        "train_rows": 6000,
+        "mining_rows": 3000,
+        "validation_rows": 3000,
+        "train_file": "s0/bank_n6000_n6000_s0.csv"
+      },
+      "1": {
+        "train_rows": 6000,
+        "mining_rows": 3000,
+        "validation_rows": 3000,
+        "train_file": "s1/bank_n6000_n6000_s1.csv"
+      },
+      "2": {
+        "train_rows": 6000,
+        "mining_rows": 3000,
+        "validation_rows": 3000,
+        "train_file": "s2/bank_n6000_n6000_s2.csv"
+      }
+    },
+    "columns": [
+      "age",
+      "job",
+      "marital",
+      "education",
+      "default",
+      "balance",
+      "housing",
+      "loan",
+      "contact",
+      "day",
+      "month",
+      "campaign",
+      "pdays",
+      "previous",
+      "poutcome",
+      "y"
+    ],
+    "dtypes": {
+      "age": "int64",
+      "job": "object",
+      "marital": "object",
+      "education": "object",
+      "default": "object",
+      "balance": "int64",
+      "housing": "object",
+      "loan": "object",
+      "contact": "object",
+      "day": "int64",
+      "month": "object",
+      "campaign": "int64",
+      "pdays": "int64",
+      "previous": "int64",
+      "poutcome": "object",
+      "y": "object"
+    },
+    "label": "ACTUAL (data preparation)"
+  }
+}

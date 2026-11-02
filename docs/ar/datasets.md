@@ -83,6 +83,11 @@ DRAFT cards may be used only for profiling and smoke tests.
 - **Why:** to test whether B's rule damage is a SMOTE or small-data effect. The 1,000 + 5,000 SMOTE input of `adult` is 61-67% exact copies of real rows (`results/ar/adult/phase1/floor_and_real/s*.json`); this arm gives the generator 6,000 distinct real rows at the same row count.
 - **Rules (ACTUAL rule mining, 2026-11-02):** validated 279 / 279 / 288, target 151 / 89 / 229, held-out 92 / 150 / 23, Gate 1 PASS (200 / 199 / 210). `results/ar/adult_n6000/rules/`.
 
+### 2.1b bank_n6000: bank with 6,000 training rows and no SMOTE (extra arm)
+- **Status:** CONFIRMED on 2026-11-02 by the user ("start on the bank as well"; `status.md` §7). Binding.
+- **Values:** the bank card with three changes: `name: bank_n6000`, `split.n_train: 6000`, `split.n_aug: 0`. Everything else is bank's, including `drop_columns: [duration]` and the sealed 9,043-row test split (byte-identical `test.csv`).
+- **Rules (ACTUAL rule mining, 2026-11-02):** validated 435 / 441 / 426, target 285 / 244 / 258, held-out 95 / 132 / 104, Gate 1 PASS (348 / 333 / 311). `results/ar/bank_n6000/rules/`.
+
 ### 2.2 diabetes_UCI: study dataset (recommended second dataset)
 **Facts**
 - Source: `datasets/diabetes_UCI/source/diabetes_UCI.csv`. 101,101 rows, 34 columns, no `SOURCE_LABEL`, no "?" and no NaN. How it was derived from the UCI original is unknown; record its hash.

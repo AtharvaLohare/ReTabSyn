@@ -70,8 +70,9 @@ def test_the_card_n_aug_reaches_both_vanilla_commands(tiny, tmp_path):
     assert cmd[cmd.index("--N_aug") + 1] == "0"
 
 
-def test_the_n6000_card_is_adult_with_6000_rows_and_no_smote():
-    adult, big = load_card("adult"), load_card("adult_n6000")
+@pytest.mark.parametrize("base_name", ["adult", "bank"])
+def test_the_n6000_card_is_its_base_with_6000_rows_and_no_smote(base_name):
+    adult, big = load_card(base_name), load_card(f"{base_name}_n6000")
     assert big.is_confirmed
     assert big.n_train == 6000 and big.n_aug == 0
     a, b = dict(adult.raw), dict(big.raw)

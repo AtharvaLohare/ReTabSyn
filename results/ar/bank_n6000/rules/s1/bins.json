@@ -1,0 +1,127 @@
+{
+  "numeric_columns": [
+    "age",
+    "balance",
+    "day",
+    "campaign",
+    "pdays",
+    "previous"
+  ],
+  "transaction_exclude": [],
+  "near_constant_excluded": {},
+  "columns": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "balance",
+    "housing",
+    "loan",
+    "contact",
+    "day",
+    "month",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome",
+    "y"
+  ],
+  "settings": {
+    "n_bins": 5,
+    "point_mass_share": 0.2,
+    "near_constant_share": 0.99
+  },
+  "bins": {
+    "age": {
+      "mode": null,
+      "inner_edges": [
+        32.0,
+        36.0,
+        42.0,
+        50.0
+      ],
+      "labels": [
+        "age=<32",
+        "age=[32,36)",
+        "age=[36,42)",
+        "age=[42,50)",
+        "age=>=50"
+      ]
+    },
+    "balance": {
+      "mode": null,
+      "inner_edges": [
+        21.0,
+        280.0,
+        717.0,
+        1905.1999999999998
+      ],
+      "labels": [
+        "balance=<21",
+        "balance=[21,280)",
+        "balance=[280,717)",
+        "balance=[717,1905.2)",
+        "balance=>=1905.2"
+      ]
+    },
+    "day": {
+      "mode": null,
+      "inner_edges": [
+        7.0,
+        14.0,
+        18.0,
+        24.0
+      ],
+      "labels": [
+        "day=<7",
+        "day=[7,14)",
+        "day=[14,18)",
+        "day=[18,24)",
+        "day=>=24"
+      ]
+    },
+    "campaign": {
+      "mode": 1.0,
+      "inner_edges": [
+        2.0,
+        3.0,
+        4.0
+      ],
+      "labels": [
+        "campaign=<2",
+        "campaign=[2,3)",
+        "campaign=[3,4)",
+        "campaign=>=4"
+      ]
+    },
+    "pdays": {
+      "mode": -1.0,
+      "inner_edges": [
+        127.25,
+        195.0,
+        325.0
+      ],
+      "labels": [
+        "pdays=<127.25",
+        "pdays=[127.25,195)",
+        "pdays=[195,325)",
+        "pdays=>=325"
+      ]
+    },
+    "previous": {
+      "mode": 0.0,
+      "inner_edges": [
+        1.0,
+        2.0,
+        4.0
+      ],
+      "labels": [
+        "previous=<1",
+        "previous=[1,2)",
+        "previous=[2,4)",
+        "previous=>=4"
+      ]
+    }
+  }
+}
