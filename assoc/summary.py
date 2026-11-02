@@ -28,6 +28,7 @@ TABLES_MODEL = [
     ("B_model", "B: ReTabSyn DPO"),
     ("C_model", "C: joint calibration DPO"),
     ("C_single_model", "C, first version (single-value pairs)"),
+    ("C_top20_model", "C_top20: C raked on the 20 top-leverage target rules"),
     ("D1_", "D1: filter B's rows"),
     ("D2_", "D2: rejection sampling from B"),
     ("D3_", "D3: importance resampling of B (raking)"),
@@ -37,21 +38,22 @@ TABLES_DEFAULT = [
     ("B_default", "B: ReTabSyn DPO"),
     ("C_default", "C: joint calibration DPO"),
     ("C_single_default", "C, first version (single-value pairs)"),
+    ("C_top20_default", "C_top20: C raked on the 20 top-leverage target rules"),
 ]
 FLOOR, BASELINE = "floor_and_real", "B_model"
-SAMPLED = {"A_model", "B_model", "C_model", "C_single_model"}
+SAMPLED = {"A_model", "B_model", "C_model", "C_single_model", "C_top20_model"}
 
 GLOSSARY = """\
 ## How to read the metrics
 
-Every rule k is "if A_k then b_k", mined on 500 of the 1,000 training rows and validated on the
-other 500. Its **confidence** is P(b_k | A_k). c_k is the confidence on the real **test split**
+Every rule k is "if A_k then b_k", mined on one half of the training rows and validated on the
+other half. Its **confidence** is P(b_k | A_k). c_k is the confidence on the real **test split**
 (the truth), ĉ_k the same ratio on the table being scored, w_k the share of test rows inside A_k.
 
 | metric | definition | good value |
 |---|---|---|
-| **wMAE** (weighted mean absolute error of rule confidence) | Σ w_k \\|ĉ_k − c_k\\| / Σ w_k | low; the floor is what the real 1,000 training rows score |
-| **target rules** | the rules C was calibrated on (confidence target t_k from the 1,000 training rows) | |
+| **wMAE** (weighted mean absolute error of rule confidence) | Σ w_k \\|ĉ_k − c_k\\| / Σ w_k | low; the floor is what the real training rows score |
+| **target rules** | the rules C was calibrated on (confidence target t_k from the training rows; C_top20 was raked on 20 of them but is scored on all) | |
 | **held-out rules** | validated rules C never saw; they test whether the repair carries over | |
 | **hard rules** | rules with t_k ≥ 0.98 (near-certain), scored separately | |
 | **share of B's gap closed** | (wMAE_B − wMAE_table) / (wMAE_B − wMAE_floor), per seed | 100% = back to the floor, 0% = no better than B, < 0 = worse than B |
