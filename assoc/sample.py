@@ -27,6 +27,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Iterable, Sequence
 
+import numpy as np
 import pandas as pd
 
 from .augment import (
@@ -54,7 +55,8 @@ PAD_TOKEN_ID = 50256              # be_great 0.0.9 _legacy_sample
 DEFAULT_ROWS = 10_000             # S44
 FIELD_SEPARATOR = ","
 VALUE_SEPARATOR = " is "
-NONE_TEXT = "None"                # stricter than be_great: "None" is a parse failure
+NONE_TEXT = "None"
+INT64_MIN, INT64_MAX = -(2 ** 63), 2 ** 63 - 1   # samples.csv's integer columns are int64                # stricter than be_great: "None" is a parse failure
 
 # S45: a fixed integer per (data seed, stage, setting), recorded in the manifest.
 SAMPLING_SEED_BASE = 7000
@@ -120,10 +122,21 @@ def parse_text(text: str, columns: Sequence[str], numeric: Iterable[str]) -> tup
         # reads "8_9" as 89 (digit separators), "4E2106" and "1e400" as inf and
         # "nan" as NaN, none of which a column of a real table holds. Count them
         # where they belong rather than accept a row the frame cannot be built from.
+        # |x| >= 2**63 fits no int64 column: as one value pd.to_numeric reads a
+        # 30-digit integer as a float, but a column holding it raises (job 43980),
+        # and a value between the int64 and uint64 limits would wrap negative in
+        # `typed_frame`. No table sampled before this check holds |x| >= 1e15.
         value = pd.to_numeric(record[col], errors="coerce")
-        if value is None or not math.isfinite(float(value)):
+        if value is None or not math.isfinite(float(value)) or not _fits_int64(value):
             return record, order, "numeric_unparsable"
     return record, order, None
+
+
+def _fits_int64(value) -> bool:
+    """Exact for integers (int64's maximum is not exact as a float), by magnitude otherwise."""
+    if isinstance(value, (int, np.integer)):
+        return INT64_MIN <= int(value) <= INT64_MAX
+    return abs(float(value)) < 2.0 ** 63
 
 
 def typed_frame(records: list[dict], card: Card) -> pd.DataFrame:
@@ -132,6 +145,9 @@ def typed_frame(records: list[dict], card: Card) -> pd.DataFrame:
     for col in card.numeric:
         values = pd.to_numeric(df[col], errors="raise")
         whole = bool(len(values)) and bool((values % 1 == 0).all())
+        if whole and values.dtype.kind == "f":
+            # A float column cast to int64 wraps at 2**63 instead of raising.
+            whole = bool((values.abs() < 2.0 ** 63).all())
         df[col] = values.astype("int64") if whole else values.astype("float64")
     return df
 

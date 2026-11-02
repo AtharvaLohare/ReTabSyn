@@ -166,3 +166,40 @@ def test_a_missing_explicit_selection_is_an_error_not_untuned(tmp_path):
     from assoc.calibrate import CalibrateError, selected_grid_point
     with pytest.raises(CalibrateError, match="no tuning selection"):
         selected_grid_point(load_card("adult"), path=tmp_path / "nope.json")
+
+
+# ------------------------------------------------- a value no int64 column holds (job 43980)
+@pytest.mark.parametrize("value", ["123456789012345678901234567890", "9999999999999999999",
+                                   "-9223372036854775809", "1e19"])
+def test_a_number_beyond_int64_is_a_parse_failure(value):
+    from assoc.sample import parse_text
+    _, _, reason = parse_text(f"a is {value}, b is x", ["a", "b"], ["a"])
+    assert reason == "numeric_unparsable"
+
+
+def test_numbers_inside_int64_still_parse_and_build_the_frame(tiny, tmp_path):
+    from assoc.sample import parse_text, typed_frame
+    csv, columns, numeric = tiny
+    card = card_from(tmp_path, base_card(csv, columns, numeric))
+    rows = []
+    for v in ("42", "9223372036854775807", "-3"):
+        text = ", ".join(f"{c} is {v if c == numeric[0] else ('1' if c in numeric else 'yes')}"
+                         for c in columns)
+        record, _, reason = parse_text(text, columns, numeric)
+        assert reason is None, v
+        rows.append(record)
+    assert typed_frame(rows, card)[numeric[0]].tolist() == [42, 9223372036854775807, -3]
+    _, _, reason = parse_text(", ".join(f"{c} is {'1e18' if c in numeric else 'yes'}"
+                                        for c in columns), columns, numeric)
+    assert reason is None
+
+
+def test_a_whole_float_at_2_63_is_never_wrapped_into_int64(tiny, tmp_path):
+    from assoc.sample import typed_frame
+    csv, columns, numeric = tiny
+    card = card_from(tmp_path, base_card(csv, columns, numeric))
+    rec = {c: ("1" if c in numeric else "yes") for c in columns}
+    big = dict(rec, **{numeric[0]: "9223372036854775807"})
+    flo = dict(rec, **{numeric[0]: "1e18"})
+    col = typed_frame([big, flo], card)[numeric[0]]
+    assert col.dtype == "float64" and (col > 0).all()
