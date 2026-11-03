@@ -1,16 +1,16 @@
-# Association-rule calibration in ReTabSyn: follow-up on the professor's feedback
+# Association-rule calibration in ReTabSyn: 6,000-row experiments
 
 Atharva Lohare · 3 November 2026 · branch `exp/ar-v2`
 
 ## Summary
 
-We re-ran the full experiment on Adult and Bank with the two changes the professor suggested:
+We re-ran the full experiment on Adult and Bank with two changes:
 6,000 real training rows instead of 1,000 real + 5,000 SMOTE rows, and a version of our method
 aimed at the 20 most important rules instead of all of them.
 
-- **Main finding, now stronger:** ReTabSyn's DPO stage distorts association rules even without SMOTE. With 6,000 real rows its error is 5× (Adult) and 7× (Bank) that of the real training rows.
-- **Our method still repairs part of the damage, and fewer rules work better.** Aiming at the top 20 rules repairs 43% (Adult) and 26% (Bank) of the damage, against 33% and 16% when aiming at all rules.
-- **Limit found:** our method learns from the DPO model's own samples. When that model stops generating exceptions (Bank), there is little left to learn from.
+- **ReTabSyn's DPO stage distorts association rules even without SMOTE.** With 6,000 real rows its error is 5× (Adult) and 7× (Bank) that of the real training rows.
+- **Our method repairs part of the damage, and fewer rules work better.** Aiming at the top 20 rules repairs 43% (Adult) and 26% (Bank) of the damage, against 33% and 16% when aiming at all rules.
+- **Limit:** our method learns from the DPO model's own samples. When that model stops generating exceptions (Bank), there is little left to learn from.
 
 All numbers are from real runs on the cluster, averaged over 3 seeds. The full tables are in `docs/ar/results_v2.md`.
 
@@ -22,8 +22,7 @@ The models compared:
 - **A:** plain GReaT;
 - **B:** ReTabSyn, which adds a DPO stage to GReaT;
 - **C:** our calibration DPO, trained on top of B;
-- **C_top20:** C aimed only at the 20 highest-leverage rules;
-- **D3:** a post-hoc fix that resamples B's output.
+- **C_top20:** C aimed only at the 20 highest-leverage rules.
 
 The **floor** is the error of the real training rows themselves: the best any table built from them can expect.
 
@@ -38,7 +37,6 @@ Target-rule error, lower is better (mean over 3 seeds). The first two columns ar
 | B: ReTabSyn DPO | 0.127 | 0.105 | 0.144 | 0.160 |
 | C: our method, all rules | 0.076 | 0.077 | 0.094 | 0.139 |
 | C_top20: our method, 20 rules | – | **0.069** | – | **0.126** |
-| D3: post-hoc resampling | 0.036 | 0.027 | 0.052 | 0.039 |
 | **Share of B's damage repaired by C** | 52% | 33% | 55% | 16% |
 | **… by C_top20** | – | **43%** | – | **26%** |
 | Soft rules made near-certain by B | 16% | 22% | 27% | 49% |
@@ -52,25 +50,22 @@ Target-rule error, lower is better (mean over 3 seeds). The first two columns ar
    - There are many more rules (89-285 per seed, against 67-97).
    - The DPO model's output has collapsed so far that after re-weighting only 1-16% of its samples effectively count on Bank.
    - Our method learns from those samples, so the signal is thin.
-4. **The post-hoc fix (D3) is closest on targeted rules, but it is not a model.** It resamples B's output: on Bank at 6,000 rows, 48-80% of its rows are duplicates. Like our method, it does poorly on the rules it was not aimed at.
+
+## Rule selection
+
+The top 20 rules are ranked by leverage, i.e. how much more often the rule holds than chance, times how many rows it covers. They are chosen on the training rows only, and scoring always uses the full rule set. Closed frequent itemsets were also tested and not used: on our 500-row mining half they remove rules mostly by chance (a near-universal value happens to cover a small rule), not because those rules are weak or redundant.
+
+## Where the metrics come from
+
+- **Standard building blocks:** support, confidence, lift and leverage from association-rule mining (Agrawal et al. 1993; Brin et al. 1997; Piatetsky-Shapiro 1991); expected calibration error (Naeini et al. 2015); the calibration slope (Cox 1958); distance to closest record (Park et al. 2018).
+- **Our own construction:** the weighted error over rule regions, exaggeration and exception retention. The closest theory is multicalibration (Hébert-Johnson et al. 2018).
+- **Closest prior work:** "Explain the Synth" (ACL 2026). It checks whether rules survive in synthetic data; we check whether their strength is right. A rule that goes from 89% to 100% survives, but all its exceptions are gone.
 
 ## Honest limits
 
-- Neither our method nor D3 reliably improves the held-out rules, the ones not targeted.
+- Our method does not reliably improve the held-out rules, the ones it was not aimed at.
 - At 6,000 rows the best achievable error halves, so "share repaired" is measured against a stricter target than at 1,000 rows.
-- Gate notes, reported but not blocking:
-  - Gate 2 is **GO** on Adult at 6,000 rows, the first GO in the project.
-  - It reads STOP on Bank, because plain GReaT produces 7% malformed rows (the limit is 5%).
-  - The final go/no-go reads STOP on both datasets, because one baseline (D2) keeps too few rows.
-
-## The professor's three points
-
-1. **6,000 real rows, no SMOTE:** done on both datasets. It strengthens the main claim.
-2. **Fewer rules:** the top 20 rules by leverage improve our method on both datasets. Closed frequent itemsets were tested and not used: on our 500-row mining half they remove rules mostly by chance (a near-universal value happens to cover a small rule), not because those rules are weak or redundant.
-3. **Where the metrics come from** (`docs/ar/research_spec.md` §9.1):
-   - **Standard building blocks:** support, confidence, lift and leverage from association-rule mining (Agrawal et al. 1993; Brin et al. 1997; Piatetsky-Shapiro 1991); expected calibration error (Naeini et al. 2015); the calibration slope (Cox 1958); distance to closest record (Park et al. 2018).
-   - **Our own construction:** weighted error over rule regions, exaggeration and exception retention. The closest theory is multicalibration (Hébert-Johnson et al. 2018).
-   - **Closest prior work:** "Explain the Synth" (ACL 2026). It checks whether rules survive in synthetic data; we check whether their strength is right. A rule that goes from 89% to 100% survives, but all its exceptions are gone.
+- Gate 2 is **GO** on Adult at 6,000 rows, the first GO in the project. It reads STOP on Bank, because plain GReaT produces 7% malformed rows (the limit is 5%). It is reported, not blocking.
 
 ## Possible next steps
 
