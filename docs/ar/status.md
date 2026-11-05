@@ -1771,6 +1771,27 @@ Write-up: `docs/ar/results_v2.md` (all four datasets; preface `docs/ar/results_v
   - None stopped a stage.
 - **Run:** no incident. 36 score folders, all with DONE and a manifest.
 
+### 2.36 C_top20 on the original setting, 1,000 rows + SMOTE (ACTUAL, 2026-11-05)
+
+The user's go (E1): C_top20 (`configs/ar/phase2_top20.yaml`, rake on the 20 target rules with the
+largest leverage, supp(A ∪ b) − supp(A)·supp(b) on the training rows) on `adult` and `bank`, reusing
+each dataset's B pools and its own tuned point (`results/ar/<d>/phase2/tuning_selection.json`, lr 3e-5,
+1 epoch). Only the variant's jobs were submitted (44342-44364), so no committed v1 result was rewritten.
+All 12 tables have DONE, a manifest and 10,000 rows; all 12 score runs have DONE and a manifest; no
+traceback. Share of B's gap closed, model setting, seeds 0 / 1 / 2 (`runs/<d>/phase1/scores/C_top20_model_s*`):
+
+| | C, all target rules | C_top20 |
+|---|---|---|
+| adult, target | 69 / 51 / 37% (52%) | 77 / 33 / 40% (50%) |
+| adult, held-out | 36 / 59 / 23% (39%) | 50 / 50 / 24% (41%) |
+| bank, target | 39 / 78 / 49% (55%) | 36 / 54 / 41% (44%) |
+| bank, held-out | 13 / 0 / 4% (6%) | −5 / −7 / 10% (−1%) |
+
+Utility unchanged (C_top20 AUROC 0.809-0.822 adult, 0.678-0.687 bank); parse failure 0.7-3.0%.
+Reading: fewer rules are not better on their own. At 1,000 + SMOTE plain C ties (adult) or wins (bank);
+C_top20 wins only at 6,000 real rows (§2.34-2.35), where raking on every target rule is extreme.
+Plain C stays the main method. Next-meeting deck (claude.ai artifact) updated with these numbers.
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
