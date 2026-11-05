@@ -204,3 +204,27 @@ def test_a_whole_float_at_2_63_is_never_wrapped_into_int64(tiny, tmp_path):
     flo = dict(rec, **{numeric[0]: "1e18"})
     col = typed_frame([big, flo], card)[numeric[0]]
     assert col.dtype == "float64" and (col > 0).all()
+
+
+def test_the_greedy20_config_differs_from_the_protocol_config_in_top_k_only():
+    base = load_phase2_config()
+    greedy = load_phase2_config(configs_dir() / "phase2_greedy20.yaml")
+    assert greedy["pairs"]["top_k"] == 20 and greedy["pairs"]["top_k_rank"] == "greedy"
+    greedy["pairs"]["top_k"] = None
+    greedy["pairs"]["top_k_rank"] = base["pairs"]["top_k_rank"]
+    assert greedy == base
+
+
+def test_greedy_picks_the_rule_furthest_from_its_target_first():
+    import pandas as pd
+    from assoc.calibrate import greedy_rules
+    rows = ([{"x=a": True, "y=a": i < 25, "x=b": False, "y=b": False} for i in range(50)]
+            + [{"x=a": False, "y=a": False, "x=b": True, "y=b": i < 40} for i in range(50)])
+    oh = pd.DataFrame(rows)
+    off = Rule(("x=a",), "y=a", {"nA_train": 500, "nAb_train": 450, "nb_train": 450, "target": 0.9})
+    on = Rule(("x=b",), "y=b", {"nA_train": 500, "nAb_train": 400, "nb_train": 400, "target": 0.8})
+    kept, record = greedy_rules([on, off], oh, 1, n_rows=1000)
+    assert kept == [off] and record["rank"] == "greedy" and record["kept"][0]["step"] == 1
+    kept2, record2 = greedy_rules([on, off], oh, 5, n_rows=1000)
+    assert kept2 == [on, off] and record2["n_kept"] == 2
+    assert [k["step"] for k in record2["kept"]] == [2, 1]

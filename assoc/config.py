@@ -48,7 +48,9 @@ GRID_KEYS = {"learning_rate", "epochs", "batch_size"}
 PAIR_MODES = ("joint", "single")
 # How C ranks the target rules when pairs.top_k keeps only the first k (user,
 # 2026-11-02): leverage = supp(A u b) - supp(A) supp(b) on the training rows.
-TOP_K_RANKS = ("leverage",)
+# "greedy" (user, 2026-11-05): each step adds the rule furthest from its target
+# under the current raking weights on B's pool, then re-rakes (status.md §2.37).
+TOP_K_RANKS = ("leverage", "greedy")
 
 
 class ConfigError(ValueError):

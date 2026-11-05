@@ -664,6 +664,45 @@ def resolve_grid_point(
     return resolved, missing, source
 
 
+def greedy_rules(rules, oh: pd.DataFrame, k: int, *, n_rows: int) -> tuple[list, dict]:
+    """The ``k`` target rules chosen greedily on B's pool (pairs.top_k_rank: greedy).
+
+    Each step adds the rule whose weighted confidence in the pool is furthest from
+    its training-row target, weighted by its training-row region share, under the
+    raking weights of the rules chosen so far, and then re-rakes on the chosen
+    rules. Only the training-row targets and B's pool are read. Returns the kept
+    rules in their original order and a record of the selection for the manifest.
+    """
+    if int(k) < 1:
+        raise ValueError("top_k must be at least 1")
+    targets = np.array([float(r.stats["target"]) for r in rules], dtype=float)
+    share = np.array([float(r.stats["nA_train"]) / float(n_rows) for r in rules], dtype=float)
+    sides = [(region_mask(oh, r.lhs), oh[r.rhs].to_numpy(bool)) for r in rules]
+    weights = np.ones(len(oh), dtype=float)
+    chosen, residuals = [], []
+    for _ in range(min(int(k), len(rules))):
+        best, best_res = None, -1.0
+        for i, (region, rhs) in enumerate(sides):
+            if i in chosen:
+                continue
+            den = weights[region].sum()
+            res = share[i] * abs(weights[region & rhs].sum() / den - targets[i]) if den > 0 else 0.0
+            if res > best_res:
+                best, best_res = i, res
+        chosen.append(best)
+        residuals.append(float(best_res))
+        weights = np.asarray(rake(oh, [rules[j] for j in chosen], targets[chosen])[0], dtype=float)
+    keep = sorted(chosen)
+    return [rules[i] for i in keep], {
+        "top_k": int(k),
+        "rank": "greedy",
+        "n_rules": len(rules),
+        "n_kept": len(keep),
+        "kept": [{"rule": rules[i].name(), "step": chosen.index(i) + 1,
+                  "residual": residuals[chosen.index(i)]} for i in keep],
+    }
+
+
 def build_pairs_for_seed(
     card: Card,
     seed: int,
@@ -691,9 +730,12 @@ def build_pairs_for_seed(
     pairs_cfg = dict(phase2["pairs"])
     rule_selection = None
     if pairs_cfg.get("top_k") is not None:
-        rules, rule_selection = top_k_rules(
-            rules, int(pairs_cfg["top_k"]), n_rows=len(train), rank=str(pairs_cfg["top_k_rank"])
-        )
+        if str(pairs_cfg["top_k_rank"]) == "greedy":
+            rules, rule_selection = greedy_rules(rules, oh_pool, int(pairs_cfg["top_k"]), n_rows=len(train))
+        else:
+            rules, rule_selection = top_k_rules(
+                rules, int(pairs_cfg["top_k"]), n_rows=len(train), rank=str(pairs_cfg["top_k_rank"])
+            )
     mode = str(pairs_cfg["mode"])
     if mode not in PAIR_MODES:
         raise CalibrateError(f"unknown pair mode {mode!r}; expected one of {PAIR_MODES}")
