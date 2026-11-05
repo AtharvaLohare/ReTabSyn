@@ -1792,6 +1792,32 @@ Reading: fewer rules are not better on their own. At 1,000 + SMOTE plain C ties 
 C_top20 wins only at 6,000 real rows (§2.34-2.35), where raking on every target rule is extreme.
 Plain C stays the main method. Next-meeting deck (claude.ai artifact) updated with these numbers.
 
+### 2.37 Greedy rule selection, C_greedy20, in all four settings (ACTUAL, 2026-11-05)
+
+`pairs.top_k_rank: greedy` (`assoc.calibrate.greedy_rules`, `configs/ar/phase2_greedy20.yaml`, commit
+`514dc99`): each step adds the target rule furthest from its training-row target under the current raking
+weights on B's pool, weighted by its training-row region share, then re-rakes. Training rows and B's
+pool only. CPU trial first (training side, all target rules after raking): greedy's 20 rules left the
+lowest error of every 20-rule choice in all 12 seed-settings, with more concentrated weights than leverage.
+GPU trial: jobs 44373-44412; 24 tables (DONE, manifest, 10,000 rows) and 24 score runs, no traceback.
+Share of B's gap closed, model setting, mean of seeds 0 / 1 / 2 (per seed in parentheses):
+
+| setting | C, all rules | C_top20, leverage | C_greedy20 |
+|---|---|---|---|
+| adult, target | 52% (69/51/37) | 50% (77/33/40) | **59%** (72/45/60) |
+| bank, target | **55%** (39/78/49) | 44% (36/54/41) | 52% (40/80/37) |
+| adult_n6000, target | 33% (20/32/47) | 43% (45/45/38) | **53%** (50/63/46) |
+| bank_n6000, target | 16% (12/15/20) | **26%** (19/26/32) | 25% (27/25/22) |
+| adult, held-out | 39% | 41% | **44%** |
+| bank, held-out | **6%** | −1% | −1% |
+| adult_n6000, held-out | 27% | 24% | **30%** |
+| bank_n6000, held-out | −7% | 1% | **10%** |
+
+Greedy beats leverage on target rules in three settings and ties it on bank_n6000; it beats all rules in
+three, and trails it on bank at 1,000 + SMOTE (52% against 55%, inside the seed spread). Mean over the
+four settings: all rules 39%, leverage 41%, greedy 47%. Exaggeration is the lowest or within 0.006 of it
+in every setting; utility unchanged (0.820 / 0.679 / 0.834 / 0.673); parse failure unchanged.
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
