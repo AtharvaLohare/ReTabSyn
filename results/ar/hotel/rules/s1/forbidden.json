@@ -1,0 +1,121 @@
+{
+  "pairs": [
+    {
+      "pair": [
+        "adr=<63.472",
+        "adults=>=3"
+      ],
+      "E_mine": 6.720000000000001,
+      "E_val": 5.32,
+      "p": 0.004892753725239476
+    },
+    {
+      "pair": [
+        "assigned_room_type=A",
+        "reserved_room_type=E"
+      ],
+      "E_mine": 15.983999999999998,
+      "E_val": 16.639999999999997,
+      "p": 5.9338945067826314e-08
+    },
+    {
+      "pair": [
+        "assigned_room_type=A",
+        "reserved_room_type=G"
+      ],
+      "E_mine": 6.512,
+      "E_val": 7.039999999999999,
+      "p": 0.0008761265622582425
+    },
+    {
+      "pair": [
+        "deposit_type=Non Refund",
+        "market_segment=Direct"
+      ],
+      "E_mine": 5.358,
+      "E_val": 5.074,
+      "p": 0.00625734065265352
+    },
+    {
+      "pair": [
+        "deposit_type=Non Refund",
+        "market_segment=Online TA"
+      ],
+      "E_mine": 28.728,
+      "E_val": 29.264,
+      "p": 1.953467910919224e-13
+    },
+    {
+      "pair": [
+        "deposit_type=Non Refund",
+        "meal=SC"
+      ],
+      "E_mine": 5.358,
+      "E_val": 4.483999999999999,
+      "p": 0.011288170048585023
+    },
+    {
+      "pair": [
+        "deposit_type=Non Refund",
+        "total_of_special_requests=>=2"
+      ],
+      "E_mine": 7.866000000000001,
+      "E_val": 8.024,
+      "p": 0.00032750736977905747
+    },
+    {
+      "pair": [
+        "deposit_type=Non Refund",
+        "total_of_special_requests=[1,2)"
+      ],
+      "E_mine": 17.328,
+      "E_val": 16.284,
+      "p": 8.471272588484233e-08
+    },
+    {
+      "pair": [
+        "distribution_channel=Corporate",
+        "market_segment=Online TA"
+      ],
+      "E_mine": 14.616,
+      "E_val": 10.416,
+      "p": 2.994943794568826e-05
+    },
+    {
+      "pair": [
+        "distribution_channel=Direct",
+        "market_segment=Offline TA/TO"
+      ],
+      "E_mine": 9.856,
+      "E_val": 11.88,
+      "p": 6.927580083812657e-06
+    },
+    {
+      "pair": [
+        "distribution_channel=Direct",
+        "market_segment=Online TA"
+      ],
+      "E_mine": 28.224,
+      "E_val": 27.279999999999998,
+      "p": 1.4205173211377636e-12
+    },
+    {
+      "pair": [
+        "hotel=Resort Hotel",
+        "meal=SC"
+      ],
+      "E_mine": 16.732,
+      "E_val": 11.628,
+      "p": 8.912997083806755e-06
+    },
+    {
+      "pair": [
+        "market_segment=Groups",
+        "meal=SC"
+      ],
+      "E_mine": 7.99,
+      "E_val": 6.08,
+      "p": 0.0022881766529221693
+    }
+  ]
+}

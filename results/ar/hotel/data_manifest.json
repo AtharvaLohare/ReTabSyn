@@ -1,0 +1,216 @@
+{
+  "dataset": "hotel",
+  "card_sha256": "98b4371f4959ac800b1294714845423dba2f1540e0d941f6af851a1f3fe8062f",
+  "card_status": "CONFIRMED",
+  "git": {
+    "commit": "10fcf5c336b75923040c36953a5805f658c0a6c7",
+    "dirty": true,
+    "branch": "exp/ar-v2"
+  },
+  "command": [
+    "/u/student/2023/es23btech11010/.conda/envs/retabsyn_ar/bin/python",
+    "/u/student/2023/es23btech11010/ReTabSyn/assoc/prepare_data.py",
+    "--dataset",
+    "hotel"
+  ],
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "smoke": false,
+    "card": "/u/student/2023/es23btech11010/ReTabSyn/configs/ar/datasets/hotel.yaml",
+    "split": {
+      "test_size": 0.2,
+      "random_state": 42,
+      "n_train": 1000
+    },
+    "verify_sha256": true
+  },
+  "inputs": {
+    "datasets/hotel/data/hotels.csv": "7c2ae42a7353905ea136e5c2287f17c92c5435826598bfbb8491c6f0c7b1fc06"
+  },
+  "env_lock_sha256": "a5a42cb62820e3cb5b910b45bac72dde8e4d39ab81ae1506a904039aeef9b672",
+  "versions": {
+    "python": "3.10.21",
+    "platform": "Linux-5.15.0-168-generic-x86_64-with-glibc2.35",
+    "torch": "2.6.0+cu118",
+    "transformers": "4.48.0",
+    "trl": "0.13.0",
+    "be-great": "0.0.9",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  },
+  "slurm": {
+    "job_id": null,
+    "array_task_id": null,
+    "node": "slurm-login00",
+    "gpu": null
+  },
+  "seeds": {
+    "seed_all": {
+      "python": 0,
+      "pythonhashseed": 0,
+      "numpy": 0,
+      "torch": 0
+    },
+    "data_seeds": [
+      0,
+      1,
+      2
+    ],
+    "split_random_state": 42
+  },
+  "started": "2026-11-05T21:36:45+0530",
+  "finished": "2026-11-05T21:36:49+0530",
+  "duration_s": 4.071,
+  "outputs": [
+    {
+      "path": "runs/hotel/data/clean.csv",
+      "sha256": "0cd3968b487be9f103a4fb52977b83204d826ead48a790b365907fd198364c90",
+      "rows": 119386,
+      "bytes": 12130402
+    },
+    {
+      "path": "runs/hotel/data/test.csv",
+      "sha256": "5ba5acafb3cfa14be87ade9148ad4dcb8bb1886feae85bebdec4450a0f4302b3",
+      "rows": 23878,
+      "bytes": 2425915
+    },
+    {
+      "path": "runs/hotel/data/s0/hotel_n1000_s0.csv",
+      "sha256": "98a673e1aa74c3956165318b236f69c31a56e663a088f446727501682ea59462",
+      "rows": 1000,
+      "bytes": 107939
+    },
+    {
+      "path": "runs/hotel/data/s0/mine_idx.json",
+      "sha256": "01875fdb79cecb35e99718b2b8922b76ba8870424627a3d4bd8b2059d4752f39",
+      "rows": 500,
+      "bytes": 3447
+    },
+    {
+      "path": "runs/hotel/data/s0/val_idx.json",
+      "sha256": "ff34c52300e4dcd140fdb19278c6947f2666d1894404818d75e0e8dbe6340a79",
+      "rows": 500,
+      "bytes": 3449
+    },
+    {
+      "path": "runs/hotel/data/s1/hotel_n1000_s1.csv",
+      "sha256": "118ee5fd52f887122acc7c219fb5263f1d69add270370fd4a13c04fbabe802bb",
+      "rows": 1000,
+      "bytes": 107802
+    },
+    {
+      "path": "runs/hotel/data/s1/mine_idx.json",
+      "sha256": "41d0004d5da53a5fb9730f64425429440f2dbd709afe7f75f18f8ede8f8c2d79",
+      "rows": 500,
+      "bytes": 3456
+    },
+    {
+      "path": "runs/hotel/data/s1/val_idx.json",
+      "sha256": "4d5d2928493290ea504eae45ef9629dea9a7561569b5db51520184c841efb398",
+      "rows": 500,
+      "bytes": 3440
+    },
+    {
+      "path": "runs/hotel/data/s2/hotel_n1000_s2.csv",
+      "sha256": "494bd4a54a133bce78ba32bb591e738fc5407ed5e3d4351fa6d20b32fc4187fa",
+      "rows": 1000,
+      "bytes": 108064
+    },
+    {
+      "path": "runs/hotel/data/s2/mine_idx.json",
+      "sha256": "882b5aaa2fbd1b8b6311a3cd81cec8453c290d6aea50bd6ccd8e8e22fc48a019",
+      "rows": 500,
+      "bytes": 3440
+    },
+    {
+      "path": "runs/hotel/data/s2/val_idx.json",
+      "sha256": "3c2906f070a67a9bc36b0f5f4d9254023e276c5da1c6ab2b6deefe89567d30b0",
+      "rows": 500,
+      "bytes": 3456
+    }
+  ],
+  "data": {
+    "counts": {
+      "raw_rows": 119390,
+      "rows_with_na": 4,
+      "rows_dropped_by_target_classes": 0,
+      "clean_rows": 119386,
+      "class_counts": {
+        "not_canceled": 75166,
+        "canceled": 44220
+      },
+      "pool_rows": 95508,
+      "test_rows": 23878
+    },
+    "per_seed": {
+      "0": {
+        "train_rows": 1000,
+        "mining_rows": 500,
+        "validation_rows": 500,
+        "train_file": "s0/hotel_n1000_s0.csv"
+      },
+      "1": {
+        "train_rows": 1000,
+        "mining_rows": 500,
+        "validation_rows": 500,
+        "train_file": "s1/hotel_n1000_s1.csv"
+      },
+      "2": {
+        "train_rows": 1000,
+        "mining_rows": 500,
+        "validation_rows": 500,
+        "train_file": "s2/hotel_n1000_s2.csv"
+      }
+    },
+    "columns": [
+      "hotel",
+      "arrival_date_month",
+      "meal",
+      "market_segment",
+      "distribution_channel",
+      "reserved_room_type",
+      "assigned_room_type",
+      "deposit_type",
+      "customer_type",
+      "is_repeated_guest",
+      "previous_cancellations",
+      "lead_time",
+      "stays_in_weekend_nights",
+      "stays_in_week_nights",
+      "adults",
+      "children",
+      "adr",
+      "required_car_parking_spaces",
+      "total_of_special_requests",
+      "is_canceled"
+    ],
+    "dtypes": {
+      "hotel": "object",
+      "arrival_date_month": "object",
+      "meal": "object",
+      "market_segment": "object",
+      "distribution_channel": "object",
+      "reserved_room_type": "object",
+      "assigned_room_type": "object",
+      "deposit_type": "object",
+      "customer_type": "object",
+      "is_repeated_guest": "object",
+      "previous_cancellations": "int64",
+      "lead_time": "int64",
+      "stays_in_weekend_nights": "int64",
+      "stays_in_week_nights": "int64",
+      "adults": "int64",
+      "children": "int64",
+      "adr": "float64",
+      "required_car_parking_spaces": "int64",
+      "total_of_special_requests": "int64",
+      "is_canceled": "object"
+    },
+    "label": "ACTUAL (data preparation)"
+  }
+}

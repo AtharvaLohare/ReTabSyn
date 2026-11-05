@@ -1,0 +1,148 @@
+{
+  "pairs": [
+    {
+      "pair": [
+        "assigned_room_type=A",
+        "reserved_room_type=E"
+      ],
+      "E_mine": 17.528000000000002,
+      "E_val": 9.9,
+      "p": 5.017468205617528e-05
+    },
+    {
+      "pair": [
+        "assigned_room_type=A",
+        "reserved_room_type=F"
+      ],
+      "E_mine": 10.642000000000001,
+      "E_val": 10.56,
+      "p": 2.593285137843091e-05
+    },
+    {
+      "pair": [
+        "assigned_room_type=A",
+        "reserved_room_type=G"
+      ],
+      "E_mine": 8.138,
+      "E_val": 5.28,
+      "p": 0.00509243079269919
+    },
+    {
+      "pair": [
+        "deposit_type=Non Refund",
+        "is_canceled=not_canceled"
+      ],
+      "E_mine": 42.372,
+      "E_val": 44.587999999999994,
+      "p": 4.321929127544379e-20
+    },
+    {
+      "pair": [
+        "deposit_type=Non Refund",
+        "market_segment=Direct"
+      ],
+      "E_mine": 6.732,
+      "E_val": 6.389999999999999,
+      "p": 0.0016782562013892492
+    },
+    {
+      "pair": [
+        "deposit_type=Non Refund",
+        "market_segment=Online TA"
+      ],
+      "E_mine": 31.812,
+      "E_val": 32.234,
+      "p": 1.0021937045733444e-14
+    },
+    {
+      "pair": [
+        "deposit_type=Non Refund",
+        "meal=SC"
+      ],
+      "E_mine": 5.148000000000001,
+      "E_val": 5.537999999999999,
+      "p": 0.003934387750273902
+    },
+    {
+      "pair": [
+        "deposit_type=Non Refund",
+        "total_of_special_requests=>=2"
+      ],
+      "E_mine": 8.184000000000001,
+      "E_val": 9.088,
+      "p": 0.00011301387038667161
+    },
+    {
+      "pair": [
+        "deposit_type=Non Refund",
+        "total_of_special_requests=[1,2)"
+      ],
+      "E_mine": 17.820000000000004,
+      "E_val": 19.169999999999998,
+      "p": 4.72688222890176e-09
+    },
+    {
+      "pair": [
+        "distribution_channel=Corporate",
+        "market_segment=Offline TA/TO"
+      ],
+      "E_mine": 5.974,
+      "E_val": 6.264,
+      "p": 0.001903616083046228
+    },
+    {
+      "pair": [
+        "distribution_channel=Corporate",
+        "market_segment=Online TA"
+      ],
+      "E_mine": 13.978000000000002,
+      "E_val": 13.166,
+      "p": 1.9146035122108603e-06
+    },
+    {
+      "pair": [
+        "distribution_channel=Direct",
+        "market_segment=Offline TA/TO"
+      ],
+      "E_mine": 11.536,
+      "E_val": 12.312,
+      "p": 4.497449948148463e-06
+    },
+    {
+      "pair": [
+        "distribution_channel=Direct",
+        "market_segment=Online TA"
+      ],
+      "E_mine": 26.991999999999997,
+      "E_val": 25.878,
+      "p": 5.7720142858153625e-12
+    },
+    {
+      "pair": [
+        "hotel=City Hotel",
+        "meal=Undefined"
+      ],
+      "E_mine": 5.216,
+      "E_val": 7.172,
+      "p": 0.0007677856233848583
+    },
+    {
+      "pair": [
+        "hotel=Resort Hotel",
+        "meal=SC"
+      ],
+      "E_mine": 13.572,
+      "E_val": 13.572,
+      "p": 1.2757197867734954e-06
+    },
+    {
+      "pair": [
+        "market_segment=Groups",
+        "meal=SC"
+      ],
+      "E_mine": 6.084,
+      "E_val": 7.098,
+      "p": 0.0008267567844229729
+    }
+  ]
+}
