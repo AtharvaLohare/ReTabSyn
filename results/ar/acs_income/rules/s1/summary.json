@@ -1,0 +1,102 @@
+{
+  "dataset": "acs_income",
+  "seed": 1,
+  "card_status": "CONFIRMED",
+  "card_sha256": "087e6dd46101413cda16116c4a5ab8d51595e72556e544ada7977aeb155d99f1",
+  "rows": {
+    "train": 1000,
+    "mining": 500,
+    "validation": 500
+  },
+  "transaction_columns": [
+    "AGEP",
+    "COW",
+    "SCHL",
+    "MAR",
+    "RELP",
+    "WKHP",
+    "SEX",
+    "RAC1P",
+    "income"
+  ],
+  "near_constant_excluded": {},
+  "vocabulary_size": 69,
+  "counts": {
+    "candidates": 221,
+    "validated": 50,
+    "hard": 4,
+    "soft": 46,
+    "soft_after_duplicate_removal": 40,
+    "target": 20,
+    "heldout": 20,
+    "forbidden": 3
+  },
+  "consequent_columns": {
+    "target": {
+      "AGEP": 8,
+      "COW": 1,
+      "SEX": 11
+    },
+    "heldout": {
+      "MAR": 13,
+      "RELP": 7
+    }
+  },
+  "soft_target_range": [
+    0.47297297297297297,
+    0.9259259259259259
+  ],
+  "gate1": {
+    "count": 36,
+    "min_rules": 20,
+    "target_range": [
+      0.6,
+      0.97
+    ],
+    "passes": true
+  },
+  "settings": {
+    "itemizer": {
+      "n_bins": 5,
+      "point_mass_share": 0.2,
+      "near_constant_share": 0.99
+    },
+    "mining": {
+      "min_support": 0.02,
+      "max_lhs": 2,
+      "min_conf": 0.5,
+      "min_lift": 1.2,
+      "min_improvement": 0.02,
+      "explore_alpha": 0.05
+    },
+    "validation": {
+      "alpha": 0.05,
+      "method": "holm"
+    },
+    "groups": {
+      "hard_threshold": 0.98,
+      "max_jaccard": 0.8,
+      "frac_target": 0.6
+    },
+    "forbidden": {
+      "min_expected": 5.0,
+      "alpha": 0.05
+    },
+    "gate1": {
+      "min_rules": 20,
+      "target_range": [
+        0.6,
+        0.97
+      ]
+    },
+    "metrics": {
+      "soft_max": 0.97,
+      "high_min": 0.7,
+      "hardening_threshold": 0.99
+    },
+    "rake": {
+      "iters": 200,
+      "tol": 0.0001
+    }
+  }
+}

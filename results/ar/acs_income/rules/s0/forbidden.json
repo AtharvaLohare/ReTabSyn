@@ -1,0 +1,31 @@
+{
+  "pairs": [
+    {
+      "pair": [
+        "MAR=Divorced",
+        "RELP=Spouse"
+      ],
+      "E_mine": 14.784,
+      "E_val": 12.953999999999999,
+      "p": 2.3667330823833333e-06
+    },
+    {
+      "pair": [
+        "MAR=Married",
+        "RELP=Unmarried-partner"
+      ],
+      "E_mine": 10.602,
+      "E_val": 9.01,
+      "p": 0.0001221818560190345
+    },
+    {
+      "pair": [
+        "MAR=Never-married",
+        "RELP=Spouse"
+      ],
+      "E_mine": 38.808,
+      "E_val": 42.418000000000006,
+      "p": 3.785268290298442e-19
+    }
+  ]
+}

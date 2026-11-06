@@ -1,0 +1,40 @@
+{
+  "pairs": [
+    {
+      "pair": [
+        "AGEP=>=59",
+        "RELP=Own-child"
+      ],
+      "E_mine": 12.996,
+      "E_val": 11.408,
+      "p": 1.1106278265924788e-05
+    },
+    {
+      "pair": [
+        "MAR=Divorced",
+        "RELP=Spouse"
+      ],
+      "E_mine": 17.028000000000002,
+      "E_val": 11.186,
+      "p": 1.3866981157429851e-05
+    },
+    {
+      "pair": [
+        "MAR=Married",
+        "RELP=Unmarried-partner"
+      ],
+      "E_mine": 8.448,
+      "E_val": 11.399999999999999,
+      "p": 1.119548484259096e-05
+    },
+    {
+      "pair": [
+        "MAR=Never-married",
+        "RELP=Spouse"
+      ],
+      "E_mine": 37.41,
+      "E_val": 35.937999999999995,
+      "p": 2.4678849491161646e-16
+    }
+  ]
+}

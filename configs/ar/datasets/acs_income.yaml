@@ -1,0 +1,66 @@
+# ACS Income (Ding, Hardt, Miller and Schmidt, "Retiring Adult", NeurIPS 2021): the 2018
+# American Community Survey 1-year person records, all states, under the ACSIncome task's
+# filters (age > 16, income > $100, hours > 0). OpenML 43141, CC0. The ARFF is converted
+# once to CSV by configs/ar/datasets/sources/acs_income.py, which adds the derived target
+# income = ">50K" when PINCP > 50000 (the task's own definition) and changes nothing else.
+#   ARFF sha256 1f51eae317439abe94acdb197453112ed5a4c273015469eae276c2ee9efa2ab3
+#
+# CONFIRMED (2026-11-06): the user asked to try this dataset ("try out these datasets,
+# queue them in") and approved the conversion, the code-to-word maps, dropping OCCP and
+# POBP, and the $50,000 target ("yes to both", 2026-11-05).
+name: acs_income
+role: study
+status: CONFIRMED
+source:
+  files:
+    - path: datasets/acs_income/data/acs_income.csv
+      sha256: 2d7f63b0c66b0dab5bd097e0567bbd3a1a5c58cb2519f66618158992b450d6d2
+  reader:
+    header: 0
+    sep: ","
+  na_values: []
+  value_fixes:                       # decided: census codes written as words (2018 PUMS data dictionary)
+    - column: COW
+      map: {1: "Private", 2: "Private-nonprofit", 3: "Local-gov", 4: "State-gov", 5: "Federal-gov",
+            6: "Self-emp-not-inc", 7: "Self-emp-inc", 8: "Without-pay", 9: "Unemployed"}
+    - column: SCHL
+      map: {1: "No-schooling", 2: "Preschool", 3: "Kindergarten", 4: "1st", 5: "2nd", 6: "3rd",
+            7: "4th", 8: "5th", 9: "6th", 10: "7th", 11: "8th", 12: "9th", 13: "10th", 14: "11th",
+            15: "12th-no-diploma", 16: "HS-grad", 17: "GED", 18: "Some-college-lt-1yr",
+            19: "Some-college", 20: "Associate", 21: "Bachelors", 22: "Masters", 23: "Prof-school",
+            24: "Doctorate"}
+    - column: MAR
+      map: {1: "Married", 2: "Widowed", 3: "Divorced", 4: "Separated", 5: "Never-married"}
+    - column: RELP
+      map: {0: "Householder", 1: "Spouse", 2: "Own-child", 3: "Adopted-child", 4: "Stepchild",
+            5: "Sibling", 6: "Parent", 7: "Grandchild", 8: "Parent-in-law", 9: "Child-in-law",
+            10: "Other-relative", 11: "Roomer", 12: "Housemate", 13: "Unmarried-partner",
+            14: "Foster-child", 15: "Other-nonrelative", 16: "Group-quarters-inst",
+            17: "Group-quarters-noninst"}
+    - column: SEX
+      map: {1: "Male", 2: "Female"}
+    - column: RAC1P
+      map: {1: "White", 2: "Black", 3: "American-Indian", 4: "Alaska-Native",
+            5: "Amer-Indian-Alaska-other", 6: "Asian", 7: "Pacific-Islander", 8: "Other-race",
+            9: "Two-or-more"}
+columns: [AGEP, COW, SCHL, MAR, OCCP, POBP, RELP, WKHP, SEX, RAC1P, ST, PINCP, income]
+types:
+  numeric: [AGEP, WKHP, PINCP]
+  categorical: [COW, SCHL, MAR, OCCP, POBP, RELP, SEX, RAC1P, ST, income]
+target_type: binary
+positive_class: ">50K"
+target_classes: null
+# decided: OCCP (529 codes) and POBP (birthplace, 200+ codes) are too wide to write as words;
+# ST is not one of the task's ten features (it only says which state file a row came from);
+# PINCP is the income the target is made from, so it would leak it.
+drop_columns: [OCCP, POBP, ST, PINCP]
+transaction_exclude: []
+text_codes: []
+split: {test_size: 0.2, random_state: 42, n_train: 1000}
+expected:
+  raw_rows: 1664500
+  rows_with_na: 0
+  clean_rows: 1664500
+  class_counts: {"<=50K": 1050433, ">50K": 614067}
+  pool_rows: 1331600
+  test_rows: 332900
