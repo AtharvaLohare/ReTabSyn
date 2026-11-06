@@ -1863,6 +1863,25 @@ The "not applicable" and confidence shares are over target plus held-out rules (
 gate). Not yet run on the GPU: Phase 1 needs about 8.5 GB per dataset and the disk has about 8 GB free
 while hotel's Phase 2 runs (see §7, 2026-11-06).
 
+### 2.40 acs_income: Phase 1 and Phase 2 results (ACTUAL, 2026-11-06)
+
+Original setting (1,000 rows + SMOTE). Phase 1 jobs 44547-44565 (23 tasks COMPLETED); Gate 2 **GO**
+(conditions a, b, c on every seed). Phase 2 chained by the watcher: jobs 44573-44598, all 30 tasks
+COMPLETED; the 12 C score runs have DONE, `manifest.json` and 10,000 rows; no traceback in any log.
+C and C_greedy20 reuse adult's selected point. Model setting, share of B's gap closed, mean (seeds
+0 / 1 / 2), from `runs/acs_income/phase1/scores/*/summary.json`:
+
+| | target rules | held-out | exaggeration (target) | hardening | exception retention | utility | parse failure |
+|---|---|---|---|---|---|---|---|
+| A | 79% | 77% | +0.041 | 0.00 | 0.80 | 0.764 | 0.020 |
+| B | 0% | 0% | +0.099 | 0.12 | 0.35 | 0.759 | 0.008 |
+| C, all rules | 71% (50 / 76 / 89) | 21% | +0.036 | 0.00 | 0.69 | 0.763 | 0.005 |
+| C_greedy20 | **74%** (56 / 74 / 92) | 19% | +0.039 | 0.02 | 0.77 | 0.763 | 0.005 |
+
+The highest share of any dataset (adult 52% / 59%, bank 55% / 52%, hotel 29% / 46%). ACS has only
+34 / 20 / 21 target rules, so on seeds 1 and 2 the 20 rules are nearly all of them. Go/no-go: STOP on
+preconditions (D2 508 / 1,191 / 1,878 rows) -- noted, not blocking (`results/ar/acs_income/phase2/gonogo.json`).
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):

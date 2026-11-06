@@ -1,0 +1,777 @@
+{
+  "dataset": "acs_income",
+  "card_sha256": "087e6dd46101413cda16116c4a5ab8d51595e72556e544ada7977aeb155d99f1",
+  "verdict": "GO",
+  "reasons": [
+    "GO condition(s) ['a', 'b', 'c'] hold in the model setting, every seed",
+    "strongest case: B's wMAE is at least A's + 0.02 in every seed, so ReTabSyn's DPO itself distorts association strength"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "group": "target",
+  "inputs": {
+    "floor": {
+      "0": {
+        "n_rules_total": 34,
+        "n_rules": 34,
+        "MAE": 0.05523591083225562,
+        "wMAE": 0.049108711597129415,
+        "exaggeration": 0.016733668651570895,
+        "exception_retention": 0.7984150244142472,
+        "hardening_rate": 0.0,
+        "logit_slope": 0.9314908606710495,
+        "rules_missing_in_syn": 0,
+        "rules_missing_in_real": 0
+      },
+      "1": {
+        "n_rules_total": 20,
+        "n_rules": 20,
+        "MAE": 0.03753885230308563,
+        "wMAE": 0.025987743476292804,
+        "exaggeration": 0.02152172836929604,
+        "exception_retention": 0.9864211304571904,
+        "hardening_rate": 0.0,
+        "logit_slope": 0.9980848766698472,
+        "rules_missing_in_syn": 0,
+        "rules_missing_in_real": 0
+      },
+      "2": {
+        "n_rules_total": 21,
+        "n_rules": 21,
+        "MAE": 0.029314801547388233,
+        "wMAE": 0.022853611415782186,
+        "exaggeration": 0.017148562807412084,
+        "exception_retention": 0.8937242327072829,
+        "hardening_rate": 0.0,
+        "logit_slope": 1.0309394794205173,
+        "rules_missing_in_syn": 0,
+        "rules_missing_in_real": 0
+      }
+    },
+    "metrics": {
+      "model": {
+        "A": {
+          "0": {
+            "n_rules_total": 34,
+            "n_rules": 34,
+            "MAE": 0.05601926901188232,
+            "wMAE": 0.05772703363782184,
+            "exaggeration": 0.044147143418186804,
+            "exception_retention": 0.7075358889246913,
+            "hardening_rate": 0.0,
+            "logit_slope": 1.1182939268387453,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "1": {
+            "n_rules_total": 20,
+            "n_rules": 20,
+            "MAE": 0.04344064454374352,
+            "wMAE": 0.03736593252907965,
+            "exaggeration": 0.03736593252907965,
+            "exception_retention": 0.9316140756465932,
+            "hardening_rate": 0.0,
+            "logit_slope": 0.9431456302453305,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "2": {
+            "n_rules_total": 21,
+            "n_rules": 21,
+            "MAE": 0.05431379993747775,
+            "wMAE": 0.05490374140401443,
+            "exaggeration": 0.04164654873063302,
+            "exception_retention": 0.772187610791635,
+            "hardening_rate": 0.0,
+            "logit_slope": 1.0198216040181174,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          }
+        },
+        "B": {
+          "0": {
+            "n_rules_total": 34,
+            "n_rules": 34,
+            "MAE": 0.1141522087336102,
+            "wMAE": 0.10999118001648907,
+            "exaggeration": 0.07770417415103466,
+            "exception_retention": 0.23467845431830148,
+            "hardening_rate": 0.2,
+            "logit_slope": 1.851610104947164,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "1": {
+            "n_rules_total": 20,
+            "n_rules": 20,
+            "MAE": 0.1346417238091258,
+            "wMAE": 0.13080449006211173,
+            "exaggeration": 0.1303299407672686,
+            "exception_retention": 0.54744592858519,
+            "hardening_rate": 0.0,
+            "logit_slope": 1.3950556163662111,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "2": {
+            "n_rules_total": 21,
+            "n_rules": 21,
+            "MAE": 0.11973441659911216,
+            "wMAE": 0.1087908746622902,
+            "exaggeration": 0.0886611040029749,
+            "exception_retention": 0.25997585274459895,
+            "hardening_rate": 0.15384615384615385,
+            "logit_slope": 1.3287999342235706,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          }
+        }
+      },
+      "default": {
+        "A": {
+          "0": {
+            "n_rules_total": 34,
+            "n_rules": 34,
+            "MAE": 0.10348226354413904,
+            "wMAE": 0.10435513473984573,
+            "exaggeration": 0.10418519564425988,
+            "exception_retention": 0.22206186104318054,
+            "hardening_rate": 0.05,
+            "logit_slope": 1.6811066355467563,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "1": {
+            "n_rules_total": 20,
+            "n_rules": 20,
+            "MAE": 0.09253980213137039,
+            "wMAE": 0.08620775587607826,
+            "exaggeration": 0.08620775587607826,
+            "exception_retention": 0.6737721571102355,
+            "hardening_rate": 0.0,
+            "logit_slope": 1.3212784633002324,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "2": {
+            "n_rules_total": 21,
+            "n_rules": 21,
+            "MAE": 0.10310320582759601,
+            "wMAE": 0.0892198601835395,
+            "exaggeration": 0.07602880315992262,
+            "exception_retention": 0.3286481326810638,
+            "hardening_rate": 0.07692307692307693,
+            "logit_slope": 1.3952455332308509,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          }
+        },
+        "B": {
+          "0": {
+            "n_rules_total": 34,
+            "n_rules": 34,
+            "MAE": 0.12697895092767017,
+            "wMAE": 0.12471758786384111,
+            "exaggeration": 0.08944505510229987,
+            "exception_retention": 0.10082830056767744,
+            "hardening_rate": 0.4,
+            "logit_slope": 2.2073311237005435,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "1": {
+            "n_rules_total": 20,
+            "n_rules": 20,
+            "MAE": 0.134949743611265,
+            "wMAE": 0.12303609773428247,
+            "exaggeration": 0.12303609773428247,
+            "exception_retention": 0.4426441267265605,
+            "hardening_rate": 0.0,
+            "logit_slope": 1.7294704932729763,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "2": {
+            "n_rules_total": 21,
+            "n_rules": 21,
+            "MAE": 0.1361940369040925,
+            "wMAE": 0.11692236418418522,
+            "exaggeration": 0.08998797959484728,
+            "exception_retention": 0.10954937756035461,
+            "hardening_rate": 0.3076923076923077,
+            "logit_slope": 1.726548145374907,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          }
+        }
+      }
+    },
+    "utility": {
+      "A": {
+        "0": 0.7617595257971542,
+        "1": 0.7577937709274661,
+        "2": 0.7738376481293764
+      },
+      "B": {
+        "0": 0.7565379555847999,
+        "1": 0.7521904799096496,
+        "2": 0.768446637338983
+      }
+    },
+    "tables": [
+      {
+        "stage": "A",
+        "setting": "model",
+        "seed": 0,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s0/samples/A_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.022291748142354323,
+        "sampling_seed": 7000,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "5547c21fe8e510ee58f4aa9ee0e2e2f6f714d8e201b4fa0bd4f762e85bf27aa7",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s0/samples/A_model/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "model",
+        "seed": 0,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s0/samples/B_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.005667694143382719,
+        "sampling_seed": 7100,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "5547c21fe8e510ee58f4aa9ee0e2e2f6f714d8e201b4fa0bd4f762e85bf27aa7",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s0/samples/B_model/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "default",
+        "seed": 0,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s0/samples/A_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.0018963968459926141,
+        "sampling_seed": 7010,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "5547c21fe8e510ee58f4aa9ee0e2e2f6f714d8e201b4fa0bd4f762e85bf27aa7",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s0/samples/A_default/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "default",
+        "seed": 0,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s0/samples/B_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.0016971149046620744,
+        "sampling_seed": 7110,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "5547c21fe8e510ee58f4aa9ee0e2e2f6f714d8e201b4fa0bd4f762e85bf27aa7",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s0/samples/B_default/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "model",
+        "seed": 1,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s1/samples/A_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.0196078431372549,
+        "sampling_seed": 8000,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "9499cf386be1b8c63afeb0872a2a470584c5b40e9960f11994ef65ac877e6526",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s1/samples/A_model/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "model",
+        "seed": 1,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s1/samples/B_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.009214306945407709,
+        "sampling_seed": 8100,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "9499cf386be1b8c63afeb0872a2a470584c5b40e9960f11994ef65ac877e6526",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s1/samples/B_model/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "default",
+        "seed": 1,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s1/samples/A_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.0011985617259288853,
+        "sampling_seed": 8010,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "9499cf386be1b8c63afeb0872a2a470584c5b40e9960f11994ef65ac877e6526",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s1/samples/A_default/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "default",
+        "seed": 1,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s1/samples/B_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.006754072308303536,
+        "sampling_seed": 8110,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "9499cf386be1b8c63afeb0872a2a470584c5b40e9960f11994ef65ac877e6526",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s1/samples/B_default/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "model",
+        "seed": 2,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s2/samples/A_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.01903080243280361,
+        "sampling_seed": 9000,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "ccf46aea344bf2b45ca5d8f960571f2854748083bb33bbd754505b9098d6f725",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s2/samples/A_model/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "model",
+        "seed": 2,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s2/samples/B_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.008624962823436106,
+        "sampling_seed": 9100,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "ccf46aea344bf2b45ca5d8f960571f2854748083bb33bbd754505b9098d6f725",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s2/samples/B_model/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "default",
+        "seed": 2,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s2/samples/A_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.0014977533699450823,
+        "sampling_seed": 9010,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "ccf46aea344bf2b45ca5d8f960571f2854748083bb33bbd754505b9098d6f725",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s2/samples/A_default/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "default",
+        "seed": 2,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s2/samples/B_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.004578936890304599,
+        "sampling_seed": 9110,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "ccf46aea344bf2b45ca5d8f960571f2854748083bb33bbd754505b9098d6f725",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s2/samples/B_default/samples.csv"
+      }
+    ],
+    "artifacts": {
+      "rules_s0": "/u/student/2023/es23btech11010/ReTabSyn/results/ar/acs_income/rules/s0",
+      "A_model_s0": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s0/samples/A_model",
+      "B_model_s0": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s0/samples/B_model",
+      "A_default_s0": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s0/samples/A_default",
+      "B_default_s0": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s0/samples/B_default",
+      "rules_s1": "/u/student/2023/es23btech11010/ReTabSyn/results/ar/acs_income/rules/s1",
+      "A_model_s1": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s1/samples/A_model",
+      "B_model_s1": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s1/samples/B_model",
+      "A_default_s1": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s1/samples/A_default",
+      "B_default_s1": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s1/samples/B_default",
+      "rules_s2": "/u/student/2023/es23btech11010/ReTabSyn/results/ar/acs_income/rules/s2",
+      "A_model_s2": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s2/samples/A_model",
+      "B_model_s2": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s2/samples/B_model",
+      "A_default_s2": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s2/samples/A_default",
+      "B_default_s2": "/u/student/2023/es23btech11010/ReTabSyn/runs/acs_income/phase1/s2/samples/B_default"
+    }
+  },
+  "preconditions": {
+    "passes": true,
+    "problems": [],
+    "tables_expected": 12,
+    "tables_verified": 12,
+    "rows_per_table": 10000,
+    "parse_failure_max": 0.05,
+    "utility_tolerance": 0.01,
+    "mean_primary_utility": {
+      "A": 0.7644636482846656,
+      "B": 0.7590583576111442
+    }
+  },
+  "model_setting": {
+    "setting": "model",
+    "conditions": {
+      "a": true,
+      "b": true,
+      "c": true
+    },
+    "any": true,
+    "per_seed": {
+      "0": {
+        "wMAE": 0.10999118001648907,
+        "floor_wMAE": 0.049108711597129415,
+        "wMAE_minus_floor": 0.06088246841935965,
+        "exaggeration": 0.07770417415103466,
+        "floor_exaggeration": 0.016733668651570895,
+        "exaggeration_minus_floor": 0.06097050549946376,
+        "exception_retention": 0.23467845431830148,
+        "a": true,
+        "b_magnitude_ok": true,
+        "b_sign": 1,
+        "c": true
+      },
+      "1": {
+        "wMAE": 0.13080449006211173,
+        "floor_wMAE": 0.025987743476292804,
+        "wMAE_minus_floor": 0.10481674658581892,
+        "exaggeration": 0.1303299407672686,
+        "floor_exaggeration": 0.02152172836929604,
+        "exaggeration_minus_floor": 0.10880821239797255,
+        "exception_retention": 0.54744592858519,
+        "a": true,
+        "b_magnitude_ok": true,
+        "b_sign": 1,
+        "c": true
+      },
+      "2": {
+        "wMAE": 0.1087908746622902,
+        "floor_wMAE": 0.022853611415782186,
+        "wMAE_minus_floor": 0.08593726324650802,
+        "exaggeration": 0.0886611040029749,
+        "floor_exaggeration": 0.017148562807412084,
+        "exaggeration_minus_floor": 0.07151254119556281,
+        "exception_retention": 0.25997585274459895,
+        "a": true,
+        "b_magnitude_ok": true,
+        "b_sign": 1,
+        "c": true
+      }
+    },
+    "thresholds": {
+      "wMAE_margin": 0.02,
+      "exaggeration_margin": 0.01,
+      "retention_window": [
+        0.8,
+        1.25
+      ]
+    }
+  },
+  "default_setting": {
+    "setting": "default",
+    "conditions": {
+      "a": true,
+      "b": true,
+      "c": true
+    },
+    "any": true,
+    "per_seed": {
+      "0": {
+        "wMAE": 0.12471758786384111,
+        "floor_wMAE": 0.049108711597129415,
+        "wMAE_minus_floor": 0.0756088762667117,
+        "exaggeration": 0.08944505510229987,
+        "floor_exaggeration": 0.016733668651570895,
+        "exaggeration_minus_floor": 0.07271138645072897,
+        "exception_retention": 0.10082830056767744,
+        "a": true,
+        "b_magnitude_ok": true,
+        "b_sign": 1,
+        "c": true
+      },
+      "1": {
+        "wMAE": 0.12303609773428247,
+        "floor_wMAE": 0.025987743476292804,
+        "wMAE_minus_floor": 0.09704835425798966,
+        "exaggeration": 0.12303609773428247,
+        "floor_exaggeration": 0.02152172836929604,
+        "exaggeration_minus_floor": 0.10151436936498642,
+        "exception_retention": 0.4426441267265605,
+        "a": true,
+        "b_magnitude_ok": true,
+        "b_sign": 1,
+        "c": true
+      },
+      "2": {
+        "wMAE": 0.11692236418418522,
+        "floor_wMAE": 0.022853611415782186,
+        "wMAE_minus_floor": 0.09406875276840304,
+        "exaggeration": 0.08998797959484728,
+        "floor_exaggeration": 0.017148562807412084,
+        "exaggeration_minus_floor": 0.07283941678743519,
+        "exception_retention": 0.10954937756035461,
+        "a": true,
+        "b_magnitude_ok": true,
+        "b_sign": 1,
+        "c": true
+      }
+    },
+    "thresholds": {
+      "wMAE_margin": 0.02,
+      "exaggeration_margin": 0.01,
+      "retention_window": [
+        0.8,
+        1.25
+      ]
+    }
+  },
+  "strongest_case": {
+    "holds": true,
+    "margin": 0.02,
+    "per_seed": {
+      "0": {
+        "A_wMAE": 0.05772703363782184,
+        "B_wMAE": 0.10999118001648907,
+        "holds": true
+      },
+      "1": {
+        "A_wMAE": 0.03736593252907965,
+        "B_wMAE": 0.13080449006211173,
+        "holds": true
+      },
+      "2": {
+        "A_wMAE": 0.05490374140401443,
+        "B_wMAE": 0.1087908746622902,
+        "holds": true
+      }
+    }
+  },
+  "no_problem": {
+    "holds": false,
+    "per_stage": {
+      "A": {
+        "0": {
+          "wMAE_within_floor_plus_margin": true,
+          "exaggeration_near_floor": false,
+          "retention_in_window": false,
+          "holds": false
+        },
+        "1": {
+          "wMAE_within_floor_plus_margin": false,
+          "exaggeration_near_floor": false,
+          "retention_in_window": true,
+          "holds": false
+        },
+        "2": {
+          "wMAE_within_floor_plus_margin": false,
+          "exaggeration_near_floor": false,
+          "retention_in_window": false,
+          "holds": false
+        }
+      },
+      "B": {
+        "0": {
+          "wMAE_within_floor_plus_margin": false,
+          "exaggeration_near_floor": false,
+          "retention_in_window": false,
+          "holds": false
+        },
+        "1": {
+          "wMAE_within_floor_plus_margin": false,
+          "exaggeration_near_floor": false,
+          "retention_in_window": false,
+          "holds": false
+        },
+        "2": {
+          "wMAE_within_floor_plus_margin": false,
+          "exaggeration_near_floor": false,
+          "retention_in_window": false,
+          "holds": false
+        }
+      }
+    },
+    "thresholds": {
+      "wMAE_margin": 0.01,
+      "exaggeration_margin": 0.01,
+      "retention_window": [
+        0.8,
+        1.25
+      ]
+    }
+  },
+  "settled_questions": {
+    "Q2": "exaggeration is measured relative to the floor (model - floor)",
+    "Q3": "condition (c) applies in every seed",
+    "Q5": "the parse-failure precondition is 0.05"
+  },
+  "report": "/u/student/2023/es23btech11010/ReTabSyn/docs/ar/acs_income/gate2.md"
+}
