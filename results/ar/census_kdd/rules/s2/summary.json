@@ -1,0 +1,113 @@
+{
+  "dataset": "census_kdd",
+  "seed": 2,
+  "card_status": "CONFIRMED",
+  "card_sha256": "78541223c23bf14e53509e2a1268f6c52c2634612c630bdea3566de0122a72af",
+  "rows": {
+    "train": 1000,
+    "mining": 500,
+    "validation": 500
+  },
+  "transaction_columns": [
+    "age",
+    "class_of_worker",
+    "education",
+    "marital_stat",
+    "major_industry_code",
+    "major_occupation_code",
+    "race",
+    "sex",
+    "full_or_part_time_employment_stat",
+    "tax_filer_stat",
+    "detailed_household_summary_in_household",
+    "citizenship",
+    "weeks_worked_in_year",
+    "income"
+  ],
+  "near_constant_excluded": {},
+  "vocabulary_size": 110,
+  "counts": {
+    "candidates": 1318,
+    "validated": 579,
+    "hard": 80,
+    "soft": 499,
+    "soft_after_duplicate_removal": 379,
+    "target": 288,
+    "heldout": 91,
+    "forbidden": 53
+  },
+  "consequent_columns": {
+    "target": {
+      "age": 41,
+      "detailed_household_summary_in_household": 38,
+      "major_industry_code": 28,
+      "major_occupation_code": 24,
+      "marital_stat": 33,
+      "tax_filer_stat": 70,
+      "weeks_worked_in_year": 54
+    },
+    "heldout": {
+      "class_of_worker": 54,
+      "education": 6,
+      "full_or_part_time_employment_stat": 5,
+      "sex": 26
+    }
+  },
+  "soft_target_range": [
+    0.43902439024390244,
+    0.9795918367346939
+  ],
+  "gate1": {
+    "count": 382,
+    "min_rules": 20,
+    "target_range": [
+      0.6,
+      0.97
+    ],
+    "passes": true
+  },
+  "settings": {
+    "itemizer": {
+      "n_bins": 5,
+      "point_mass_share": 0.2,
+      "near_constant_share": 0.99
+    },
+    "mining": {
+      "min_support": 0.02,
+      "max_lhs": 2,
+      "min_conf": 0.5,
+      "min_lift": 1.2,
+      "min_improvement": 0.02,
+      "explore_alpha": 0.05
+    },
+    "validation": {
+      "alpha": 0.05,
+      "method": "holm"
+    },
+    "groups": {
+      "hard_threshold": 0.98,
+      "max_jaccard": 0.8,
+      "frac_target": 0.6
+    },
+    "forbidden": {
+      "min_expected": 5.0,
+      "alpha": 0.05
+    },
+    "gate1": {
+      "min_rules": 20,
+      "target_range": [
+        0.6,
+        0.97
+      ]
+    },
+    "metrics": {
+      "soft_max": 0.97,
+      "high_min": 0.7,
+      "hardening_threshold": 0.99
+    },
+    "rake": {
+      "iters": 200,
+      "tol": 0.0001
+    }
+  }
+}

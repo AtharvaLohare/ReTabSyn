@@ -1,0 +1,94 @@
+# Census-Income KDD (UCI id 117; Lane and Kohavi, from the 1994 and 1995 Current Population
+# Surveys), CC BY 4.0. UCI ships census.tar.gz inside a zip; configs/ar/datasets/sources/
+# census_kdd.py copies the adult lines (age >= 18) of census-income.data, then
+# census-income.test, byte for byte into one headerless file and changes nothing else.
+#   zip sha256 54fd206becffcfaf099544c3938c681d64a65709800c94c00a4fba0a00df10c9
+#
+# CONFIRMED (2026-11-06): the user asked to try this dataset ("try out these datasets,
+# queue them in") and approved the conversion and keeping adults only ("yes to both",
+# 2026-11-05). The column choices below are the recommended defaults, taken as for hotel.
+name: census_kdd
+role: study
+status: CONFIRMED
+source:
+  files:
+    - path: datasets/census_kdd/data/census_kdd_adults.csv
+      sha256: 33643d939f66846d379e767267e3f48ffaad82c7b78c1b584992f68e423bc8a1
+  reader:
+    header: none
+    sep: ","
+    skipinitialspace: true
+  na_values: ["?"]
+  value_fixes:
+    - column: income                 # decided: UCI's labels written as Adult writes them
+      map: {"- 50000.": "<=50K", "50000+.": ">50K"}
+    - column: major_occupation_code  # decided: two UCI values end in a space, which the text
+      map: {"Handlers equip cleaners etc ": "Handlers equip cleaners etc"}   # format would lose
+    - column: citizenship
+      map: {"Foreign born- Not a citizen of U S ": "Foreign born- Not a citizen of U S"}
+columns: [age, class_of_worker, detailed_industry_recode, detailed_occupation_recode, education,
+          wage_per_hour, enroll_in_edu_inst_last_wk, marital_stat, major_industry_code,
+          major_occupation_code, race, hispanic_origin, sex, member_of_a_labor_union,
+          reason_for_unemployment, full_or_part_time_employment_stat, capital_gains,
+          capital_losses, dividends_from_stocks, tax_filer_stat, region_of_previous_residence,
+          state_of_previous_residence, detailed_household_and_family_stat,
+          detailed_household_summary_in_household, instance_weight, migration_code_change_in_msa,
+          migration_code_change_in_reg, migration_code_move_within_reg,
+          live_in_this_house_1_year_ago, migration_prev_res_in_sunbelt,
+          num_persons_worked_for_employer, family_members_under_18, country_of_birth_father,
+          country_of_birth_mother, country_of_birth_self, citizenship,
+          own_business_or_self_employed, fill_inc_questionnaire_for_veterans_admin,
+          veterans_benefits, weeks_worked_in_year, year, income]
+types:                               # as census-income.names marks them (continuous / nominal)
+  numeric: [age, wage_per_hour, capital_gains, capital_losses, dividends_from_stocks,
+            instance_weight, num_persons_worked_for_employer, weeks_worked_in_year]
+  categorical: [class_of_worker, detailed_industry_recode, detailed_occupation_recode, education,
+                enroll_in_edu_inst_last_wk, marital_stat, major_industry_code,
+                major_occupation_code, race, hispanic_origin, sex, member_of_a_labor_union,
+                reason_for_unemployment, full_or_part_time_employment_stat, tax_filer_stat,
+                region_of_previous_residence, state_of_previous_residence,
+                detailed_household_and_family_stat, detailed_household_summary_in_household,
+                migration_code_change_in_msa, migration_code_change_in_reg,
+                migration_code_move_within_reg, live_in_this_house_1_year_ago,
+                migration_prev_res_in_sunbelt, family_members_under_18, country_of_birth_father,
+                country_of_birth_mother, country_of_birth_self, citizenship,
+                own_business_or_self_employed, fill_inc_questionnaire_for_veterans_admin,
+                veterans_benefits, year, income]
+target_type: binary
+positive_class: ">50K"
+target_classes: null
+# decided (measured on the adult rows):
+#  - survey bookkeeping: instance_weight (UCI: not for classifiers), year;
+#  - numeric recodes of kept columns: detailed_industry_recode, detailed_occupation_recode,
+#    detailed_household_and_family_stat; own_business_or_self_employed repeats class_of_worker;
+#    num_persons_worked_for_employer is a size code tied to class_of_worker;
+#  - 87-100% "Not in universe" or one value: enroll_in_edu_inst_last_wk, member_of_a_labor_union,
+#    reason_for_unemployment, region_/state_of_previous_residence, family_members_under_18,
+#    fill_inc_questionnaire_for_veterans_admin, veterans_benefits;
+#  - half "?" (asked in one survey year only): the four migration columns and
+#    live_in_this_house_1_year_ago;
+#  - 43 values each: the three country_of_birth columns (citizenship is kept);
+#  - hispanic_origin: 88% one value, and its literal value "NA" would be read as missing;
+#  - money columns that are 85-97% zero: wage_per_hour, capital_gains, capital_losses,
+#    dividends_from_stocks (they add length, not links).
+drop_columns: [instance_weight, year, detailed_industry_recode, detailed_occupation_recode,
+               detailed_household_and_family_stat, own_business_or_self_employed,
+               num_persons_worked_for_employer, enroll_in_edu_inst_last_wk,
+               member_of_a_labor_union, reason_for_unemployment, region_of_previous_residence,
+               state_of_previous_residence, family_members_under_18,
+               fill_inc_questionnaire_for_veterans_admin, veterans_benefits,
+               migration_code_change_in_msa, migration_code_change_in_reg,
+               migration_code_move_within_reg, live_in_this_house_1_year_ago,
+               migration_prev_res_in_sunbelt, country_of_birth_father, country_of_birth_mother,
+               country_of_birth_self, hispanic_origin, wage_per_hour, capital_gains,
+               capital_losses, dividends_from_stocks]
+transaction_exclude: []
+text_codes: []
+split: {test_size: 0.2, random_state: 42, n_train: 1000}
+expected:
+  raw_rows: 215574
+  rows_with_na: 0
+  clean_rows: 215574
+  class_counts: {"<=50K": 197008, ">50K": 18566}
+  pool_rows: 172459
+  test_rows: 43115

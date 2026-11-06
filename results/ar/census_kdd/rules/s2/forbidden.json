@@ -1,0 +1,481 @@
+{
+  "pairs": [
+    {
+      "pair": [
+        "class_of_worker=Local government",
+        "major_industry_code=Not in universe or children"
+      ],
+      "E_mine": 7.406000000000001,
+      "E_val": 11.664,
+      "p": 8.597836122737572e-06
+    },
+    {
+      "pair": [
+        "class_of_worker=Local government",
+        "major_occupation_code=Not in universe"
+      ],
+      "E_mine": 7.406000000000001,
+      "E_val": 11.664,
+      "p": 8.597836122737572e-06
+    },
+    {
+      "pair": [
+        "class_of_worker=Not in universe",
+        "full_or_part_time_employment_stat=Full-time schedules"
+      ],
+      "E_mine": 50.56,
+      "E_val": 46.332,
+      "p": 7.55558445587581e-21
+    },
+    {
+      "pair": [
+        "class_of_worker=Not in universe",
+        "major_industry_code=Education"
+      ],
+      "E_mine": 8.319999999999999,
+      "E_val": 9.072000000000001,
+      "p": 0.00011483663554866321
+    },
+    {
+      "pair": [
+        "class_of_worker=Not in universe",
+        "major_industry_code=Finance insurance and real estate"
+      ],
+      "E_mine": 9.6,
+      "E_val": 7.452,
+      "p": 0.0005802798910777246
+    },
+    {
+      "pair": [
+        "class_of_worker=Not in universe",
+        "major_industry_code=Manufacturing-durable goods"
+      ],
+      "E_mine": 7.36,
+      "E_val": 11.016000000000002,
+      "p": 1.643660003906967e-05
+    },
+    {
+      "pair": [
+        "class_of_worker=Not in universe",
+        "major_industry_code=Manufacturing-nondurable goods"
+      ],
+      "E_mine": 9.28,
+      "E_val": 9.719999999999999,
+      "p": 6.007000054676947e-05
+    },
+    {
+      "pair": [
+        "class_of_worker=Not in universe",
+        "major_industry_code=Retail trade"
+      ],
+      "E_mine": 20.800000000000004,
+      "E_val": 16.848,
+      "p": 4.8195508735151646e-08
+    },
+    {
+      "pair": [
+        "class_of_worker=Not in universe",
+        "major_occupation_code=Adm support including clerical"
+      ],
+      "E_mine": 17.92,
+      "E_val": 16.524,
+      "p": 6.663739036791064e-08
+    },
+    {
+      "pair": [
+        "class_of_worker=Not in universe",
+        "major_occupation_code=Executive admin and managerial"
+      ],
+      "E_mine": 12.16,
+      "E_val": 13.284,
+      "p": 1.7015005836238733e-06
+    },
+    {
+      "pair": [
+        "class_of_worker=Not in universe",
+        "major_occupation_code=Machine operators assmblrs & inspctrs"
+      ],
+      "E_mine": 6.4,
+      "E_val": 9.072000000000001,
+      "p": 0.00011483663554866321
+    },
+    {
+      "pair": [
+        "class_of_worker=Not in universe",
+        "major_occupation_code=Other service"
+      ],
+      "E_mine": 16.319999999999997,
+      "E_val": 12.312,
+      "p": 4.497449948148463e-06
+    },
+    {
+      "pair": [
+        "class_of_worker=Not in universe",
+        "major_occupation_code=Precision production craft & repair"
+      ],
+      "E_mine": 8.64,
+      "E_val": 11.016000000000002,
+      "p": 1.643660003906967e-05
+    },
+    {
+      "pair": [
+        "class_of_worker=Not in universe",
+        "major_occupation_code=Professional specialty"
+      ],
+      "E_mine": 15.68,
+      "E_val": 15.552000000000001,
+      "p": 1.761376579822309e-07
+    },
+    {
+      "pair": [
+        "class_of_worker=Not in universe",
+        "major_occupation_code=Sales"
+      ],
+      "E_mine": 13.120000000000001,
+      "E_val": 12.312,
+      "p": 4.497449948148463e-06
+    },
+    {
+      "pair": [
+        "class_of_worker=Private",
+        "major_industry_code=Not in universe or children"
+      ],
+      "E_mine": 83.72,
+      "E_val": 73.22400000000002,
+      "p": 1.5820523752929948e-32
+    },
+    {
+      "pair": [
+        "class_of_worker=Private",
+        "major_industry_code=Public administration"
+      ],
+      "E_mine": 7.8,
+      "E_val": 8.588000000000001,
+      "p": 0.00018632837199065246
+    },
+    {
+      "pair": [
+        "class_of_worker=Private",
+        "major_occupation_code=Not in universe"
+      ],
+      "E_mine": 83.72,
+      "E_val": 73.22400000000002,
+      "p": 1.5820523752929948e-32
+    },
+    {
+      "pair": [
+        "class_of_worker=Self-employed-not incorporated",
+        "major_industry_code=Not in universe or children"
+      ],
+      "E_mine": 6.44,
+      "E_val": 10.368,
+      "p": 3.142207143607732e-05
+    },
+    {
+      "pair": [
+        "class_of_worker=Self-employed-not incorporated",
+        "major_occupation_code=Not in universe"
+      ],
+      "E_mine": 6.44,
+      "E_val": 10.368,
+      "p": 3.142207143607732e-05
+    },
+    {
+      "pair": [
+        "detailed_household_summary_in_household=Nonrelative of householder",
+        "marital_stat=Married-civilian spouse present"
+      ],
+      "E_mine": 11.095999999999998,
+      "E_val": 10.867999999999999,
+      "p": 1.9058449717661503e-05
+    },
+    {
+      "pair": [
+        "detailed_household_summary_in_household=Nonrelative of householder",
+        "tax_filer_stat=Joint both under 65"
+      ],
+      "E_mine": 8.929999999999998,
+      "E_val": 9.234,
+      "p": 9.766180666135297e-05
+    },
+    {
+      "pair": [
+        "detailed_household_summary_in_household=Spouse of householder",
+        "marital_stat=Divorced"
+      ],
+      "E_mine": 12.24,
+      "E_val": 12.604000000000001,
+      "p": 3.358554113392273e-06
+    },
+    {
+      "pair": [
+        "detailed_household_summary_in_household=Spouse of householder",
+        "marital_stat=Never married"
+      ],
+      "E_mine": 33.660000000000004,
+      "E_val": 25.756,
+      "p": 6.5209568149345015e-12
+    },
+    {
+      "pair": [
+        "detailed_household_summary_in_household=Spouse of householder",
+        "marital_stat=Widowed"
+      ],
+      "E_mine": 12.546,
+      "E_val": 14.248000000000001,
+      "p": 6.48891704073716e-07
+    },
+    {
+      "pair": [
+        "detailed_household_summary_in_household=Spouse of householder",
+        "tax_filer_stat=Head of household"
+      ],
+      "E_mine": 7.9559999999999995,
+      "E_val": 7.9460000000000015,
+      "p": 0.0003540756383495798
+    },
+    {
+      "pair": [
+        "detailed_household_summary_in_household=Spouse of householder",
+        "tax_filer_stat=Single"
+      ],
+      "E_mine": 40.392,
+      "E_val": 34.25,
+      "p": 1.334793228597603e-15
+    },
+    {
+      "pair": [
+        "full_or_part_time_employment_stat=Full-time schedules",
+        "major_industry_code=Not in universe or children"
+      ],
+      "E_mine": 50.876000000000005,
+      "E_val": 46.332,
+      "p": 7.55558445587581e-21
+    },
+    {
+      "pair": [
+        "full_or_part_time_employment_stat=Full-time schedules",
+        "major_occupation_code=Not in universe"
+      ],
+      "E_mine": 50.876000000000005,
+      "E_val": 46.332,
+      "p": 7.55558445587581e-21
+    },
+    {
+      "pair": [
+        "full_or_part_time_employment_stat=Not in labor force",
+        "major_industry_code=Retail trade"
+      ],
+      "E_mine": 9.62,
+      "E_val": 8.424,
+      "p": 0.0002195347551873089
+    },
+    {
+      "pair": [
+        "full_or_part_time_employment_stat=Not in labor force",
+        "major_occupation_code=Adm support including clerical"
+      ],
+      "E_mine": 8.288,
+      "E_val": 8.262,
+      "p": 0.00025814219021289534
+    },
+    {
+      "pair": [
+        "full_or_part_time_employment_stat=Not in labor force",
+        "major_occupation_code=Executive admin and managerial"
+      ],
+      "E_mine": 5.624,
+      "E_val": 6.642,
+      "p": 0.0013044158016613696
+    },
+    {
+      "pair": [
+        "full_or_part_time_employment_stat=Not in labor force",
+        "major_occupation_code=Other service"
+      ],
+      "E_mine": 7.547999999999999,
+      "E_val": 6.156,
+      "p": 0.0021207192053990702
+    },
+    {
+      "pair": [
+        "full_or_part_time_employment_stat=Not in labor force",
+        "major_occupation_code=Professional specialty"
+      ],
+      "E_mine": 7.252,
+      "E_val": 7.776000000000001,
+      "p": 0.0004196875718701126
+    },
+    {
+      "pair": [
+        "full_or_part_time_employment_stat=Not in labor force",
+        "major_occupation_code=Sales"
+      ],
+      "E_mine": 6.068,
+      "E_val": 6.156,
+      "p": 0.0021207192053990702
+    },
+    {
+      "pair": [
+        "major_industry_code=Education",
+        "major_occupation_code=Not in universe"
+      ],
+      "E_mine": 8.372,
+      "E_val": 9.072000000000001,
+      "p": 0.00011483663554866321
+    },
+    {
+      "pair": [
+        "major_industry_code=Finance insurance and real estate",
+        "major_occupation_code=Not in universe"
+      ],
+      "E_mine": 9.66,
+      "E_val": 7.452,
+      "p": 0.0005802798910777246
+    },
+    {
+      "pair": [
+        "major_industry_code=Manufacturing-durable goods",
+        "major_occupation_code=Not in universe"
+      ],
+      "E_mine": 7.406000000000001,
+      "E_val": 11.016000000000002,
+      "p": 1.643660003906967e-05
+    },
+    {
+      "pair": [
+        "major_industry_code=Manufacturing-nondurable goods",
+        "major_occupation_code=Not in universe"
+      ],
+      "E_mine": 9.338000000000001,
+      "E_val": 9.719999999999999,
+      "p": 6.007000054676947e-05
+    },
+    {
+      "pair": [
+        "major_industry_code=Not in universe or children",
+        "major_occupation_code=Adm support including clerical"
+      ],
+      "E_mine": 18.032,
+      "E_val": 16.524,
+      "p": 6.663739036791064e-08
+    },
+    {
+      "pair": [
+        "major_industry_code=Not in universe or children",
+        "major_occupation_code=Executive admin and managerial"
+      ],
+      "E_mine": 12.236,
+      "E_val": 13.284,
+      "p": 1.7015005836238733e-06
+    },
+    {
+      "pair": [
+        "major_industry_code=Not in universe or children",
+        "major_occupation_code=Machine operators assmblrs & inspctrs"
+      ],
+      "E_mine": 6.44,
+      "E_val": 9.072000000000001,
+      "p": 0.00011483663554866321
+    },
+    {
+      "pair": [
+        "major_industry_code=Not in universe or children",
+        "major_occupation_code=Other service"
+      ],
+      "E_mine": 16.422,
+      "E_val": 12.312,
+      "p": 4.497449948148463e-06
+    },
+    {
+      "pair": [
+        "major_industry_code=Not in universe or children",
+        "major_occupation_code=Precision production craft & repair"
+      ],
+      "E_mine": 8.694,
+      "E_val": 11.016000000000002,
+      "p": 1.643660003906967e-05
+    },
+    {
+      "pair": [
+        "major_industry_code=Not in universe or children",
+        "major_occupation_code=Professional specialty"
+      ],
+      "E_mine": 15.778,
+      "E_val": 15.552000000000001,
+      "p": 1.761376579822309e-07
+    },
+    {
+      "pair": [
+        "major_industry_code=Not in universe or children",
+        "major_occupation_code=Sales"
+      ],
+      "E_mine": 13.202,
+      "E_val": 12.312,
+      "p": 4.497449948148463e-06
+    },
+    {
+      "pair": [
+        "major_industry_code=Retail trade",
+        "major_occupation_code=Not in universe"
+      ],
+      "E_mine": 20.93,
+      "E_val": 16.848,
+      "p": 4.8195508735151646e-08
+    },
+    {
+      "pair": [
+        "marital_stat=Divorced",
+        "tax_filer_stat=Joint both under 65"
+      ],
+      "E_mine": 18.8,
+      "E_val": 22.355999999999998,
+      "p": 1.9539460240745319e-10
+    },
+    {
+      "pair": [
+        "marital_stat=Married-civilian spouse present",
+        "tax_filer_stat=Head of household"
+      ],
+      "E_mine": 15.183999999999997,
+      "E_val": 16.587999999999997,
+      "p": 6.250620532078128e-08
+    },
+    {
+      "pair": [
+        "marital_stat=Married-civilian spouse present",
+        "tax_filer_stat=Single"
+      ],
+      "E_mine": 77.08800000000001,
+      "E_val": 71.5,
+      "p": 8.870427362353295e-32
+    },
+    {
+      "pair": [
+        "marital_stat=Never married",
+        "tax_filer_stat=Joint both under 65"
+      ],
+      "E_mine": 51.699999999999996,
+      "E_val": 45.684000000000005,
+      "p": 1.444411337804151e-20
+    },
+    {
+      "pair": [
+        "marital_stat=Separated",
+        "tax_filer_stat=Joint both under 65"
+      ],
+      "E_mine": 5.169999999999999,
+      "E_val": 7.776,
+      "p": 0.0004196875718701129
+    },
+    {
+      "pair": [
+        "marital_stat=Widowed",
+        "tax_filer_stat=Joint both under 65"
+      ],
+      "E_mine": 19.27,
+      "E_val": 25.272,
+      "p": 1.0580589211299323e-11
+    }
+  ]
+}
