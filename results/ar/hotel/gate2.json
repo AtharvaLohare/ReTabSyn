@@ -1,0 +1,602 @@
+{
+  "dataset": "hotel",
+  "card_sha256": "98b4371f4959ac800b1294714845423dba2f1540e0d941f6af851a1f3fe8062f",
+  "verdict": "STOP: precondition failed",
+  "reasons": [
+    "A/model seed 0: parse-failure rate 0.0950 is not below 0.05",
+    "B/model seed 0: parse-failure rate 0.0800 is not below 0.05",
+    "B/default seed 0: parse-failure rate 0.0754 is not below 0.05",
+    "A/model seed 1: parse-failure rate 0.0902 is not below 0.05",
+    "A/model seed 2: parse-failure rate 0.0874 is not below 0.05",
+    "B/model seed 2: parse-failure rate 0.1140 is not below 0.05",
+    "B/default seed 2: parse-failure rate 0.0731 is not below 0.05",
+    "utility sanity: B's mean primary utility 0.7563 is more than 0.01 below A's 0.7756"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "group": "target",
+  "inputs": {
+    "floor": {
+      "0": {
+        "n_rules_total": 165,
+        "n_rules": 165,
+        "MAE": 0.034992575486580274,
+        "wMAE": 0.026405768652253813,
+        "exaggeration": 0.014956313212332312,
+        "exception_retention": 0.8829470890093292,
+        "hardening_rate": 0.0,
+        "logit_slope": 0.9656651547983987,
+        "rules_missing_in_syn": 0,
+        "rules_missing_in_real": 0
+      },
+      "1": {
+        "n_rules_total": 222,
+        "n_rules": 222,
+        "MAE": 0.04926925381293112,
+        "wMAE": 0.03760498561433514,
+        "exaggeration": 0.02830798241629076,
+        "exception_retention": 0.8807859436992258,
+        "hardening_rate": 0.0,
+        "logit_slope": 0.9534597021016299,
+        "rules_missing_in_syn": 0,
+        "rules_missing_in_real": 0
+      },
+      "2": {
+        "n_rules_total": 144,
+        "n_rules": 144,
+        "MAE": 0.03484254220328385,
+        "wMAE": 0.024702389682413516,
+        "exaggeration": 0.014285704127494494,
+        "exception_retention": 0.9225063131313129,
+        "hardening_rate": 0.0,
+        "logit_slope": 1.0053600068198032,
+        "rules_missing_in_syn": 0,
+        "rules_missing_in_real": 0
+      }
+    },
+    "metrics": {
+      "model": {
+        "A": {
+          "0": {
+            "n_rules_total": 165,
+            "n_rules": 165,
+            "MAE": 0.034856773785381566,
+            "wMAE": 0.02703198411863434,
+            "exaggeration": -0.014303685887836565,
+            "exception_retention": 1.123749654447714,
+            "hardening_rate": 0.0,
+            "logit_slope": 0.8749157048793328,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "1": {
+            "n_rules_total": 222,
+            "n_rules": 222,
+            "MAE": 0.045675939840410164,
+            "wMAE": 0.03820607823913147,
+            "exaggeration": -0.000262107860395097,
+            "exception_retention": 1.1353421859039836,
+            "hardening_rate": 0.0,
+            "logit_slope": 0.8486909235877336,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "2": {
+            "n_rules_total": 144,
+            "n_rules": 144,
+            "MAE": 0.046709449351076654,
+            "wMAE": 0.03381993556233222,
+            "exaggeration": -0.020994285602758535,
+            "exception_retention": 1.0937952545393788,
+            "hardening_rate": 0.0,
+            "logit_slope": 0.890082219591184,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          }
+        },
+        "B": {
+          "0": {
+            "n_rules_total": 165,
+            "n_rules": 165,
+            "MAE": 0.14349387207720116,
+            "wMAE": 0.12195509587073451,
+            "exaggeration": 0.03855849898168929,
+            "exception_retention": 0.2875120212947999,
+            "hardening_rate": 0.4666666666666667,
+            "logit_slope": 1.96921044017883,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "1": {
+            "n_rules_total": 222,
+            "n_rules": 193,
+            "MAE": 0.18398890780092503,
+            "wMAE": 0.18829272426346072,
+            "exaggeration": 0.09833276910526793,
+            "exception_retention": 0.1764437033610122,
+            "hardening_rate": 0.2897196261682243,
+            "logit_slope": 1.77327672513932,
+            "rules_missing_in_syn": 29,
+            "rules_missing_in_real": 0
+          },
+          "2": {
+            "n_rules_total": 144,
+            "n_rules": 144,
+            "MAE": 0.11725239526606135,
+            "wMAE": 0.09144738771092369,
+            "exaggeration": 0.021083255392723186,
+            "exception_retention": 0.4395474501857485,
+            "hardening_rate": 0.31313131313131315,
+            "logit_slope": 1.9194379132825976,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          }
+        }
+      },
+      "default": {
+        "A": {
+          "0": {
+            "n_rules_total": 165,
+            "n_rules": 165,
+            "MAE": 0.0611945606182964,
+            "wMAE": 0.05307327380405156,
+            "exaggeration": 0.03389471197969989,
+            "exception_retention": 0.6959197288901098,
+            "hardening_rate": 0.0,
+            "logit_slope": 1.0913175601559333,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "1": {
+            "n_rules_total": 222,
+            "n_rules": 222,
+            "MAE": 0.0810589746873878,
+            "wMAE": 0.07587190902683746,
+            "exaggeration": 0.059670995066211326,
+            "exception_retention": 0.7607002171843208,
+            "hardening_rate": 0.0,
+            "logit_slope": 0.9956050951100954,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "2": {
+            "n_rules_total": 144,
+            "n_rules": 144,
+            "MAE": 0.08954801744699144,
+            "wMAE": 0.07227272061666203,
+            "exaggeration": 0.024728024614081353,
+            "exception_retention": 0.8045096103462455,
+            "hardening_rate": 0.0,
+            "logit_slope": 0.9186539343377631,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          }
+        },
+        "B": {
+          "0": {
+            "n_rules_total": 165,
+            "n_rules": 164,
+            "MAE": 0.15219492931049597,
+            "wMAE": 0.13232686330875892,
+            "exaggeration": 0.044990962290124545,
+            "exception_retention": 0.12908367127263218,
+            "hardening_rate": 0.4583333333333333,
+            "logit_slope": 2.0176146262019636,
+            "rules_missing_in_syn": 1,
+            "rules_missing_in_real": 0
+          },
+          "1": {
+            "n_rules_total": 222,
+            "n_rules": 190,
+            "MAE": 0.2212744299714413,
+            "wMAE": 0.23553321855390855,
+            "exaggeration": 0.13033337262298914,
+            "exception_retention": 0.03973633683856483,
+            "hardening_rate": 0.5333333333333333,
+            "logit_slope": 1.8607671811531503,
+            "rules_missing_in_syn": 32,
+            "rules_missing_in_real": 0
+          },
+          "2": {
+            "n_rules_total": 144,
+            "n_rules": 141,
+            "MAE": 0.14045442363974042,
+            "wMAE": 0.11257472906672136,
+            "exaggeration": 0.043257931067813574,
+            "exception_retention": 0.20597881221320816,
+            "hardening_rate": 0.3673469387755102,
+            "logit_slope": 1.9776578921866217,
+            "rules_missing_in_syn": 3,
+            "rules_missing_in_real": 0
+          }
+        }
+      }
+    },
+    "utility": {
+      "A": {
+        "0": 0.7681086502213437,
+        "1": 0.7916257667319798,
+        "2": 0.7670407344612155
+      },
+      "B": {
+        "0": 0.7548724724905354,
+        "1": 0.7496690136824861,
+        "2": 0.7643456143573873
+      }
+    },
+    "tables": [
+      {
+        "stage": "A",
+        "setting": "model",
+        "seed": 0,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s0/samples/A_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.09502262443438914,
+        "sampling_seed": 7000,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "3cc66d0d8c100c40697327f986576d8cb9f83d4090da5a063f0c609523ad6734",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s0/samples/A_model/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "model",
+        "seed": 0,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s0/samples/B_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.08003679852805888,
+        "sampling_seed": 7100,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "3cc66d0d8c100c40697327f986576d8cb9f83d4090da5a063f0c609523ad6734",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s0/samples/B_model/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "default",
+        "seed": 0,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s0/samples/A_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.012443215484890382,
+        "sampling_seed": 7010,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "3cc66d0d8c100c40697327f986576d8cb9f83d4090da5a063f0c609523ad6734",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s0/samples/A_default/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "default",
+        "seed": 0,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s0/samples/B_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.07535829865926953,
+        "sampling_seed": 7110,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "3cc66d0d8c100c40697327f986576d8cb9f83d4090da5a063f0c609523ad6734",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s0/samples/B_default/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "model",
+        "seed": 1,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s1/samples/A_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.09024745269286755,
+        "sampling_seed": 8000,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "2e99e9b1d702618e54947dd65a67054874d859d9dcb9845d881c3dbd05a7d0f8",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s1/samples/A_model/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "model",
+        "seed": 1,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s1/samples/B_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.03558684540457132,
+        "sampling_seed": 8100,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "2e99e9b1d702618e54947dd65a67054874d859d9dcb9845d881c3dbd05a7d0f8",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s1/samples/B_model/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "default",
+        "seed": 1,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s1/samples/A_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.009802950787206654,
+        "sampling_seed": 8010,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "2e99e9b1d702618e54947dd65a67054874d859d9dcb9845d881c3dbd05a7d0f8",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s1/samples/A_default/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "default",
+        "seed": 1,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s1/samples/B_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.012540732694776341,
+        "sampling_seed": 8110,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "2e99e9b1d702618e54947dd65a67054874d859d9dcb9845d881c3dbd05a7d0f8",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s1/samples/B_default/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "model",
+        "seed": 2,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s2/samples/A_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.08742471253878445,
+        "sampling_seed": 9000,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "bdaef391c9eaec6b593fc24bb8d2c1a35ab05677f379c1c4a408cf5fbaf5dab6",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s2/samples/A_model/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "model",
+        "seed": 2,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s2/samples/B_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.11402498449543723,
+        "sampling_seed": 9100,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "bdaef391c9eaec6b593fc24bb8d2c1a35ab05677f379c1c4a408cf5fbaf5dab6",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s2/samples/B_model/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "default",
+        "seed": 2,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s2/samples/A_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.008330027766759222,
+        "sampling_seed": 9010,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "bdaef391c9eaec6b593fc24bb8d2c1a35ab05677f379c1c4a408cf5fbaf5dab6",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s2/samples/A_default/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "default",
+        "seed": 2,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s2/samples/B_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.07313003985540828,
+        "sampling_seed": 9110,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "bdaef391c9eaec6b593fc24bb8d2c1a35ab05677f379c1c4a408cf5fbaf5dab6",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s2/samples/B_default/samples.csv"
+      }
+    ],
+    "artifacts": {
+      "rules_s0": "/u/student/2023/es23btech11010/ReTabSyn/results/ar/hotel/rules/s0",
+      "A_model_s0": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s0/samples/A_model",
+      "B_model_s0": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s0/samples/B_model",
+      "A_default_s0": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s0/samples/A_default",
+      "B_default_s0": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s0/samples/B_default",
+      "rules_s1": "/u/student/2023/es23btech11010/ReTabSyn/results/ar/hotel/rules/s1",
+      "A_model_s1": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s1/samples/A_model",
+      "B_model_s1": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s1/samples/B_model",
+      "A_default_s1": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s1/samples/A_default",
+      "B_default_s1": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s1/samples/B_default",
+      "rules_s2": "/u/student/2023/es23btech11010/ReTabSyn/results/ar/hotel/rules/s2",
+      "A_model_s2": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s2/samples/A_model",
+      "B_model_s2": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s2/samples/B_model",
+      "A_default_s2": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s2/samples/A_default",
+      "B_default_s2": "/u/student/2023/es23btech11010/ReTabSyn/runs/hotel/phase1/s2/samples/B_default"
+    }
+  },
+  "preconditions": {
+    "passes": false,
+    "problems": [
+      "A/model seed 0: parse-failure rate 0.0950 is not below 0.05",
+      "B/model seed 0: parse-failure rate 0.0800 is not below 0.05",
+      "B/default seed 0: parse-failure rate 0.0754 is not below 0.05",
+      "A/model seed 1: parse-failure rate 0.0902 is not below 0.05",
+      "A/model seed 2: parse-failure rate 0.0874 is not below 0.05",
+      "B/model seed 2: parse-failure rate 0.1140 is not below 0.05",
+      "B/default seed 2: parse-failure rate 0.0731 is not below 0.05",
+      "utility sanity: B's mean primary utility 0.7563 is more than 0.01 below A's 0.7756"
+    ],
+    "tables_expected": 12,
+    "tables_verified": 12,
+    "rows_per_table": 10000,
+    "parse_failure_max": 0.05,
+    "utility_tolerance": 0.01,
+    "mean_primary_utility": {
+      "A": 0.7755917171381798,
+      "B": 0.7562957001768029
+    }
+  },
+  "model_setting": null,
+  "default_setting": null,
+  "strongest_case": null,
+  "no_problem": null,
+  "settled_questions": null,
+  "report": "/u/student/2023/es23btech11010/ReTabSyn/docs/ar/hotel/gate2.md"
+}

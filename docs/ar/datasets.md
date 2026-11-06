@@ -179,6 +179,24 @@ DRAFT cards may be used only for profiling and smoke tests.
 
 **Use:** a CPU smoke test of the generic data, profiler and rule code (Prompt 3), not a study dataset. All features are numeric, so every item is a bin, and the test split (968 rows) is small. Card: `role: pipeline-check`, binary, positive class "all other land cover".
 
+### 2.7 hotel: Hotel Booking Demand (study, added 2026-11-05)
+- **Status:** CONFIRMED on 2026-11-05: the user asked to try new datasets ("try out these datasets, queue them in") and the recommended defaults were taken. Binding.
+- **Source:** António, de Almeida and Nunes, Data in Brief 22 (2019), CC BY; the combined `hotels.csv` (TidyTuesday mirror, byte for byte). 119,390 rows, 4 with NA; target `is_canceled` written as `not_canceled` / `canceled` (44,220 cancelled).
+- **Decisions:** drop `reservation_status(_date)` (they leak the target), `agent`, `company` (IDs), `country` (177 values), the date parts, `babies` and three rare counters; `previous_cancellations`, `required_car_parking_spaces`, `children` stay in the table but out of the rules. 20 columns.
+- **Rules (ACTUAL rule mining):** target 165 / 222 / 144, held-out 132 / 97 / 89, Gate 1 PASS 268 / 329 / 234.
+
+### 2.8 acs_income: ACS Income, the successor to Adult (study, added 2026-11-06)
+- **Status:** CONFIRMED on 2026-11-06 (the user: "try out these datasets"; conversion, code maps, drops and target approved with "yes to both", 2026-11-05). Binding.
+- **Source:** ACSIncome (Ding et al., NeurIPS 2021), 2018 ACS 1-year, all states, OpenML 43141, CC0. The ARFF is converted once by `configs/ar/datasets/sources/acs_income.py`, which writes every value as an integer and adds `income` = `>50K` when `PINCP` > 50,000 (the task's own target). 1,664,500 rows, no NA, 614,067 above $50K.
+- **Decisions:** census codes written as words through `value_fixes` (2018 PUMS dictionary); drop `OCCP` (529 codes), `POBP` (224), `ST` (not one of the task's ten features) and `PINCP` (the target's source). 9 columns: `AGEP`, `COW`, `SCHL`, `MAR`, `RELP`, `WKHP`, `SEX`, `RAC1P`, `income`. Test split 332,900 rows.
+- **Rules (ACTUAL rule mining):** target 34 / 20 / 21, held-out 10 / 20 / 14, Gate 1 PASS 37 / 36 / 31. Few rules because the table has only 8 features; no rule involves a "not applicable" code.
+
+### 2.9 census_kdd: Census-Income KDD, adults only (study, added 2026-11-06)
+- **Status:** CONFIRMED on 2026-11-06 (the user: "try out these datasets"; conversion and adults only approved with "yes to both", 2026-11-05). Column choices are the recommended defaults, taken as for hotel. Binding.
+- **Source:** UCI 117 (1994-95 Current Population Surveys), CC BY 4.0. `configs/ar/datasets/sources/census_kdd.py` copies the lines with age >= 18 from `census-income.data` then `census-income.test` (inside `census.tar.gz` in UCI's zip) byte for byte into one headerless file. 215,574 rows, 18,566 above $50K (8.6%).
+- **Decisions:** keep 13 columns plus `income` (`age`, `class_of_worker`, `education`, `marital_stat`, `major_industry_code`, `major_occupation_code`, `race`, `sex`, `full_or_part_time_employment_stat`, `tax_filer_stat`, `detailed_household_summary_in_household`, `citizenship`, `weeks_worked_in_year`); drop the instance weight and year, recodes of kept columns, columns that are 87-100% "Not in universe" or one value, the half-"?" migration columns, the three 43-value birth-country columns, `hispanic_origin` (88% one value; its literal "NA" would read as missing) and four mostly-zero money columns. Two values lose a trailing space (`value_fixes`).
+- **Rules (ACTUAL rule mining):** target 163 / 167 / 288, held-out 217 / 173 / 91, Gate 1 PASS 397 / 373 / 382. 17-22% of target and held-out rules involve "Not in universe" (Bank: 21-24%, Adult: 0-2%).
+
 ## 3. Datasets chosen for this build
 
 Decided by the user on 2026-10-11 (Prompt 1; `status.md` §6 Q10, §7). Order:

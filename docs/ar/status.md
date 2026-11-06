@@ -1818,6 +1818,36 @@ three, and trails it on bank at 1,000 + SMOTE (52% against 55%, inside the seed 
 four settings: all rules 39%, leverage 41%, greedy 47%. Exaggeration is the lowest or within 0.006 of it
 in every setting; utility unchanged (0.820 / 0.679 / 0.834 / 0.673); parse failure unchanged.
 
+### 2.38 hotel: Phase 1 results (ACTUAL, 2026-11-06); Phase 2 queued
+
+Card `configs/ar/datasets/hotel.yaml` CONFIRMED (commit `a296fd7`, `datasets.md` §2.7), original setting
+(1,000 rows + SMOTE). Phase 1 jobs 44447-44465, all 23 tasks COMPLETED; every stage folder has DONE and
+`manifest.json`. Target-rule wMAE per seed 0 / 1 / 2 (`results/ar/hotel/gate2.json`): floor 0.026 / 0.038
+/ 0.025, A 0.027 / 0.038 / 0.034, B 0.122 / 0.188 / 0.091 (3.7-5.0x the floor; Adult 2.5-5.0x, Bank
+2.1-4.3x). B hardens 0.47 / 0.29 / 0.31 of the target rules (Adult 0.09-0.24), A none. Gate 2: STOP
+(parse failure 7-11% > 5% on A and B; B's utility 0.756 vs A's 0.776) -- noted, not blocking.
+The background watcher meant to chain Phase 2 ended with the previous session, so Phase 2 was submitted
+by hand on 2026-11-06: C and C_greedy20, adult's selected point (`--c-selection
+results/ar/adult/phase2/tuning_selection.json`), chain ending in gonogo job 44538.
+
+### 2.39 Two more study datasets prepared: acs_income and census_kdd (2026-11-06)
+
+Both cards CONFIRMED and committed (`d20eea8`, `62d6771`; `datasets.md` §2.8, §2.9), each source file
+converted once by a recorded script in `configs/ar/datasets/sources/`. `prepare_data` counts match the
+cards exactly; `mine_rules` results (`results/ar/<d>/rules/`):
+
+| dataset | rows (clean) | columns | target rules | held-out | Gate 1 | rules with a "not applicable" code | training confidence >= 0.9 |
+|---|---|---|---|---|---|---|---|
+| acs_income | 1,664,500 | 9 | 34 / 20 / 21 | 10 / 20 / 14 | PASS 37 / 36 / 31 | 0% | 11 / 2 / 20% |
+| census_kdd | 215,574 | 14 | 163 / 167 / 288 | 217 / 173 / 91 | PASS 397 / 373 / 382 | 22 / 17 / 17% | 23 / 26 / 24% |
+| (adult) | 45,222 | 15 | | | | 0 / 2 / 0% | 20 / 19 / 21% |
+| (bank) | 45,211 | 16 | | | | 24 / 21 / 24% | 25 / 16 / 15% |
+| (hotel) | 119,386 | 20 | | | | 17 / 16 / 12% | 22 / 21 / 19% |
+
+The "not applicable" and confidence shares are over target plus held-out rules (a CPU pre-check, not a
+gate). Not yet run on the GPU: Phase 1 needs about 8.5 GB per dataset and the disk has about 8 GB free
+while hotel's Phase 2 runs (see §7, 2026-11-06).
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
@@ -2052,6 +2082,9 @@ Append entries; never edit past ones.
 
 | Date | Decision | By | Notes |
 |---|---|---|---|
+| 2026-11-06 | **acs_income and census_kdd cards CONFIRMED** (the user, 2026-11-05: "try out these datasets ... queue them in", then "yes to both" for converting the ARFF and tar.gz sources to CSV once with a recorded script, ACS codes as words, dropping OCCP and POBP, income > $50,000, Census-KDD adults only). Defaults taken without a further question: ACS also drops ST (not one of the ACSIncome task's ten features); Census-KDD keeps 13 columns (`datasets.md` §2.9). Rules mined, Gate 1 PASS on both. GPU runs wait for disk space | User + Claude Code | §2.39; `datasets.md` §2.8, §2.9 |
+| 2026-11-06 | **Disk: the 12 Stage C tuning-grid checkpoints deleted** (`runs/{adult,bank}/phase2/s0/tuning*/*/model`, 480 MB each, 5.8 GB), approved by the user ("yes to both", 2026-11-05). Their `tuning_point.json`, samples and the selections stay; nothing reported used them. The earlier 13 GB estimate was wrong (1.1 GB per checkpoint assumed). Asked next: delete the 13 `trainer_great/` resume checkpoints in finished Stage A folders (1.4 GB each, about 18 GB) to fit acs_income and census_kdd | User | §2.39 |
+| 2026-11-05 | **hotel card CONFIRMED** (Hotel Booking Demand): the user asked to try it ("try out these datasets, queue them in") and the recommended defaults were taken | User | `datasets.md` §2.7; §2.38 |
 | 2026-11-03 | **bank_n6000 and C_top20 results recorded (ACTUAL, three seeds).** Without SMOTE, DPO's damage on Bank grows (B 7.3× the floor, 49% hardened); C closes 16%, C_top20 26% (better on every seed); neither helps held-out rules. Gate 2 and go/no-go STOP on preconditions (notes). The v2 experiment is complete on both datasets | Claude Code | §2.35; `docs/ar/results_v2.md` |
 | 2026-11-02 | **Bank v2 approved: `bank_n6000` (6,000 real rows, no SMOTE), with C and C_top20 exactly as on `adult_n6000`.** C and C_top20 reuse bank's own selected grid point (`results/ar/bank/phase2/tuning_selection.json`: lr 3e-5, 1 epoch, batch 16), as adult_n6000 reused adult's. Rules mined; Gate 1 PASS 348 / 333 / 311 | User | `datasets.md` §2.1b |
 | 2026-11-02 | **adult_n6000 and C_top20 results recorded (ACTUAL, three seeds).** DPO's damage persists without SMOTE (B 5× the floor). C closes 33% of B's gap at 6,000 rows, C_top20 43%, with lower exaggeration and better exception retention. Gate 2 GO; lever check escalate (seed 0, 0.541); go/no-go STOP on preconditions (D2 rows, the lever note). All three are notes, not deciders. Bank is not run yet: it waits for the user | Claude Code | §2.34; `docs/ar/results_v2.md` |

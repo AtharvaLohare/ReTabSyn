@@ -1,0 +1,5803 @@
+{
+  "dataset": "hotel",
+  "card_sha256": "98b4371f4959ac800b1294714845423dba2f1540e0d941f6af851a1f3fe8062f",
+  "seed": 0,
+  "label": "floor_and_real",
+  "rows": 1000,
+  "test_rows": 23878,
+  "train_rows": 1000,
+  "rules_folder": "/u/student/2023/es23btech11010/ReTabSyn/results/ar/hotel/rules/s0",
+  "association": {
+    "target": {
+      "n_rules_total": 165,
+      "n_rules": 165,
+      "MAE": 0.034992575486580274,
+      "wMAE": 0.026405768652253813,
+      "exaggeration": 0.014956313212332312,
+      "exception_retention": 0.8829470890093292,
+      "hardening_rate": 0.0,
+      "logit_slope": 0.9656651547983987,
+      "rules_missing_in_syn": 0,
+      "rules_missing_in_real": 0
+    },
+    "heldout": {
+      "n_rules_total": 132,
+      "n_rules": 132,
+      "MAE": 0.046633951828226494,
+      "wMAE": 0.03514345041259949,
+      "exaggeration": 0.02080265391355708,
+      "exception_retention": 0.863380620867814,
+      "hardening_rate": 0.0,
+      "logit_slope": 0.9319138049844056,
+      "rules_missing_in_syn": 0,
+      "rules_missing_in_real": 0
+    },
+    "hard": {
+      "n_rules_total": 36,
+      "n_rules": 36,
+      "MAE": 0.018852489003900453,
+      "wMAE": 0.011447093704283597,
+      "exaggeration": 0.008653394571850295,
+      "exception_retention": 0.23757002801120483,
+      "hardening_rate": 0.4444444444444444,
+      "logit_slope": 0.4643890181960095,
+      "rules_missing_in_syn": 0,
+      "rules_missing_in_real": 0
+    }
+  },
+  "per_rule": {
+    "target": [
+      {
+        "rule": "{reserved_room_type=A} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.8435374149659864,
+        "test": {
+          "nA": 17221,
+          "nAb": 14721,
+          "conf": 0.8548284071772836,
+          "w": 0.7212078063489404,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 735,
+          "nAb": 620,
+          "conf": 0.8435374149659864
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.7774647887323943,
+        "test": {
+          "nA": 8905,
+          "nAb": 6615,
+          "conf": 0.742841100505334,
+          "w": 0.3729374319457241,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 355,
+          "nAb": 276,
+          "conf": 0.7774647887323943
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled} -> {total_of_special_requests=0}",
+        "rhs_column": "total_of_special_requests",
+        "target_train": 0.7887323943661971,
+        "test": {
+          "nA": 8905,
+          "nAb": 6767,
+          "conf": 0.7599101628298709,
+          "w": 0.3729374319457241,
+          "base": 0.5897897646369042
+        },
+        "table": {
+          "nA": 355,
+          "nAb": 280,
+          "conf": 0.7887323943661971
+        }
+      },
+      {
+        "rule": "{assigned_room_type=D} -> {reserved_room_type=D}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.6621004566210046,
+        "test": {
+          "nA": 5010,
+          "nAb": 3492,
+          "conf": 0.6970059880239521,
+          "w": 0.20981656755172126,
+          "base": 0.15776028143060558
+        },
+        "table": {
+          "nA": 219,
+          "nAb": 145,
+          "conf": 0.6621004566210046
+        }
+      },
+      {
+        "rule": "{stays_in_week_nights=>=4} -> {hotel=Resort Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.5534883720930233,
+        "test": {
+          "nA": 5137,
+          "nAb": 3054,
+          "conf": 0.5945104146388943,
+          "w": 0.21513527096071697,
+          "base": 0.3401038612949158
+        },
+        "table": {
+          "nA": 215,
+          "nAb": 119,
+          "conf": 0.5534883720930233
+        }
+      },
+      {
+        "rule": "{market_segment=Offline TA/TO} -> {total_of_special_requests=0}",
+        "rhs_column": "total_of_special_requests",
+        "target_train": 0.7783251231527094,
+        "test": {
+          "nA": 4811,
+          "nAb": 3711,
+          "conf": 0.7713573061733527,
+          "w": 0.20148253622581455,
+          "base": 0.5897897646369042
+        },
+        "table": {
+          "nA": 203,
+          "nAb": 158,
+          "conf": 0.7783251231527094
+        }
+      },
+      {
+        "rule": "{adr=>=134.23} -> {customer_type=Transient}",
+        "rhs_column": "customer_type",
+        "target_train": 0.915,
+        "test": {
+          "nA": 4855,
+          "nAb": 4437,
+          "conf": 0.913903192584964,
+          "w": 0.20332523661948237,
+          "base": 0.7501046988860038
+        },
+        "table": {
+          "nA": 200,
+          "nAb": 183,
+          "conf": 0.915
+        }
+      },
+      {
+        "rule": "{adr=<64.2} -> {hotel=Resort Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.67,
+        "test": {
+          "nA": 4849,
+          "nAb": 3158,
+          "conf": 0.6512683027428335,
+          "w": 0.20307395929307312,
+          "base": 0.3401038612949158
+        },
+        "table": {
+          "nA": 200,
+          "nAb": 134,
+          "conf": 0.67
+        }
+      },
+      {
+        "rule": "{adr=[85.688,108.64)} -> {hotel=City Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.84,
+        "test": {
+          "nA": 5144,
+          "nAb": 4215,
+          "conf": 0.8194012441679627,
+          "w": 0.21542842784152777,
+          "base": 0.6598961387050841
+        },
+        "table": {
+          "nA": 200,
+          "nAb": 168,
+          "conf": 0.84
+        }
+      },
+      {
+        "rule": "{adr=[108.64,134.23)} -> {hotel=City Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.835,
+        "test": {
+          "nA": 4055,
+          "nAb": 3402,
+          "conf": 0.8389642416769421,
+          "w": 0.16982159309824943,
+          "base": 0.6598961387050841
+        },
+        "table": {
+          "nA": 200,
+          "nAb": 167,
+          "conf": 0.835
+        }
+      },
+      {
+        "rule": "{market_segment=Groups} -> {reserved_room_type=A}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.9440993788819876,
+        "test": {
+          "nA": 4012,
+          "nAb": 3766,
+          "conf": 0.9386839481555334,
+          "w": 0.16802077225898315,
+          "base": 0.7212078063489404
+        },
+        "table": {
+          "nA": 161,
+          "nAb": 152,
+          "conf": 0.9440993788819876
+        }
+      },
+      {
+        "rule": "{market_segment=Groups} -> {total_of_special_requests=0}",
+        "rhs_column": "total_of_special_requests",
+        "target_train": 0.9006211180124224,
+        "test": {
+          "nA": 4012,
+          "nAb": 3703,
+          "conf": 0.9229810568295115,
+          "w": 0.16802077225898315,
+          "base": 0.5897897646369042
+        },
+        "table": {
+          "nA": 161,
+          "nAb": 145,
+          "conf": 0.9006211180124224
+        }
+      },
+      {
+        "rule": "{market_segment=Groups} -> {customer_type=Transient-Party}",
+        "rhs_column": "customer_type",
+        "target_train": 0.5341614906832298,
+        "test": {
+          "nA": 4012,
+          "nAb": 2137,
+          "conf": 0.5326520438683948,
+          "w": 0.16802077225898315,
+          "base": 0.21052851997654745
+        },
+        "table": {
+          "nA": 161,
+          "nAb": 86,
+          "conf": 0.5341614906832298
+        }
+      },
+      {
+        "rule": "{reserved_room_type=D} -> {assigned_room_type=D}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.90625,
+        "test": {
+          "nA": 3767,
+          "nAb": 3492,
+          "conf": 0.9269976108308999,
+          "w": 0.15776028143060558,
+          "base": 0.20981656755172126
+        },
+        "table": {
+          "nA": 160,
+          "nAb": 145,
+          "conf": 0.90625
+        }
+      },
+      {
+        "rule": "{meal=HB} -> {hotel=Resort Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.5725806451612904,
+        "test": {
+          "nA": 2886,
+          "nAb": 1664,
+          "conf": 0.5765765765765766,
+          "w": 0.1208643940028478,
+          "base": 0.3401038612949158
+        },
+        "table": {
+          "nA": 124,
+          "nAb": 71,
+          "conf": 0.5725806451612904
+        }
+      },
+      {
+        "rule": "{deposit_type=Non Refund} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.9661016949152542,
+        "test": {
+          "nA": 2943,
+          "nAb": 2862,
+          "conf": 0.9724770642201835,
+          "w": 0.12325152860373566,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 118,
+          "nAb": 114,
+          "conf": 0.9661016949152542
+        }
+      },
+      {
+        "rule": "{deposit_type=Non Refund} -> {hotel=City Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.923728813559322,
+        "test": {
+          "nA": 2943,
+          "nAb": 2607,
+          "conf": 0.8858307849133538,
+          "w": 0.12325152860373566,
+          "base": 0.6598961387050841
+        },
+        "table": {
+          "nA": 118,
+          "nAb": 109,
+          "conf": 0.923728813559322
+        }
+      },
+      {
+        "rule": "{market_segment=Direct} -> {customer_type=Transient}",
+        "rhs_column": "customer_type",
+        "target_train": 0.9369369369369369,
+        "test": {
+          "nA": 2575,
+          "nAb": 2316,
+          "conf": 0.8994174757281553,
+          "w": 0.10783985258396851,
+          "base": 0.7501046988860038
+        },
+        "table": {
+          "nA": 111,
+          "nAb": 104,
+          "conf": 0.9369369369369369
+        }
+      },
+      {
+        "rule": "{meal=SC} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.9381443298969072,
+        "test": {
+          "nA": 2138,
+          "nAb": 1963,
+          "conf": 0.9181478016838166,
+          "w": 0.08953848731049502,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 97,
+          "nAb": 91,
+          "conf": 0.9381443298969072
+        }
+      },
+      {
+        "rule": "{meal=SC} -> {customer_type=Transient}",
+        "rhs_column": "customer_type",
+        "target_train": 0.9587628865979382,
+        "test": {
+          "nA": 2138,
+          "nAb": 2009,
+          "conf": 0.9396632366697848,
+          "w": 0.08953848731049502,
+          "base": 0.7501046988860038
+        },
+        "table": {
+          "nA": 97,
+          "nAb": 93,
+          "conf": 0.9587628865979382
+        }
+      },
+      {
+        "rule": "{assigned_room_type=E} -> {reserved_room_type=E}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.7450980392156863,
+        "test": {
+          "nA": 1547,
+          "nAb": 1195,
+          "conf": 0.7724628312863607,
+          "w": 0.06478767065918418,
+          "base": 0.05431778205879889
+        },
+        "table": {
+          "nA": 51,
+          "nAb": 38,
+          "conf": 0.7450980392156863
+        }
+      },
+      {
+        "rule": "{reserved_room_type=E} -> {assigned_room_type=E}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.8444444444444444,
+        "test": {
+          "nA": 1297,
+          "nAb": 1195,
+          "conf": 0.9213569776407093,
+          "w": 0.05431778205879889,
+          "base": 0.06478767065918418
+        },
+        "table": {
+          "nA": 45,
+          "nAb": 38,
+          "conf": 0.8444444444444444
+        }
+      },
+      {
+        "rule": "{reserved_room_type=E} -> {hotel=Resort Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.8222222222222222,
+        "test": {
+          "nA": 1297,
+          "nAb": 992,
+          "conf": 0.7648419429452583,
+          "w": 0.05431778205879889,
+          "base": 0.3401038612949158
+        },
+        "table": {
+          "nA": 45,
+          "nAb": 37,
+          "conf": 0.8222222222222222
+        }
+      },
+      {
+        "rule": "{assigned_room_type=C} -> {hotel=Resort Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.9523809523809523,
+        "test": {
+          "nA": 494,
+          "nAb": 460,
+          "conf": 0.9311740890688259,
+          "w": 0.020688499874361336,
+          "base": 0.3401038612949158
+        },
+        "table": {
+          "nA": 21,
+          "nAb": 20,
+          "conf": 0.9523809523809523
+        }
+      },
+      {
+        "rule": "{hotel=City Hotel, reserved_room_type=A} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.8859813084112149,
+        "test": {
+          "nA": 12429,
+          "nAb": 11241,
+          "conf": 0.9044170890658942,
+          "w": 0.5205209816567552,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 535,
+          "nAb": 474,
+          "conf": 0.8859813084112149
+        }
+      },
+      {
+        "rule": "{customer_type=Transient, reserved_room_type=A} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.8745318352059925,
+        "test": {
+          "nA": 12170,
+          "nAb": 10490,
+          "conf": 0.8619556285949055,
+          "w": 0.509674177066756,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 534,
+          "nAb": 467,
+          "conf": 0.8745318352059925
+        }
+      },
+      {
+        "rule": "{assigned_room_type=A, distribution_channel=TA/TO} -> {hotel=City Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.7966101694915254,
+        "test": {
+          "nA": 12645,
+          "nAb": 10053,
+          "conf": 0.795017793594306,
+          "w": 0.529566965407488,
+          "base": 0.6598961387050841
+        },
+        "table": {
+          "nA": 531,
+          "nAb": 423,
+          "conf": 0.7966101694915254
+        }
+      },
+      {
+        "rule": "{reserved_room_type=A, total_of_special_requests=0} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.8604166666666667,
+        "test": {
+          "nA": 10900,
+          "nAb": 9431,
+          "conf": 0.8652293577981651,
+          "w": 0.4564871429767987,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 480,
+          "nAb": 413,
+          "conf": 0.8604166666666667
+        }
+      },
+      {
+        "rule": "{hotel=City Hotel, total_of_special_requests=0} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.7759036144578313,
+        "test": {
+          "nA": 9516,
+          "nAb": 7353,
+          "conf": 0.7726986128625473,
+          "w": 0.3985258396850658,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 415,
+          "nAb": 322,
+          "conf": 0.7759036144578313
+        }
+      },
+      {
+        "rule": "{assigned_room_type=A, stays_in_weekend_nights=0} -> {hotel=City Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.8289473684210527,
+        "test": {
+          "nA": 6668,
+          "nAb": 5546,
+          "conf": 0.8317336532693461,
+          "w": 0.2792528687494765,
+          "base": 0.6598961387050841
+        },
+        "table": {
+          "nA": 304,
+          "nAb": 252,
+          "conf": 0.8289473684210527
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled, reserved_room_type=A} -> {hotel=City Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.8035087719298246,
+        "test": {
+          "nA": 6747,
+          "nAb": 5443,
+          "conf": 0.8067289165555062,
+          "w": 0.28256135354719825,
+          "base": 0.6598961387050841
+        },
+        "table": {
+          "nA": 285,
+          "nAb": 229,
+          "conf": 0.8035087719298246
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled, total_of_special_requests=0} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.8214285714285714,
+        "test": {
+          "nA": 6767,
+          "nAb": 5335,
+          "conf": 0.7883848086301167,
+          "w": 0.2833989446352291,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 280,
+          "nAb": 230,
+          "conf": 0.8214285714285714
+        }
+      },
+      {
+        "rule": "{assigned_room_type=A, is_canceled=canceled} -> {total_of_special_requests=0}",
+        "rhs_column": "total_of_special_requests",
+        "target_train": 0.8333333333333334,
+        "test": {
+          "nA": 6615,
+          "nAb": 5335,
+          "conf": 0.8065003779289494,
+          "w": 0.2770332523661948,
+          "base": 0.5897897646369042
+        },
+        "table": {
+          "nA": 276,
+          "nAb": 230,
+          "conf": 0.8333333333333334
+        }
+      },
+      {
+        "rule": "{hotel=City Hotel, is_canceled=canceled} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.8490566037735849,
+        "test": {
+          "nA": 6648,
+          "nAb": 5370,
+          "conf": 0.8077617328519856,
+          "w": 0.2784152776614457,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 265,
+          "nAb": 225,
+          "conf": 0.8490566037735849
+        }
+      },
+      {
+        "rule": "{hotel=City Hotel, is_canceled=canceled} -> {total_of_special_requests=0}",
+        "rhs_column": "total_of_special_requests",
+        "target_train": 0.8301886792452831,
+        "test": {
+          "nA": 6648,
+          "nAb": 5298,
+          "conf": 0.7969314079422383,
+          "w": 0.2784152776614457,
+          "base": 0.5897897646369042
+        },
+        "table": {
+          "nA": 265,
+          "nAb": 220,
+          "conf": 0.8301886792452831
+        }
+      },
+      {
+        "rule": "{reserved_room_type=A, stays_in_week_nights=2} -> {hotel=City Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.8235294117647058,
+        "test": {
+          "nA": 5319,
+          "nAb": 4395,
+          "conf": 0.826283135927806,
+          "w": 0.22275734986179746,
+          "base": 0.6598961387050841
+        },
+        "table": {
+          "nA": 238,
+          "nAb": 196,
+          "conf": 0.8235294117647058
+        }
+      },
+      {
+        "rule": "{hotel=Resort Hotel, reserved_room_type=A} -> {adr=<64.2}",
+        "rhs_column": "adr",
+        "target_train": 0.535,
+        "test": {
+          "nA": 4792,
+          "nAb": 2515,
+          "conf": 0.5248330550918197,
+          "w": 0.20068682469218527,
+          "base": 0.20307395929307312
+        },
+        "table": {
+          "nA": 200,
+          "nAb": 107,
+          "conf": 0.535
+        }
+      },
+      {
+        "rule": "{distribution_channel=TA/TO, lead_time=>=192} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.7967914438502673,
+        "test": {
+          "nA": 4102,
+          "nAb": 3237,
+          "conf": 0.7891272549975622,
+          "w": 0.17178993215512187,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 187,
+          "nAb": 149,
+          "conf": 0.7967914438502673
+        }
+      },
+      {
+        "rule": "{stays_in_week_nights=2, total_of_special_requests=0} -> {reserved_room_type=A}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.8978494623655914,
+        "test": {
+          "nA": 4334,
+          "nAb": 3665,
+          "conf": 0.8456391324411628,
+          "w": 0.1815059887762794,
+          "base": 0.7212078063489404
+        },
+        "table": {
+          "nA": 186,
+          "nAb": 167,
+          "conf": 0.8978494623655914
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled, stays_in_weekend_nights=0} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.8277777777777777,
+        "test": {
+          "nA": 3895,
+          "nAb": 3145,
+          "conf": 0.8074454428754814,
+          "w": 0.16312086439400283,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 180,
+          "nAb": 149,
+          "conf": 0.8277777777777777
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled, stays_in_weekend_nights=0} -> {hotel=City Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.8444444444444444,
+        "test": {
+          "nA": 3895,
+          "nAb": 3257,
+          "conf": 0.8362002567394095,
+          "w": 0.16312086439400283,
+          "base": 0.6598961387050841
+        },
+        "table": {
+          "nA": 180,
+          "nAb": 152,
+          "conf": 0.8444444444444444
+        }
+      },
+      {
+        "rule": "{customer_type=Transient-Party, distribution_channel=TA/TO} -> {reserved_room_type=A}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.9017341040462428,
+        "test": {
+          "nA": 4064,
+          "nAb": 3638,
+          "conf": 0.8951771653543307,
+          "w": 0.1701985090878633,
+          "base": 0.7212078063489404
+        },
+        "table": {
+          "nA": 173,
+          "nAb": 156,
+          "conf": 0.9017341040462428
+        }
+      },
+      {
+        "rule": "{adr=[85.688,108.64), reserved_room_type=A} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.8875739644970414,
+        "test": {
+          "nA": 4174,
+          "nAb": 3762,
+          "conf": 0.9012937230474365,
+          "w": 0.17480526007203284,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 169,
+          "nAb": 150,
+          "conf": 0.8875739644970414
+        }
+      },
+      {
+        "rule": "{adr=[85.688,108.64), hotel=City Hotel} -> {reserved_room_type=A}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.9226190476190477,
+        "test": {
+          "nA": 4215,
+          "nAb": 3735,
+          "conf": 0.8861209964412812,
+          "w": 0.17652232180249602,
+          "base": 0.7212078063489404
+        },
+        "table": {
+          "nA": 168,
+          "nAb": 155,
+          "conf": 0.9226190476190477
+        }
+      },
+      {
+        "rule": "{assigned_room_type=D, customer_type=Transient} -> {reserved_room_type=D}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.7454545454545455,
+        "test": {
+          "nA": 4058,
+          "nAb": 2995,
+          "conf": 0.7380482996550025,
+          "w": 0.16994723176145407,
+          "base": 0.15776028143060558
+        },
+        "table": {
+          "nA": 165,
+          "nAb": 123,
+          "conf": 0.7454545454545455
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled, market_segment=Online TA} -> {customer_type=Transient}",
+        "rhs_column": "customer_type",
+        "target_train": 0.9622641509433962,
+        "test": {
+          "nA": 4160,
+          "nAb": 3990,
+          "conf": 0.9591346153846154,
+          "w": 0.17421894631041127,
+          "base": 0.7501046988860038
+        },
+        "table": {
+          "nA": 159,
+          "nAb": 153,
+          "conf": 0.9622641509433962
+        }
+      },
+      {
+        "rule": "{assigned_room_type=A, lead_time=>=192} -> {total_of_special_requests=0}",
+        "rhs_column": "total_of_special_requests",
+        "target_train": 0.7741935483870968,
+        "test": {
+          "nA": 3427,
+          "nAb": 2534,
+          "conf": 0.7394222351911293,
+          "w": 0.1435212329340816,
+          "base": 0.5897897646369042
+        },
+        "table": {
+          "nA": 155,
+          "nAb": 120,
+          "conf": 0.7741935483870968
+        }
+      },
+      {
+        "rule": "{market_segment=Groups, reserved_room_type=A} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.8552631578947368,
+        "test": {
+          "nA": 3766,
+          "nAb": 3416,
+          "conf": 0.9070631970260223,
+          "w": 0.15771840187620403,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 152,
+          "nAb": 130,
+          "conf": 0.8552631578947368
+        }
+      },
+      {
+        "rule": "{market_segment=Groups, reserved_room_type=A} -> {deposit_type=Non Refund}",
+        "rhs_column": "deposit_type",
+        "target_train": 0.48026315789473684,
+        "test": {
+          "nA": 3766,
+          "nAb": 1804,
+          "conf": 0.4790228359001593,
+          "w": 0.15771840187620403,
+          "base": 0.12325152860373566
+        },
+        "table": {
+          "nA": 152,
+          "nAb": 73,
+          "conf": 0.48026315789473684
+        }
+      },
+      {
+        "rule": "{adr=[85.688,108.64), assigned_room_type=A} -> {hotel=City Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.9205298013245033,
+        "test": {
+          "nA": 3794,
+          "nAb": 3462,
+          "conf": 0.9124934106483922,
+          "w": 0.1588910293994472,
+          "base": 0.6598961387050841
+        },
+        "table": {
+          "nA": 151,
+          "nAb": 139,
+          "conf": 0.9205298013245033
+        }
+      },
+      {
+        "rule": "{adr=[108.64,134.23), reserved_room_type=A} -> {hotel=City Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.9121621621621622,
+        "test": {
+          "nA": 2995,
+          "nAb": 2676,
+          "conf": 0.8934891485809683,
+          "w": 0.1254292654326158,
+          "base": 0.6598961387050841
+        },
+        "table": {
+          "nA": 148,
+          "nAb": 135,
+          "conf": 0.9121621621621622
+        }
+      },
+      {
+        "rule": "{adr=[108.64,134.23), reserved_room_type=A} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.9121621621621622,
+        "test": {
+          "nA": 2995,
+          "nAb": 2707,
+          "conf": 0.9038397328881469,
+          "w": 0.1254292654326158,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 148,
+          "nAb": 135,
+          "conf": 0.9121621621621622
+        }
+      },
+      {
+        "rule": "{lead_time=>=192, total_of_special_requests=0} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.8391608391608392,
+        "test": {
+          "nA": 3078,
+          "nAb": 2534,
+          "conf": 0.8232618583495777,
+          "w": 0.12890526844794373,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 143,
+          "nAb": 120,
+          "conf": 0.8391608391608392
+        }
+      },
+      {
+        "rule": "{adr=[64.2,85.688), hotel=City Hotel} -> {reserved_room_type=A}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.950354609929078,
+        "test": {
+          "nA": 3415,
+          "nAb": 3188,
+          "conf": 0.9335285505124451,
+          "w": 0.14301867828126308,
+          "base": 0.7212078063489404
+        },
+        "table": {
+          "nA": 141,
+          "nAb": 134,
+          "conf": 0.950354609929078
+        }
+      },
+      {
+        "rule": "{adr=[64.2,85.688), hotel=City Hotel} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.851063829787234,
+        "test": {
+          "nA": 3415,
+          "nAb": 2866,
+          "conf": 0.8392386530014642,
+          "w": 0.14301867828126308,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 141,
+          "nAb": 120,
+          "conf": 0.851063829787234
+        }
+      },
+      {
+        "rule": "{hotel=City Hotel, lead_time=>=192} -> {reserved_room_type=A}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.95,
+        "test": {
+          "nA": 3053,
+          "nAb": 2755,
+          "conf": 0.9023910907304291,
+          "w": 0.1278582795879052,
+          "base": 0.7212078063489404
+        },
+        "table": {
+          "nA": 140,
+          "nAb": 133,
+          "conf": 0.95
+        }
+      },
+      {
+        "rule": "{hotel=City Hotel, lead_time=>=192} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.9071428571428571,
+        "test": {
+          "nA": 3053,
+          "nAb": 2672,
+          "conf": 0.8752047166721257,
+          "w": 0.1278582795879052,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 140,
+          "nAb": 127,
+          "conf": 0.9071428571428571
+        }
+      },
+      {
+        "rule": "{customer_type=Transient-Party, hotel=City Hotel} -> {reserved_room_type=A}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.9285714285714286,
+        "test": {
+          "nA": 3423,
+          "nAb": 3169,
+          "conf": 0.9257960853052878,
+          "w": 0.14335371471647543,
+          "base": 0.7212078063489404
+        },
+        "table": {
+          "nA": 140,
+          "nAb": 130,
+          "conf": 0.9285714285714286
+        }
+      },
+      {
+        "rule": "{assigned_room_type=A, market_segment=Offline TA/TO} -> {total_of_special_requests=0}",
+        "rhs_column": "total_of_special_requests",
+        "target_train": 0.8613138686131386,
+        "test": {
+          "nA": 3361,
+          "nAb": 2707,
+          "conf": 0.8054150550431419,
+          "w": 0.14075718234357987,
+          "base": 0.5897897646369042
+        },
+        "table": {
+          "nA": 137,
+          "nAb": 118,
+          "conf": 0.8613138686131386
+        }
+      },
+      {
+        "rule": "{lead_time=[41,98), reserved_room_type=A} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.8888888888888888,
+        "test": {
+          "nA": 3500,
+          "nAb": 3007,
+          "conf": 0.8591428571428571,
+          "w": 0.14657844040539408,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 135,
+          "nAb": 120,
+          "conf": 0.8888888888888888
+        }
+      },
+      {
+        "rule": "{is_canceled=not_canceled, stays_in_week_nights=>=4} -> {hotel=Resort Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.6090225563909775,
+        "test": {
+          "nA": 3306,
+          "nAb": 2100,
+          "conf": 0.6352087114337568,
+          "w": 0.1384538068514951,
+          "base": 0.3401038612949158
+        },
+        "table": {
+          "nA": 133,
+          "nAb": 81,
+          "conf": 0.6090225563909775
+        }
+      },
+      {
+        "rule": "{adr=<64.2, is_canceled=not_canceled} -> {hotel=Resort Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.7769230769230769,
+        "test": {
+          "nA": 3161,
+          "nAb": 2463,
+          "conf": 0.7791838025941158,
+          "w": 0.13238127146327164,
+          "base": 0.3401038612949158
+        },
+        "table": {
+          "nA": 130,
+          "nAb": 101,
+          "conf": 0.7769230769230769
+        }
+      },
+      {
+        "rule": "{stays_in_week_nights=>=4, stays_in_weekend_nights=>=2} -> {hotel=Resort Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.7,
+        "test": {
+          "nA": 3349,
+          "nAb": 2394,
+          "conf": 0.7148402508211407,
+          "w": 0.14025462769076136,
+          "base": 0.3401038612949158
+        },
+        "table": {
+          "nA": 130,
+          "nAb": 91,
+          "conf": 0.7
+        }
+      },
+      {
+        "rule": "{hotel=City Hotel, market_segment=Offline TA/TO} -> {reserved_room_type=A}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.9538461538461539,
+        "test": {
+          "nA": 3286,
+          "nAb": 3080,
+          "conf": 0.9373097991479001,
+          "w": 0.13761621576346428,
+          "base": 0.7212078063489404
+        },
+        "table": {
+          "nA": 130,
+          "nAb": 124,
+          "conf": 0.9538461538461539
+        }
+      },
+      {
+        "rule": "{hotel=City Hotel, market_segment=Offline TA/TO} -> {total_of_special_requests=0}",
+        "rhs_column": "total_of_special_requests",
+        "target_train": 0.8692307692307693,
+        "test": {
+          "nA": 3286,
+          "nAb": 2675,
+          "conf": 0.8140596469872186,
+          "w": 0.13761621576346428,
+          "base": 0.5897897646369042
+        },
+        "table": {
+          "nA": 130,
+          "nAb": 113,
+          "conf": 0.8692307692307693
+        }
+      },
+      {
+        "rule": "{hotel=City Hotel, market_segment=Offline TA/TO} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.823076923076923,
+        "test": {
+          "nA": 3286,
+          "nAb": 2677,
+          "conf": 0.8146682897139379,
+          "w": 0.13761621576346428,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 130,
+          "nAb": 107,
+          "conf": 0.823076923076923
+        }
+      },
+      {
+        "rule": "{market_segment=Groups, meal=BB} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.8515625,
+        "test": {
+          "nA": 3105,
+          "nAb": 2739,
+          "conf": 0.8821256038647343,
+          "w": 0.13003601641678533,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 128,
+          "nAb": 109,
+          "conf": 0.8515625
+        }
+      },
+      {
+        "rule": "{market_segment=Groups, meal=BB} -> {hotel=City Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.8671875,
+        "test": {
+          "nA": 3105,
+          "nAb": 2568,
+          "conf": 0.8270531400966183,
+          "w": 0.13003601641678533,
+          "base": 0.6598961387050841
+        },
+        "table": {
+          "nA": 128,
+          "nAb": 111,
+          "conf": 0.8671875
+        }
+      },
+      {
+        "rule": "{reserved_room_type=A, stays_in_week_nights=[3,4)} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.890625,
+        "test": {
+          "nA": 3140,
+          "nAb": 2792,
+          "conf": 0.889171974522293,
+          "w": 0.13150180082083926,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 128,
+          "nAb": 114,
+          "conf": 0.890625
+        }
+      },
+      {
+        "rule": "{market_segment=Groups, meal=BB} -> {deposit_type=Non Refund}",
+        "rhs_column": "deposit_type",
+        "target_train": 0.5390625,
+        "test": {
+          "nA": 3105,
+          "nAb": 1580,
+          "conf": 0.5088566827697263,
+          "w": 0.13003601641678533,
+          "base": 0.12325152860373566
+        },
+        "table": {
+          "nA": 128,
+          "nAb": 69,
+          "conf": 0.5390625
+        }
+      },
+      {
+        "rule": "{adults=2, market_segment=Groups} -> {deposit_type=Non Refund}",
+        "rhs_column": "deposit_type",
+        "target_train": 0.4765625,
+        "test": {
+          "nA": 3093,
+          "nAb": 1593,
+          "conf": 0.5150339476236664,
+          "w": 0.12953346176396682,
+          "base": 0.12325152860373566
+        },
+        "table": {
+          "nA": 128,
+          "nAb": 61,
+          "conf": 0.4765625
+        }
+      },
+      {
+        "rule": "{assigned_room_type=D, market_segment=Online TA} -> {reserved_room_type=D}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.7967479674796748,
+        "test": {
+          "nA": 2866,
+          "nAb": 2361,
+          "conf": 0.8237962316817865,
+          "w": 0.12002680291481699,
+          "base": 0.15776028143060558
+        },
+        "table": {
+          "nA": 123,
+          "nAb": 98,
+          "conf": 0.7967479674796748
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled, stays_in_week_nights=2} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.8677685950413223,
+        "test": {
+          "nA": 3083,
+          "nAb": 2516,
+          "conf": 0.8160882257541355,
+          "w": 0.1291146662199514,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 121,
+          "nAb": 105,
+          "conf": 0.8677685950413223
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled, stays_in_week_nights=2} -> {total_of_special_requests=0}",
+        "rhs_column": "total_of_special_requests",
+        "target_train": 0.8429752066115702,
+        "test": {
+          "nA": 3083,
+          "nAb": 2552,
+          "conf": 0.827765163801492,
+          "w": 0.1291146662199514,
+          "base": 0.5897897646369042
+        },
+        "table": {
+          "nA": 121,
+          "nAb": 102,
+          "conf": 0.8429752066115702
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled, stays_in_week_nights=2} -> {hotel=City Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.859504132231405,
+        "test": {
+          "nA": 3083,
+          "nAb": 2607,
+          "conf": 0.8456049302627311,
+          "w": 0.1291146662199514,
+          "base": 0.6598961387050841
+        },
+        "table": {
+          "nA": 121,
+          "nAb": 104,
+          "conf": 0.859504132231405
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled, stays_in_week_nights=2} -> {deposit_type=Non Refund}",
+        "rhs_column": "deposit_type",
+        "target_train": 0.5619834710743802,
+        "test": {
+          "nA": 3083,
+          "nAb": 1441,
+          "conf": 0.4674018812844632,
+          "w": 0.1291146662199514,
+          "base": 0.12325152860373566
+        },
+        "table": {
+          "nA": 121,
+          "nAb": 68,
+          "conf": 0.5619834710743802
+        }
+      },
+      {
+        "rule": "{adr=[85.688,108.64), total_of_special_requests=0} -> {hotel=City Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.8823529411764706,
+        "test": {
+          "nA": 3059,
+          "nAb": 2577,
+          "conf": 0.8424321673749592,
+          "w": 0.12810955691431444,
+          "base": 0.6598961387050841
+        },
+        "table": {
+          "nA": 119,
+          "nAb": 105,
+          "conf": 0.8823529411764706
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled, lead_time=>=192} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.9166666666666666,
+        "test": {
+          "nA": 2584,
+          "nAb": 2207,
+          "conf": 0.8541021671826625,
+          "w": 0.10821676857358238,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 108,
+          "nAb": 99,
+          "conf": 0.9166666666666666
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled, lead_time=>=192} -> {reserved_room_type=A}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.9166666666666666,
+        "test": {
+          "nA": 2584,
+          "nAb": 2224,
+          "conf": 0.8606811145510835,
+          "w": 0.10821676857358238,
+          "base": 0.7212078063489404
+        },
+        "table": {
+          "nA": 108,
+          "nAb": 99,
+          "conf": 0.9166666666666666
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled, lead_time=>=192} -> {total_of_special_requests=0}",
+        "rhs_column": "total_of_special_requests",
+        "target_train": 0.8888888888888888,
+        "test": {
+          "nA": 2584,
+          "nAb": 2152,
+          "conf": 0.8328173374613003,
+          "w": 0.10821676857358238,
+          "base": 0.5897897646369042
+        },
+        "table": {
+          "nA": 108,
+          "nAb": 96,
+          "conf": 0.8888888888888888
+        }
+      },
+      {
+        "rule": "{adr=[108.64,134.23), market_segment=Online TA} -> {hotel=City Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.8703703703703703,
+        "test": {
+          "nA": 2268,
+          "nAb": 1925,
+          "conf": 0.8487654320987654,
+          "w": 0.09498282938269537,
+          "base": 0.6598961387050841
+        },
+        "table": {
+          "nA": 108,
+          "nAb": 94,
+          "conf": 0.8703703703703703
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled, lead_time=>=192} -> {deposit_type=Non Refund}",
+        "rhs_column": "deposit_type",
+        "target_train": 0.6296296296296297,
+        "test": {
+          "nA": 2584,
+          "nAb": 1385,
+          "conf": 0.5359907120743034,
+          "w": 0.10821676857358238,
+          "base": 0.12325152860373566
+        },
+        "table": {
+          "nA": 108,
+          "nAb": 68,
+          "conf": 0.6296296296296297
+        }
+      },
+      {
+        "rule": "{market_segment=Online TA, reserved_room_type=D} -> {assigned_room_type=D}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.9333333333333333,
+        "test": {
+          "nA": 2510,
+          "nAb": 2361,
+          "conf": 0.9406374501992032,
+          "w": 0.10511768154786832,
+          "base": 0.20981656755172126
+        },
+        "table": {
+          "nA": 105,
+          "nAb": 98,
+          "conf": 0.9333333333333333
+        }
+      },
+      {
+        "rule": "{market_segment=Online TA, reserved_room_type=D} -> {adr=>=134.23}",
+        "rhs_column": "adr",
+        "target_train": 0.5142857142857142,
+        "test": {
+          "nA": 2510,
+          "nAb": 1214,
+          "conf": 0.48366533864541833,
+          "w": 0.10511768154786832,
+          "base": 0.20332523661948237
+        },
+        "table": {
+          "nA": 105,
+          "nAb": 54,
+          "conf": 0.5142857142857142
+        }
+      },
+      {
+        "rule": "{deposit_type=Non Refund, meal=BB} -> {customer_type=Transient}",
+        "rhs_column": "customer_type",
+        "target_train": 0.9611650485436893,
+        "test": {
+          "nA": 2520,
+          "nAb": 2288,
+          "conf": 0.9079365079365079,
+          "w": 0.10553647709188374,
+          "base": 0.7501046988860038
+        },
+        "table": {
+          "nA": 103,
+          "nAb": 99,
+          "conf": 0.9611650485436893
+        }
+      },
+      {
+        "rule": "{arrival_date_month=August, customer_type=Transient} -> {adr=>=134.23}",
+        "rhs_column": "adr",
+        "target_train": 0.57,
+        "test": {
+          "nA": 2122,
+          "nAb": 1212,
+          "conf": 0.5711592836946278,
+          "w": 0.08886841444007036,
+          "base": 0.20332523661948237
+        },
+        "table": {
+          "nA": 100,
+          "nAb": 57,
+          "conf": 0.57
+        }
+      },
+      {
+        "rule": "{adr=[85.688,108.64), stays_in_weekend_nights=0} -> {hotel=City Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.8787878787878788,
+        "test": {
+          "nA": 2126,
+          "nAb": 1879,
+          "conf": 0.8838193791157103,
+          "w": 0.08903593265767652,
+          "base": 0.6598961387050841
+        },
+        "table": {
+          "nA": 99,
+          "nAb": 87,
+          "conf": 0.8787878787878788
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled, market_segment=Groups} -> {reserved_room_type=A}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.9574468085106383,
+        "test": {
+          "nA": 2463,
+          "nAb": 2384,
+          "conf": 0.9679252943564759,
+          "w": 0.1031493424909959,
+          "base": 0.7212078063489404
+        },
+        "table": {
+          "nA": 94,
+          "nAb": 90,
+          "conf": 0.9574468085106383
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled, market_segment=Groups} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.9361702127659575,
+        "test": {
+          "nA": 2463,
+          "nAb": 2351,
+          "conf": 0.9545269995939911,
+          "w": 0.1031493424909959,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 94,
+          "nAb": 88,
+          "conf": 0.9361702127659575
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled, market_segment=Groups} -> {deposit_type=Non Refund}",
+        "rhs_column": "deposit_type",
+        "target_train": 0.776595744680851,
+        "test": {
+          "nA": 2463,
+          "nAb": 1837,
+          "conf": 0.7458384084449858,
+          "w": 0.1031493424909959,
+          "base": 0.12325152860373566
+        },
+        "table": {
+          "nA": 94,
+          "nAb": 73,
+          "conf": 0.776595744680851
+        }
+      },
+      {
+        "rule": "{hotel=City Hotel, reserved_room_type=D} -> {assigned_room_type=D}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.9325842696629213,
+        "test": {
+          "nA": 2325,
+          "nAb": 2173,
+          "conf": 0.9346236559139784,
+          "w": 0.09736996398358322,
+          "base": 0.20981656755172126
+        },
+        "table": {
+          "nA": 89,
+          "nAb": 83,
+          "conf": 0.9325842696629213
+        }
+      },
+      {
+        "rule": "{market_segment=Offline TA/TO, stays_in_weekend_nights=0} -> {total_of_special_requests=0}",
+        "rhs_column": "total_of_special_requests",
+        "target_train": 0.8636363636363636,
+        "test": {
+          "nA": 1996,
+          "nAb": 1678,
+          "conf": 0.8406813627254509,
+          "w": 0.08359159058547617,
+          "base": 0.5897897646369042
+        },
+        "table": {
+          "nA": 88,
+          "nAb": 76,
+          "conf": 0.8636363636363636
+        }
+      },
+      {
+        "rule": "{hotel=Resort Hotel, lead_time=<10} -> {adr=<64.2}",
+        "rhs_column": "adr",
+        "target_train": 0.5977011494252874,
+        "test": {
+          "nA": 1973,
+          "nAb": 1067,
+          "conf": 0.5408008109477952,
+          "w": 0.08262836083424073,
+          "base": 0.20307395929307312
+        },
+        "table": {
+          "nA": 87,
+          "nAb": 52,
+          "conf": 0.5977011494252874
+        }
+      },
+      {
+        "rule": "{lead_time=>=192, stays_in_weekend_nights=0} -> {hotel=City Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.9195402298850575,
+        "test": {
+          "nA": 1804,
+          "nAb": 1529,
+          "conf": 0.8475609756097561,
+          "w": 0.07555071614038027,
+          "base": 0.6598961387050841
+        },
+        "table": {
+          "nA": 87,
+          "nAb": 80,
+          "conf": 0.9195402298850575
+        }
+      },
+      {
+        "rule": "{lead_time=>=192, stays_in_weekend_nights=0} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.8735632183908046,
+        "test": {
+          "nA": 1804,
+          "nAb": 1547,
+          "conf": 0.8575388026607539,
+          "w": 0.07555071614038027,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 87,
+          "nAb": 76,
+          "conf": 0.8735632183908046
+        }
+      },
+      {
+        "rule": "{lead_time=>=192, stays_in_weekend_nights=0} -> {deposit_type=Non Refund}",
+        "rhs_column": "deposit_type",
+        "target_train": 0.5287356321839081,
+        "test": {
+          "nA": 1804,
+          "nAb": 803,
+          "conf": 0.4451219512195122,
+          "w": 0.07555071614038027,
+          "base": 0.12325152860373566
+        },
+        "table": {
+          "nA": 87,
+          "nAb": 46,
+          "conf": 0.5287356321839081
+        }
+      },
+      {
+        "rule": "{hotel=Resort Hotel, stays_in_week_nights=[1,3)} -> {adr=<64.2}",
+        "rhs_column": "adr",
+        "target_train": 0.5,
+        "test": {
+          "nA": 1862,
+          "nAb": 944,
+          "conf": 0.5069817400644469,
+          "w": 0.07797973029566965,
+          "base": 0.20307395929307312
+        },
+        "table": {
+          "nA": 86,
+          "nAb": 43,
+          "conf": 0.5
+        }
+      },
+      {
+        "rule": "{adr=>=134.23, hotel=Resort Hotel} -> {arrival_date_month=August}",
+        "rhs_column": "arrival_date_month",
+        "target_train": 0.5232558139534884,
+        "test": {
+          "nA": 1821,
+          "nAb": 786,
+          "conf": 0.4316309719934102,
+          "w": 0.07626266856520647,
+          "base": 0.11730463187871681
+        },
+        "table": {
+          "nA": 86,
+          "nAb": 45,
+          "conf": 0.5232558139534884
+        }
+      },
+      {
+        "rule": "{assigned_room_type=D, stays_in_weekend_nights=>=2} -> {reserved_room_type=D}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.813953488372093,
+        "test": {
+          "nA": 1749,
+          "nAb": 1436,
+          "conf": 0.8210405946255003,
+          "w": 0.07324734064829551,
+          "base": 0.15776028143060558
+        },
+        "table": {
+          "nA": 86,
+          "nAb": 70,
+          "conf": 0.813953488372093
+        }
+      },
+      {
+        "rule": "{deposit_type=No Deposit, market_segment=Groups} -> {customer_type=Transient-Party}",
+        "rhs_column": "customer_type",
+        "target_train": 0.9411764705882353,
+        "test": {
+          "nA": 2143,
+          "nAb": 1987,
+          "conf": 0.9272048530097994,
+          "w": 0.08974788508250273,
+          "base": 0.21052851997654745
+        },
+        "table": {
+          "nA": 85,
+          "nAb": 80,
+          "conf": 0.9411764705882353
+        }
+      },
+      {
+        "rule": "{lead_time=>=192, market_segment=Groups} -> {deposit_type=Non Refund}",
+        "rhs_column": "deposit_type",
+        "target_train": 0.573170731707317,
+        "test": {
+          "nA": 1691,
+          "nAb": 934,
+          "conf": 0.5523358959195742,
+          "w": 0.07081832649300611,
+          "base": 0.12325152860373566
+        },
+        "table": {
+          "nA": 82,
+          "nAb": 47,
+          "conf": 0.573170731707317
+        }
+      },
+      {
+        "rule": "{lead_time=>=192, stays_in_week_nights=2} -> {deposit_type=Non Refund}",
+        "rhs_column": "deposit_type",
+        "target_train": 0.5064935064935064,
+        "test": {
+          "nA": 1591,
+          "nAb": 784,
+          "conf": 0.4927718416090509,
+          "w": 0.066630371052852,
+          "base": 0.12325152860373566
+        },
+        "table": {
+          "nA": 77,
+          "nAb": 39,
+          "conf": 0.5064935064935064
+        }
+      },
+      {
+        "rule": "{market_segment=Groups, stays_in_weekend_nights=0} -> {total_of_special_requests=0}",
+        "rhs_column": "total_of_special_requests",
+        "target_train": 0.9466666666666667,
+        "test": {
+          "nA": 1862,
+          "nAb": 1744,
+          "conf": 0.9366272824919442,
+          "w": 0.07797973029566965,
+          "base": 0.5897897646369042
+        },
+        "table": {
+          "nA": 75,
+          "nAb": 71,
+          "conf": 0.9466666666666667
+        }
+      },
+      {
+        "rule": "{market_segment=Groups, stays_in_weekend_nights=0} -> {deposit_type=Non Refund}",
+        "rhs_column": "deposit_type",
+        "target_train": 0.6666666666666666,
+        "test": {
+          "nA": 1862,
+          "nAb": 1021,
+          "conf": 0.5483351235230934,
+          "w": 0.07797973029566965,
+          "base": 0.12325152860373566
+        },
+        "table": {
+          "nA": 75,
+          "nAb": 50,
+          "conf": 0.6666666666666666
+        }
+      },
+      {
+        "rule": "{adults=>=1, hotel=Resort Hotel} -> {adr=<64.2}",
+        "rhs_column": "adr",
+        "target_train": 0.6081081081081081,
+        "test": {
+          "nA": 1769,
+          "nAb": 1116,
+          "conf": 0.6308648954211419,
+          "w": 0.07408493173632633,
+          "base": 0.20307395929307312
+        },
+        "table": {
+          "nA": 74,
+          "nAb": 45,
+          "conf": 0.6081081081081081
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled, market_segment=Offline TA/TO} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.8767123287671232,
+        "test": {
+          "nA": 1672,
+          "nAb": 1531,
+          "conf": 0.9156698564593302,
+          "w": 0.07002261495937684,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 73,
+          "nAb": 64,
+          "conf": 0.8767123287671232
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled, market_segment=Offline TA/TO} -> {total_of_special_requests=0}",
+        "rhs_column": "total_of_special_requests",
+        "target_train": 0.8904109589041096,
+        "test": {
+          "nA": 1672,
+          "nAb": 1570,
+          "conf": 0.9389952153110048,
+          "w": 0.07002261495937684,
+          "base": 0.5897897646369042
+        },
+        "table": {
+          "nA": 73,
+          "nAb": 65,
+          "conf": 0.8904109589041096
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled, market_segment=Offline TA/TO} -> {deposit_type=Non Refund}",
+        "rhs_column": "deposit_type",
+        "target_train": 0.589041095890411,
+        "test": {
+          "nA": 1672,
+          "nAb": 1017,
+          "conf": 0.6082535885167464,
+          "w": 0.07002261495937684,
+          "base": 0.12325152860373566
+        },
+        "table": {
+          "nA": 73,
+          "nAb": 43,
+          "conf": 0.589041095890411
+        }
+      },
+      {
+        "rule": "{customer_type=Transient, market_segment=Groups} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.9722222222222222,
+        "test": {
+          "nA": 1719,
+          "nAb": 1628,
+          "conf": 0.9470622454915648,
+          "w": 0.07199095401624926,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 72,
+          "nAb": 70,
+          "conf": 0.9722222222222222
+        }
+      },
+      {
+        "rule": "{reserved_room_type=D, stays_in_weekend_nights=>=2} -> {assigned_room_type=D}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.9722222222222222,
+        "test": {
+          "nA": 1498,
+          "nAb": 1436,
+          "conf": 0.9586114819759679,
+          "w": 0.06273557249350867,
+          "base": 0.20981656755172126
+        },
+        "table": {
+          "nA": 72,
+          "nAb": 70,
+          "conf": 0.9722222222222222
+        }
+      },
+      {
+        "rule": "{customer_type=Transient, market_segment=Groups} -> {deposit_type=Non Refund}",
+        "rhs_column": "deposit_type",
+        "target_train": 0.9444444444444444,
+        "test": {
+          "nA": 1719,
+          "nAb": 1608,
+          "conf": 0.9354275741710296,
+          "w": 0.07199095401624926,
+          "base": 0.12325152860373566
+        },
+        "table": {
+          "nA": 72,
+          "nAb": 68,
+          "conf": 0.9444444444444444
+        }
+      },
+      {
+        "rule": "{adr=[64.2,85.688), is_canceled=canceled} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.9154929577464789,
+        "test": {
+          "nA": 1665,
+          "nAb": 1428,
+          "conf": 0.8576576576576577,
+          "w": 0.06972945807856605,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 71,
+          "nAb": 65,
+          "conf": 0.9154929577464789
+        }
+      },
+      {
+        "rule": "{adr=<64.2, is_canceled=canceled} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.8714285714285714,
+        "test": {
+          "nA": 1688,
+          "nAb": 1514,
+          "conf": 0.8969194312796208,
+          "w": 0.0706926878298015,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 70,
+          "nAb": 61,
+          "conf": 0.8714285714285714
+        }
+      },
+      {
+        "rule": "{market_segment=Groups, stays_in_week_nights=2} -> {adr=<64.2}",
+        "rhs_column": "adr",
+        "target_train": 0.5294117647058824,
+        "test": {
+          "nA": 1629,
+          "nAb": 788,
+          "conf": 0.48373235113566604,
+          "w": 0.06822179412011056,
+          "base": 0.20307395929307312
+        },
+        "table": {
+          "nA": 68,
+          "nAb": 36,
+          "conf": 0.5294117647058824
+        }
+      },
+      {
+        "rule": "{market_segment=Groups, stays_in_week_nights=2} -> {total_of_special_requests=0}",
+        "rhs_column": "total_of_special_requests",
+        "target_train": 0.9558823529411765,
+        "test": {
+          "nA": 1629,
+          "nAb": 1531,
+          "conf": 0.939840392879067,
+          "w": 0.06822179412011056,
+          "base": 0.5897897646369042
+        },
+        "table": {
+          "nA": 68,
+          "nAb": 65,
+          "conf": 0.9558823529411765
+        }
+      },
+      {
+        "rule": "{deposit_type=Non Refund, stays_in_week_nights=2} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.9705882352941176,
+        "test": {
+          "nA": 1444,
+          "nAb": 1425,
+          "conf": 0.9868421052631579,
+          "w": 0.06047407655582544,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 68,
+          "nAb": 66,
+          "conf": 0.9705882352941176
+        }
+      },
+      {
+        "rule": "{market_segment=Groups, stays_in_week_nights=2} -> {deposit_type=Non Refund}",
+        "rhs_column": "deposit_type",
+        "target_train": 0.6323529411764706,
+        "test": {
+          "nA": 1629,
+          "nAb": 956,
+          "conf": 0.5868631062001227,
+          "w": 0.06822179412011056,
+          "base": 0.12325152860373566
+        },
+        "table": {
+          "nA": 68,
+          "nAb": 43,
+          "conf": 0.6323529411764706
+        }
+      },
+      {
+        "rule": "{deposit_type=Non Refund, lead_time=>=192} -> {hotel=City Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.9705882352941176,
+        "test": {
+          "nA": 1388,
+          "nAb": 1248,
+          "conf": 0.899135446685879,
+          "w": 0.05812882150933914,
+          "base": 0.6598961387050841
+        },
+        "table": {
+          "nA": 68,
+          "nAb": 66,
+          "conf": 0.9705882352941176
+        }
+      },
+      {
+        "rule": "{is_canceled=not_canceled, market_segment=Groups} -> {customer_type=Transient-Party}",
+        "rhs_column": "customer_type",
+        "target_train": 0.9701492537313433,
+        "test": {
+          "nA": 1549,
+          "nAb": 1454,
+          "conf": 0.9386701097482246,
+          "w": 0.06487142976798727,
+          "base": 0.21052851997654745
+        },
+        "table": {
+          "nA": 67,
+          "nAb": 65,
+          "conf": 0.9701492537313433
+        }
+      },
+      {
+        "rule": "{adr=<64.2, hotel=City Hotel} -> {total_of_special_requests=0}",
+        "rhs_column": "total_of_special_requests",
+        "target_train": 0.8939393939393939,
+        "test": {
+          "nA": 1691,
+          "nAb": 1413,
+          "conf": 0.8356002365464222,
+          "w": 0.07081832649300611,
+          "base": 0.5897897646369042
+        },
+        "table": {
+          "nA": 66,
+          "nAb": 59,
+          "conf": 0.8939393939393939
+        }
+      },
+      {
+        "rule": "{adr=>=134.23, assigned_room_type=D} -> {reserved_room_type=D}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.8787878787878788,
+        "test": {
+          "nA": 1494,
+          "nAb": 1376,
+          "conf": 0.9210174029451138,
+          "w": 0.06256805427590251,
+          "base": 0.15776028143060558
+        },
+        "table": {
+          "nA": 66,
+          "nAb": 58,
+          "conf": 0.8787878787878788
+        }
+      },
+      {
+        "rule": "{arrival_date_month=August, market_segment=Online TA} -> {adr=>=134.23}",
+        "rhs_column": "adr",
+        "target_train": 0.6615384615384615,
+        "test": {
+          "nA": 1596,
+          "nAb": 934,
+          "conf": 0.5852130325814536,
+          "w": 0.0668397688248597,
+          "base": 0.20332523661948237
+        },
+        "table": {
+          "nA": 65,
+          "nAb": 43,
+          "conf": 0.6615384615384615
+        }
+      },
+      {
+        "rule": "{adr=>=134.23, reserved_room_type=D} -> {assigned_room_type=D}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.8923076923076924,
+        "test": {
+          "nA": 1458,
+          "nAb": 1376,
+          "conf": 0.943758573388203,
+          "w": 0.06106039031744702,
+          "base": 0.20981656755172126
+        },
+        "table": {
+          "nA": 65,
+          "nAb": 58,
+          "conf": 0.8923076923076924
+        }
+      },
+      {
+        "rule": "{adr=<64.2, market_segment=Groups} -> {total_of_special_requests=0}",
+        "rhs_column": "total_of_special_requests",
+        "target_train": 0.96875,
+        "test": {
+          "nA": 1602,
+          "nAb": 1551,
+          "conf": 0.9681647940074907,
+          "w": 0.06709104615126896,
+          "base": 0.5897897646369042
+        },
+        "table": {
+          "nA": 64,
+          "nAb": 62,
+          "conf": 0.96875
+        }
+      },
+      {
+        "rule": "{adr=<64.2, market_segment=Groups} -> {customer_type=Transient-Party}",
+        "rhs_column": "customer_type",
+        "target_train": 0.546875,
+        "test": {
+          "nA": 1602,
+          "nAb": 912,
+          "conf": 0.5692883895131086,
+          "w": 0.06709104615126896,
+          "base": 0.21052851997654745
+        },
+        "table": {
+          "nA": 64,
+          "nAb": 35,
+          "conf": 0.546875
+        }
+      },
+      {
+        "rule": "{customer_type=Transient-Party, stays_in_week_nights=2} -> {reserved_room_type=A}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.96875,
+        "test": {
+          "nA": 1670,
+          "nAb": 1527,
+          "conf": 0.9143712574850299,
+          "w": 0.06993885585057374,
+          "base": 0.7212078063489404
+        },
+        "table": {
+          "nA": 64,
+          "nAb": 62,
+          "conf": 0.96875
+        }
+      },
+      {
+        "rule": "{customer_type=Transient, meal=HB} -> {hotel=Resort Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.7142857142857143,
+        "test": {
+          "nA": 1581,
+          "nAb": 1078,
+          "conf": 0.6818469323213157,
+          "w": 0.06621157550883659,
+          "base": 0.3401038612949158
+        },
+        "table": {
+          "nA": 63,
+          "nAb": 45,
+          "conf": 0.7142857142857143
+        }
+      },
+      {
+        "rule": "{adr=>=134.23, arrival_date_month=August} -> {hotel=Resort Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.7258064516129032,
+        "test": {
+          "nA": 1321,
+          "nAb": 786,
+          "conf": 0.595003785011355,
+          "w": 0.05532289136443588,
+          "base": 0.3401038612949158
+        },
+        "table": {
+          "nA": 62,
+          "nAb": 45,
+          "conf": 0.7258064516129032
+        }
+      },
+      {
+        "rule": "{assigned_room_type=D, total_of_special_requests=[1,2)} -> {reserved_room_type=D}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.7377049180327869,
+        "test": {
+          "nA": 1580,
+          "nAb": 1152,
+          "conf": 0.7291139240506329,
+          "w": 0.06616969595443505,
+          "base": 0.15776028143060558
+        },
+        "table": {
+          "nA": 61,
+          "nAb": 45,
+          "conf": 0.7377049180327869
+        }
+      },
+      {
+        "rule": "{adr=<64.2, lead_time=<10} -> {hotel=Resort Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.8813559322033898,
+        "test": {
+          "nA": 1345,
+          "nAb": 1067,
+          "conf": 0.7933085501858737,
+          "w": 0.05632800067007287,
+          "base": 0.3401038612949158
+        },
+        "table": {
+          "nA": 59,
+          "nAb": 52,
+          "conf": 0.8813559322033898
+        }
+      },
+      {
+        "rule": "{customer_type=Transient-Party, market_segment=Offline TA/TO} -> {meal=HB}",
+        "rhs_column": "meal",
+        "target_train": 0.45614035087719296,
+        "test": {
+          "nA": 1613,
+          "nAb": 617,
+          "conf": 0.3825170489770614,
+          "w": 0.0675517212496859,
+          "base": 0.1208643940028478
+        },
+        "table": {
+          "nA": 57,
+          "nAb": 26,
+          "conf": 0.45614035087719296
+        }
+      },
+      {
+        "rule": "{adr=<64.2, adults=>=1} -> {hotel=Resort Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.8035714285714286,
+        "test": {
+          "nA": 1415,
+          "nAb": 1116,
+          "conf": 0.7886925795053004,
+          "w": 0.05925956947818075,
+          "base": 0.3401038612949158
+        },
+        "table": {
+          "nA": 56,
+          "nAb": 45,
+          "conf": 0.8035714285714286
+        }
+      },
+      {
+        "rule": "{assigned_room_type=D, stays_in_week_nights=>=4} -> {reserved_room_type=D}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.9107142857142857,
+        "test": {
+          "nA": 1311,
+          "nAb": 1133,
+          "conf": 0.8642257818459191,
+          "w": 0.05490409582042047,
+          "base": 0.15776028143060558
+        },
+        "table": {
+          "nA": 56,
+          "nAb": 51,
+          "conf": 0.9107142857142857
+        }
+      },
+      {
+        "rule": "{arrival_date_month=August, hotel=Resort Hotel} -> {adr=>=134.23}",
+        "rhs_column": "adr",
+        "target_train": 0.8181818181818182,
+        "test": {
+          "nA": 1007,
+          "nAb": 786,
+          "conf": 0.7805362462760675,
+          "w": 0.042172711282351956,
+          "base": 0.20332523661948237
+        },
+        "table": {
+          "nA": 55,
+          "nAb": 45,
+          "conf": 0.8181818181818182
+        }
+      },
+      {
+        "rule": "{adr=<64.2, assigned_room_type=D} -> {hotel=Resort Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.7962962962962963,
+        "test": {
+          "nA": 1082,
+          "nAb": 943,
+          "conf": 0.8715341959334566,
+          "w": 0.045313677862467545,
+          "base": 0.3401038612949158
+        },
+        "table": {
+          "nA": 54,
+          "nAb": 43,
+          "conf": 0.7962962962962963
+        }
+      },
+      {
+        "rule": "{hotel=City Hotel, meal=HB} -> {customer_type=Transient-Party}",
+        "rhs_column": "customer_type",
+        "target_train": 0.6415094339622641,
+        "test": {
+          "nA": 1222,
+          "nAb": 713,
+          "conf": 0.5834697217675942,
+          "w": 0.05117681547868331,
+          "base": 0.21052851997654745
+        },
+        "table": {
+          "nA": 53,
+          "nAb": 34,
+          "conf": 0.6415094339622641
+        }
+      },
+      {
+        "rule": "{assigned_room_type=D, lead_time=[41,98)} -> {reserved_room_type=D}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.7924528301886793,
+        "test": {
+          "nA": 1192,
+          "nAb": 894,
+          "conf": 0.75,
+          "w": 0.04992042884663707,
+          "base": 0.15776028143060558
+        },
+        "table": {
+          "nA": 53,
+          "nAb": 42,
+          "conf": 0.7924528301886793
+        }
+      },
+      {
+        "rule": "{adr=<64.2, market_segment=Online TA} -> {hotel=Resort Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.8846153846153846,
+        "test": {
+          "nA": 1253,
+          "nAb": 1029,
+          "conf": 0.8212290502793296,
+          "w": 0.05247508166513108,
+          "base": 0.3401038612949158
+        },
+        "table": {
+          "nA": 52,
+          "nAb": 46,
+          "conf": 0.8846153846153846
+        }
+      },
+      {
+        "rule": "{meal=HB, stays_in_weekend_nights=>=2} -> {hotel=Resort Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.8076923076923077,
+        "test": {
+          "nA": 1272,
+          "nAb": 942,
+          "conf": 0.7405660377358491,
+          "w": 0.053270793198760366,
+          "base": 0.3401038612949158
+        },
+        "table": {
+          "nA": 52,
+          "nAb": 42,
+          "conf": 0.8076923076923077
+        }
+      },
+      {
+        "rule": "{meal=HB, stays_in_week_nights=>=4} -> {hotel=Resort Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.92,
+        "test": {
+          "nA": 1057,
+          "nAb": 915,
+          "conf": 0.8656575212866604,
+          "w": 0.04426668900242901,
+          "base": 0.3401038612949158
+        },
+        "table": {
+          "nA": 50,
+          "nAb": 46,
+          "conf": 0.92
+        }
+      },
+      {
+        "rule": "{assigned_room_type=D, lead_time=[10,41)} -> {reserved_room_type=D}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.66,
+        "test": {
+          "nA": 1112,
+          "nAb": 767,
+          "conf": 0.689748201438849,
+          "w": 0.04657006449451378,
+          "base": 0.15776028143060558
+        },
+        "table": {
+          "nA": 50,
+          "nAb": 33,
+          "conf": 0.66
+        }
+      },
+      {
+        "rule": "{reserved_room_type=D, total_of_special_requests=[1,2)} -> {assigned_room_type=D}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.9,
+        "test": {
+          "nA": 1265,
+          "nAb": 1152,
+          "conf": 0.9106719367588932,
+          "w": 0.05297763631794958,
+          "base": 0.20981656755172126
+        },
+        "table": {
+          "nA": 50,
+          "nAb": 45,
+          "conf": 0.9
+        }
+      },
+      {
+        "rule": "{adr=[64.2,85.688), market_segment=Groups} -> {customer_type=Transient-Party}",
+        "rhs_column": "customer_type",
+        "target_train": 0.6938775510204082,
+        "test": {
+          "nA": 1104,
+          "nAb": 677,
+          "conf": 0.6132246376811594,
+          "w": 0.04623502805930145,
+          "base": 0.21052851997654745
+        },
+        "table": {
+          "nA": 49,
+          "nAb": 34,
+          "conf": 0.6938775510204082
+        }
+      },
+      {
+        "rule": "{lead_time=>=192, meal=HB} -> {customer_type=Transient-Party}",
+        "rhs_column": "customer_type",
+        "target_train": 0.5918367346938775,
+        "test": {
+          "nA": 882,
+          "nAb": 525,
+          "conf": 0.5952380952380952,
+          "w": 0.03693776698215931,
+          "base": 0.21052851997654745
+        },
+        "table": {
+          "nA": 49,
+          "nAb": 29,
+          "conf": 0.5918367346938775
+        }
+      },
+      {
+        "rule": "{assigned_room_type=D, is_canceled=canceled} -> {reserved_room_type=D}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.9347826086956522,
+        "test": {
+          "nA": 1258,
+          "nAb": 1198,
+          "conf": 0.9523052464228935,
+          "w": 0.05268447943713879,
+          "base": 0.15776028143060558
+        },
+        "table": {
+          "nA": 46,
+          "nAb": 43,
+          "conf": 0.9347826086956522
+        }
+      },
+      {
+        "rule": "{market_segment=Groups, stays_in_weekend_nights=[1,2)} -> {customer_type=Transient-Party}",
+        "rhs_column": "customer_type",
+        "target_train": 0.6666666666666666,
+        "test": {
+          "nA": 1145,
+          "nAb": 647,
+          "conf": 0.5650655021834061,
+          "w": 0.04795208978976464,
+          "base": 0.21052851997654745
+        },
+        "table": {
+          "nA": 45,
+          "nAb": 30,
+          "conf": 0.6666666666666666
+        }
+      },
+      {
+        "rule": "{customer_type=Transient-Party, is_canceled=canceled} -> {total_of_special_requests=0}",
+        "rhs_column": "total_of_special_requests",
+        "target_train": 0.9777777777777777,
+        "test": {
+          "nA": 1309,
+          "nAb": 1233,
+          "conf": 0.9419404125286478,
+          "w": 0.05482033671161739,
+          "base": 0.5897897646369042
+        },
+        "table": {
+          "nA": 45,
+          "nAb": 44,
+          "conf": 0.9777777777777777
+        }
+      },
+      {
+        "rule": "{market_segment=Groups, stays_in_week_nights=[1,3)} -> {customer_type=Transient-Party}",
+        "rhs_column": "customer_type",
+        "target_train": 0.7045454545454546,
+        "test": {
+          "nA": 1027,
+          "nAb": 592,
+          "conf": 0.5764362220058422,
+          "w": 0.04301030237038278,
+          "base": 0.21052851997654745
+        },
+        "table": {
+          "nA": 44,
+          "nAb": 31,
+          "conf": 0.7045454545454546
+        }
+      },
+      {
+        "rule": "{adr=>=134.23, meal=HB} -> {hotel=Resort Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.7045454545454546,
+        "test": {
+          "nA": 833,
+          "nAb": 531,
+          "conf": 0.6374549819927972,
+          "w": 0.03488566881648379,
+          "base": 0.3401038612949158
+        },
+        "table": {
+          "nA": 44,
+          "nAb": 31,
+          "conf": 0.7045454545454546
+        }
+      },
+      {
+        "rule": "{adr=<64.2, total_of_special_requests=[1,2)} -> {hotel=Resort Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.8372093023255814,
+        "test": {
+          "nA": 1032,
+          "nAb": 812,
+          "conf": 0.7868217054263565,
+          "w": 0.04321970014239049,
+          "base": 0.3401038612949158
+        },
+        "table": {
+          "nA": 43,
+          "nAb": 36,
+          "conf": 0.8372093023255814
+        }
+      },
+      {
+        "rule": "{arrival_date_month=August, stays_in_week_nights=>=4} -> {adr=>=134.23}",
+        "rhs_column": "adr",
+        "target_train": 0.6046511627906976,
+        "test": {
+          "nA": 868,
+          "nAb": 500,
+          "conf": 0.576036866359447,
+          "w": 0.03635145322053773,
+          "base": 0.20332523661948237
+        },
+        "table": {
+          "nA": 43,
+          "nAb": 26,
+          "conf": 0.6046511627906976
+        }
+      },
+      {
+        "rule": "{hotel=Resort Hotel, market_segment=Groups} -> {customer_type=Transient-Party}",
+        "rhs_column": "customer_type",
+        "target_train": 0.8372093023255814,
+        "test": {
+          "nA": 1207,
+          "nAb": 870,
+          "conf": 0.7207953603976802,
+          "w": 0.05054862216266019,
+          "base": 0.21052851997654745
+        },
+        "table": {
+          "nA": 43,
+          "nAb": 36,
+          "conf": 0.8372093023255814
+        }
+      },
+      {
+        "rule": "{assigned_room_type=D, total_of_special_requests=>=2} -> {reserved_room_type=D}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.7142857142857143,
+        "test": {
+          "nA": 884,
+          "nAb": 690,
+          "conf": 0.7805429864253394,
+          "w": 0.03702152609096239,
+          "base": 0.15776028143060558
+        },
+        "table": {
+          "nA": 42,
+          "nAb": 30,
+          "conf": 0.7142857142857143
+        }
+      },
+      {
+        "rule": "{meal=HB, stays_in_weekend_nights=0} -> {customer_type=Transient-Party}",
+        "rhs_column": "customer_type",
+        "target_train": 0.5952380952380952,
+        "test": {
+          "nA": 979,
+          "nAb": 564,
+          "conf": 0.5760980592441267,
+          "w": 0.0410000837591088,
+          "base": 0.21052851997654745
+        },
+        "table": {
+          "nA": 42,
+          "nAb": 25,
+          "conf": 0.5952380952380952
+        }
+      },
+      {
+        "rule": "{market_segment=Groups, stays_in_weekend_nights=>=2} -> {customer_type=Transient-Party}",
+        "rhs_column": "customer_type",
+        "target_train": 0.7804878048780488,
+        "test": {
+          "nA": 1005,
+          "nAb": 656,
+          "conf": 0.6527363184079602,
+          "w": 0.042088952173548876,
+          "base": 0.21052851997654745
+        },
+        "table": {
+          "nA": 41,
+          "nAb": 32,
+          "conf": 0.7804878048780488
+        }
+      },
+      {
+        "rule": "{adr=[108.64,134.23), assigned_room_type=D} -> {reserved_room_type=D}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.8780487804878049,
+        "test": {
+          "nA": 870,
+          "nAb": 710,
+          "conf": 0.8160919540229885,
+          "w": 0.03643521232934081,
+          "base": 0.15776028143060558
+        },
+        "table": {
+          "nA": 41,
+          "nAb": 36,
+          "conf": 0.8780487804878049
+        }
+      },
+      {
+        "rule": "{assigned_room_type=E, meal=BB} -> {reserved_room_type=E}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.775,
+        "test": {
+          "nA": 1204,
+          "nAb": 924,
+          "conf": 0.7674418604651163,
+          "w": 0.050422983499455565,
+          "base": 0.05431778205879889
+        },
+        "table": {
+          "nA": 40,
+          "nAb": 31,
+          "conf": 0.775
+        }
+      },
+      {
+        "rule": "{adr=[85.688,108.64), customer_type=Transient-Party} -> {hotel=City Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.975,
+        "test": {
+          "nA": 1122,
+          "nAb": 955,
+          "conf": 0.8511586452762924,
+          "w": 0.04698886003852919,
+          "base": 0.6598961387050841
+        },
+        "table": {
+          "nA": 40,
+          "nAb": 39,
+          "conf": 0.975
+        }
+      },
+      {
+        "rule": "{adr=[108.64,134.23), reserved_room_type=D} -> {assigned_room_type=D}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.972972972972973,
+        "test": {
+          "nA": 752,
+          "nAb": 710,
+          "conf": 0.9441489361702128,
+          "w": 0.03149342490995896,
+          "base": 0.20981656755172126
+        },
+        "table": {
+          "nA": 37,
+          "nAb": 36,
+          "conf": 0.972972972972973
+        }
+      },
+      {
+        "rule": "{adr=<64.2, stays_in_week_nights=>=4} -> {hotel=Resort Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.9722222222222222,
+        "test": {
+          "nA": 1024,
+          "nAb": 911,
+          "conf": 0.8896484375,
+          "w": 0.04288466370717815,
+          "base": 0.3401038612949158
+        },
+        "table": {
+          "nA": 36,
+          "nAb": 35,
+          "conf": 0.9722222222222222
+        }
+      },
+      {
+        "rule": "{market_segment=Online TA, meal=HB} -> {adr=>=134.23}",
+        "rhs_column": "adr",
+        "target_train": 0.7428571428571429,
+        "test": {
+          "nA": 813,
+          "nAb": 510,
+          "conf": 0.6273062730627307,
+          "w": 0.03404807772845297,
+          "base": 0.20332523661948237
+        },
+        "table": {
+          "nA": 35,
+          "nAb": 26,
+          "conf": 0.7428571428571429
+        }
+      },
+      {
+        "rule": "{market_segment=Online TA, meal=HB} -> {hotel=Resort Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.7714285714285715,
+        "test": {
+          "nA": 813,
+          "nAb": 561,
+          "conf": 0.6900369003690037,
+          "w": 0.03404807772845297,
+          "base": 0.3401038612949158
+        },
+        "table": {
+          "nA": 35,
+          "nAb": 27,
+          "conf": 0.7714285714285715
+        }
+      },
+      {
+        "rule": "{adr=<64.2, distribution_channel=Direct} -> {hotel=Resort Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.8333333333333334,
+        "test": {
+          "nA": 686,
+          "nAb": 544,
+          "conf": 0.793002915451895,
+          "w": 0.02872937431945724,
+          "base": 0.3401038612949158
+        },
+        "table": {
+          "nA": 30,
+          "nAb": 25,
+          "conf": 0.8333333333333334
+        }
+      },
+      {
+        "rule": "{adr=[85.688,108.64), assigned_room_type=D} -> {reserved_room_type=D}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.6666666666666666,
+        "test": {
+          "nA": 761,
+          "nAb": 528,
+          "conf": 0.6938239159001314,
+          "w": 0.03187034089957283,
+          "base": 0.15776028143060558
+        },
+        "table": {
+          "nA": 30,
+          "nAb": 20,
+          "conf": 0.6666666666666666
+        }
+      },
+      {
+        "rule": "{assigned_room_type=D, lead_time=>=192} -> {reserved_room_type=D}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.8076923076923077,
+        "test": {
+          "nA": 497,
+          "nAb": 402,
+          "conf": 0.8088531187122736,
+          "w": 0.02081413853756596,
+          "base": 0.15776028143060558
+        },
+        "table": {
+          "nA": 26,
+          "nAb": 21,
+          "conf": 0.8076923076923077
+        }
+      }
+    ],
+    "heldout": [
+      {
+        "rule": "{total_of_special_requests=[1,2)} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.6875,
+        "test": {
+          "nA": 6640,
+          "nAb": 4602,
+          "conf": 0.6930722891566266,
+          "w": 0.27808024122623337,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 256,
+          "nAb": 176,
+          "conf": 0.6875
+        }
+      },
+      {
+        "rule": "{stays_in_week_nights=>=4} -> {stays_in_weekend_nights=>=2}",
+        "rhs_column": "stays_in_weekend_nights",
+        "target_train": 0.6046511627906976,
+        "test": {
+          "nA": 5137,
+          "nAb": 3349,
+          "conf": 0.6519369281681916,
+          "w": 0.21513527096071697,
+          "base": 0.3099924616802077
+        },
+        "table": {
+          "nA": 215,
+          "nAb": 130,
+          "conf": 0.6046511627906976
+        }
+      },
+      {
+        "rule": "{adr=>=134.23} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.7,
+        "test": {
+          "nA": 4855,
+          "nAb": 3440,
+          "conf": 0.7085478887744593,
+          "w": 0.20332523661948237,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 200,
+          "nAb": 140,
+          "conf": 0.7
+        }
+      },
+      {
+        "rule": "{lead_time=<10} -> {stays_in_weekend_nights=0}",
+        "rhs_column": "stays_in_weekend_nights",
+        "target_train": 0.6927083333333334,
+        "test": {
+          "nA": 4370,
+          "nAb": 2642,
+          "conf": 0.6045766590389016,
+          "w": 0.1830136527347349,
+          "base": 0.4302286623670324
+        },
+        "table": {
+          "nA": 192,
+          "nAb": 133,
+          "conf": 0.6927083333333334
+        }
+      },
+      {
+        "rule": "{lead_time=<10} -> {stays_in_week_nights=[1,3)}",
+        "rhs_column": "stays_in_week_nights",
+        "target_train": 0.4947916666666667,
+        "test": {
+          "nA": 4370,
+          "nAb": 2079,
+          "conf": 0.4757437070938215,
+          "w": 0.1830136527347349,
+          "base": 0.2503140966580116
+        },
+        "table": {
+          "nA": 192,
+          "nAb": 95,
+          "conf": 0.4947916666666667
+        }
+      },
+      {
+        "rule": "{market_segment=Groups} -> {lead_time=>=192}",
+        "rhs_column": "lead_time",
+        "target_train": 0.5093167701863354,
+        "test": {
+          "nA": 4012,
+          "nAb": 1691,
+          "conf": 0.4214855433698903,
+          "w": 0.16802077225898315,
+          "base": 0.18736912639249517
+        },
+        "table": {
+          "nA": 161,
+          "nAb": 82,
+          "conf": 0.5093167701863354
+        }
+      },
+      {
+        "rule": "{reserved_room_type=D} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.65625,
+        "test": {
+          "nA": 3767,
+          "nAb": 2510,
+          "conf": 0.6663127156888771,
+          "w": 0.15776028143060558,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 160,
+          "nAb": 105,
+          "conf": 0.65625
+        }
+      },
+      {
+        "rule": "{total_of_special_requests=>=2} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.8188405797101449,
+        "test": {
+          "nA": 3155,
+          "nAb": 2493,
+          "conf": 0.7901743264659271,
+          "w": 0.13212999413686238,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 138,
+          "nAb": 113,
+          "conf": 0.8188405797101449
+        }
+      },
+      {
+        "rule": "{distribution_channel=Direct} -> {market_segment=Direct}",
+        "rhs_column": "market_segment",
+        "target_train": 0.8294573643410853,
+        "test": {
+          "nA": 2979,
+          "nAb": 2511,
+          "conf": 0.8429003021148036,
+          "w": 0.12475919256219113,
+          "base": 0.10783985258396851
+        },
+        "table": {
+          "nA": 129,
+          "nAb": 107,
+          "conf": 0.8294573643410853
+        }
+      },
+      {
+        "rule": "{deposit_type=Non Refund} -> {market_segment=Groups}",
+        "rhs_column": "market_segment",
+        "target_train": 0.6271186440677966,
+        "test": {
+          "nA": 2943,
+          "nAb": 1847,
+          "conf": 0.6275908936459396,
+          "w": 0.12325152860373566,
+          "base": 0.16802077225898315
+        },
+        "table": {
+          "nA": 118,
+          "nAb": 74,
+          "conf": 0.6271186440677966
+        }
+      },
+      {
+        "rule": "{deposit_type=Non Refund} -> {lead_time=>=192}",
+        "rhs_column": "lead_time",
+        "target_train": 0.576271186440678,
+        "test": {
+          "nA": 2943,
+          "nAb": 1388,
+          "conf": 0.4716275908936459,
+          "w": 0.12325152860373566,
+          "base": 0.18736912639249517
+        },
+        "table": {
+          "nA": 118,
+          "nAb": 68,
+          "conf": 0.576271186440678
+        }
+      },
+      {
+        "rule": "{market_segment=Direct} -> {distribution_channel=Direct}",
+        "rhs_column": "distribution_channel",
+        "target_train": 0.963963963963964,
+        "test": {
+          "nA": 2575,
+          "nAb": 2511,
+          "conf": 0.9751456310679611,
+          "w": 0.10783985258396851,
+          "base": 0.12475919256219113
+        },
+        "table": {
+          "nA": 111,
+          "nAb": 107,
+          "conf": 0.963963963963964
+        }
+      },
+      {
+        "rule": "{meal=SC} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.9484536082474226,
+        "test": {
+          "nA": 2138,
+          "nAb": 1980,
+          "conf": 0.9260991580916744,
+          "w": 0.08953848731049502,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 97,
+          "nAb": 92,
+          "conf": 0.9484536082474226
+        }
+      },
+      {
+        "rule": "{distribution_channel=Corporate} -> {market_segment=Corporate}",
+        "rhs_column": "market_segment",
+        "target_train": 0.8222222222222222,
+        "test": {
+          "nA": 1362,
+          "nAb": 969,
+          "conf": 0.711453744493392,
+          "w": 0.05703995309489907,
+          "base": 0.04468548454644443
+        },
+        "table": {
+          "nA": 45,
+          "nAb": 37,
+          "conf": 0.8222222222222222
+        }
+      },
+      {
+        "rule": "{market_segment=Corporate} -> {distribution_channel=Corporate}",
+        "rhs_column": "distribution_channel",
+        "target_train": 0.8809523809523809,
+        "test": {
+          "nA": 1067,
+          "nAb": 969,
+          "conf": 0.9081537019681349,
+          "w": 0.04468548454644443,
+          "base": 0.05703995309489907
+        },
+        "table": {
+          "nA": 42,
+          "nAb": 37,
+          "conf": 0.8809523809523809
+        }
+      },
+      {
+        "rule": "{deposit_type=No Deposit, distribution_channel=TA/TO} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.6661991584852734,
+        "test": {
+          "nA": 16734,
+          "nAb": 11164,
+          "conf": 0.6671447352695111,
+          "w": 0.7008124633553899,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 713,
+          "nAb": 475,
+          "conf": 0.6661991584852734
+        }
+      },
+      {
+        "rule": "{customer_type=Transient, deposit_type=No Deposit} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.6549079754601227,
+        "test": {
+          "nA": 15304,
+          "nAb": 10198,
+          "conf": 0.6663617354939885,
+          "w": 0.640924700561186,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 652,
+          "nAb": 427,
+          "conf": 0.6549079754601227
+        }
+      },
+      {
+        "rule": "{customer_type=Transient, distribution_channel=TA/TO} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.6854838709677419,
+        "test": {
+          "nA": 14532,
+          "nAb": 10161,
+          "conf": 0.699215524360033,
+          "w": 0.6085936845631963,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 620,
+          "nAb": 425,
+          "conf": 0.6854838709677419
+        }
+      },
+      {
+        "rule": "{deposit_type=No Deposit, hotel=City Hotel} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.5941499085923218,
+        "test": {
+          "nA": 13146,
+          "nAb": 7708,
+          "conf": 0.5863380495968356,
+          "w": 0.5505486221626602,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 547,
+          "nAb": 325,
+          "conf": 0.5941499085923218
+        }
+      },
+      {
+        "rule": "{distribution_channel=TA/TO, is_canceled=not_canceled} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.6245059288537549,
+        "test": {
+          "nA": 11418,
+          "nAb": 7026,
+          "conf": 0.6153441933788755,
+          "w": 0.47818075215679706,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 506,
+          "nAb": 316,
+          "conf": 0.6245059288537549
+        }
+      },
+      {
+        "rule": "{customer_type=Transient, hotel=City Hotel} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.586,
+        "test": {
+          "nA": 11807,
+          "nAb": 6998,
+          "conf": 0.5926992462098755,
+          "w": 0.49447189881899656,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 500,
+          "nAb": 293,
+          "conf": 0.586
+        }
+      },
+      {
+        "rule": "{meal=BB, stays_in_week_nights=[1,3)} -> {stays_in_weekend_nights=0}",
+        "rhs_column": "stays_in_weekend_nights",
+        "target_train": 0.6267942583732058,
+        "test": {
+          "nA": 4680,
+          "nAb": 2648,
+          "conf": 0.5658119658119658,
+          "w": 0.19599631459921266,
+          "base": 0.4302286623670324
+        },
+        "table": {
+          "nA": 209,
+          "nAb": 131,
+          "conf": 0.6267942583732058
+        }
+      },
+      {
+        "rule": "{customer_type=Transient, total_of_special_requests=[1,2)} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.7586206896551724,
+        "test": {
+          "nA": 5321,
+          "nAb": 4175,
+          "conf": 0.7846269498214621,
+          "w": 0.22284110897060055,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 203,
+          "nAb": 154,
+          "conf": 0.7586206896551724
+        }
+      },
+      {
+        "rule": "{customer_type=Transient, stays_in_week_nights=[1,3)} -> {stays_in_weekend_nights=0}",
+        "rhs_column": "stays_in_weekend_nights",
+        "target_train": 0.6417112299465241,
+        "test": {
+          "nA": 4366,
+          "nAb": 2548,
+          "conf": 0.5836005497022446,
+          "w": 0.18284613451712875,
+          "base": 0.4302286623670324
+        },
+        "table": {
+          "nA": 187,
+          "nAb": 120,
+          "conf": 0.6417112299465241
+        }
+      },
+      {
+        "rule": "{assigned_room_type=D, distribution_channel=TA/TO} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.6648648648648648,
+        "test": {
+          "nA": 4048,
+          "nAb": 2859,
+          "conf": 0.7062747035573123,
+          "w": 0.16952843621743865,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 185,
+          "nAb": 123,
+          "conf": 0.6648648648648648
+        }
+      },
+      {
+        "rule": "{distribution_channel=TA/TO, lead_time=[10,41)} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.7209302325581395,
+        "test": {
+          "nA": 3773,
+          "nAb": 2622,
+          "conf": 0.6949377153458786,
+          "w": 0.15801155875701484,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 172,
+          "nAb": 124,
+          "conf": 0.7209302325581395
+        }
+      },
+      {
+        "rule": "{distribution_channel=TA/TO, lead_time=[41,98)} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.6511627906976745,
+        "test": {
+          "nA": 4448,
+          "nAb": 2752,
+          "conf": 0.6187050359712231,
+          "w": 0.1862802579780551,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 172,
+          "nAb": 112,
+          "conf": 0.6511627906976745
+        }
+      },
+      {
+        "rule": "{adr=[108.64,134.23), deposit_type=No Deposit} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.6352941176470588,
+        "test": {
+          "nA": 3498,
+          "nAb": 2264,
+          "conf": 0.6472269868496283,
+          "w": 0.14649468129659102,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 170,
+          "nAb": 108,
+          "conf": 0.6352941176470588
+        }
+      },
+      {
+        "rule": "{assigned_room_type=D, customer_type=Transient} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.6666666666666666,
+        "test": {
+          "nA": 4058,
+          "nAb": 2646,
+          "conf": 0.6520453425332676,
+          "w": 0.16994723176145407,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 165,
+          "nAb": 110,
+          "conf": 0.6666666666666666
+        }
+      },
+      {
+        "rule": "{hotel=City Hotel, total_of_special_requests=[1,2)} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.7345679012345679,
+        "test": {
+          "nA": 4259,
+          "nAb": 3058,
+          "conf": 0.7180089222822259,
+          "w": 0.17836502219616382,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 162,
+          "nAb": 119,
+          "conf": 0.7345679012345679
+        }
+      },
+      {
+        "rule": "{customer_type=Transient, lead_time=[10,41)} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.7025316455696202,
+        "test": {
+          "nA": 3672,
+          "nAb": 2411,
+          "conf": 0.6565904139433552,
+          "w": 0.15378172376245916,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 158,
+          "nAb": 111,
+          "conf": 0.7025316455696202
+        }
+      },
+      {
+        "rule": "{stays_in_week_nights=[1,3), stays_in_weekend_nights=0} -> {lead_time=<10}",
+        "rhs_column": "lead_time",
+        "target_train": 0.4935897435897436,
+        "test": {
+          "nA": 3200,
+          "nAb": 1646,
+          "conf": 0.514375,
+          "w": 0.13401457408493173,
+          "base": 0.1830136527347349
+        },
+        "table": {
+          "nA": 156,
+          "nAb": 77,
+          "conf": 0.4935897435897436
+        }
+      },
+      {
+        "rule": "{customer_type=Transient, lead_time=[41,98)} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.6601307189542484,
+        "test": {
+          "nA": 3889,
+          "nAb": 2550,
+          "conf": 0.6556955515556698,
+          "w": 0.1628695870675936,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 153,
+          "nAb": 101,
+          "conf": 0.6601307189542484
+        }
+      },
+      {
+        "rule": "{assigned_room_type=A, total_of_special_requests=[1,2)} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.7202797202797203,
+        "test": {
+          "nA": 3784,
+          "nAb": 2642,
+          "conf": 0.6982029598308668,
+          "w": 0.15847223385543177,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 143,
+          "nAb": 103,
+          "conf": 0.7202797202797203
+        }
+      },
+      {
+        "rule": "{lead_time=>=192, total_of_special_requests=0} -> {market_segment=Groups}",
+        "rhs_column": "market_segment",
+        "target_train": 0.5244755244755245,
+        "test": {
+          "nA": 3078,
+          "nAb": 1571,
+          "conf": 0.5103963612735543,
+          "w": 0.12890526844794373,
+          "base": 0.16802077225898315
+        },
+        "table": {
+          "nA": 143,
+          "nAb": 75,
+          "conf": 0.5244755244755245
+        }
+      },
+      {
+        "rule": "{adr=>=134.23, meal=BB} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.7446808510638298,
+        "test": {
+          "nA": 3705,
+          "nAb": 2695,
+          "conf": 0.7273954116059379,
+          "w": 0.15516374905771002,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 141,
+          "nAb": 105,
+          "conf": 0.7446808510638298
+        }
+      },
+      {
+        "rule": "{is_canceled=not_canceled, stays_in_week_nights=>=4} -> {stays_in_weekend_nights=>=2}",
+        "rhs_column": "stays_in_weekend_nights",
+        "target_train": 0.6090225563909775,
+        "test": {
+          "nA": 3306,
+          "nAb": 2154,
+          "conf": 0.6515426497277677,
+          "w": 0.1384538068514951,
+          "base": 0.3099924616802077
+        },
+        "table": {
+          "nA": 133,
+          "nAb": 81,
+          "conf": 0.6090225563909775
+        }
+      },
+      {
+        "rule": "{hotel=Resort Hotel, stays_in_weekend_nights=>=2} -> {stays_in_week_nights=>=4}",
+        "rhs_column": "stays_in_week_nights",
+        "target_train": 0.6842105263157895,
+        "test": {
+          "nA": 3427,
+          "nAb": 2394,
+          "conf": 0.6985701779982492,
+          "w": 0.1435212329340816,
+          "base": 0.21513527096071697
+        },
+        "table": {
+          "nA": 133,
+          "nAb": 91,
+          "conf": 0.6842105263157895
+        }
+      },
+      {
+        "rule": "{lead_time=<10, stays_in_weekend_nights=0} -> {stays_in_week_nights=[1,3)}",
+        "rhs_column": "stays_in_week_nights",
+        "target_train": 0.5789473684210527,
+        "test": {
+          "nA": 2642,
+          "nAb": 1646,
+          "conf": 0.6230128690386071,
+          "w": 0.11064578272887177,
+          "base": 0.2503140966580116
+        },
+        "table": {
+          "nA": 133,
+          "nAb": 77,
+          "conf": 0.5789473684210527
+        }
+      },
+      {
+        "rule": "{adults=2, market_segment=Groups} -> {lead_time=>=192}",
+        "rhs_column": "lead_time",
+        "target_train": 0.5625,
+        "test": {
+          "nA": 3093,
+          "nAb": 1480,
+          "conf": 0.4784998383446492,
+          "w": 0.12953346176396682,
+          "base": 0.18736912639249517
+        },
+        "table": {
+          "nA": 128,
+          "nAb": 72,
+          "conf": 0.5625
+        }
+      },
+      {
+        "rule": "{hotel=Resort Hotel, stays_in_week_nights=>=4} -> {stays_in_weekend_nights=>=2}",
+        "rhs_column": "stays_in_weekend_nights",
+        "target_train": 0.7647058823529411,
+        "test": {
+          "nA": 3054,
+          "nAb": 2394,
+          "conf": 0.7838899803536346,
+          "w": 0.12790015914230674,
+          "base": 0.3099924616802077
+        },
+        "table": {
+          "nA": 119,
+          "nAb": 91,
+          "conf": 0.7647058823529411
+        }
+      },
+      {
+        "rule": "{distribution_channel=TA/TO, lead_time=<10} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.8034188034188035,
+        "test": {
+          "nA": 2443,
+          "nAb": 1889,
+          "conf": 0.7732296356938191,
+          "w": 0.10231175140296507,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 117,
+          "nAb": 94,
+          "conf": 0.8034188034188035
+        }
+      },
+      {
+        "rule": "{lead_time=<10, total_of_special_requests=0} -> {stays_in_weekend_nights=0}",
+        "rhs_column": "stays_in_weekend_nights",
+        "target_train": 0.717948717948718,
+        "test": {
+          "nA": 2533,
+          "nAb": 1554,
+          "conf": 0.613501776549546,
+          "w": 0.10608091129910378,
+          "base": 0.4302286623670324
+        },
+        "table": {
+          "nA": 117,
+          "nAb": 84,
+          "conf": 0.717948717948718
+        }
+      },
+      {
+        "rule": "{lead_time=<10, total_of_special_requests=0} -> {stays_in_week_nights=[1,3)}",
+        "rhs_column": "stays_in_week_nights",
+        "target_train": 0.5384615384615384,
+        "test": {
+          "nA": 2533,
+          "nAb": 1258,
+          "conf": 0.4966442953020134,
+          "w": 0.10608091129910378,
+          "base": 0.2503140966580116
+        },
+        "table": {
+          "nA": 117,
+          "nAb": 63,
+          "conf": 0.5384615384615384
+        }
+      },
+      {
+        "rule": "{deposit_type=Non Refund, distribution_channel=TA/TO} -> {stays_in_week_nights=2}",
+        "rhs_column": "stays_in_week_nights",
+        "target_train": 0.6017699115044248,
+        "test": {
+          "nA": 2756,
+          "nAb": 1423,
+          "conf": 0.5163280116110305,
+          "w": 0.11542005193064746,
+          "base": 0.28419465616885836
+        },
+        "table": {
+          "nA": 113,
+          "nAb": 68,
+          "conf": 0.6017699115044248
+        }
+      },
+      {
+        "rule": "{stays_in_weekend_nights=0, total_of_special_requests=[1,2)} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.7477477477477478,
+        "test": {
+          "nA": 2652,
+          "nAb": 1812,
+          "conf": 0.6832579185520362,
+          "w": 0.11106457827288718,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 111,
+          "nAb": 83,
+          "conf": 0.7477477477477478
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled, lead_time=>=192} -> {market_segment=Groups}",
+        "rhs_column": "market_segment",
+        "target_train": 0.5092592592592593,
+        "test": {
+          "nA": 2584,
+          "nAb": 1192,
+          "conf": 0.4613003095975232,
+          "w": 0.10821676857358238,
+          "base": 0.16802077225898315
+        },
+        "table": {
+          "nA": 108,
+          "nAb": 55,
+          "conf": 0.5092592592592593
+        }
+      },
+      {
+        "rule": "{distribution_channel=TA/TO, meal=HB} -> {market_segment=Offline TA/TO}",
+        "rhs_column": "market_segment",
+        "target_train": 0.5047619047619047,
+        "test": {
+          "nA": 2494,
+          "nAb": 1139,
+          "conf": 0.45669607056936645,
+          "w": 0.10444760867744367,
+          "base": 0.20148253622581455
+        },
+        "table": {
+          "nA": 105,
+          "nAb": 53,
+          "conf": 0.5047619047619047
+        }
+      },
+      {
+        "rule": "{meal=BB, total_of_special_requests=>=2} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.8543689320388349,
+        "test": {
+          "nA": 2495,
+          "nAb": 1970,
+          "conf": 0.7895791583166333,
+          "w": 0.10448948823184522,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 103,
+          "nAb": 88,
+          "conf": 0.8543689320388349
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled, stays_in_weekend_nights=>=2} -> {stays_in_week_nights=>=4}",
+        "rhs_column": "stays_in_week_nights",
+        "target_train": 0.48514851485148514,
+        "test": {
+          "nA": 2802,
+          "nAb": 1195,
+          "conf": 0.42648108493932907,
+          "w": 0.11734651143311835,
+          "base": 0.21513527096071697
+        },
+        "table": {
+          "nA": 101,
+          "nAb": 49,
+          "conf": 0.48514851485148514
+        }
+      },
+      {
+        "rule": "{lead_time=<10, stays_in_week_nights=[1,3)} -> {stays_in_weekend_nights=0}",
+        "rhs_column": "stays_in_weekend_nights",
+        "target_train": 0.8105263157894737,
+        "test": {
+          "nA": 2079,
+          "nAb": 1646,
+          "conf": 0.7917267917267917,
+          "w": 0.08706759360080409,
+          "base": 0.4302286623670324
+        },
+        "table": {
+          "nA": 95,
+          "nAb": 77,
+          "conf": 0.8105263157894737
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled, market_segment=Groups} -> {lead_time=>=192}",
+        "rhs_column": "lead_time",
+        "target_train": 0.5851063829787234,
+        "test": {
+          "nA": 2463,
+          "nAb": 1192,
+          "conf": 0.48396264717823795,
+          "w": 0.1031493424909959,
+          "base": 0.18736912639249517
+        },
+        "table": {
+          "nA": 94,
+          "nAb": 55,
+          "conf": 0.5851063829787234
+        }
+      },
+      {
+        "rule": "{hotel=City Hotel, reserved_room_type=D} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.8202247191011236,
+        "test": {
+          "nA": 2325,
+          "nAb": 1850,
+          "conf": 0.7956989247311828,
+          "w": 0.09736996398358322,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 89,
+          "nAb": 73,
+          "conf": 0.8202247191011236
+        }
+      },
+      {
+        "rule": "{lead_time=>=192, stays_in_weekend_nights=0} -> {stays_in_week_nights=2}",
+        "rhs_column": "stays_in_week_nights",
+        "target_train": 0.5977011494252874,
+        "test": {
+          "nA": 1804,
+          "nAb": 954,
+          "conf": 0.5288248337028825,
+          "w": 0.07555071614038027,
+          "base": 0.28419465616885836
+        },
+        "table": {
+          "nA": 87,
+          "nAb": 52,
+          "conf": 0.5977011494252874
+        }
+      },
+      {
+        "rule": "{lead_time=>=192, stays_in_weekend_nights=0} -> {market_segment=Groups}",
+        "rhs_column": "market_segment",
+        "target_train": 0.5172413793103449,
+        "test": {
+          "nA": 1804,
+          "nAb": 862,
+          "conf": 0.4778270509977827,
+          "w": 0.07555071614038027,
+          "base": 0.16802077225898315
+        },
+        "table": {
+          "nA": 87,
+          "nAb": 45,
+          "conf": 0.5172413793103449
+        }
+      },
+      {
+        "rule": "{hotel=Resort Hotel, stays_in_week_nights=[1,3)} -> {lead_time=<10}",
+        "rhs_column": "lead_time",
+        "target_train": 0.5232558139534884,
+        "test": {
+          "nA": 1862,
+          "nAb": 1008,
+          "conf": 0.5413533834586466,
+          "w": 0.07797973029566965,
+          "base": 0.1830136527347349
+        },
+        "table": {
+          "nA": 86,
+          "nAb": 45,
+          "conf": 0.5232558139534884
+        }
+      },
+      {
+        "rule": "{lead_time=[98,192), stays_in_weekend_nights=>=2} -> {stays_in_week_nights=>=4}",
+        "rhs_column": "stays_in_week_nights",
+        "target_train": 0.5348837209302325,
+        "test": {
+          "nA": 2074,
+          "nAb": 1081,
+          "conf": 0.5212150433944069,
+          "w": 0.08685819582879638,
+          "base": 0.21513527096071697
+        },
+        "table": {
+          "nA": 86,
+          "nAb": 46,
+          "conf": 0.5348837209302325
+        }
+      },
+      {
+        "rule": "{reserved_room_type=A, total_of_special_requests=>=2} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.9012345679012346,
+        "test": {
+          "nA": 1851,
+          "nAb": 1510,
+          "conf": 0.8157752566180443,
+          "w": 0.0775190551972527,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 81,
+          "nAb": 73,
+          "conf": 0.9012345679012346
+        }
+      },
+      {
+        "rule": "{hotel=City Hotel, total_of_special_requests=>=2} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.8860759493670886,
+        "test": {
+          "nA": 1982,
+          "nAb": 1659,
+          "conf": 0.8370332996972755,
+          "w": 0.0830052768238546,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 79,
+          "nAb": 70,
+          "conf": 0.8860759493670886
+        }
+      },
+      {
+        "rule": "{lead_time=>=192, stays_in_week_nights=2} -> {market_segment=Groups}",
+        "rhs_column": "market_segment",
+        "target_train": 0.4675324675324675,
+        "test": {
+          "nA": 1591,
+          "nAb": 808,
+          "conf": 0.5078566939032055,
+          "w": 0.066630371052852,
+          "base": 0.16802077225898315
+        },
+        "table": {
+          "nA": 77,
+          "nAb": 36,
+          "conf": 0.4675324675324675
+        }
+      },
+      {
+        "rule": "{deposit_type=Non Refund, stays_in_weekend_nights=0} -> {market_segment=Groups}",
+        "rhs_column": "market_segment",
+        "target_train": 0.6493506493506493,
+        "test": {
+          "nA": 1697,
+          "nAb": 1021,
+          "conf": 0.6016499705362405,
+          "w": 0.07106960381941536,
+          "base": 0.16802077225898315
+        },
+        "table": {
+          "nA": 77,
+          "nAb": 50,
+          "conf": 0.6493506493506493
+        }
+      },
+      {
+        "rule": "{adr=>=134.23, stays_in_weekend_nights=>=2} -> {stays_in_week_nights=>=4}",
+        "rhs_column": "stays_in_week_nights",
+        "target_train": 0.5526315789473685,
+        "test": {
+          "nA": 1758,
+          "nAb": 884,
+          "conf": 0.502844141069397,
+          "w": 0.07362425663790938,
+          "base": 0.21513527096071697
+        },
+        "table": {
+          "nA": 76,
+          "nAb": 42,
+          "conf": 0.5526315789473685
+        }
+      },
+      {
+        "rule": "{market_segment=Groups, stays_in_weekend_nights=0} -> {lead_time=>=192}",
+        "rhs_column": "lead_time",
+        "target_train": 0.6,
+        "test": {
+          "nA": 1862,
+          "nAb": 862,
+          "conf": 0.46294307196562834,
+          "w": 0.07797973029566965,
+          "base": 0.18736912639249517
+        },
+        "table": {
+          "nA": 75,
+          "nAb": 45,
+          "conf": 0.6
+        }
+      },
+      {
+        "rule": "{market_segment=Offline TA/TO, stays_in_weekend_nights=>=2} -> {stays_in_week_nights=>=4}",
+        "rhs_column": "stays_in_week_nights",
+        "target_train": 0.5466666666666666,
+        "test": {
+          "nA": 1771,
+          "nAb": 999,
+          "conf": 0.5640880858272163,
+          "w": 0.0741686908451294,
+          "base": 0.21513527096071697
+        },
+        "table": {
+          "nA": 75,
+          "nAb": 41,
+          "conf": 0.5466666666666666
+        }
+      },
+      {
+        "rule": "{deposit_type=Non Refund, market_segment=Groups} -> {lead_time=>=192}",
+        "rhs_column": "lead_time",
+        "target_train": 0.6351351351351351,
+        "test": {
+          "nA": 1847,
+          "nAb": 934,
+          "conf": 0.5056848944233893,
+          "w": 0.07735153697964654,
+          "base": 0.18736912639249517
+        },
+        "table": {
+          "nA": 74,
+          "nAb": 47,
+          "conf": 0.6351351351351351
+        }
+      },
+      {
+        "rule": "{lead_time=[98,192), stays_in_week_nights=>=4} -> {stays_in_weekend_nights=>=2}",
+        "rhs_column": "stays_in_weekend_nights",
+        "target_train": 0.6301369863013698,
+        "test": {
+          "nA": 1595,
+          "nAb": 1081,
+          "conf": 0.6777429467084639,
+          "w": 0.06679788927045817,
+          "base": 0.3099924616802077
+        },
+        "table": {
+          "nA": 73,
+          "nAb": 46,
+          "conf": 0.6301369863013698
+        }
+      },
+      {
+        "rule": "{hotel=Resort Hotel, meal=HB} -> {stays_in_week_nights=>=4}",
+        "rhs_column": "stays_in_week_nights",
+        "target_train": 0.647887323943662,
+        "test": {
+          "nA": 1664,
+          "nAb": 915,
+          "conf": 0.5498798076923077,
+          "w": 0.0696875785241645,
+          "base": 0.21513527096071697
+        },
+        "table": {
+          "nA": 71,
+          "nAb": 46,
+          "conf": 0.647887323943662
+        }
+      },
+      {
+        "rule": "{hotel=Resort Hotel, meal=HB} -> {stays_in_weekend_nights=>=2}",
+        "rhs_column": "stays_in_weekend_nights",
+        "target_train": 0.5915492957746479,
+        "test": {
+          "nA": 1664,
+          "nAb": 942,
+          "conf": 0.5661057692307693,
+          "w": 0.0696875785241645,
+          "base": 0.3099924616802077
+        },
+        "table": {
+          "nA": 71,
+          "nAb": 42,
+          "conf": 0.5915492957746479
+        }
+      },
+      {
+        "rule": "{lead_time=[10,41), total_of_special_requests=[1,2)} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.7857142857142857,
+        "test": {
+          "nA": 1488,
+          "nAb": 1142,
+          "conf": 0.7674731182795699,
+          "w": 0.06231677694949326,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 70,
+          "nAb": 55,
+          "conf": 0.7857142857142857
+        }
+      },
+      {
+        "rule": "{adr=<64.2, is_canceled=canceled} -> {lead_time=>=192}",
+        "rhs_column": "lead_time",
+        "target_train": 0.6,
+        "test": {
+          "nA": 1688,
+          "nAb": 957,
+          "conf": 0.5669431279620853,
+          "w": 0.0706926878298015,
+          "base": 0.18736912639249517
+        },
+        "table": {
+          "nA": 70,
+          "nAb": 42,
+          "conf": 0.6
+        }
+      },
+      {
+        "rule": "{customer_type=Transient-Party, lead_time=>=192} -> {market_segment=Groups}",
+        "rhs_column": "market_segment",
+        "target_train": 0.4857142857142857,
+        "test": {
+          "nA": 1484,
+          "nAb": 790,
+          "conf": 0.532345013477089,
+          "w": 0.06214925873188709,
+          "base": 0.16802077225898315
+        },
+        "table": {
+          "nA": 70,
+          "nAb": 34,
+          "conf": 0.4857142857142857
+        }
+      },
+      {
+        "rule": "{market_segment=Groups, stays_in_week_nights=2} -> {lead_time=>=192}",
+        "rhs_column": "lead_time",
+        "target_train": 0.5294117647058824,
+        "test": {
+          "nA": 1629,
+          "nAb": 808,
+          "conf": 0.4960098219766728,
+          "w": 0.06822179412011056,
+          "base": 0.18736912639249517
+        },
+        "table": {
+          "nA": 68,
+          "nAb": 36,
+          "conf": 0.5294117647058824
+        }
+      },
+      {
+        "rule": "{hotel=Resort Hotel, lead_time=[98,192)} -> {stays_in_weekend_nights=>=2}",
+        "rhs_column": "stays_in_weekend_nights",
+        "target_train": 0.6029411764705882,
+        "test": {
+          "nA": 1670,
+          "nAb": 1017,
+          "conf": 0.6089820359281437,
+          "w": 0.06993885585057374,
+          "base": 0.3099924616802077
+        },
+        "table": {
+          "nA": 68,
+          "nAb": 41,
+          "conf": 0.6029411764705882
+        }
+      },
+      {
+        "rule": "{hotel=Resort Hotel, lead_time=[98,192)} -> {stays_in_week_nights=>=4}",
+        "rhs_column": "stays_in_week_nights",
+        "target_train": 0.5882352941176471,
+        "test": {
+          "nA": 1670,
+          "nAb": 958,
+          "conf": 0.5736526946107784,
+          "w": 0.06993885585057374,
+          "base": 0.21513527096071697
+        },
+        "table": {
+          "nA": 68,
+          "nAb": 40,
+          "conf": 0.5882352941176471
+        }
+      },
+      {
+        "rule": "{deposit_type=Non Refund, lead_time=>=192} -> {market_segment=Groups}",
+        "rhs_column": "market_segment",
+        "target_train": 0.6911764705882353,
+        "test": {
+          "nA": 1388,
+          "nAb": 934,
+          "conf": 0.6729106628242075,
+          "w": 0.05812882150933914,
+          "base": 0.16802077225898315
+        },
+        "table": {
+          "nA": 68,
+          "nAb": 47,
+          "conf": 0.6911764705882353
+        }
+      },
+      {
+        "rule": "{adr=>=134.23, stays_in_week_nights=>=4} -> {stays_in_weekend_nights=>=2}",
+        "rhs_column": "stays_in_weekend_nights",
+        "target_train": 0.6268656716417911,
+        "test": {
+          "nA": 1336,
+          "nAb": 884,
+          "conf": 0.6616766467065869,
+          "w": 0.055951084680459,
+          "base": 0.3099924616802077
+        },
+        "table": {
+          "nA": 67,
+          "nAb": 42,
+          "conf": 0.6268656716417911
+        }
+      },
+      {
+        "rule": "{lead_time=>=192, stays_in_weekend_nights=>=2} -> {stays_in_week_nights=>=4}",
+        "rhs_column": "stays_in_week_nights",
+        "target_train": 0.6567164179104478,
+        "test": {
+          "nA": 1525,
+          "nAb": 893,
+          "conf": 0.5855737704918033,
+          "w": 0.06386632046235029,
+          "base": 0.21513527096071697
+        },
+        "table": {
+          "nA": 67,
+          "nAb": 44,
+          "conf": 0.6567164179104478
+        }
+      },
+      {
+        "rule": "{adr=<64.2, hotel=City Hotel} -> {lead_time=>=192}",
+        "rhs_column": "lead_time",
+        "target_train": 0.5151515151515151,
+        "test": {
+          "nA": 1691,
+          "nAb": 785,
+          "conf": 0.46422235363690123,
+          "w": 0.07081832649300611,
+          "base": 0.18736912639249517
+        },
+        "table": {
+          "nA": 66,
+          "nAb": 34,
+          "conf": 0.5151515151515151
+        }
+      },
+      {
+        "rule": "{adr=<64.2, hotel=City Hotel} -> {market_segment=Groups}",
+        "rhs_column": "market_segment",
+        "target_train": 0.6818181818181818,
+        "test": {
+          "nA": 1691,
+          "nAb": 1028,
+          "conf": 0.6079243051448847,
+          "w": 0.07081832649300611,
+          "base": 0.16802077225898315
+        },
+        "table": {
+          "nA": 66,
+          "nAb": 45,
+          "conf": 0.6818181818181818
+        }
+      },
+      {
+        "rule": "{customer_type=Transient-Party, hotel=Resort Hotel} -> {market_segment=Groups}",
+        "rhs_column": "market_segment",
+        "target_train": 0.5454545454545454,
+        "test": {
+          "nA": 1604,
+          "nAb": 870,
+          "conf": 0.5423940149625935,
+          "w": 0.06717480526007204,
+          "base": 0.16802077225898315
+        },
+        "table": {
+          "nA": 66,
+          "nAb": 36,
+          "conf": 0.5454545454545454
+        }
+      },
+      {
+        "rule": "{distribution_channel=Direct, stays_in_weekend_nights=0} -> {lead_time=<10}",
+        "rhs_column": "lead_time",
+        "target_train": 0.5757575757575758,
+        "test": {
+          "nA": 1473,
+          "nAb": 813,
+          "conf": 0.5519348268839104,
+          "w": 0.06168858363347014,
+          "base": 0.1830136527347349
+        },
+        "table": {
+          "nA": 66,
+          "nAb": 38,
+          "conf": 0.5757575757575758
+        }
+      },
+      {
+        "rule": "{distribution_channel=Direct, stays_in_weekend_nights=0} -> {market_segment=Direct}",
+        "rhs_column": "market_segment",
+        "target_train": 0.8939393939393939,
+        "test": {
+          "nA": 1473,
+          "nAb": 1223,
+          "conf": 0.8302783435166328,
+          "w": 0.06168858363347014,
+          "base": 0.10783985258396851
+        },
+        "table": {
+          "nA": 66,
+          "nAb": 59,
+          "conf": 0.8939393939393939
+        }
+      },
+      {
+        "rule": "{assigned_room_type=A, total_of_special_requests=>=2} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.9076923076923077,
+        "test": {
+          "nA": 1556,
+          "nAb": 1305,
+          "conf": 0.8386889460154242,
+          "w": 0.06516458664879805,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 65,
+          "nAb": 59,
+          "conf": 0.9076923076923077
+        }
+      },
+      {
+        "rule": "{adr=>=134.23, reserved_room_type=D} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.8307692307692308,
+        "test": {
+          "nA": 1458,
+          "nAb": 1214,
+          "conf": 0.8326474622770919,
+          "w": 0.06106039031744702,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 65,
+          "nAb": 54,
+          "conf": 0.8307692307692308
+        }
+      },
+      {
+        "rule": "{adr=<64.2, market_segment=Groups} -> {lead_time=>=192}",
+        "rhs_column": "lead_time",
+        "target_train": 0.625,
+        "test": {
+          "nA": 1602,
+          "nAb": 947,
+          "conf": 0.5911360799001248,
+          "w": 0.06709104615126896,
+          "base": 0.18736912639249517
+        },
+        "table": {
+          "nA": 64,
+          "nAb": 40,
+          "conf": 0.625
+        }
+      },
+      {
+        "rule": "{customer_type=Transient, meal=HB} -> {stays_in_week_nights=>=4}",
+        "rhs_column": "stays_in_week_nights",
+        "target_train": 0.5238095238095238,
+        "test": {
+          "nA": 1581,
+          "nAb": 713,
+          "conf": 0.45098039215686275,
+          "w": 0.06621157550883659,
+          "base": 0.21513527096071697
+        },
+        "table": {
+          "nA": 63,
+          "nAb": 33,
+          "conf": 0.5238095238095238
+        }
+      },
+      {
+        "rule": "{distribution_channel=Direct, hotel=City Hotel} -> {market_segment=Direct}",
+        "rhs_column": "market_segment",
+        "target_train": 0.95,
+        "test": {
+          "nA": 1350,
+          "nAb": 1216,
+          "conf": 0.9007407407407407,
+          "w": 0.056537398442080576,
+          "base": 0.10783985258396851
+        },
+        "table": {
+          "nA": 60,
+          "nAb": 57,
+          "conf": 0.95
+        }
+      },
+      {
+        "rule": "{assigned_room_type=A, distribution_channel=Direct} -> {market_segment=Direct}",
+        "rhs_column": "market_segment",
+        "target_train": 0.8333333333333334,
+        "test": {
+          "nA": 1279,
+          "nAb": 1015,
+          "conf": 0.7935887412040656,
+          "w": 0.053563950079571154,
+          "base": 0.10783985258396851
+        },
+        "table": {
+          "nA": 60,
+          "nAb": 50,
+          "conf": 0.8333333333333334
+        }
+      },
+      {
+        "rule": "{lead_time=>=192, stays_in_week_nights=>=4} -> {stays_in_weekend_nights=>=2}",
+        "rhs_column": "stays_in_weekend_nights",
+        "target_train": 0.7457627118644068,
+        "test": {
+          "nA": 1230,
+          "nAb": 893,
+          "conf": 0.7260162601626017,
+          "w": 0.05151185191389564,
+          "base": 0.3099924616802077
+        },
+        "table": {
+          "nA": 59,
+          "nAb": 44,
+          "conf": 0.7457627118644068
+        }
+      },
+      {
+        "rule": "{adr=<64.2, lead_time=>=192} -> {market_segment=Groups}",
+        "rhs_column": "market_segment",
+        "target_train": 0.7017543859649122,
+        "test": {
+          "nA": 1256,
+          "nAb": 947,
+          "conf": 0.7539808917197452,
+          "w": 0.05260072032833571,
+          "base": 0.16802077225898315
+        },
+        "table": {
+          "nA": 57,
+          "nAb": 40,
+          "conf": 0.7017543859649122
+        }
+      },
+      {
+        "rule": "{customer_type=Transient-Party, stays_in_weekend_nights=>=2} -> {market_segment=Groups}",
+        "rhs_column": "market_segment",
+        "target_train": 0.5614035087719298,
+        "test": {
+          "nA": 1353,
+          "nAb": 656,
+          "conf": 0.48484848484848486,
+          "w": 0.0566630371052852,
+          "base": 0.16802077225898315
+        },
+        "table": {
+          "nA": 57,
+          "nAb": 32,
+          "conf": 0.5614035087719298
+        }
+      },
+      {
+        "rule": "{customer_type=Transient-Party, market_segment=Offline TA/TO} -> {lead_time=>=192}",
+        "rhs_column": "lead_time",
+        "target_train": 0.5087719298245614,
+        "test": {
+          "nA": 1613,
+          "nAb": 552,
+          "conf": 0.34221946683199006,
+          "w": 0.0675517212496859,
+          "base": 0.18736912639249517
+        },
+        "table": {
+          "nA": 57,
+          "nAb": 29,
+          "conf": 0.5087719298245614
+        }
+      },
+      {
+        "rule": "{market_segment=Offline TA/TO, stays_in_week_nights=>=4} -> {stays_in_weekend_nights=>=2}",
+        "rhs_column": "stays_in_weekend_nights",
+        "target_train": 0.7592592592592593,
+        "test": {
+          "nA": 1289,
+          "nAb": 999,
+          "conf": 0.7750193948797518,
+          "w": 0.05398274562358656,
+          "base": 0.3099924616802077
+        },
+        "table": {
+          "nA": 54,
+          "nAb": 41,
+          "conf": 0.7592592592592593
+        }
+      },
+      {
+        "rule": "{hotel=Resort Hotel, market_segment=Direct} -> {lead_time=<10}",
+        "rhs_column": "lead_time",
+        "target_train": 0.5555555555555556,
+        "test": {
+          "nA": 1351,
+          "nAb": 626,
+          "conf": 0.463360473723168,
+          "w": 0.056579277996482116,
+          "base": 0.1830136527347349
+        },
+        "table": {
+          "nA": 54,
+          "nAb": 30,
+          "conf": 0.5555555555555556
+        }
+      },
+      {
+        "rule": "{customer_type=Transient-Party, meal=HB} -> {lead_time=>=192}",
+        "rhs_column": "lead_time",
+        "target_train": 0.5370370370370371,
+        "test": {
+          "nA": 1168,
+          "nAb": 525,
+          "conf": 0.449486301369863,
+          "w": 0.048915319541000084,
+          "base": 0.18736912639249517
+        },
+        "table": {
+          "nA": 54,
+          "nAb": 29,
+          "conf": 0.5370370370370371
+        }
+      },
+      {
+        "rule": "{hotel=City Hotel, meal=HB} -> {market_segment=Offline TA/TO}",
+        "rhs_column": "market_segment",
+        "target_train": 0.660377358490566,
+        "test": {
+          "nA": 1222,
+          "nAb": 684,
+          "conf": 0.5597381342062193,
+          "w": 0.05117681547868331,
+          "base": 0.20148253622581455
+        },
+        "table": {
+          "nA": 53,
+          "nAb": 35,
+          "conf": 0.660377358490566
+        }
+      },
+      {
+        "rule": "{arrival_date_month=August, stays_in_weekend_nights=>=2} -> {stays_in_week_nights=>=4}",
+        "rhs_column": "stays_in_week_nights",
+        "target_train": 0.5576923076923077,
+        "test": {
+          "nA": 1067,
+          "nAb": 586,
+          "conf": 0.549203373945642,
+          "w": 0.04468548454644443,
+          "base": 0.21513527096071697
+        },
+        "table": {
+          "nA": 52,
+          "nAb": 29,
+          "conf": 0.5576923076923077
+        }
+      },
+      {
+        "rule": "{distribution_channel=Direct, lead_time=<10} -> {market_segment=Direct}",
+        "rhs_column": "market_segment",
+        "target_train": 0.9038461538461539,
+        "test": {
+          "nA": 1215,
+          "nAb": 1079,
+          "conf": 0.8880658436213992,
+          "w": 0.05088365859787252,
+          "base": 0.10783985258396851
+        },
+        "table": {
+          "nA": 52,
+          "nAb": 47,
+          "conf": 0.9038461538461539
+        }
+      },
+      {
+        "rule": "{meal=HB, stays_in_weekend_nights=>=2} -> {stays_in_week_nights=>=4}",
+        "rhs_column": "stays_in_week_nights",
+        "target_train": 0.6923076923076923,
+        "test": {
+          "nA": 1272,
+          "nAb": 821,
+          "conf": 0.6454402515723271,
+          "w": 0.053270793198760366,
+          "base": 0.21513527096071697
+        },
+        "table": {
+          "nA": 52,
+          "nAb": 36,
+          "conf": 0.6923076923076923
+        }
+      },
+      {
+        "rule": "{reserved_room_type=D, stays_in_week_nights=>=4} -> {stays_in_weekend_nights=>=2}",
+        "rhs_column": "stays_in_weekend_nights",
+        "target_train": 0.6923076923076923,
+        "test": {
+          "nA": 1188,
+          "nAb": 806,
+          "conf": 0.6784511784511784,
+          "w": 0.04975291062903091,
+          "base": 0.3099924616802077
+        },
+        "table": {
+          "nA": 52,
+          "nAb": 36,
+          "conf": 0.6923076923076923
+        }
+      },
+      {
+        "rule": "{adr=<64.2, customer_type=Transient-Party} -> {market_segment=Groups}",
+        "rhs_column": "market_segment",
+        "target_train": 0.6862745098039216,
+        "test": {
+          "nA": 1357,
+          "nAb": 912,
+          "conf": 0.6720707442888725,
+          "w": 0.056830555322891364,
+          "base": 0.16802077225898315
+        },
+        "table": {
+          "nA": 51,
+          "nAb": 35,
+          "conf": 0.6862745098039216
+        }
+      },
+      {
+        "rule": "{meal=HB, stays_in_week_nights=>=4} -> {stays_in_weekend_nights=>=2}",
+        "rhs_column": "stays_in_weekend_nights",
+        "target_train": 0.72,
+        "test": {
+          "nA": 1057,
+          "nAb": 821,
+          "conf": 0.7767265846736046,
+          "w": 0.04426668900242901,
+          "base": 0.3099924616802077
+        },
+        "table": {
+          "nA": 50,
+          "nAb": 36,
+          "conf": 0.72
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled, total_of_special_requests=[1,2)} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.8163265306122449,
+        "test": {
+          "nA": 1443,
+          "nAb": 1276,
+          "conf": 0.8842688842688843,
+          "w": 0.0604321970014239,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 49,
+          "nAb": 40,
+          "conf": 0.8163265306122449
+        }
+      },
+      {
+        "rule": "{adr=>=134.23, lead_time=[98,192)} -> {stays_in_week_nights=>=4}",
+        "rhs_column": "stays_in_week_nights",
+        "target_train": 0.5306122448979592,
+        "test": {
+          "nA": 1104,
+          "nAb": 451,
+          "conf": 0.40851449275362317,
+          "w": 0.04623502805930145,
+          "base": 0.21513527096071697
+        },
+        "table": {
+          "nA": 49,
+          "nAb": 26,
+          "conf": 0.5306122448979592
+        }
+      },
+      {
+        "rule": "{customer_type=Transient-Party, stays_in_weekend_nights=[1,2)} -> {market_segment=Groups}",
+        "rhs_column": "market_segment",
+        "target_train": 0.625,
+        "test": {
+          "nA": 1272,
+          "nAb": 647,
+          "conf": 0.5086477987421384,
+          "w": 0.053270793198760366,
+          "base": 0.16802077225898315
+        },
+        "table": {
+          "nA": 48,
+          "nAb": 30,
+          "conf": 0.625
+        }
+      },
+      {
+        "rule": "{lead_time=[41,98), total_of_special_requests=[1,2)} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.7872340425531915,
+        "test": {
+          "nA": 1499,
+          "nAb": 1150,
+          "conf": 0.7671781187458305,
+          "w": 0.06277745204791021,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 47,
+          "nAb": 37,
+          "conf": 0.7872340425531915
+        }
+      },
+      {
+        "rule": "{distribution_channel=Direct, stays_in_week_nights=[1,3)} -> {lead_time=<10}",
+        "rhs_column": "lead_time",
+        "target_train": 0.6086956521739131,
+        "test": {
+          "nA": 984,
+          "nAb": 646,
+          "conf": 0.6565040650406504,
+          "w": 0.04120948153111651,
+          "base": 0.1830136527347349
+        },
+        "table": {
+          "nA": 46,
+          "nAb": 28,
+          "conf": 0.6086956521739131
+        }
+      },
+      {
+        "rule": "{distribution_channel=Direct, stays_in_week_nights=[1,3)} -> {market_segment=Direct}",
+        "rhs_column": "market_segment",
+        "target_train": 0.8695652173913043,
+        "test": {
+          "nA": 984,
+          "nAb": 822,
+          "conf": 0.8353658536585366,
+          "w": 0.04120948153111651,
+          "base": 0.10783985258396851
+        },
+        "table": {
+          "nA": 46,
+          "nAb": 40,
+          "conf": 0.8695652173913043
+        }
+      },
+      {
+        "rule": "{adr=>=134.23, meal=HB} -> {stays_in_week_nights=>=4}",
+        "rhs_column": "stays_in_week_nights",
+        "target_train": 0.5909090909090909,
+        "test": {
+          "nA": 833,
+          "nAb": 418,
+          "conf": 0.5018007202881153,
+          "w": 0.03488566881648379,
+          "base": 0.21513527096071697
+        },
+        "table": {
+          "nA": 44,
+          "nAb": 26,
+          "conf": 0.5909090909090909
+        }
+      },
+      {
+        "rule": "{arrival_date_month=August, stays_in_week_nights=>=4} -> {stays_in_weekend_nights=>=2}",
+        "rhs_column": "stays_in_weekend_nights",
+        "target_train": 0.6744186046511628,
+        "test": {
+          "nA": 868,
+          "nAb": 586,
+          "conf": 0.6751152073732719,
+          "w": 0.03635145322053773,
+          "base": 0.3099924616802077
+        },
+        "table": {
+          "nA": 43,
+          "nAb": 29,
+          "conf": 0.6744186046511628
+        }
+      },
+      {
+        "rule": "{meal=HB, stays_in_weekend_nights=0} -> {market_segment=Offline TA/TO}",
+        "rhs_column": "market_segment",
+        "target_train": 0.6190476190476191,
+        "test": {
+          "nA": 979,
+          "nAb": 472,
+          "conf": 0.4821246169560776,
+          "w": 0.0410000837591088,
+          "base": 0.20148253622581455
+        },
+        "table": {
+          "nA": 42,
+          "nAb": 26,
+          "conf": 0.6190476190476191
+        }
+      },
+      {
+        "rule": "{stays_in_weekend_nights=[1,2), total_of_special_requests=>=2} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.95,
+        "test": {
+          "nA": 836,
+          "nAb": 701,
+          "conf": 0.8385167464114832,
+          "w": 0.03501130747968842,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 40,
+          "nAb": 38,
+          "conf": 0.95
+        }
+      },
+      {
+        "rule": "{adr=>=134.23, distribution_channel=Direct} -> {market_segment=Direct}",
+        "rhs_column": "market_segment",
+        "target_train": 0.9473684210526315,
+        "test": {
+          "nA": 860,
+          "nAb": 840,
+          "conf": 0.9767441860465116,
+          "w": 0.036016416785325404,
+          "base": 0.10783985258396851
+        },
+        "table": {
+          "nA": 38,
+          "nAb": 36,
+          "conf": 0.9473684210526315
+        }
+      },
+      {
+        "rule": "{adr=<64.2, stays_in_week_nights=>=4} -> {stays_in_weekend_nights=>=2}",
+        "rhs_column": "stays_in_weekend_nights",
+        "target_train": 0.8055555555555556,
+        "test": {
+          "nA": 1024,
+          "nAb": 760,
+          "conf": 0.7421875,
+          "w": 0.04288466370717815,
+          "base": 0.3099924616802077
+        },
+        "table": {
+          "nA": 36,
+          "nAb": 29,
+          "conf": 0.8055555555555556
+        }
+      },
+      {
+        "rule": "{assigned_room_type=A, distribution_channel=Corporate} -> {market_segment=Corporate}",
+        "rhs_column": "market_segment",
+        "target_train": 0.8064516129032258,
+        "test": {
+          "nA": 857,
+          "nAb": 606,
+          "conf": 0.7071178529754959,
+          "w": 0.035890778122120784,
+          "base": 0.04468548454644443
+        },
+        "table": {
+          "nA": 31,
+          "nAb": 25,
+          "conf": 0.8064516129032258
+        }
+      },
+      {
+        "rule": "{adr=<64.2, deposit_type=Non Refund} -> {lead_time=>=192}",
+        "rhs_column": "lead_time",
+        "target_train": 0.8709677419354839,
+        "test": {
+          "nA": 783,
+          "nAb": 656,
+          "conf": 0.8378033205619413,
+          "w": 0.032791691096406735,
+          "base": 0.18736912639249517
+        },
+        "table": {
+          "nA": 31,
+          "nAb": 27,
+          "conf": 0.8709677419354839
+        }
+      },
+      {
+        "rule": "{adr=<64.2, deposit_type=Non Refund} -> {market_segment=Groups}",
+        "rhs_column": "market_segment",
+        "target_train": 0.9354838709677419,
+        "test": {
+          "nA": 783,
+          "nAb": 720,
+          "conf": 0.9195402298850575,
+          "w": 0.032791691096406735,
+          "base": 0.16802077225898315
+        },
+        "table": {
+          "nA": 31,
+          "nAb": 29,
+          "conf": 0.9354838709677419
+        }
+      },
+      {
+        "rule": "{customer_type=Transient, distribution_channel=Corporate} -> {lead_time=<10}",
+        "rhs_column": "lead_time",
+        "target_train": 0.7666666666666667,
+        "test": {
+          "nA": 842,
+          "nAb": 542,
+          "conf": 0.6437054631828979,
+          "w": 0.03526258480609766,
+          "base": 0.1830136527347349
+        },
+        "table": {
+          "nA": 30,
+          "nAb": 23,
+          "conf": 0.7666666666666667
+        }
+      },
+      {
+        "rule": "{customer_type=Transient, distribution_channel=Corporate} -> {adults=>=1}",
+        "rhs_column": "adults",
+        "target_train": 0.7333333333333333,
+        "test": {
+          "nA": 842,
+          "nAb": 670,
+          "conf": 0.7957244655581948,
+          "w": 0.03526258480609766,
+          "base": 0.245162911466622
+        },
+        "table": {
+          "nA": 30,
+          "nAb": 22,
+          "conf": 0.7333333333333333
+        }
+      },
+      {
+        "rule": "{meal=SC, stays_in_week_nights=2} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.9655172413793104,
+        "test": {
+          "nA": 601,
+          "nAb": 568,
+          "conf": 0.9450915141430949,
+          "w": 0.025169612195326242,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 29,
+          "nAb": 28,
+          "conf": 0.9655172413793104
+        }
+      },
+      {
+        "rule": "{distribution_channel=Direct, total_of_special_requests=[1,2)} -> {market_segment=Direct}",
+        "rhs_column": "market_segment",
+        "target_train": 0.8571428571428571,
+        "test": {
+          "nA": 671,
+          "nAb": 612,
+          "conf": 0.9120715350223547,
+          "w": 0.028101181003434124,
+          "base": 0.10783985258396851
+        },
+        "table": {
+          "nA": 28,
+          "nAb": 24,
+          "conf": 0.8571428571428571
+        }
+      },
+      {
+        "rule": "{distribution_channel=Corporate, stays_in_weekend_nights=0} -> {market_segment=Corporate}",
+        "rhs_column": "market_segment",
+        "target_train": 0.8928571428571429,
+        "test": {
+          "nA": 789,
+          "nAb": 645,
+          "conf": 0.8174904942965779,
+          "w": 0.03304296842281598,
+          "base": 0.04468548454644443
+        },
+        "table": {
+          "nA": 28,
+          "nAb": 25,
+          "conf": 0.8928571428571429
+        }
+      },
+      {
+        "rule": "{adr=[108.64,134.23), meal=HB} -> {market_segment=Offline TA/TO}",
+        "rhs_column": "market_segment",
+        "target_train": 0.8148148148148148,
+        "test": {
+          "nA": 493,
+          "nAb": 338,
+          "conf": 0.6855983772819473,
+          "w": 0.020646620319959796,
+          "base": 0.20148253622581455
+        },
+        "table": {
+          "nA": 27,
+          "nAb": 22,
+          "conf": 0.8148148148148148
+        }
+      },
+      {
+        "rule": "{market_segment=Corporate, stays_in_weekend_nights=0} -> {distribution_channel=Corporate}",
+        "rhs_column": "distribution_channel",
+        "target_train": 0.9259259259259259,
+        "test": {
+          "nA": 724,
+          "nAb": 645,
+          "conf": 0.8908839779005525,
+          "w": 0.030320797386715805,
+          "base": 0.05703995309489907
+        },
+        "table": {
+          "nA": 27,
+          "nAb": 25,
+          "conf": 0.9259259259259259
+        }
+      },
+      {
+        "rule": "{assigned_room_type=A, market_segment=Corporate} -> {distribution_channel=Corporate}",
+        "rhs_column": "distribution_channel",
+        "target_train": 0.9259259259259259,
+        "test": {
+          "nA": 670,
+          "nAb": 606,
+          "conf": 0.9044776119402985,
+          "w": 0.028059301449032584,
+          "base": 0.05703995309489907
+        },
+        "table": {
+          "nA": 27,
+          "nAb": 25,
+          "conf": 0.9259259259259259
+        }
+      },
+      {
+        "rule": "{adults=>=1, distribution_channel=Corporate} -> {market_segment=Corporate}",
+        "rhs_column": "market_segment",
+        "target_train": 0.9259259259259259,
+        "test": {
+          "nA": 945,
+          "nAb": 758,
+          "conf": 0.8021164021164021,
+          "w": 0.0395761789094564,
+          "base": 0.04468548454644443
+        },
+        "table": {
+          "nA": 27,
+          "nAb": 25,
+          "conf": 0.9259259259259259
+        }
+      },
+      {
+        "rule": "{assigned_room_type=D, distribution_channel=Direct} -> {market_segment=Direct}",
+        "rhs_column": "market_segment",
+        "target_train": 0.8846153846153846,
+        "test": {
+          "nA": 676,
+          "nAb": 587,
+          "conf": 0.8683431952662722,
+          "w": 0.028310578775441828,
+          "base": 0.10783985258396851
+        },
+        "table": {
+          "nA": 26,
+          "nAb": 23,
+          "conf": 0.8846153846153846
+        }
+      },
+      {
+        "rule": "{customer_type=Transient, market_segment=Corporate} -> {distribution_channel=Corporate}",
+        "rhs_column": "distribution_channel",
+        "target_train": 0.9615384615384616,
+        "test": {
+          "nA": 709,
+          "nAb": 667,
+          "conf": 0.9407616361071932,
+          "w": 0.02969260407069269,
+          "base": 0.05703995309489907
+        },
+        "table": {
+          "nA": 26,
+          "nAb": 25,
+          "conf": 0.9615384615384616
+        }
+      },
+      {
+        "rule": "{distribution_channel=Corporate, lead_time=<10} -> {market_segment=Corporate}",
+        "rhs_column": "market_segment",
+        "target_train": 0.9130434782608695,
+        "test": {
+          "nA": 694,
+          "nAb": 564,
+          "conf": 0.8126801152737753,
+          "w": 0.02906441075466957,
+          "base": 0.04468548454644443
+        },
+        "table": {
+          "nA": 23,
+          "nAb": 21,
+          "conf": 0.9130434782608695
+        }
+      },
+      {
+        "rule": "{distribution_channel=Corporate, lead_time=<10} -> {adults=>=1}",
+        "rhs_column": "adults",
+        "target_train": 0.8260869565217391,
+        "test": {
+          "nA": 694,
+          "nAb": 565,
+          "conf": 0.8141210374639769,
+          "w": 0.02906441075466957,
+          "base": 0.245162911466622
+        },
+        "table": {
+          "nA": 23,
+          "nAb": 19,
+          "conf": 0.8260869565217391
+        }
+      },
+      {
+        "rule": "{distribution_channel=Direct, lead_time=[41,98)} -> {market_segment=Direct}",
+        "rhs_column": "market_segment",
+        "target_train": 0.8636363636363636,
+        "test": {
+          "nA": 463,
+          "nAb": 398,
+          "conf": 0.8596112311015118,
+          "w": 0.01939023368791356,
+          "base": 0.10783985258396851
+        },
+        "table": {
+          "nA": 22,
+          "nAb": 19,
+          "conf": 0.8636363636363636
+        }
+      },
+      {
+        "rule": "{distribution_channel=Direct, reserved_room_type=D} -> {market_segment=Direct}",
+        "rhs_column": "market_segment",
+        "target_train": 0.9047619047619048,
+        "test": {
+          "nA": 495,
+          "nAb": 431,
+          "conf": 0.8707070707070707,
+          "w": 0.02073037942876288,
+          "base": 0.10783985258396851
+        },
+        "table": {
+          "nA": 21,
+          "nAb": 19,
+          "conf": 0.9047619047619048
+        }
+      }
+    ],
+    "hard": [
+      {
+        "rule": "{assigned_room_type=A} -> {reserved_room_type=A}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.9967845659163987,
+        "test": {
+          "nA": 14808,
+          "nAb": 14721,
+          "conf": 0.9941247974068071,
+          "w": 0.6201524415780216,
+          "base": 0.7212078063489404
+        },
+        "table": {
+          "nA": 622,
+          "nAb": 620,
+          "conf": 0.9967845659163987
+        }
+      },
+      {
+        "rule": "{customer_type=Transient, market_segment=Groups} -> {total_of_special_requests=0}",
+        "rhs_column": "total_of_special_requests",
+        "target_train": 0.9861111111111112,
+        "test": {
+          "nA": 1719,
+          "nAb": 1710,
+          "conf": 0.9947643979057592,
+          "w": 0.07199095401624926,
+          "base": 0.5897897646369042
+        },
+        "table": {
+          "nA": 72,
+          "nAb": 71,
+          "conf": 0.9861111111111112
+        }
+      },
+      {
+        "rule": "{customer_type=Transient, market_segment=Groups} -> {reserved_room_type=A}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.9861111111111112,
+        "test": {
+          "nA": 1719,
+          "nAb": 1665,
+          "conf": 0.9685863874345549,
+          "w": 0.07199095401624926,
+          "base": 0.7212078063489404
+        },
+        "table": {
+          "nA": 72,
+          "nAb": 71,
+          "conf": 0.9861111111111112
+        }
+      },
+      {
+        "rule": "{adr=<64.2, market_segment=Groups} -> {reserved_room_type=A}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.984375,
+        "test": {
+          "nA": 1602,
+          "nAb": 1542,
+          "conf": 0.9625468164794008,
+          "w": 0.06709104615126896,
+          "base": 0.7212078063489404
+        },
+        "table": {
+          "nA": 64,
+          "nAb": 63,
+          "conf": 0.984375
+        }
+      },
+      {
+        "rule": "{hotel=City Hotel, market_segment=Groups} -> {reserved_room_type=A}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.9830508474576272,
+        "test": {
+          "nA": 2805,
+          "nAb": 2776,
+          "conf": 0.9896613190730837,
+          "w": 0.11747215009632297,
+          "base": 0.7212078063489404
+        },
+        "table": {
+          "nA": 118,
+          "nAb": 116,
+          "conf": 0.9830508474576272
+        }
+      },
+      {
+        "rule": "{market_segment=Groups, stays_in_weekend_nights=0} -> {reserved_room_type=A}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.9866666666666667,
+        "test": {
+          "nA": 1862,
+          "nAb": 1812,
+          "conf": 0.9731471535982814,
+          "w": 0.07797973029566965,
+          "base": 0.7212078063489404
+        },
+        "table": {
+          "nA": 75,
+          "nAb": 74,
+          "conf": 0.9866666666666667
+        }
+      },
+      {
+        "rule": "{market_segment=Groups, stays_in_week_nights=2} -> {reserved_room_type=A}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 1.0,
+        "test": {
+          "nA": 1629,
+          "nAb": 1599,
+          "conf": 0.9815837937384899,
+          "w": 0.06822179412011056,
+          "base": 0.7212078063489404
+        },
+        "table": {
+          "nA": 68,
+          "nAb": 68,
+          "conf": 1.0
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled, market_segment=Groups} -> {total_of_special_requests=0}",
+        "rhs_column": "total_of_special_requests",
+        "target_train": 1.0,
+        "test": {
+          "nA": 2463,
+          "nAb": 2461,
+          "conf": 0.999187982135607,
+          "w": 0.1031493424909959,
+          "base": 0.5897897646369042
+        },
+        "table": {
+          "nA": 94,
+          "nAb": 94,
+          "conf": 1.0
+        }
+      },
+      {
+        "rule": "{adults=2, market_segment=Direct} -> {distribution_channel=Direct}",
+        "rhs_column": "distribution_channel",
+        "target_train": 0.9871794871794872,
+        "test": {
+          "nA": 1916,
+          "nAb": 1871,
+          "conf": 0.9765135699373695,
+          "w": 0.08024122623335288,
+          "base": 0.12475919256219113
+        },
+        "table": {
+          "nA": 78,
+          "nAb": 77,
+          "conf": 0.9871794871794872
+        }
+      },
+      {
+        "rule": "{market_segment=Direct, total_of_special_requests=0} -> {distribution_channel=Direct}",
+        "rhs_column": "distribution_channel",
+        "target_train": 0.9864864864864865,
+        "test": {
+          "nA": 1563,
+          "nAb": 1541,
+          "conf": 0.9859245041586693,
+          "w": 0.06545774352960884,
+          "base": 0.12475919256219113
+        },
+        "table": {
+          "nA": 74,
+          "nAb": 73,
+          "conf": 0.9864864864864865
+        }
+      },
+      {
+        "rule": "{hotel=City Hotel, market_segment=Direct} -> {distribution_channel=Direct}",
+        "rhs_column": "distribution_channel",
+        "target_train": 1.0,
+        "test": {
+          "nA": 1224,
+          "nAb": 1216,
+          "conf": 0.9934640522875817,
+          "w": 0.05126057458748639,
+          "base": 0.12475919256219113
+        },
+        "table": {
+          "nA": 57,
+          "nAb": 57,
+          "conf": 1.0
+        }
+      },
+      {
+        "rule": "{assigned_room_type=A, market_segment=Direct} -> {distribution_channel=Direct}",
+        "rhs_column": "distribution_channel",
+        "target_train": 0.9803921568627451,
+        "test": {
+          "nA": 1045,
+          "nAb": 1015,
+          "conf": 0.9712918660287081,
+          "w": 0.04376413434961052,
+          "base": 0.12475919256219113
+        },
+        "table": {
+          "nA": 51,
+          "nAb": 50,
+          "conf": 0.9803921568627451
+        }
+      },
+      {
+        "rule": "{adr=>=134.23, market_segment=Direct} -> {distribution_channel=Direct}",
+        "rhs_column": "distribution_channel",
+        "target_train": 1.0,
+        "test": {
+          "nA": 853,
+          "nAb": 840,
+          "conf": 0.984759671746776,
+          "w": 0.035723259904514616,
+          "base": 0.12475919256219113
+        },
+        "table": {
+          "nA": 36,
+          "nAb": 36,
+          "conf": 1.0
+        }
+      },
+      {
+        "rule": "{market_segment=Direct, stays_in_week_nights=>=4} -> {distribution_channel=Direct}",
+        "rhs_column": "distribution_channel",
+        "target_train": 1.0,
+        "test": {
+          "nA": 566,
+          "nAb": 557,
+          "conf": 0.9840989399293286,
+          "w": 0.0237038277912723,
+          "base": 0.12475919256219113
+        },
+        "table": {
+          "nA": 28,
+          "nAb": 28,
+          "conf": 1.0
+        }
+      },
+      {
+        "rule": "{market_segment=Direct, stays_in_week_nights=2} -> {distribution_channel=Direct}",
+        "rhs_column": "distribution_channel",
+        "target_train": 1.0,
+        "test": {
+          "nA": 519,
+          "nAb": 503,
+          "conf": 0.9691714836223507,
+          "w": 0.021735488734399865,
+          "base": 0.12475919256219113
+        },
+        "table": {
+          "nA": 21,
+          "nAb": 21,
+          "conf": 1.0
+        }
+      },
+      {
+        "rule": "{market_segment=Direct, stays_in_weekend_nights=>=2} -> {distribution_channel=Direct}",
+        "rhs_column": "distribution_channel",
+        "target_train": 1.0,
+        "test": {
+          "nA": 715,
+          "nAb": 703,
+          "conf": 0.9832167832167832,
+          "w": 0.029943881397101933,
+          "base": 0.12475919256219113
+        },
+        "table": {
+          "nA": 30,
+          "nAb": 30,
+          "conf": 1.0
+        }
+      },
+      {
+        "rule": "{lead_time=[41,98), market_segment=Direct} -> {distribution_channel=Direct}",
+        "rhs_column": "distribution_channel",
+        "target_train": 1.0,
+        "test": {
+          "nA": 402,
+          "nAb": 398,
+          "conf": 0.9900497512437811,
+          "w": 0.01683558086941955,
+          "base": 0.12475919256219113
+        },
+        "table": {
+          "nA": 19,
+          "nAb": 19,
+          "conf": 1.0
+        }
+      },
+      {
+        "rule": "{adr=[108.64,134.23), distribution_channel=Direct} -> {market_segment=Direct}",
+        "rhs_column": "market_segment",
+        "target_train": 1.0,
+        "test": {
+          "nA": 382,
+          "nAb": 371,
+          "conf": 0.9712041884816754,
+          "w": 0.015997989781388725,
+          "base": 0.10783985258396851
+        },
+        "table": {
+          "nA": 20,
+          "nAb": 20,
+          "conf": 1.0
+        }
+      },
+      {
+        "rule": "{adr=[108.64,134.23), market_segment=Direct} -> {distribution_channel=Direct}",
+        "rhs_column": "distribution_channel",
+        "target_train": 1.0,
+        "test": {
+          "nA": 381,
+          "nAb": 371,
+          "conf": 0.973753280839895,
+          "w": 0.015956110226987185,
+          "base": 0.12475919256219113
+        },
+        "table": {
+          "nA": 20,
+          "nAb": 20,
+          "conf": 1.0
+        }
+      },
+      {
+        "rule": "{lead_time=[10,41), market_segment=Direct} -> {distribution_channel=Direct}",
+        "rhs_column": "distribution_channel",
+        "target_train": 1.0,
+        "test": {
+          "nA": 520,
+          "nAb": 508,
+          "conf": 0.9769230769230769,
+          "w": 0.021777368288801408,
+          "base": 0.12475919256219113
+        },
+        "table": {
+          "nA": 20,
+          "nAb": 20,
+          "conf": 1.0
+        }
+      },
+      {
+        "rule": "{adr=<64.2, customer_type=Transient-Party} -> {reserved_room_type=A}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.9803921568627451,
+        "test": {
+          "nA": 1357,
+          "nAb": 1245,
+          "conf": 0.9174649963154016,
+          "w": 0.056830555322891364,
+          "base": 0.7212078063489404
+        },
+        "table": {
+          "nA": 51,
+          "nAb": 50,
+          "conf": 0.9803921568627451
+        }
+      },
+      {
+        "rule": "{is_canceled=canceled, reserved_room_type=D} -> {assigned_room_type=D}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 1.0,
+        "test": {
+          "nA": 1208,
+          "nAb": 1198,
+          "conf": 0.9917218543046358,
+          "w": 0.05059050171706173,
+          "base": 0.20981656755172126
+        },
+        "table": {
+          "nA": 43,
+          "nAb": 43,
+          "conf": 1.0
+        }
+      },
+      {
+        "rule": "{reserved_room_type=D, stays_in_week_nights=>=4} -> {assigned_room_type=D}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.9807692307692307,
+        "test": {
+          "nA": 1188,
+          "nAb": 1133,
+          "conf": 0.9537037037037037,
+          "w": 0.04975291062903091,
+          "base": 0.20981656755172126
+        },
+        "table": {
+          "nA": 52,
+          "nAb": 51,
+          "conf": 0.9807692307692307
+        }
+      },
+      {
+        "rule": "{lead_time=[98,192), reserved_room_type=D} -> {assigned_room_type=D}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 1.0,
+        "test": {
+          "nA": 970,
+          "nAb": 909,
+          "conf": 0.9371134020618557,
+          "w": 0.040623167769494935,
+          "base": 0.20981656755172126
+        },
+        "table": {
+          "nA": 32,
+          "nAb": 32,
+          "conf": 1.0
+        }
+      },
+      {
+        "rule": "{meal=SC} -> {hotel=City Hotel}",
+        "rhs_column": "hotel",
+        "target_train": 0.9896907216494846,
+        "test": {
+          "nA": 2138,
+          "nAb": 2124,
+          "conf": 0.9934518241347053,
+          "w": 0.08953848731049502,
+          "base": 0.6598961387050841
+        },
+        "table": {
+          "nA": 97,
+          "nAb": 96,
+          "conf": 0.9896907216494846
+        }
+      },
+      {
+        "rule": "{meal=SC} -> {reserved_room_type=A}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.9896907216494846,
+        "test": {
+          "nA": 2138,
+          "nAb": 2100,
+          "conf": 0.9822263797942001,
+          "w": 0.08953848731049502,
+          "base": 0.7212078063489404
+        },
+        "table": {
+          "nA": 97,
+          "nAb": 96,
+          "conf": 0.9896907216494846
+        }
+      },
+      {
+        "rule": "{distribution_channel=TA/TO, meal=SC} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 0.989247311827957,
+        "test": {
+          "nA": 2047,
+          "nAb": 1970,
+          "conf": 0.9623839765510503,
+          "w": 0.08572744785995477,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 93,
+          "nAb": 92,
+          "conf": 0.989247311827957
+        }
+      },
+      {
+        "rule": "{meal=SC, stays_in_weekend_nights=[1,2)} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 1.0,
+        "test": {
+          "nA": 642,
+          "nAb": 592,
+          "conf": 0.9221183800623053,
+          "w": 0.02688667392578943,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 26,
+          "nAb": 26,
+          "conf": 1.0
+        }
+      },
+      {
+        "rule": "{adr=[64.2,85.688), meal=SC} -> {market_segment=Online TA}",
+        "rhs_column": "market_segment",
+        "target_train": 1.0,
+        "test": {
+          "nA": 578,
+          "nAb": 531,
+          "conf": 0.9186851211072664,
+          "w": 0.024206382444090794,
+          "base": 0.4706005528101181
+        },
+        "table": {
+          "nA": 31,
+          "nAb": 31,
+          "conf": 1.0
+        }
+      },
+      {
+        "rule": "{deposit_type=Non Refund} -> {total_of_special_requests=0}",
+        "rhs_column": "total_of_special_requests",
+        "target_train": 1.0,
+        "test": {
+          "nA": 2943,
+          "nAb": 2939,
+          "conf": 0.9986408426775399,
+          "w": 0.12325152860373566,
+          "base": 0.5897897646369042
+        },
+        "table": {
+          "nA": 118,
+          "nAb": 118,
+          "conf": 1.0
+        }
+      },
+      {
+        "rule": "{deposit_type=Non Refund} -> {reserved_room_type=A}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 0.9830508474576272,
+        "test": {
+          "nA": 2943,
+          "nAb": 2882,
+          "conf": 0.9792728508324838,
+          "w": 0.12325152860373566,
+          "base": 0.7212078063489404
+        },
+        "table": {
+          "nA": 118,
+          "nAb": 116,
+          "conf": 0.9830508474576272
+        }
+      },
+      {
+        "rule": "{deposit_type=Non Refund, reserved_room_type=A} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.9827586206896551,
+        "test": {
+          "nA": 2882,
+          "nAb": 2862,
+          "conf": 0.993060374739764,
+          "w": 0.12069687578524164,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 116,
+          "nAb": 114,
+          "conf": 0.9827586206896551
+        }
+      },
+      {
+        "rule": "{deposit_type=Non Refund, hotel=City Hotel} -> {reserved_room_type=A}",
+        "rhs_column": "reserved_room_type",
+        "target_train": 1.0,
+        "test": {
+          "nA": 2607,
+          "nAb": 2588,
+          "conf": 0.9927119294207902,
+          "w": 0.10917999832481783,
+          "base": 0.7212078063489404
+        },
+        "table": {
+          "nA": 109,
+          "nAb": 109,
+          "conf": 1.0
+        }
+      },
+      {
+        "rule": "{deposit_type=Non Refund, hotel=City Hotel} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.981651376146789,
+        "test": {
+          "nA": 2607,
+          "nAb": 2580,
+          "conf": 0.9896432681242808,
+          "w": 0.10917999832481783,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 109,
+          "nAb": 107,
+          "conf": 0.981651376146789
+        }
+      },
+      {
+        "rule": "{deposit_type=Non Refund, stays_in_weekend_nights=0} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.987012987012987,
+        "test": {
+          "nA": 1697,
+          "nAb": 1678,
+          "conf": 0.9888037713612257,
+          "w": 0.07106960381941536,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 77,
+          "nAb": 76,
+          "conf": 0.987012987012987
+        }
+      },
+      {
+        "rule": "{deposit_type=Non Refund, lead_time=>=192} -> {assigned_room_type=A}",
+        "rhs_column": "assigned_room_type",
+        "target_train": 0.9852941176470589,
+        "test": {
+          "nA": 1388,
+          "nAb": 1362,
+          "conf": 0.9812680115273775,
+          "w": 0.05812882150933914,
+          "base": 0.6201524415780216
+        },
+        "table": {
+          "nA": 68,
+          "nAb": 67,
+          "conf": 0.9852941176470589
+        }
+      }
+    ]
+  },
+  "forbidden": {
+    "n_pairs": 12,
+    "rate": 0.0,
+    "real_test_rate": 0.003182846134517129
+  },
+  "unseen_items": {
+    "table": [],
+    "test": [
+      "assigned_room_type=L",
+      "assigned_room_type=P",
+      "distribution_channel=GDS",
+      "distribution_channel=Undefined",
+      "market_segment=Aviation",
+      "reserved_room_type=L",
+      "reserved_room_type=P"
+    ]
+  },
+  "utility": {
+    "target_type": "binary",
+    "metric": "auroc",
+    "classes": [
+      "canceled",
+      "not_canceled"
+    ],
+    "class_order_source": "card positive_class first",
+    "rows": {
+      "train_used": 1000,
+      "train_dropped_bad_label": 0,
+      "test_used": 23878,
+      "test_dropped_bad_label": 0
+    },
+    "train_class_counts": {
+      "canceled": 355,
+      "not_canceled": 645
+    },
+    "models": {
+      "logistic_regression": {
+        "auroc": 0.8361500935635107,
+        "ece": 0.03451329382302528,
+        "brier": 0.14987329702097793
+      },
+      "gaussian_nb": {
+        "auroc": 0.6424682301997235
+      },
+      "decision_tree": {
+        "auroc": 0.700202524379181
+      },
+      "random_forest": {
+        "auroc": 0.8397540502719605
+      },
+      "xgboost": {
+        "auroc": 0.8352427444451481,
+        "ece": 0.11287249973076094,
+        "brier": 0.16678331551522294
+      },
+      "catboost": {
+        "auroc": 0.8564305962223673
+      }
+    },
+    "primary": 0.7850413731803152,
+    "flags": []
+  },
+  "privacy": {
+    "dcr": {
+      "median": 0.0,
+      "p5": 0.0,
+      "mean": 6.4373016357421874e-09,
+      "zero_share": 0.892,
+      "rows": 1000
+    },
+    "exact_copy_share": 1.0,
+    "train_rows": 1000,
+    "reference": {
+      "holdout_dcr": {
+        "median": 0.5802021245108921,
+        "p5": 0.011182108626128826,
+        "mean": 0.8880026679714503,
+        "zero_share": 0.043806013904012064,
+        "rows": 23878
+      },
+      "holdout_exact_copy_share": 0.04619314850489991,
+      "smote_augmented_exact_copy_share": 0.5583333333333333
+    }
+  },
+  "table_path": null,
+  "source": "the seed's 1,000 real training rows"
+}
