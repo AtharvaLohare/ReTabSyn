@@ -1828,7 +1828,22 @@ Card `configs/ar/datasets/hotel.yaml` CONFIRMED (commit `a296fd7`, `datasets.md`
 (parse failure 7-11% > 5% on A and B; B's utility 0.756 vs A's 0.776) -- noted, not blocking.
 The background watcher meant to chain Phase 2 ended with the previous session, so Phase 2 was submitted
 by hand on 2026-11-06: C and C_greedy20, adult's selected point (`--c-selection
-results/ar/adult/phase2/tuning_selection.json`), chain ending in gonogo job 44538.
+results/ar/adult/phase2/tuning_selection.json`), jobs 44515-44538, all 30 tasks COMPLETED; the 12 C
+score runs have DONE, `manifest.json` and 10,000 rows; logs carry only the usual conda entry-point warning.
+
+Phase 2 results (ACTUAL), model setting, share of B's gap closed, mean (seeds 0 / 1 / 2), from
+`runs/hotel/phase1/scores/*/summary.json`:
+
+| | target rules | held-out | exaggeration (target) | exception retention | utility | parse failure |
+|---|---|---|---|---|---|---|
+| B | 0% | 0% | +0.053 | 0.30 | 0.756 | 0.077 |
+| C, all rules | 29% (11 / 35 / 41) | −6% | +0.052 | 0.39 | 0.755 | 0.019 |
+| C_greedy20 | **46%** (37 / 54 / 46) | 7% | +0.030 | 0.51 | 0.748 | 0.016 |
+
+Lower than adult (C 52%, C_greedy20 59%) and bank (55%, 52%) in the same setting (§2.37). The 20 rules
+beat all rules on every seed, as on adult. Go/no-go: STOP on preconditions (B parse failure on seeds 0
+and 2, D2 30 / 52 / 118 rows) -- noted, not blocking (`results/ar/hotel/phase2/gonogo.json`,
+`docs/ar/hotel/phase2.md`).
 
 ### 2.39 Two more study datasets prepared: acs_income and census_kdd (2026-11-06)
 
