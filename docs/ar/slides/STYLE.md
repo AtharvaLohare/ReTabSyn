@@ -9,9 +9,17 @@ originals were in that session's temporary scratchpad, and both rebuild byte for
 |---|---|---|---|
 | 1. Progress review (Oct 29): Adult and Bank, 1,000 rows + SMOTE, Stage C | `deck/retabsyn_rule_calibration.html` | `slides_gen/page2.py` | https://claude.ai/artifact/5ypsQWoUcVSurbKyuWc4Ft |
 | 2. Next-meeting review (Nov 5): 6,000 real rows, "C, 20 rules", all four settings | `deck/retabsyn_v2_review.html` | `slides_gen/page3.py` | https://claude.ai/artifact/37oJHBvgpyGdUCQnjdx76r |
+| 3. Project presentation (Nov 7): six datasets, eight settings, the maths of Stage C | `deck/retabsyn_project.html` | `slides_gen/page4.py` (data: `collect_v3.py` → `deck/data_v3.json`; outline: `OUTLINE_v3.md`) | https://claude.ai/artifact/Gdhk19JyuUpeZ7iG2nyQbG |
 
 Rebuild from the repo root with `conda run -n retabsyn_ar python docs/ar/slides/slides_gen/page3.py`
 (or `page2.py`). Each script overwrites its file in `deck/`.
+
+Deck 3 builds in two steps:
+1. `collect_v3.py` re-reads the scored runs into `deck/data_v3.json`.
+2. `page4.py` builds the HTML.
+
+Deck 3 keeps animation to two step-through figures, because the decks will be converted to PowerPoint.
+Opening it with `#static` (or `?static`) shows every figure in its final state.
 
 ## Files
 
