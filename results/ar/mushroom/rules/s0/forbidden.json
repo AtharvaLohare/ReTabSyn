@@ -1,0 +1,1921 @@
+{
+  "pairs": [
+    {
+      "pair": [
+        "bruises=no",
+        "habitat=meadows"
+      ],
+      "E_mine": 11.052,
+      "E_val": 10.295999999999998,
+      "p": 3.3767896990335494e-05
+    },
+    {
+      "pair": [
+        "bruises=no",
+        "habitat=waste"
+      ],
+      "E_mine": 8.596,
+      "E_val": 8.579999999999998,
+      "p": 0.00018782497740635397
+    },
+    {
+      "pair": [
+        "bruises=no",
+        "odor=almond"
+      ],
+      "E_mine": 15.350000000000001,
+      "E_val": 16.016,
+      "p": 1.1074893990841794e-07
+    },
+    {
+      "pair": [
+        "bruises=no",
+        "odor=anise"
+      ],
+      "E_mine": 12.28,
+      "E_val": 11.44,
+      "p": 1.0756503602951294e-05
+    },
+    {
+      "pair": [
+        "bruises=no",
+        "odor=pungent"
+      ],
+      "E_mine": 6.754,
+      "E_val": 9.152,
+      "p": 0.00010600757543901582
+    },
+    {
+      "pair": [
+        "bruises=no",
+        "stalk-color-above-ring=gray"
+      ],
+      "E_mine": 16.578,
+      "E_val": 18.304,
+      "p": 1.123760605045863e-08
+    },
+    {
+      "pair": [
+        "bruises=no",
+        "stalk-color-below-ring=gray"
+      ],
+      "E_mine": 19.648,
+      "E_val": 19.448,
+      "p": 3.5796528876198924e-09
+    },
+    {
+      "pair": [
+        "bruises=yes",
+        "gill-color=buff"
+      ],
+      "E_mine": 42.846000000000004,
+      "E_val": 38.94799999999999,
+      "p": 1.2164619212961373e-17
+    },
+    {
+      "pair": [
+        "bruises=yes",
+        "odor=fishy"
+      ],
+      "E_mine": 12.352,
+      "E_val": 11.556000000000001,
+      "p": 9.578399947738107e-06
+    },
+    {
+      "pair": [
+        "bruises=yes",
+        "odor=spicy"
+      ],
+      "E_mine": 13.510000000000002,
+      "E_val": 13.696,
+      "p": 1.1269451422509465e-06
+    },
+    {
+      "pair": [
+        "bruises=yes",
+        "population=abundant"
+      ],
+      "E_mine": 8.878,
+      "E_val": 14.980000000000002,
+      "p": 3.120819572932561e-07
+    },
+    {
+      "pair": [
+        "bruises=yes",
+        "ring-type=large"
+      ],
+      "E_mine": 33.582,
+      "E_val": 30.815999999999995,
+      "p": 4.137911955027734e-14
+    },
+    {
+      "pair": [
+        "bruises=yes",
+        "stalk-color-above-ring=brown"
+      ],
+      "E_mine": 11.966000000000001,
+      "E_val": 11.127999999999998,
+      "p": 1.4695047877760436e-05
+    },
+    {
+      "pair": [
+        "bruises=yes",
+        "stalk-color-above-ring=buff"
+      ],
+      "E_mine": 10.422,
+      "E_val": 11.556000000000001,
+      "p": 9.578399947738107e-06
+    },
+    {
+      "pair": [
+        "bruises=yes",
+        "stalk-color-below-ring=brown"
+      ],
+      "E_mine": 10.422,
+      "E_val": 8.56,
+      "p": 0.00019161929364045703
+    },
+    {
+      "pair": [
+        "bruises=yes",
+        "stalk-color-below-ring=buff"
+      ],
+      "E_mine": 14.282,
+      "E_val": 10.272,
+      "p": 3.458812994272841e-05
+    },
+    {
+      "pair": [
+        "bruises=yes",
+        "stalk-surface-above-ring=silky"
+      ],
+      "E_mine": 62.532000000000004,
+      "E_val": 59.92000000000001,
+      "p": 9.485814867185645e-27
+    },
+    {
+      "pair": [
+        "bruises=yes",
+        "stalk-surface-below-ring=silky"
+      ],
+      "E_mine": 62.532000000000004,
+      "E_val": 56.924,
+      "p": 1.897670962135495e-25
+    },
+    {
+      "pair": [
+        "cap-color=brown",
+        "ring-type=large"
+      ],
+      "E_mine": 23.316,
+      "E_val": 19.872,
+      "p": 2.3426103386024663e-09
+    },
+    {
+      "pair": [
+        "cap-color=brown",
+        "spore-print-color=chocolate"
+      ],
+      "E_mine": 29.480000000000004,
+      "E_val": 26.220000000000002,
+      "p": 4.100139985484657e-12
+    },
+    {
+      "pair": [
+        "cap-color=gray",
+        "gill-color=buff"
+      ],
+      "E_mine": 28.194,
+      "E_val": 20.566000000000003,
+      "p": 1.170306683307263e-09
+    },
+    {
+      "pair": [
+        "cap-color=gray",
+        "habitat=leaves"
+      ],
+      "E_mine": 15.24,
+      "E_val": 9.943999999999999,
+      "p": 4.801486055860886e-05
+    },
+    {
+      "pair": [
+        "cap-color=red",
+        "gill-spacing=crowded"
+      ],
+      "E_mine": 14.741999999999999,
+      "E_val": 16.895999999999997,
+      "p": 4.5936767760862126e-08
+    },
+    {
+      "pair": [
+        "cap-color=red",
+        "habitat=grasses"
+      ],
+      "E_mine": 25.843999999999994,
+      "E_val": 24.112000000000002,
+      "p": 3.375137360603949e-11
+    },
+    {
+      "pair": [
+        "cap-color=red",
+        "population=scattered"
+      ],
+      "E_mine": 14.196,
+      "E_val": 15.311999999999998,
+      "p": 2.2391484804951406e-07
+    },
+    {
+      "pair": [
+        "cap-color=red",
+        "ring-type=large"
+      ],
+      "E_mine": 15.833999999999998,
+      "E_val": 12.671999999999997,
+      "p": 3.137764356512576e-06
+    },
+    {
+      "pair": [
+        "cap-color=red",
+        "spore-print-color=chocolate"
+      ],
+      "E_mine": 20.02,
+      "E_val": 16.72,
+      "p": 5.477675016944901e-08
+    },
+    {
+      "pair": [
+        "cap-color=red",
+        "stalk-surface-below-ring=fibrous"
+      ],
+      "E_mine": 7.462,
+      "E_val": 8.272,
+      "p": 0.0002555736325039232
+    },
+    {
+      "pair": [
+        "cap-color=white",
+        "gill-color=buff"
+      ],
+      "E_mine": 14.43,
+      "E_val": 12.740000000000002,
+      "p": 2.9314892136891256e-06
+    },
+    {
+      "pair": [
+        "cap-color=white",
+        "habitat=paths"
+      ],
+      "E_mine": 8.97,
+      "E_val": 8.820000000000002,
+      "p": 0.00014774836023203337
+    },
+    {
+      "pair": [
+        "cap-color=white",
+        "ring-type=large"
+      ],
+      "E_mine": 11.309999999999999,
+      "E_val": 10.08,
+      "p": 4.19094172885549e-05
+    },
+    {
+      "pair": [
+        "cap-color=white",
+        "stalk-color-above-ring=pink"
+      ],
+      "E_mine": 14.690000000000001,
+      "E_val": 14.42,
+      "p": 5.46353300471887e-07
+    },
+    {
+      "pair": [
+        "cap-color=white",
+        "stalk-color-below-ring=pink"
+      ],
+      "E_mine": 16.119999999999997,
+      "E_val": 17.640000000000004,
+      "p": 2.1829577951254702e-08
+    },
+    {
+      "pair": [
+        "cap-color=yellow",
+        "gill-color=buff"
+      ],
+      "E_mine": 12.876,
+      "E_val": 12.194,
+      "p": 5.060729070323409e-06
+    },
+    {
+      "pair": [
+        "cap-shape=bell",
+        "stalk-shape=tapering"
+      ],
+      "E_mine": 14.404,
+      "E_val": 13.431999999999999,
+      "p": 1.4674270454092811e-06
+    },
+    {
+      "pair": [
+        "cap-shape=flat",
+        "population=numerous"
+      ],
+      "E_mine": 11.136,
+      "E_val": 9.984,
+      "p": 4.6132170947082775e-05
+    },
+    {
+      "pair": [
+        "cap-shape=knobbed",
+        "population=solitary"
+      ],
+      "E_mine": 11.648,
+      "E_val": 9.879999999999999,
+      "p": 5.118827786912651e-05
+    },
+    {
+      "pair": [
+        "cap-shape=knobbed",
+        "spore-print-color=black"
+      ],
+      "E_mine": 12.208,
+      "E_val": 13.728,
+      "p": 1.0914537879122194e-06
+    },
+    {
+      "pair": [
+        "cap-shape=knobbed",
+        "spore-print-color=chocolate"
+      ],
+      "E_mine": 12.32,
+      "E_val": 9.879999999999999,
+      "p": 5.118827786912651e-05
+    },
+    {
+      "pair": [
+        "cap-surface=fibrous",
+        "gill-color=buff"
+      ],
+      "E_mine": 30.192000000000004,
+      "E_val": 26.025999999999996,
+      "p": 4.977964715977176e-12
+    },
+    {
+      "pair": [
+        "cap-surface=fibrous",
+        "odor=spicy"
+      ],
+      "E_mine": 9.520000000000003,
+      "E_val": 9.152,
+      "p": 0.00010600757543901582
+    },
+    {
+      "pair": [
+        "cap-surface=scaly",
+        "population=abundant"
+      ],
+      "E_mine": 9.338000000000001,
+      "E_val": 13.230000000000002,
+      "p": 1.7959076665728777e-06
+    },
+    {
+      "pair": [
+        "cap-surface=smooth",
+        "ring-type=large"
+      ],
+      "E_mine": 28.013999999999996,
+      "E_val": 24.191999999999997,
+      "p": 3.115644468873767e-11
+    },
+    {
+      "pair": [
+        "cap-surface=smooth",
+        "stalk-color-above-ring=brown"
+      ],
+      "E_mine": 9.982,
+      "E_val": 8.736,
+      "p": 0.00016069538560123465
+    },
+    {
+      "pair": [
+        "cap-surface=smooth",
+        "stalk-color-above-ring=buff"
+      ],
+      "E_mine": 8.694,
+      "E_val": 9.072000000000001,
+      "p": 0.00011483663554866321
+    },
+    {
+      "pair": [
+        "cap-surface=smooth",
+        "stalk-color-above-ring=gray"
+      ],
+      "E_mine": 8.694,
+      "E_val": 10.752,
+      "p": 2.1402560362193017e-05
+    },
+    {
+      "pair": [
+        "cap-surface=smooth",
+        "stalk-color-below-ring=buff"
+      ],
+      "E_mine": 11.914,
+      "E_val": 8.064,
+      "p": 0.0003146656221282729
+    },
+    {
+      "pair": [
+        "cap-surface=smooth",
+        "stalk-color-below-ring=gray"
+      ],
+      "E_mine": 10.304,
+      "E_val": 11.424000000000001,
+      "p": 1.09299918656328e-05
+    },
+    {
+      "pair": [
+        "class=edible",
+        "gill-color=buff"
+      ],
+      "E_mine": 57.276,
+      "E_val": 49.868,
+      "p": 2.200912497297037e-22
+    },
+    {
+      "pair": [
+        "class=edible",
+        "odor=fishy"
+      ],
+      "E_mine": 16.512000000000004,
+      "E_val": 14.796,
+      "p": 3.7512745076935914e-07
+    },
+    {
+      "pair": [
+        "class=edible",
+        "odor=foul"
+      ],
+      "E_mine": 77.39999999999999,
+      "E_val": 69.04800000000002,
+      "p": 1.0299938072258212e-30
+    },
+    {
+      "pair": [
+        "class=edible",
+        "odor=pungent"
+      ],
+      "E_mine": 5.675999999999999,
+      "E_val": 8.768,
+      "p": 0.00015563453866455047
+    },
+    {
+      "pair": [
+        "class=edible",
+        "odor=spicy"
+      ],
+      "E_mine": 18.060000000000002,
+      "E_val": 17.536,
+      "p": 2.4222109625327455e-08
+    },
+    {
+      "pair": [
+        "class=edible",
+        "ring-type=large"
+      ],
+      "E_mine": 44.892,
+      "E_val": 39.455999999999996,
+      "p": 7.319424274773382e-18
+    },
+    {
+      "pair": [
+        "class=edible",
+        "stalk-color-above-ring=brown"
+      ],
+      "E_mine": 15.996,
+      "E_val": 14.248000000000001,
+      "p": 6.48891704073716e-07
+    },
+    {
+      "pair": [
+        "class=edible",
+        "stalk-color-above-ring=buff"
+      ],
+      "E_mine": 13.932,
+      "E_val": 14.796,
+      "p": 3.7512745076935914e-07
+    },
+    {
+      "pair": [
+        "class=edible",
+        "stalk-color-below-ring=buff"
+      ],
+      "E_mine": 19.092,
+      "E_val": 13.152000000000001,
+      "p": 1.941596471211257e-06
+    },
+    {
+      "pair": [
+        "class=poisonous",
+        "odor=almond"
+      ],
+      "E_mine": 12.1,
+      "E_val": 12.656,
+      "p": 3.1883723706972138e-06
+    },
+    {
+      "pair": [
+        "class=poisonous",
+        "odor=anise"
+      ],
+      "E_mine": 9.68,
+      "E_val": 9.040000000000001,
+      "p": 0.00011857083645433882
+    },
+    {
+      "pair": [
+        "class=poisonous",
+        "population=abundant"
+      ],
+      "E_mine": 11.132,
+      "E_val": 15.82,
+      "p": 1.3472906513584356e-07
+    },
+    {
+      "pair": [
+        "class=poisonous",
+        "population=numerous"
+      ],
+      "E_mine": 14.036,
+      "E_val": 11.752,
+      "p": 7.87356194568163e-06
+    },
+    {
+      "pair": [
+        "class=poisonous",
+        "stalk-color-above-ring=gray"
+      ],
+      "E_mine": 13.068,
+      "E_val": 14.464,
+      "p": 5.228349530650326e-07
+    },
+    {
+      "pair": [
+        "class=poisonous",
+        "stalk-color-below-ring=gray"
+      ],
+      "E_mine": 15.488,
+      "E_val": 15.368000000000002,
+      "p": 2.1172025193776596e-07
+    },
+    {
+      "pair": [
+        "gill-attachment=free",
+        "stalk-color-above-ring=orange"
+      ],
+      "E_mine": 13.552,
+      "E_val": 11.688,
+      "p": 8.393944541469033e-06
+    },
+    {
+      "pair": [
+        "gill-attachment=free",
+        "stalk-color-below-ring=orange"
+      ],
+      "E_mine": 13.552,
+      "E_val": 11.688,
+      "p": 8.393944541469033e-06
+    },
+    {
+      "pair": [
+        "gill-color=black",
+        "habitat=woods"
+      ],
+      "E_mine": 6.573999999999999,
+      "E_val": 8.624,
+      "p": 0.0001797398554412956
+    },
+    {
+      "pair": [
+        "gill-color=brown",
+        "odor=foul"
+      ],
+      "E_mine": 20.7,
+      "E_val": 17.892,
+      "p": 1.6966924596878682e-08
+    },
+    {
+      "pair": [
+        "gill-color=brown",
+        "ring-type=large"
+      ],
+      "E_mine": 12.005999999999998,
+      "E_val": 10.223999999999998,
+      "p": 3.6288850958460376e-05
+    },
+    {
+      "pair": [
+        "gill-color=brown",
+        "spore-print-color=chocolate"
+      ],
+      "E_mine": 15.180000000000001,
+      "E_val": 13.489999999999998,
+      "p": 1.384737454267805e-06
+    },
+    {
+      "pair": [
+        "gill-color=brown",
+        "spore-print-color=white"
+      ],
+      "E_mine": 21.666,
+      "E_val": 18.744,
+      "p": 7.237427582279622e-09
+    },
+    {
+      "pair": [
+        "gill-color=brown",
+        "stalk-surface-above-ring=silky"
+      ],
+      "E_mine": 22.356,
+      "E_val": 19.880000000000003,
+      "p": 2.3239442199208933e-09
+    },
+    {
+      "pair": [
+        "gill-color=brown",
+        "stalk-surface-below-ring=silky"
+      ],
+      "E_mine": 22.356,
+      "E_val": 18.886,
+      "p": 6.27934601266326e-09
+    },
+    {
+      "pair": [
+        "gill-color=buff",
+        "gill-size=broad"
+      ],
+      "E_mine": 78.80999999999999,
+      "E_val": 65.15599999999999,
+      "p": 5.0478766868845277e-29
+    },
+    {
+      "pair": [
+        "gill-color=buff",
+        "gill-spacing=crowded"
+      ],
+      "E_mine": 17.982000000000003,
+      "E_val": 17.472,
+      "p": 2.5823006953529494e-08
+    },
+    {
+      "pair": [
+        "gill-color=buff",
+        "habitat=grasses"
+      ],
+      "E_mine": 31.523999999999997,
+      "E_val": 24.934,
+      "p": 1.4835472683056098e-11
+    },
+    {
+      "pair": [
+        "gill-color=buff",
+        "odor=none"
+      ],
+      "E_mine": 49.062000000000005,
+      "E_val": 42.042,
+      "p": 5.513043151959771e-19
+    },
+    {
+      "pair": [
+        "gill-color=buff",
+        "population=scattered"
+      ],
+      "E_mine": 17.316000000000003,
+      "E_val": 15.833999999999998,
+      "p": 1.3285600027128682e-07
+    },
+    {
+      "pair": [
+        "gill-color=buff",
+        "population=solitary"
+      ],
+      "E_mine": 23.088,
+      "E_val": 17.29,
+      "p": 3.0977645670112584e-08
+    },
+    {
+      "pair": [
+        "gill-color=buff",
+        "ring-type=large"
+      ],
+      "E_mine": 19.313999999999997,
+      "E_val": 13.104,
+      "p": 2.037066042076398e-06
+    },
+    {
+      "pair": [
+        "gill-color=buff",
+        "ring-type=pendant"
+      ],
+      "E_mine": 50.838,
+      "E_val": 45.5,
+      "p": 1.7362052831002947e-20
+    },
+    {
+      "pair": [
+        "gill-color=buff",
+        "spore-print-color=black"
+      ],
+      "E_mine": 24.198,
+      "E_val": 24.024,
+      "p": 3.685609907993117e-11
+    },
+    {
+      "pair": [
+        "gill-color=buff",
+        "spore-print-color=brown"
+      ],
+      "E_mine": 23.754,
+      "E_val": 23.477999999999998,
+      "p": 6.362593154412593e-11
+    },
+    {
+      "pair": [
+        "gill-color=buff",
+        "spore-print-color=chocolate"
+      ],
+      "E_mine": 24.42,
+      "E_val": 17.29,
+      "p": 3.0977645670112584e-08
+    },
+    {
+      "pair": [
+        "gill-color=buff",
+        "stalk-shape=enlarging"
+      ],
+      "E_mine": 49.506,
+      "E_val": 37.855999999999995,
+      "p": 3.6253345760857316e-17
+    },
+    {
+      "pair": [
+        "gill-color=buff",
+        "stalk-surface-below-ring=fibrous"
+      ],
+      "E_mine": 9.102,
+      "E_val": 8.553999999999998,
+      "p": 0.0001927724654582401
+    },
+    {
+      "pair": [
+        "gill-color=chocolate",
+        "spore-print-color=white"
+      ],
+      "E_mine": 12.246,
+      "E_val": 11.088000000000001,
+      "p": 1.529476415844601e-05
+    },
+    {
+      "pair": [
+        "gill-color=gray",
+        "ring-type=evanescent"
+      ],
+      "E_mine": 15.663999999999998,
+      "E_val": 14.267999999999999,
+      "p": 6.360427874528175e-07
+    },
+    {
+      "pair": [
+        "gill-color=gray",
+        "stalk-shape=tapering"
+      ],
+      "E_mine": 24.376,
+      "E_val": 23.944,
+      "p": 3.992573549823645e-11
+    },
+    {
+      "pair": [
+        "gill-color=pink",
+        "habitat=leaves"
+      ],
+      "E_mine": 12.599999999999998,
+      "E_val": 8.712,
+      "p": 0.0001645987276010448
+    },
+    {
+      "pair": [
+        "gill-color=purple",
+        "habitat=grasses"
+      ],
+      "E_mine": 5.9639999999999995,
+      "E_val": 9.863999999999999,
+      "p": 5.201387749935742e-05
+    },
+    {
+      "pair": [
+        "gill-color=purple",
+        "odor=foul"
+      ],
+      "E_mine": 6.3,
+      "E_val": 9.072000000000001,
+      "p": 0.00011483663554866321
+    },
+    {
+      "pair": [
+        "gill-color=purple",
+        "ring-type=evanescent"
+      ],
+      "E_mine": 7.476,
+      "E_val": 12.527999999999997,
+      "p": 3.623754191632276e-06
+    },
+    {
+      "pair": [
+        "gill-color=purple",
+        "spore-print-color=white"
+      ],
+      "E_mine": 6.594,
+      "E_val": 9.504,
+      "p": 7.455302058516719e-05
+    },
+    {
+      "pair": [
+        "gill-color=purple",
+        "stalk-surface-above-ring=silky"
+      ],
+      "E_mine": 6.804000000000001,
+      "E_val": 10.08,
+      "p": 4.19094172885549e-05
+    },
+    {
+      "pair": [
+        "gill-color=purple",
+        "stalk-surface-below-ring=silky"
+      ],
+      "E_mine": 6.804000000000001,
+      "E_val": 9.575999999999999,
+      "p": 6.937388903054694e-05
+    },
+    {
+      "pair": [
+        "gill-color=white",
+        "ring-type=large"
+      ],
+      "E_mine": 13.049999999999999,
+      "E_val": 11.808,
+      "p": 7.444760958499321e-06
+    },
+    {
+      "pair": [
+        "gill-size=broad",
+        "odor=fishy"
+      ],
+      "E_mine": 22.72,
+      "E_val": 19.331999999999997,
+      "p": 4.0199354164670375e-09
+    },
+    {
+      "pair": [
+        "gill-size=broad",
+        "odor=pungent"
+      ],
+      "E_mine": 7.81,
+      "E_val": 11.456,
+      "p": 1.0585769063937475e-05
+    },
+    {
+      "pair": [
+        "gill-size=broad",
+        "odor=spicy"
+      ],
+      "E_mine": 24.85,
+      "E_val": 22.912,
+      "p": 1.1205850667501569e-10
+    },
+    {
+      "pair": [
+        "gill-size=narrow",
+        "population=abundant"
+      ],
+      "E_mine": 6.67,
+      "E_val": 9.940000000000001,
+      "p": 4.820730463239874e-05
+    },
+    {
+      "pair": [
+        "gill-size=narrow",
+        "ring-number=two"
+      ],
+      "E_mine": 13.049999999999999,
+      "E_val": 9.655999999999999,
+      "p": 6.404017097651039e-05
+    },
+    {
+      "pair": [
+        "gill-size=narrow",
+        "ring-type=large"
+      ],
+      "E_mine": 25.229999999999997,
+      "E_val": 20.447999999999997,
+      "p": 1.3168807038853504e-09
+    },
+    {
+      "pair": [
+        "gill-size=narrow",
+        "stalk-color-above-ring=gray"
+      ],
+      "E_mine": 7.83,
+      "E_val": 9.088,
+      "p": 0.00011301387038667161
+    },
+    {
+      "pair": [
+        "gill-size=narrow",
+        "stalk-color-below-ring=gray"
+      ],
+      "E_mine": 9.28,
+      "E_val": 9.655999999999999,
+      "p": 6.404017097651039e-05
+    },
+    {
+      "pair": [
+        "gill-spacing=close",
+        "population=abundant"
+      ],
+      "E_mine": 19.274,
+      "E_val": 28.280000000000005,
+      "p": 5.225791182745111e-13
+    },
+    {
+      "pair": [
+        "gill-spacing=crowded",
+        "habitat=paths"
+      ],
+      "E_mine": 11.178,
+      "E_val": 12.096,
+      "p": 5.581795830083501e-06
+    },
+    {
+      "pair": [
+        "gill-spacing=crowded",
+        "odor=foul"
+      ],
+      "E_mine": 24.299999999999997,
+      "E_val": 24.192,
+      "p": 3.115644468873756e-11
+    },
+    {
+      "pair": [
+        "gill-spacing=crowded",
+        "population=solitary"
+      ],
+      "E_mine": 16.848,
+      "E_val": 18.24,
+      "p": 1.1980326390670247e-08
+    },
+    {
+      "pair": [
+        "gill-spacing=crowded",
+        "ring-type=large"
+      ],
+      "E_mine": 14.094,
+      "E_val": 13.824,
+      "p": 9.915464915201364e-07
+    },
+    {
+      "pair": [
+        "gill-spacing=crowded",
+        "spore-print-color=chocolate"
+      ],
+      "E_mine": 17.82,
+      "E_val": 18.24,
+      "p": 1.1980326390670247e-08
+    },
+    {
+      "pair": [
+        "gill-spacing=crowded",
+        "stalk-color-above-ring=pink"
+      ],
+      "E_mine": 18.306000000000004,
+      "E_val": 19.776,
+      "p": 2.578649563622669e-09
+    },
+    {
+      "pair": [
+        "gill-spacing=crowded",
+        "stalk-color-below-ring=pink"
+      ],
+      "E_mine": 20.088,
+      "E_val": 24.192,
+      "p": 3.115644468873756e-11
+    },
+    {
+      "pair": [
+        "habitat=grasses",
+        "odor=spicy"
+      ],
+      "E_mine": 9.940000000000001,
+      "E_val": 8.768,
+      "p": 0.00015563453866455047
+    },
+    {
+      "pair": [
+        "habitat=grasses",
+        "stalk-color-above-ring=gray"
+      ],
+      "E_mine": 7.667999999999999,
+      "E_val": 8.768,
+      "p": 0.00015563453866455047
+    },
+    {
+      "pair": [
+        "habitat=grasses",
+        "stalk-color-below-ring=gray"
+      ],
+      "E_mine": 9.088,
+      "E_val": 9.316,
+      "p": 8.99730839127287e-05
+    },
+    {
+      "pair": [
+        "habitat=leaves",
+        "population=solitary"
+      ],
+      "E_mine": 12.48,
+      "E_val": 8.36,
+      "p": 0.00023404433376915794
+    },
+    {
+      "pair": [
+        "habitat=leaves",
+        "spore-print-color=black"
+      ],
+      "E_mine": 13.08,
+      "E_val": 11.616,
+      "p": 9.020597359264982e-06
+    },
+    {
+      "pair": [
+        "habitat=leaves",
+        "spore-print-color=chocolate"
+      ],
+      "E_mine": 13.2,
+      "E_val": 8.36,
+      "p": 0.00023404433376915794
+    },
+    {
+      "pair": [
+        "habitat=meadows",
+        "stalk-shape=tapering"
+      ],
+      "E_mine": 9.972,
+      "E_val": 10.511999999999999,
+      "p": 2.7207986675140505e-05
+    },
+    {
+      "pair": [
+        "habitat=urban",
+        "ring-type=evanescent"
+      ],
+      "E_mine": 8.543999999999999,
+      "E_val": 9.395999999999999,
+      "p": 8.305562449465645e-05
+    },
+    {
+      "pair": [
+        "habitat=waste",
+        "ring-number=one"
+      ],
+      "E_mine": 12.684000000000001,
+      "E_val": 13.889999999999999,
+      "p": 9.282172740920687e-07
+    },
+    {
+      "pair": [
+        "habitat=waste",
+        "stalk-shape=tapering"
+      ],
+      "E_mine": 7.756000000000001,
+      "E_val": 8.759999999999998,
+      "p": 0.0001568846085865227
+    },
+    {
+      "pair": [
+        "habitat=woods",
+        "population=abundant"
+      ],
+      "E_mine": 7.958,
+      "E_val": 13.72,
+      "p": 1.1002204380606923e-06
+    },
+    {
+      "pair": [
+        "habitat=woods",
+        "population=numerous"
+      ],
+      "E_mine": 10.033999999999999,
+      "E_val": 10.192,
+      "p": 3.74688738620187e-05
+    },
+    {
+      "pair": [
+        "habitat=woods",
+        "ring-number=two"
+      ],
+      "E_mine": 15.569999999999999,
+      "E_val": 13.328000000000001,
+      "p": 1.6282577171415633e-06
+    },
+    {
+      "pair": [
+        "habitat=woods",
+        "stalk-surface-above-ring=fibrous"
+      ],
+      "E_mine": 13.147999999999998,
+      "E_val": 15.68,
+      "p": 1.5497531357028967e-07
+    },
+    {
+      "pair": [
+        "odor=almond",
+        "ring-type=evanescent"
+      ],
+      "E_mine": 8.9,
+      "E_val": 9.744,
+      "p": 5.8645483118960776e-05
+    },
+    {
+      "pair": [
+        "odor=fishy",
+        "ring-type=pendant"
+      ],
+      "E_mine": 14.656,
+      "E_val": 13.5,
+      "p": 1.3709590863840845e-06
+    },
+    {
+      "pair": [
+        "odor=fishy",
+        "stalk-shape=enlarging"
+      ],
+      "E_mine": 14.272,
+      "E_val": 11.232,
+      "p": 1.324354889425348e-05
+    },
+    {
+      "pair": [
+        "odor=foul",
+        "population=abundant"
+      ],
+      "E_mine": 6.8999999999999995,
+      "E_val": 8.820000000000002,
+      "p": 0.00014774836023203337
+    },
+    {
+      "pair": [
+        "odor=foul",
+        "ring-number=two"
+      ],
+      "E_mine": 13.5,
+      "E_val": 8.568000000000001,
+      "p": 0.0001900924547898674
+    },
+    {
+      "pair": [
+        "odor=foul",
+        "spore-print-color=black"
+      ],
+      "E_mine": 32.7,
+      "E_val": 33.264,
+      "p": 3.5779012837126324e-15
+    },
+    {
+      "pair": [
+        "odor=foul",
+        "spore-print-color=brown"
+      ],
+      "E_mine": 32.099999999999994,
+      "E_val": 32.508,
+      "p": 7.620000192116416e-15
+    },
+    {
+      "pair": [
+        "odor=foul",
+        "stalk-color-above-ring=gray"
+      ],
+      "E_mine": 8.1,
+      "E_val": 8.064,
+      "p": 0.0003146656221282729
+    },
+    {
+      "pair": [
+        "odor=foul",
+        "stalk-color-below-ring=gray"
+      ],
+      "E_mine": 9.6,
+      "E_val": 8.568000000000001,
+      "p": 0.0001900924547898674
+    },
+    {
+      "pair": [
+        "odor=none",
+        "ring-type=large"
+      ],
+      "E_mine": 38.45399999999999,
+      "E_val": 33.264,
+      "p": 3.5779012837126324e-15
+    },
+    {
+      "pair": [
+        "odor=none",
+        "stalk-color-above-ring=brown"
+      ],
+      "E_mine": 13.702,
+      "E_val": 12.012,
+      "p": 6.0709224241404345e-06
+    },
+    {
+      "pair": [
+        "odor=none",
+        "stalk-color-above-ring=buff"
+      ],
+      "E_mine": 11.934000000000001,
+      "E_val": 12.474,
+      "p": 3.824816751262784e-06
+    },
+    {
+      "pair": [
+        "odor=none",
+        "stalk-color-below-ring=buff"
+      ],
+      "E_mine": 16.354,
+      "E_val": 11.088000000000001,
+      "p": 1.529476415844601e-05
+    },
+    {
+      "pair": [
+        "odor=pungent",
+        "stalk-shape=tapering"
+      ],
+      "E_mine": 6.094,
+      "E_val": 9.344,
+      "p": 8.748878012196991e-05
+    },
+    {
+      "pair": [
+        "odor=spicy",
+        "ring-type=pendant"
+      ],
+      "E_mine": 16.03,
+      "E_val": 16.0,
+      "p": 1.1253517471925912e-07
+    },
+    {
+      "pair": [
+        "odor=spicy",
+        "spore-print-color=black"
+      ],
+      "E_mine": 7.630000000000001,
+      "E_val": 8.448,
+      "p": 0.00021432864428457053
+    },
+    {
+      "pair": [
+        "odor=spicy",
+        "spore-print-color=brown"
+      ],
+      "E_mine": 7.490000000000001,
+      "E_val": 8.256000000000002,
+      "p": 0.00025969569922067143
+    },
+    {
+      "pair": [
+        "odor=spicy",
+        "stalk-shape=enlarging"
+      ],
+      "E_mine": 15.610000000000003,
+      "E_val": 13.312,
+      "p": 1.6545193736213887e-06
+    },
+    {
+      "pair": [
+        "population=abundant",
+        "ring-type=pendant"
+      ],
+      "E_mine": 10.534,
+      "E_val": 17.5,
+      "p": 2.510999155743982e-08
+    },
+    {
+      "pair": [
+        "population=abundant",
+        "spore-print-color=white"
+      ],
+      "E_mine": 7.222,
+      "E_val": 9.240000000000002,
+      "p": 9.707759022334694e-05
+    },
+    {
+      "pair": [
+        "population=abundant",
+        "stalk-color-below-ring=pink"
+      ],
+      "E_mine": 5.704,
+      "E_val": 8.820000000000002,
+      "p": 0.00014774836023203337
+    },
+    {
+      "pair": [
+        "population=abundant",
+        "stalk-shape=enlarging"
+      ],
+      "E_mine": 10.258,
+      "E_val": 14.56,
+      "p": 4.749767412025529e-07
+    },
+    {
+      "pair": [
+        "population=abundant",
+        "stalk-surface-above-ring=silky"
+      ],
+      "E_mine": 7.452,
+      "E_val": 9.8,
+      "p": 5.5451599432176945e-05
+    },
+    {
+      "pair": [
+        "population=abundant",
+        "stalk-surface-below-ring=silky"
+      ],
+      "E_mine": 7.452,
+      "E_val": 9.31,
+      "p": 9.051454517561092e-05
+    },
+    {
+      "pair": [
+        "population=clustered",
+        "stalk-shape=tapering"
+      ],
+      "E_mine": 12.742,
+      "E_val": 14.6,
+      "p": 4.563526367903994e-07
+    },
+    {
+      "pair": [
+        "population=numerous",
+        "ring-type=evanescent"
+      ],
+      "E_mine": 10.324,
+      "E_val": 9.047999999999998,
+      "p": 0.00011762605393163001
+    },
+    {
+      "pair": [
+        "population=numerous",
+        "stalk-shape=tapering"
+      ],
+      "E_mine": 16.066000000000003,
+      "E_val": 15.183999999999997,
+      "p": 2.5449109289913123e-07
+    },
+    {
+      "pair": [
+        "population=scattered",
+        "ring-type=large"
+      ],
+      "E_mine": 13.572,
+      "E_val": 12.527999999999997,
+      "p": 3.623754191632276e-06
+    },
+    {
+      "pair": [
+        "population=scattered",
+        "stalk-color-above-ring=pink"
+      ],
+      "E_mine": 17.628,
+      "E_val": 17.921999999999997,
+      "p": 1.646547619309528e-08
+    },
+    {
+      "pair": [
+        "population=scattered",
+        "stalk-color-below-ring=pink"
+      ],
+      "E_mine": 19.344,
+      "E_val": 21.924,
+      "p": 3.009731674011466e-10
+    },
+    {
+      "pair": [
+        "population=solitary",
+        "ring-type=evanescent"
+      ],
+      "E_mine": 37.023999999999994,
+      "E_val": 33.06,
+      "p": 4.387573737465409e-15
+    },
+    {
+      "pair": [
+        "ring-number=two",
+        "spore-print-color=black"
+      ],
+      "E_mine": 9.809999999999999,
+      "E_val": 8.976,
+      "p": 0.0001264074674587642
+    },
+    {
+      "pair": [
+        "ring-number=two",
+        "spore-print-color=brown"
+      ],
+      "E_mine": 9.629999999999999,
+      "E_val": 8.772,
+      "p": 0.00015501324392775868
+    },
+    {
+      "pair": [
+        "ring-number=two",
+        "stalk-color-below-ring=pink"
+      ],
+      "E_mine": 11.16,
+      "E_val": 8.568000000000001,
+      "p": 0.0001900924547898674
+    },
+    {
+      "pair": [
+        "ring-number=two",
+        "stalk-shape=tapering"
+      ],
+      "E_mine": 24.93,
+      "E_val": 19.855999999999998,
+      "p": 2.380393563782855e-09
+    },
+    {
+      "pair": [
+        "ring-type=evanescent",
+        "spore-print-color=chocolate"
+      ],
+      "E_mine": 39.160000000000004,
+      "E_val": 33.06,
+      "p": 4.387573737465409e-15
+    },
+    {
+      "pair": [
+        "ring-type=evanescent",
+        "stalk-color-above-ring=brown"
+      ],
+      "E_mine": 11.036,
+      "E_val": 9.047999999999998,
+      "p": 0.00011762605393163001
+    },
+    {
+      "pair": [
+        "ring-type=evanescent",
+        "stalk-color-above-ring=buff"
+      ],
+      "E_mine": 9.611999999999998,
+      "E_val": 9.395999999999999,
+      "p": 8.305562449465645e-05
+    },
+    {
+      "pair": [
+        "ring-type=evanescent",
+        "stalk-color-above-ring=gray"
+      ],
+      "E_mine": 9.611999999999998,
+      "E_val": 11.136,
+      "p": 1.4577956484796956e-05
+    },
+    {
+      "pair": [
+        "ring-type=evanescent",
+        "stalk-color-below-ring=buff"
+      ],
+      "E_mine": 13.171999999999999,
+      "E_val": 8.352,
+      "p": 0.0002359241978697823
+    },
+    {
+      "pair": [
+        "ring-type=evanescent",
+        "stalk-color-below-ring=gray"
+      ],
+      "E_mine": 11.392,
+      "E_val": 11.832,
+      "p": 7.268213736346476e-06
+    },
+    {
+      "pair": [
+        "ring-type=large",
+        "spore-print-color=black"
+      ],
+      "E_mine": 18.966,
+      "E_val": 19.008,
+      "p": 5.558152878372362e-09
+    },
+    {
+      "pair": [
+        "ring-type=large",
+        "spore-print-color=brown"
+      ],
+      "E_mine": 18.618,
+      "E_val": 18.576,
+      "p": 8.56141805399083e-09
+    },
+    {
+      "pair": [
+        "ring-type=large",
+        "spore-print-color=white"
+      ],
+      "E_mine": 27.317999999999998,
+      "E_val": 19.008,
+      "p": 5.558152878372362e-09
+    },
+    {
+      "pair": [
+        "ring-type=large",
+        "stalk-color-above-ring=white"
+      ],
+      "E_mine": 49.416,
+      "E_val": 41.18399999999999,
+      "p": 1.300217650470805e-18
+    },
+    {
+      "pair": [
+        "ring-type=large",
+        "stalk-color-below-ring=white"
+      ],
+      "E_mine": 44.544,
+      "E_val": 39.312,
+      "p": 8.453086778487257e-18
+    },
+    {
+      "pair": [
+        "ring-type=large",
+        "stalk-shape=tapering"
+      ],
+      "E_mine": 48.198,
+      "E_val": 42.047999999999995,
+      "p": 5.48006392965258e-19
+    },
+    {
+      "pair": [
+        "ring-type=large",
+        "stalk-surface-above-ring=smooth"
+      ],
+      "E_mine": 52.199999999999996,
+      "E_val": 45.936,
+      "p": 1.1226611119154088e-20
+    },
+    {
+      "pair": [
+        "ring-type=large",
+        "stalk-surface-below-ring=smooth"
+      ],
+      "E_mine": 49.416,
+      "E_val": 43.775999999999996,
+      "p": 9.734749045222193e-20
+    },
+    {
+      "pair": [
+        "ring-type=pendant",
+        "stalk-color-above-ring=brown"
+      ],
+      "E_mine": 14.198,
+      "E_val": 13.0,
+      "p": 2.2603294069810542e-06
+    },
+    {
+      "pair": [
+        "ring-type=pendant",
+        "stalk-color-above-ring=buff"
+      ],
+      "E_mine": 12.366,
+      "E_val": 13.5,
+      "p": 1.3709590863840845e-06
+    },
+    {
+      "pair": [
+        "ring-type=pendant",
+        "stalk-color-below-ring=brown"
+      ],
+      "E_mine": 12.366,
+      "E_val": 10.0,
+      "p": 4.5399929762484854e-05
+    },
+    {
+      "pair": [
+        "ring-type=pendant",
+        "stalk-color-below-ring=buff"
+      ],
+      "E_mine": 16.945999999999998,
+      "E_val": 12.0,
+      "p": 6.14421235332821e-06
+    },
+    {
+      "pair": [
+        "spore-print-color=black",
+        "stalk-surface-above-ring=silky"
+      ],
+      "E_mine": 35.316,
+      "E_val": 36.96000000000001,
+      "p": 8.88128790557113e-17
+    },
+    {
+      "pair": [
+        "spore-print-color=black",
+        "stalk-surface-below-ring=silky"
+      ],
+      "E_mine": 35.316,
+      "E_val": 35.112,
+      "p": 5.637053432278663e-16
+    },
+    {
+      "pair": [
+        "spore-print-color=brown",
+        "stalk-surface-above-ring=silky"
+      ],
+      "E_mine": 34.668,
+      "E_val": 36.120000000000005,
+      "p": 2.0572322015750343e-16
+    },
+    {
+      "pair": [
+        "spore-print-color=brown",
+        "stalk-surface-below-ring=silky"
+      ],
+      "E_mine": 34.668,
+      "E_val": 34.31400000000001,
+      "p": 1.2520427217643066e-15
+    },
+    {
+      "pair": [
+        "spore-print-color=white",
+        "stalk-color-above-ring=gray"
+      ],
+      "E_mine": 8.478,
+      "E_val": 8.448,
+      "p": 0.00021432864428457053
+    },
+    {
+      "pair": [
+        "spore-print-color=white",
+        "stalk-color-below-ring=gray"
+      ],
+      "E_mine": 10.048,
+      "E_val": 8.976,
+      "p": 0.0001264074674587642
+    },
+    {
+      "pair": [
+        "stalk-color-above-ring=brown",
+        "stalk-color-below-ring=white"
+      ],
+      "E_mine": 15.872,
+      "E_val": 14.196,
+      "p": 6.835267805894141e-07
+    },
+    {
+      "pair": [
+        "stalk-color-above-ring=brown",
+        "stalk-shape=tapering"
+      ],
+      "E_mine": 17.174000000000003,
+      "E_val": 15.183999999999997,
+      "p": 2.5449109289913123e-07
+    },
+    {
+      "pair": [
+        "stalk-color-above-ring=brown",
+        "stalk-surface-above-ring=smooth"
+      ],
+      "E_mine": 18.599999999999998,
+      "E_val": 16.587999999999997,
+      "p": 6.250620532078128e-08
+    },
+    {
+      "pair": [
+        "stalk-color-above-ring=brown",
+        "stalk-surface-below-ring=smooth"
+      ],
+      "E_mine": 17.607999999999997,
+      "E_val": 15.808,
+      "p": 1.3635555332882012e-07
+    },
+    {
+      "pair": [
+        "stalk-color-above-ring=buff",
+        "stalk-color-below-ring=white"
+      ],
+      "E_mine": 13.824,
+      "E_val": 14.742,
+      "p": 3.959412481327458e-07
+    },
+    {
+      "pair": [
+        "stalk-color-above-ring=buff",
+        "stalk-shape=tapering"
+      ],
+      "E_mine": 14.958,
+      "E_val": 15.767999999999997,
+      "p": 1.4192032902560114e-07
+    },
+    {
+      "pair": [
+        "stalk-color-above-ring=buff",
+        "stalk-surface-above-ring=smooth"
+      ],
+      "E_mine": 16.2,
+      "E_val": 17.226000000000003,
+      "p": 3.302503258043417e-08
+    },
+    {
+      "pair": [
+        "stalk-color-above-ring=buff",
+        "stalk-surface-below-ring=smooth"
+      ],
+      "E_mine": 15.335999999999999,
+      "E_val": 16.416,
+      "p": 7.42372344978088e-08
+    },
+    {
+      "pair": [
+        "stalk-color-above-ring=gray",
+        "stalk-shape=enlarging"
+      ],
+      "E_mine": 12.042,
+      "E_val": 13.312,
+      "p": 1.6545193736213887e-06
+    },
+    {
+      "pair": [
+        "stalk-color-above-ring=gray",
+        "stalk-surface-above-ring=silky"
+      ],
+      "E_mine": 8.748000000000001,
+      "E_val": 8.96,
+      "p": 0.0001284462537343878
+    },
+    {
+      "pair": [
+        "stalk-color-above-ring=gray",
+        "stalk-surface-below-ring=silky"
+      ],
+      "E_mine": 8.748000000000001,
+      "E_val": 8.512,
+      "p": 0.00020104133988157045
+    },
+    {
+      "pair": [
+        "stalk-color-above-ring=orange",
+        "veil-color=white"
+      ],
+      "E_mine": 13.608,
+      "E_val": 11.688,
+      "p": 8.393944541469033e-06
+    },
+    {
+      "pair": [
+        "stalk-color-above-ring=pink",
+        "stalk-surface-above-ring=fibrous"
+      ],
+      "E_mine": 8.588000000000001,
+      "E_val": 8.239999999999998,
+      "p": 0.0002638842494547184
+    },
+    {
+      "pair": [
+        "stalk-color-above-ring=pink",
+        "stalk-surface-below-ring=fibrous"
+      ],
+      "E_mine": 9.266,
+      "E_val": 9.682,
+      "p": 6.239658572695778e-05
+    },
+    {
+      "pair": [
+        "stalk-color-above-ring=white",
+        "stalk-color-below-ring=buff"
+      ],
+      "E_mine": 21.016,
+      "E_val": 13.728,
+      "p": 1.0914537879122194e-06
+    },
+    {
+      "pair": [
+        "stalk-color-below-ring=brown",
+        "stalk-shape=tapering"
+      ],
+      "E_mine": 14.958,
+      "E_val": 11.68,
+      "p": 8.46136542174425e-06
+    },
+    {
+      "pair": [
+        "stalk-color-below-ring=buff",
+        "stalk-shape=tapering"
+      ],
+      "E_mine": 20.498,
+      "E_val": 14.015999999999998,
+      "p": 8.183301298803997e-07
+    },
+    {
+      "pair": [
+        "stalk-color-below-ring=buff",
+        "stalk-surface-above-ring=smooth"
+      ],
+      "E_mine": 22.199999999999996,
+      "E_val": 15.312000000000001,
+      "p": 2.2391484804951327e-07
+    },
+    {
+      "pair": [
+        "stalk-color-below-ring=buff",
+        "stalk-surface-below-ring=smooth"
+      ],
+      "E_mine": 21.016,
+      "E_val": 14.592,
+      "p": 4.600181001892001e-07
+    },
+    {
+      "pair": [
+        "stalk-color-below-ring=gray",
+        "stalk-shape=enlarging"
+      ],
+      "E_mine": 14.272,
+      "E_val": 14.144,
+      "p": 7.200105300311436e-07
+    },
+    {
+      "pair": [
+        "stalk-color-below-ring=gray",
+        "stalk-surface-above-ring=silky"
+      ],
+      "E_mine": 10.368,
+      "E_val": 9.520000000000003,
+      "p": 7.336966435050683e-05
+    },
+    {
+      "pair": [
+        "stalk-color-below-ring=gray",
+        "stalk-surface-below-ring=silky"
+      ],
+      "E_mine": 10.368,
+      "E_val": 9.044000000000002,
+      "p": 0.0001180975004117211
+    },
+    {
+      "pair": [
+        "stalk-color-below-ring=orange",
+        "veil-color=white"
+      ],
+      "E_mine": 13.608,
+      "E_val": 11.688,
+      "p": 8.393944541469033e-06
+    },
+    {
+      "pair": [
+        "stalk-color-below-ring=pink",
+        "stalk-surface-above-ring=fibrous"
+      ],
+      "E_mine": 9.424,
+      "E_val": 10.08,
+      "p": 4.19094172885549e-05
+    },
+    {
+      "pair": [
+        "stalk-color-below-ring=pink",
+        "stalk-surface-below-ring=fibrous"
+      ],
+      "E_mine": 10.168,
+      "E_val": 11.844000000000001,
+      "p": 7.181516395918472e-06
+    },
+    {
+      "pair": [
+        "stalk-shape=tapering",
+        "stalk-surface-below-ring=scaly"
+      ],
+      "E_mine": 7.202,
+      "E_val": 9.344,
+      "p": 8.748878012196991e-05
+    },
+    {
+      "pair": [
+        "stalk-surface-above-ring=fibrous",
+        "stalk-surface-below-ring=silky"
+      ],
+      "E_mine": 12.312,
+      "E_val": 10.64,
+      "p": 2.393903901584477e-05
+    },
+    {
+      "pair": [
+        "stalk-surface-above-ring=silky",
+        "stalk-surface-below-ring=fibrous"
+      ],
+      "E_mine": 13.284,
+      "E_val": 13.160000000000002,
+      "p": 1.9261256651765813e-06
+    }
+  ]
+}

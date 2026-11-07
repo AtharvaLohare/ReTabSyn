@@ -1,12 +1,13 @@
-# Dataset card: mushroom -- a candidate study dataset (DRAFT, 2026-10-28; status.md §2.26).
+# Dataset card: mushroom -- a study dataset (drafted 2026-10-28, status.md §2.26).
 #
-# DRAFT: profiling and smoke tests only (§13 G10). UCI Mushroom, id 73 (Schlimmer
-# 1981), CC BY 4.0: 23 species of gilled mushrooms, every column categorical, and the
-# standard benchmark of association-rule mining. Values are the UCI one-letter codes.
-# The decisions marked DECIDE are the user's before the card is CONFIRMED.
+# UCI Mushroom, id 73 (Schlimmer 1981), CC BY 4.0: 23 species of gilled mushrooms, every
+# column categorical, and the standard benchmark of association-rule mining.
+# CONFIRMED (2026-11-07): the user asked for two more datasets ("can we start the run for
+# two new most suitable datasets"); the two decisions left open in the draft were taken as
+# recommended (codes written as words; stalk-root dropped).
 name: mushroom
 role: study
-status: DRAFT
+status: CONFIRMED
 
 source:
   files:
@@ -23,7 +24,29 @@ source:
   na_values: ["?"]
   value_fixes:
     - {column: class, map: {e: edible, p: poisonous}}   # the UCI words, not one-letter codes
-    # DECIDE: map every feature's one-letter codes to their UCI words too (agaricus-lepiota.names)
+    # decided: every feature's one-letter codes written as the words of agaricus-lepiota.names
+    # (bruises t/f as yes/no)
+    - {column: cap-shape, map: {b: "bell", c: "conical", x: "convex", f: "flat", k: "knobbed", s: "sunken"}}
+    - {column: cap-surface, map: {f: "fibrous", g: "grooves", y: "scaly", s: "smooth"}}
+    - {column: cap-color, map: {n: "brown", b: "buff", c: "cinnamon", g: "gray", r: "green", p: "pink", u: "purple", e: "red", w: "white", y: "yellow"}}
+    - {column: bruises, map: {t: "yes", f: "no"}}
+    - {column: odor, map: {a: "almond", l: "anise", c: "creosote", y: "fishy", f: "foul", m: "musty", n: "none", p: "pungent", s: "spicy"}}
+    - {column: gill-attachment, map: {a: "attached", d: "descending", f: "free", n: "notched"}}
+    - {column: gill-spacing, map: {c: "close", w: "crowded", d: "distant"}}
+    - {column: gill-size, map: {b: "broad", n: "narrow"}}
+    - {column: gill-color, map: {k: "black", n: "brown", b: "buff", h: "chocolate", g: "gray", r: "green", o: "orange", p: "pink", u: "purple", e: "red", w: "white", y: "yellow"}}
+    - {column: stalk-shape, map: {e: "enlarging", t: "tapering"}}
+    - {column: stalk-surface-above-ring, map: {f: "fibrous", y: "scaly", k: "silky", s: "smooth"}}
+    - {column: stalk-surface-below-ring, map: {f: "fibrous", y: "scaly", k: "silky", s: "smooth"}}
+    - {column: stalk-color-above-ring, map: {n: "brown", b: "buff", c: "cinnamon", g: "gray", o: "orange", p: "pink", e: "red", w: "white", y: "yellow"}}
+    - {column: stalk-color-below-ring, map: {n: "brown", b: "buff", c: "cinnamon", g: "gray", o: "orange", p: "pink", e: "red", w: "white", y: "yellow"}}
+    - {column: veil-type, map: {p: "partial", u: "universal"}}
+    - {column: veil-color, map: {n: "brown", o: "orange", w: "white", y: "yellow"}}
+    - {column: ring-number, map: {n: "none", o: "one", t: "two"}}
+    - {column: ring-type, map: {c: "cobwebby", e: "evanescent", f: "flaring", l: "large", n: "none", p: "pendant", s: "sheathing", z: "zone"}}
+    - {column: spore-print-color, map: {k: "black", n: "brown", b: "buff", h: "chocolate", r: "green", o: "orange", u: "purple", w: "white", y: "yellow"}}
+    - {column: population, map: {a: "abundant", c: "clustered", n: "numerous", s: "scattered", v: "several", y: "solitary"}}
+    - {column: habitat, map: {g: "grasses", l: "leaves", m: "meadows", p: "paths", u: "urban", w: "waste", d: "woods"}}
 
 columns: [cap-shape, cap-surface, cap-color, bruises, odor, gill-attachment, gill-spacing,
           gill-size, gill-color, stalk-shape, stalk-root, stalk-surface-above-ring,
@@ -41,7 +64,7 @@ types:
 target_type: binary
 positive_class: "poisonous"
 target_classes: null
-drop_columns: [stalk-root]  # DECIDE: its 2,480 "?" would otherwise drop 31% of the rows
+drop_columns: [stalk-root]  # decided: its 2,480 "?" would otherwise drop 31% of the rows
 transaction_exclude: []
 text_codes: []
 

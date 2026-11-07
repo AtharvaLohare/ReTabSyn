@@ -1,0 +1,130 @@
+{
+  "dataset": "mushroom",
+  "seed": 1,
+  "card_status": "CONFIRMED",
+  "card_sha256": "6f64f867e12b04f70b7232dac65c15307df273773a47c99c3a7bd597e8a48a85",
+  "rows": {
+    "train": 1000,
+    "mining": 500,
+    "validation": 500
+  },
+  "transaction_columns": [
+    "cap-shape",
+    "cap-surface",
+    "cap-color",
+    "bruises",
+    "odor",
+    "gill-attachment",
+    "gill-spacing",
+    "gill-size",
+    "gill-color",
+    "stalk-shape",
+    "stalk-surface-above-ring",
+    "stalk-surface-below-ring",
+    "stalk-color-above-ring",
+    "stalk-color-below-ring",
+    "veil-color",
+    "ring-number",
+    "ring-type",
+    "spore-print-color",
+    "population",
+    "habitat",
+    "class"
+  ],
+  "near_constant_excluded": {
+    "veil-type": 1.0
+  },
+  "vocabulary_size": 106,
+  "counts": {
+    "candidates": 6515,
+    "validated": 4000,
+    "hard": 1453,
+    "soft": 2547,
+    "soft_after_duplicate_removal": 1677,
+    "target": 861,
+    "heldout": 816,
+    "forbidden": 215
+  },
+  "consequent_columns": {
+    "target": {
+      "cap-color": 31,
+      "cap-shape": 1,
+      "cap-surface": 23,
+      "gill-spacing": 56,
+      "population": 86,
+      "ring-number": 7,
+      "ring-type": 230,
+      "stalk-color-below-ring": 55,
+      "stalk-shape": 115,
+      "stalk-surface-above-ring": 126,
+      "stalk-surface-below-ring": 131
+    },
+    "heldout": {
+      "bruises": 116,
+      "gill-attachment": 1,
+      "gill-color": 97,
+      "gill-size": 120,
+      "habitat": 112,
+      "odor": 176,
+      "spore-print-color": 155,
+      "stalk-color-above-ring": 39
+    }
+  },
+  "soft_target_range": [
+    0.4166666666666667,
+    0.9797979797979798
+  ],
+  "gate1": {
+    "count": 1974,
+    "min_rules": 20,
+    "target_range": [
+      0.6,
+      0.97
+    ],
+    "passes": true
+  },
+  "settings": {
+    "itemizer": {
+      "n_bins": 5,
+      "point_mass_share": 0.2,
+      "near_constant_share": 0.99
+    },
+    "mining": {
+      "min_support": 0.02,
+      "max_lhs": 2,
+      "min_conf": 0.5,
+      "min_lift": 1.2,
+      "min_improvement": 0.02,
+      "explore_alpha": 0.05
+    },
+    "validation": {
+      "alpha": 0.05,
+      "method": "holm"
+    },
+    "groups": {
+      "hard_threshold": 0.98,
+      "max_jaccard": 0.8,
+      "frac_target": 0.6
+    },
+    "forbidden": {
+      "min_expected": 5.0,
+      "alpha": 0.05
+    },
+    "gate1": {
+      "min_rules": 20,
+      "target_range": [
+        0.6,
+        0.97
+      ]
+    },
+    "metrics": {
+      "soft_max": 0.97,
+      "high_min": 0.7,
+      "hardening_threshold": 0.99
+    },
+    "rake": {
+      "iters": 200,
+      "tol": 0.0001
+    }
+  }
+}

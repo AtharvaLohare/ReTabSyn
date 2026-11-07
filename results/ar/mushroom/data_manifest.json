@@ -1,0 +1,224 @@
+{
+  "dataset": "mushroom",
+  "card_sha256": "6f64f867e12b04f70b7232dac65c15307df273773a47c99c3a7bd597e8a48a85",
+  "card_status": "CONFIRMED",
+  "git": {
+    "commit": "0393abf22bce99b895f58cfb55519910bf387a1e",
+    "dirty": true,
+    "branch": "exp/ar-v2"
+  },
+  "command": [
+    "/u/student/2023/es23btech11010/.conda/envs/retabsyn_ar/bin/python",
+    "/u/student/2023/es23btech11010/ReTabSyn/assoc/prepare_data.py",
+    "--dataset",
+    "mushroom",
+    "--seeds",
+    "0",
+    "1",
+    "2"
+  ],
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "smoke": false,
+    "card": "/u/student/2023/es23btech11010/ReTabSyn/configs/ar/datasets/mushroom.yaml",
+    "split": {
+      "test_size": 0.2,
+      "random_state": 42,
+      "n_train": 1000
+    },
+    "verify_sha256": true
+  },
+  "inputs": {
+    "datasets/mushroom/data/mushroom.zip": "face32f32647e0d939f6233f36dd30dd5d619ae9f3f9b8e10bea4ac7e1f60b1a"
+  },
+  "env_lock_sha256": "a5a42cb62820e3cb5b910b45bac72dde8e4d39ab81ae1506a904039aeef9b672",
+  "versions": {
+    "python": "3.10.21",
+    "platform": "Linux-5.15.0-168-generic-x86_64-with-glibc2.35",
+    "torch": "2.6.0+cu118",
+    "transformers": "4.48.0",
+    "trl": "0.13.0",
+    "be-great": "0.0.9",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  },
+  "slurm": {
+    "job_id": null,
+    "array_task_id": null,
+    "node": "slurm-login00",
+    "gpu": null
+  },
+  "seeds": {
+    "seed_all": {
+      "python": 0,
+      "pythonhashseed": 0,
+      "numpy": 0,
+      "torch": 0
+    },
+    "data_seeds": [
+      0,
+      1,
+      2
+    ],
+    "split_random_state": 42
+  },
+  "started": "2026-11-07T11:22:47+0530",
+  "finished": "2026-11-07T11:22:50+0530",
+  "duration_s": 2.966,
+  "outputs": [
+    {
+      "path": "runs/mushroom/data/clean.csv",
+      "sha256": "2633ca1ee57b147ffebf309bbd7f8956911fd823f72d044c607c7df249e5b819",
+      "rows": 8124,
+      "bytes": 1160675
+    },
+    {
+      "path": "runs/mushroom/data/test.csv",
+      "sha256": "6eae4db506a7ea751fb21d687194ee94aeb8addf6d5310f77b8a205c90ab9188",
+      "rows": 1625,
+      "bytes": 232344
+    },
+    {
+      "path": "runs/mushroom/data/s0/mushroom_n1000_s0.csv",
+      "sha256": "0040e6ec9f258f75b528d9d43e548835e689d340e1dd6f65383221a20c849e11",
+      "rows": 1000,
+      "bytes": 149172
+    },
+    {
+      "path": "runs/mushroom/data/s0/mine_idx.json",
+      "sha256": "01875fdb79cecb35e99718b2b8922b76ba8870424627a3d4bd8b2059d4752f39",
+      "rows": 500,
+      "bytes": 3447
+    },
+    {
+      "path": "runs/mushroom/data/s0/val_idx.json",
+      "sha256": "ff34c52300e4dcd140fdb19278c6947f2666d1894404818d75e0e8dbe6340a79",
+      "rows": 500,
+      "bytes": 3449
+    },
+    {
+      "path": "runs/mushroom/data/s1/mushroom_n1000_s1.csv",
+      "sha256": "03082734e0bd4ff9770346c05168e04244d972355a58893e90503f90cc3b654f",
+      "rows": 1000,
+      "bytes": 149228
+    },
+    {
+      "path": "runs/mushroom/data/s1/mine_idx.json",
+      "sha256": "41d0004d5da53a5fb9730f64425429440f2dbd709afe7f75f18f8ede8f8c2d79",
+      "rows": 500,
+      "bytes": 3456
+    },
+    {
+      "path": "runs/mushroom/data/s1/val_idx.json",
+      "sha256": "4d5d2928493290ea504eae45ef9629dea9a7561569b5db51520184c841efb398",
+      "rows": 500,
+      "bytes": 3440
+    },
+    {
+      "path": "runs/mushroom/data/s2/mushroom_n1000_s2.csv",
+      "sha256": "5fbb1f19f1954d44de171f54e5eb2fe2e5b785a282b05f8c8e19355a2ca5c771",
+      "rows": 1000,
+      "bytes": 148884
+    },
+    {
+      "path": "runs/mushroom/data/s2/mine_idx.json",
+      "sha256": "882b5aaa2fbd1b8b6311a3cd81cec8453c290d6aea50bd6ccd8e8e22fc48a019",
+      "rows": 500,
+      "bytes": 3440
+    },
+    {
+      "path": "runs/mushroom/data/s2/val_idx.json",
+      "sha256": "3c2906f070a67a9bc36b0f5f4d9254023e276c5da1c6ab2b6deefe89567d30b0",
+      "rows": 500,
+      "bytes": 3456
+    }
+  ],
+  "data": {
+    "counts": {
+      "raw_rows": 8124,
+      "rows_with_na": 0,
+      "rows_dropped_by_target_classes": 0,
+      "clean_rows": 8124,
+      "class_counts": {
+        "edible": 4208,
+        "poisonous": 3916
+      },
+      "pool_rows": 6499,
+      "test_rows": 1625
+    },
+    "per_seed": {
+      "0": {
+        "train_rows": 1000,
+        "mining_rows": 500,
+        "validation_rows": 500,
+        "train_file": "s0/mushroom_n1000_s0.csv"
+      },
+      "1": {
+        "train_rows": 1000,
+        "mining_rows": 500,
+        "validation_rows": 500,
+        "train_file": "s1/mushroom_n1000_s1.csv"
+      },
+      "2": {
+        "train_rows": 1000,
+        "mining_rows": 500,
+        "validation_rows": 500,
+        "train_file": "s2/mushroom_n1000_s2.csv"
+      }
+    },
+    "columns": [
+      "cap-shape",
+      "cap-surface",
+      "cap-color",
+      "bruises",
+      "odor",
+      "gill-attachment",
+      "gill-spacing",
+      "gill-size",
+      "gill-color",
+      "stalk-shape",
+      "stalk-surface-above-ring",
+      "stalk-surface-below-ring",
+      "stalk-color-above-ring",
+      "stalk-color-below-ring",
+      "veil-type",
+      "veil-color",
+      "ring-number",
+      "ring-type",
+      "spore-print-color",
+      "population",
+      "habitat",
+      "class"
+    ],
+    "dtypes": {
+      "cap-shape": "object",
+      "cap-surface": "object",
+      "cap-color": "object",
+      "bruises": "object",
+      "odor": "object",
+      "gill-attachment": "object",
+      "gill-spacing": "object",
+      "gill-size": "object",
+      "gill-color": "object",
+      "stalk-shape": "object",
+      "stalk-surface-above-ring": "object",
+      "stalk-surface-below-ring": "object",
+      "stalk-color-above-ring": "object",
+      "stalk-color-below-ring": "object",
+      "veil-type": "object",
+      "veil-color": "object",
+      "ring-number": "object",
+      "ring-type": "object",
+      "spore-print-color": "object",
+      "population": "object",
+      "habitat": "object",
+      "class": "object"
+    },
+    "label": "ACTUAL (data preparation)"
+  }
+}
