@@ -1,0 +1,61 @@
+{
+  "numeric_columns": [
+    "LIMIT_BAL",
+    "AGE"
+  ],
+  "transaction_exclude": [],
+  "near_constant_excluded": {},
+  "columns": [
+    "LIMIT_BAL",
+    "SEX",
+    "EDUCATION",
+    "MARRIAGE",
+    "AGE",
+    "PAY_0",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "default_next_month"
+  ],
+  "settings": {
+    "n_bins": 5,
+    "point_mass_share": 0.2,
+    "near_constant_share": 0.99
+  },
+  "bins": {
+    "LIMIT_BAL": {
+      "mode": null,
+      "inner_edges": [
+        50000.0,
+        100000.0,
+        180000.0,
+        260000.0
+      ],
+      "labels": [
+        "LIMIT_BAL=<50000",
+        "LIMIT_BAL=[50000,100000)",
+        "LIMIT_BAL=[100000,180000)",
+        "LIMIT_BAL=[180000,260000)",
+        "LIMIT_BAL=>=260000"
+      ]
+    },
+    "AGE": {
+      "mode": null,
+      "inner_edges": [
+        27.0,
+        31.0,
+        37.0,
+        44.0
+      ],
+      "labels": [
+        "AGE=<27",
+        "AGE=[27,31)",
+        "AGE=[31,37)",
+        "AGE=[37,44)",
+        "AGE=>=44"
+      ]
+    }
+  }
+}

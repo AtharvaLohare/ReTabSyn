@@ -213,6 +213,18 @@ DRAFT cards may be used only for profiling and smoke tests.
   All under `results/ar/<d>_n6000/rules/`.
 - mushroom has no 6,000-row arm: it is replaced by credit_default (status.md §7, 2026-11-07).
 
+### 2.12 credit_default and credit_default_n6000: Default of Credit Card Clients (replaces mushroom, 2026-11-07)
+- **Status:** CONFIRMED on 2026-11-07. The user chose it to replace mushroom ("Replace with Credit Default"); the column choices are the recommended defaults, taken as for hotel. Binding.
+- **Source:** UCI id 350 (Yeh and Lien 2009), via the OpenML copy id 42477 (CC0, md5 as OpenML lists it), because UCI's file is .xls. Converted once by `configs/ar/datasets/sources/credit_default.py`, which renames the columns to UCI's names and writes integers. CSV sha256 `84ba892a...0248`.
+- **Values:**
+  - 30,000 rows, no missing values; target `default_next_month`, "yes" 6,636 / "no" 23,364.
+  - Codes are written as words. For the repayment status, -2 and 0 are not in UCI's documentation and are read as "No-consumption" and "Revolving".
+  - Dropped: ID and the 12 bill and payment amounts. Kept: 12 columns (credit limit, sex, education, marriage, age, six repayment-status columns, the target).
+  - credit_default_n6000 is the same card with `n_train: 6000, n_aug: 0`; the two arms have byte-identical test splits.
+- **Rules (ACTUAL rule mining, 2026-11-07), target / held-out, Gate 1:**
+  - credit_default: 471 / 189, 294 / 494, 455 / 227; PASS 723 / 783 / 745.
+  - credit_default_n6000: 515 / 276, 473 / 349, 375 / 377; PASS 759 / 794 / 767.
+
 ## 3. Datasets chosen for this build
 
 Decided by the user on 2026-10-11 (Prompt 1; `status.md` §6 Q10, §7). Order:

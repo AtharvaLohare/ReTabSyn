@@ -1,0 +1,109 @@
+{
+  "dataset": "credit_default",
+  "seed": 1,
+  "card_status": "CONFIRMED",
+  "card_sha256": "fa802d8330a26b540994a024e22d591957c465abdf5d49f9f01fa6bbf9003410",
+  "rows": {
+    "train": 1000,
+    "mining": 500,
+    "validation": 500
+  },
+  "transaction_columns": [
+    "LIMIT_BAL",
+    "SEX",
+    "EDUCATION",
+    "MARRIAGE",
+    "AGE",
+    "PAY_0",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "default_next_month"
+  ],
+  "near_constant_excluded": {},
+  "vocabulary_size": 74,
+  "counts": {
+    "candidates": 1275,
+    "validated": 915,
+    "hard": 20,
+    "soft": 895,
+    "soft_after_duplicate_removal": 788,
+    "target": 294,
+    "heldout": 494,
+    "forbidden": 15
+  },
+  "consequent_columns": {
+    "target": {
+      "AGE": 3,
+      "EDUCATION": 2,
+      "MARRIAGE": 14,
+      "PAY_2": 143,
+      "PAY_5": 132
+    },
+    "heldout": {
+      "PAY_0": 117,
+      "PAY_3": 131,
+      "PAY_4": 138,
+      "PAY_6": 108
+    }
+  },
+  "soft_target_range": [
+    0.4297520661157025,
+    0.9743589743589743
+  ],
+  "gate1": {
+    "count": 783,
+    "min_rules": 20,
+    "target_range": [
+      0.6,
+      0.97
+    ],
+    "passes": true
+  },
+  "settings": {
+    "itemizer": {
+      "n_bins": 5,
+      "point_mass_share": 0.2,
+      "near_constant_share": 0.99
+    },
+    "mining": {
+      "min_support": 0.02,
+      "max_lhs": 2,
+      "min_conf": 0.5,
+      "min_lift": 1.2,
+      "min_improvement": 0.02,
+      "explore_alpha": 0.05
+    },
+    "validation": {
+      "alpha": 0.05,
+      "method": "holm"
+    },
+    "groups": {
+      "hard_threshold": 0.98,
+      "max_jaccard": 0.8,
+      "frac_target": 0.6
+    },
+    "forbidden": {
+      "min_expected": 5.0,
+      "alpha": 0.05
+    },
+    "gate1": {
+      "min_rules": 20,
+      "target_range": [
+        0.6,
+        0.97
+      ]
+    },
+    "metrics": {
+      "soft_max": 0.97,
+      "high_min": 0.7,
+      "hardening_threshold": 0.99
+    },
+    "rake": {
+      "iters": 200,
+      "tol": 0.0001
+    }
+  }
+}

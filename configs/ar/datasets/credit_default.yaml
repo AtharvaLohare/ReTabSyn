@@ -1,0 +1,74 @@
+# Default of Credit Card Clients (Yeh and Lien, Expert Systems with Applications 36(2):2473-2480,
+# 2009; UCI id 350, CC BY 4.0): 30,000 credit-card holders of a Taiwanese bank, April-September
+# 2005. UCI ships it as .xls, which the reader cannot open, so the OpenML copy (id 42477, CC0, the
+# same 30,000 rows, md5 4efbcc48d388c8cff428950006198b4e as OpenML lists it) is converted once to
+# CSV by configs/ar/datasets/sources/credit_default.py, which only renames the columns to UCI's
+# names and writes the values as integers.
+#   ARFF sha256 6b621ff9f006c875dcda4ea4163db3574773caa89f06bb36b81973af8062a3f7
+#
+# CONFIRMED (2026-11-07): the user chose this dataset to replace mushroom ("Replace with Credit
+# Default"); the column choices below are the recommended defaults, taken as for hotel.
+name: credit_default
+role: study
+status: CONFIRMED
+source:
+  files:
+    - path: datasets/credit_default/data/credit_default.csv
+      sha256: 84ba892a2a55a0d711259f30084753f22b14b0c56303baf25ced4e7600230248
+  reader:
+    header: 0
+    sep: ","
+  na_values: []
+  value_fixes:                       # decided: codes written as words
+    - column: SEX                    # UCI: 1 male, 2 female
+      map: {1: "Male", 2: "Female"}
+    - column: EDUCATION              # UCI documents 1-4 only; 0, 5 and 6 occur (465 rows) and are kept apart
+      map: {1: "Graduate-school", 2: "University", 3: "High-school", 4: "Others",
+            0: "Undocumented-0", 5: "Undocumented-5", 6: "Undocumented-6"}
+    - column: MARRIAGE               # UCI documents 1-3 only; 0 occurs (54 rows)
+      map: {1: "Married", 2: "Single", 3: "Others", 0: "Undocumented-0"}
+    # Repayment status, PAY_0 = September 2005 back to PAY_6 = April 2005. UCI: -1 pay duly,
+    # 1-9 delay of that many months. -2 and 0 are not in UCI's documentation; they are read as
+    # "no consumption" and "revolving credit", the reading usually given for this dataset.
+    - column: PAY_0
+      map: &pay {-2: "No-consumption", -1: "Paid-duly", 0: "Revolving", 1: "Delay-1-month",
+                 2: "Delay-2-months", 3: "Delay-3-months", 4: "Delay-4-months", 5: "Delay-5-months",
+                 6: "Delay-6-months", 7: "Delay-7-months", 8: "Delay-8-months", 9: "Delay-9-months-plus"}
+    - column: PAY_2
+      map: *pay
+    - column: PAY_3
+      map: *pay
+    - column: PAY_4
+      map: *pay
+    - column: PAY_5
+      map: *pay
+    - column: PAY_6
+      map: *pay
+    - column: default_next_month     # UCI: default payment next month, 1 yes, 0 no
+      map: {1: "yes", 0: "no"}
+columns: [ID, LIMIT_BAL, SEX, EDUCATION, MARRIAGE, AGE, PAY_0, PAY_2, PAY_3, PAY_4, PAY_5, PAY_6,
+          BILL_AMT1, BILL_AMT2, BILL_AMT3, BILL_AMT4, BILL_AMT5, BILL_AMT6,
+          PAY_AMT1, PAY_AMT2, PAY_AMT3, PAY_AMT4, PAY_AMT5, PAY_AMT6, default_next_month]
+types:
+  numeric: [ID, LIMIT_BAL, AGE, BILL_AMT1, BILL_AMT2, BILL_AMT3, BILL_AMT4, BILL_AMT5, BILL_AMT6,
+            PAY_AMT1, PAY_AMT2, PAY_AMT3, PAY_AMT4, PAY_AMT5, PAY_AMT6]
+  categorical: [SEX, EDUCATION, MARRIAGE, PAY_0, PAY_2, PAY_3, PAY_4, PAY_5, PAY_6, default_next_month]
+target_type: binary
+positive_class: "yes"
+target_classes: null
+# decided: ID is a row number; the twelve money columns (bill and payment amounts, 20,000+ and
+# 7,000+ distinct values, the bills near-copies of each other month to month) add length, not
+# links, as census_kdd's money columns did. Kept: credit limit, the four demographic columns, the
+# six repayment-status columns and the target (12 columns).
+drop_columns: [ID, BILL_AMT1, BILL_AMT2, BILL_AMT3, BILL_AMT4, BILL_AMT5, BILL_AMT6,
+               PAY_AMT1, PAY_AMT2, PAY_AMT3, PAY_AMT4, PAY_AMT5, PAY_AMT6]
+transaction_exclude: []
+text_codes: []
+split: {test_size: 0.2, random_state: 42, n_train: 1000}
+expected:
+  raw_rows: 30000
+  rows_with_na: 0
+  clean_rows: 30000
+  class_counts: {"no": 23364, "yes": 6636}
+  pool_rows: 24000
+  test_rows: 6000

@@ -1,0 +1,193 @@
+{
+  "pairs": [
+    {
+      "pair": [
+        "PAY_0=Delay-1-month",
+        "PAY_2=Revolving"
+      ],
+      "E_mine": 200.025,
+      "E_val": 180.574,
+      "p": 3.781884182914761e-79
+    },
+    {
+      "pair": [
+        "PAY_0=Delay-2-months",
+        "PAY_2=No-consumption"
+      ],
+      "E_mine": 29.68533333333333,
+      "E_val": 30.515,
+      "p": 5.591185288095278e-14
+    },
+    {
+      "pair": [
+        "PAY_0=Delay-3-months",
+        "PAY_2=Revolving"
+      ],
+      "E_mine": 11.55,
+      "E_val": 15.447333333333333,
+      "p": 1.9557276381643546e-07
+    },
+    {
+      "pair": [
+        "PAY_0=No-consumption",
+        "PAY_2=Revolving"
+      ],
+      "E_mine": 141.75,
+      "E_val": 145.95066666666665,
+      "p": 4.115577995726677e-64
+    },
+    {
+      "pair": [
+        "PAY_0=Paid-duly",
+        "PAY_2=No-consumption"
+      ],
+      "E_mine": 69.184,
+      "E_val": 70.84266666666667,
+      "p": 1.71167293383666e-31
+    },
+    {
+      "pair": [
+        "PAY_0=Revolving",
+        "PAY_2=Delay-2-months"
+      ],
+      "E_mine": 195.27800000000002,
+      "E_val": 182.62166666666667,
+      "p": 4.8799782986488674e-80
+    },
+    {
+      "pair": [
+        "PAY_0=Revolving",
+        "PAY_2=Delay-3-months"
+      ],
+      "E_mine": 20.080000000000002,
+      "E_val": 11.007333333333332,
+      "p": 1.6579669645527677e-05
+    },
+    {
+      "pair": [
+        "PAY_0=Revolving",
+        "PAY_2=No-consumption"
+      ],
+      "E_mine": 184.736,
+      "E_val": 179.61966666666666,
+      "p": 9.821321443519432e-79
+    },
+    {
+      "pair": [
+        "PAY_2=Delay-3-months",
+        "PAY_3=Revolving"
+      ],
+      "E_mine": 21.173333333333336,
+      "E_val": 11.755333333333333,
+      "p": 7.847360432645084e-06
+    },
+    {
+      "pair": [
+        "PAY_2=Delay-4-months",
+        "PAY_4=Revolving"
+      ],
+      "E_mine": 5.0040000000000004,
+      "E_val": 6.736000000000001,
+      "p": 0.0011873872190468154
+    },
+    {
+      "pair": [
+        "PAY_2=No-consumption",
+        "PAY_3=Delay-2-months"
+      ],
+      "E_mine": 47.59466666666666,
+      "E_val": 44.037333333333336,
+      "p": 7.495992366163363e-20
+    },
+    {
+      "pair": [
+        "PAY_2=No-consumption",
+        "PAY_3=Revolving"
+      ],
+      "E_mine": 194.79466666666664,
+      "E_val": 191.82566666666668,
+      "p": 4.911017472269275e-84
+    },
+    {
+      "pair": [
+        "PAY_3=Delay-3-months",
+        "PAY_4=Revolving"
+      ],
+      "E_mine": 11.676000000000002,
+      "E_val": 12.349333333333332,
+      "p": 4.332640730651621e-06
+    },
+    {
+      "pair": [
+        "PAY_3=No-consumption",
+        "PAY_4=Delay-2-months"
+      ],
+      "E_mine": 40.666666666666664,
+      "E_val": 39.62133333333333,
+      "p": 6.204025406953229e-18
+    },
+    {
+      "pair": [
+        "PAY_3=No-consumption",
+        "PAY_4=Revolving"
+      ],
+      "E_mine": 222.40000000000003,
+      "E_val": 219.48133333333334,
+      "p": 4.791462048084471e-96
+    },
+    {
+      "pair": [
+        "PAY_4=Delay-3-months",
+        "PAY_5=Revolving"
+      ],
+      "E_mine": 7.370999999999999,
+      "E_val": 11.956000000000001,
+      "p": 6.4205934939155715e-06
+    },
+    {
+      "pair": [
+        "PAY_4=No-consumption",
+        "PAY_5=Delay-2-months"
+      ],
+      "E_mine": 37.932,
+      "E_val": 37.98,
+      "p": 3.2025474809693415e-17
+    },
+    {
+      "pair": [
+        "PAY_4=No-consumption",
+        "PAY_5=Revolving"
+      ],
+      "E_mine": 247.21199999999996,
+      "E_val": 240.25866666666667,
+      "p": 4.5392785861961294e-105
+    },
+    {
+      "pair": [
+        "PAY_5=Delay-3-months",
+        "PAY_6=Revolving"
+      ],
+      "E_mine": 7.959999999999999,
+      "E_val": 10.475333333333333,
+      "p": 2.8224128272911833e-05
+    },
+    {
+      "pair": [
+        "PAY_5=No-consumption",
+        "PAY_6=Delay-2-months"
+      ],
+      "E_mine": 44.117,
+      "E_val": 40.37866666666667,
+      "p": 2.9091618255183294e-18
+    },
+    {
+      "pair": [
+        "PAY_5=No-consumption",
+        "PAY_6=Revolving"
+      ],
+      "E_mine": 249.944,
+      "E_val": 249.2026666666667,
+      "p": 5.924572127728938e-109
+    }
+  ]
+}

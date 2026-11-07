@@ -1,0 +1,204 @@
+{
+  "dataset": "credit_default",
+  "card_sha256": "fa802d8330a26b540994a024e22d591957c465abdf5d49f9f01fa6bbf9003410",
+  "card_status": "CONFIRMED",
+  "git": {
+    "commit": "3908431830330c983af9cf69057e5e1f563cbb9c",
+    "dirty": true,
+    "branch": "exp/ar-v2"
+  },
+  "command": [
+    "/home/student/2023/es23btech11010/.conda/envs/retabsyn_ar/bin/python",
+    "/u/student/2023/es23btech11010/ReTabSyn/assoc/prepare_data.py",
+    "--dataset",
+    "credit_default",
+    "--seeds",
+    "0",
+    "1",
+    "2"
+  ],
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "smoke": false,
+    "card": "/u/student/2023/es23btech11010/ReTabSyn/configs/ar/datasets/credit_default.yaml",
+    "split": {
+      "test_size": 0.2,
+      "random_state": 42,
+      "n_train": 1000
+    },
+    "verify_sha256": true
+  },
+  "inputs": {
+    "datasets/credit_default/data/credit_default.csv": "84ba892a2a55a0d711259f30084753f22b14b0c56303baf25ced4e7600230248"
+  },
+  "env_lock_sha256": "a5a42cb62820e3cb5b910b45bac72dde8e4d39ab81ae1506a904039aeef9b672",
+  "versions": {
+    "python": "3.10.21",
+    "platform": "Linux-5.15.0-168-generic-x86_64-with-glibc2.35",
+    "torch": "2.6.0+cu118",
+    "transformers": "4.48.0",
+    "trl": "0.13.0",
+    "be-great": "0.0.9",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  },
+  "slurm": {
+    "job_id": null,
+    "array_task_id": null,
+    "node": "slurm-login00",
+    "gpu": null
+  },
+  "seeds": {
+    "seed_all": {
+      "python": 0,
+      "pythonhashseed": 0,
+      "numpy": 0,
+      "torch": 0
+    },
+    "data_seeds": [
+      0,
+      1,
+      2
+    ],
+    "split_random_state": 42
+  },
+  "started": "2026-11-07T16:24:19+0530",
+  "finished": "2026-11-07T16:24:21+0530",
+  "duration_s": 1.729,
+  "outputs": [
+    {
+      "path": "runs/credit_default/data/clean.csv",
+      "sha256": "bcedbdbc8ecb7d3b63ee0cc5bef1c116ae73f9be650b3d5ee81d9134ddb353f7",
+      "rows": 30000,
+      "bytes": 3227807
+    },
+    {
+      "path": "runs/credit_default/data/test.csv",
+      "sha256": "2f927392ea34661933655d82ae82d46388d9cac7a3e694f1b17618bca34273ac",
+      "rows": 6000,
+      "bytes": 645579
+    },
+    {
+      "path": "runs/credit_default/data/s0/credit_default_n1000_s0.csv",
+      "sha256": "fe3f3da573dd760ac3da3ebba0ca0c33c4910be77a1b81f129fb5eb387c88cb0",
+      "rows": 1000,
+      "bytes": 113209
+    },
+    {
+      "path": "runs/credit_default/data/s0/mine_idx.json",
+      "sha256": "01875fdb79cecb35e99718b2b8922b76ba8870424627a3d4bd8b2059d4752f39",
+      "rows": 500,
+      "bytes": 3447
+    },
+    {
+      "path": "runs/credit_default/data/s0/val_idx.json",
+      "sha256": "ff34c52300e4dcd140fdb19278c6947f2666d1894404818d75e0e8dbe6340a79",
+      "rows": 500,
+      "bytes": 3449
+    },
+    {
+      "path": "runs/credit_default/data/s1/credit_default_n1000_s1.csv",
+      "sha256": "f7217c4fa487d7cbd633b7b0c9119d927307d68d4cc0bc0f4df8d8542dc61b3e",
+      "rows": 1000,
+      "bytes": 114514
+    },
+    {
+      "path": "runs/credit_default/data/s1/mine_idx.json",
+      "sha256": "41d0004d5da53a5fb9730f64425429440f2dbd709afe7f75f18f8ede8f8c2d79",
+      "rows": 500,
+      "bytes": 3456
+    },
+    {
+      "path": "runs/credit_default/data/s1/val_idx.json",
+      "sha256": "4d5d2928493290ea504eae45ef9629dea9a7561569b5db51520184c841efb398",
+      "rows": 500,
+      "bytes": 3440
+    },
+    {
+      "path": "runs/credit_default/data/s2/credit_default_n1000_s2.csv",
+      "sha256": "b27ad92ab97d4c824c9920502d82f697b126d9e477729d57290ba7939452ca61",
+      "rows": 1000,
+      "bytes": 113436
+    },
+    {
+      "path": "runs/credit_default/data/s2/mine_idx.json",
+      "sha256": "882b5aaa2fbd1b8b6311a3cd81cec8453c290d6aea50bd6ccd8e8e22fc48a019",
+      "rows": 500,
+      "bytes": 3440
+    },
+    {
+      "path": "runs/credit_default/data/s2/val_idx.json",
+      "sha256": "3c2906f070a67a9bc36b0f5f4d9254023e276c5da1c6ab2b6deefe89567d30b0",
+      "rows": 500,
+      "bytes": 3456
+    }
+  ],
+  "data": {
+    "counts": {
+      "raw_rows": 30000,
+      "rows_with_na": 0,
+      "rows_dropped_by_target_classes": 0,
+      "clean_rows": 30000,
+      "class_counts": {
+        "no": 23364,
+        "yes": 6636
+      },
+      "pool_rows": 24000,
+      "test_rows": 6000
+    },
+    "per_seed": {
+      "0": {
+        "train_rows": 1000,
+        "mining_rows": 500,
+        "validation_rows": 500,
+        "train_file": "s0/credit_default_n1000_s0.csv"
+      },
+      "1": {
+        "train_rows": 1000,
+        "mining_rows": 500,
+        "validation_rows": 500,
+        "train_file": "s1/credit_default_n1000_s1.csv"
+      },
+      "2": {
+        "train_rows": 1000,
+        "mining_rows": 500,
+        "validation_rows": 500,
+        "train_file": "s2/credit_default_n1000_s2.csv"
+      }
+    },
+    "columns": [
+      "LIMIT_BAL",
+      "SEX",
+      "EDUCATION",
+      "MARRIAGE",
+      "AGE",
+      "PAY_0",
+      "PAY_2",
+      "PAY_3",
+      "PAY_4",
+      "PAY_5",
+      "PAY_6",
+      "default_next_month"
+    ],
+    "dtypes": {
+      "LIMIT_BAL": "int64",
+      "SEX": "object",
+      "EDUCATION": "object",
+      "MARRIAGE": "object",
+      "AGE": "int64",
+      "PAY_0": "object",
+      "PAY_2": "object",
+      "PAY_3": "object",
+      "PAY_4": "object",
+      "PAY_5": "object",
+      "PAY_6": "object",
+      "default_next_month": "object"
+    },
+    "label": "ACTUAL (data preparation)"
+  }
+}
