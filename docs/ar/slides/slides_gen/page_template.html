@@ -1,0 +1,427 @@
+<title>ReTabSyn Rule Calibration</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a single paper sheet on a grey desk; 720px reading column, figures span the sheet. One light look on purpose (an academic report), so no dark variant. */
+:root {
+  color-scheme: light;
+  --desk: #E8EBEF; --sheet: #FFFFFF; --ink: #1A1E24; --ink2: #454C55; --muted: #757C86;
+  --rule: #D0D5DC; --hair: #E5E8EC; --panel: #F6F7F9;
+  --navy: #1F3A68; --blue: #1F5BAA; --blue-t: #EAF0F8; --orange: #C4663A; --orange-t: #F8EDE7; --grey: #A9AFB7;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--desk); color: var(--ink); font-family: var(--serif); font-size: 18.5px; line-height: 1.65;
+  padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  font-optical-sizing: auto;
+}
+.doc { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; counter-reset: pg; }
+.page {
+  background: var(--sheet); border: 1px solid var(--rule); counter-increment: pg;
+  box-shadow: 0 1px 2px rgba(20, 30, 50, 0.05), 0 16px 48px rgba(20, 30, 50, 0.07);
+  --pad: clamp(18px, 6vw, 80px);
+  padding: clamp(22px, 4vw, 40px) var(--pad) 26px;
+}
+.page.first { padding-top: clamp(28px, 6vw, 76px); }
+.page::after { content: counter(pg); display: block; text-align: center; font-family: var(--sans); font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--hair); margin-top: 30px; padding-top: 12px; }
+.run { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: var(--sans); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--rule); padding-bottom: 10px; }
+@media print { body { background: #FFFFFF; } .doc { gap: 0; } .page { break-after: page; box-shadow: none; border: none; } }
+.col { max-width: 720px; }
+p { margin: 0 0 1em; }
+b, strong { font-weight: 600; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; color: var(--ink); text-wrap: balance; margin: 0; }
+.sans { font-family: var(--sans); }
+.muted { color: var(--muted); }
+a { color: var(--blue); text-underline-offset: 2px; }
+.rule-name { font-family: var(--sans); font-weight: 600; background: var(--panel); border: 1px solid var(--hair); border-radius: 4px; padding: 0 6px; white-space: nowrap; }
+
+/* masthead */
+.masthead { border-bottom: 3px double var(--ink); padding-bottom: 26px; margin-bottom: 34px; }
+.kicker { font-family: var(--sans); font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); font-weight: 600; margin-bottom: 14px; }
+h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.14; letter-spacing: -0.01em; max-width: 880px; }
+.byline { font-family: var(--sans); font-size: 16.5px; color: var(--ink2); margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.byline b { color: var(--ink); }
+
+/* boxes */
+.box { border: 1px solid var(--rule); border-radius: 4px; background: var(--panel); padding: 22px 26px; margin: 0 0 28px; }
+.box-label { font-family: var(--sans); font-size: 13.5px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.abstract { border-top: 3px solid var(--navy); }
+.abstract p { font-size: 17.5px; }
+.toc ol { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 40px; font-family: var(--sans); font-size: 16px; }
+.toc li { break-inside: avoid; padding: 3px 0; border-bottom: 1px dotted var(--rule); display: flex; gap: 10px; }
+.toc li span { color: var(--navy); font-weight: 700; min-width: 1.6em; }
+.toc a { color: var(--ink); text-decoration: none; }
+.toc a:hover { color: var(--blue); text-decoration: underline; }
+
+/* sections */
+section { padding-top: 4px; }
+section + section { padding-top: 26px; }
+h2 { font-size: clamp(25px, 3vw, 30px); line-height: 1.2; border-bottom: 1px solid var(--rule); padding-bottom: 10px; margin: 30px 0 20px; display: flex; gap: 14px; align-items: baseline; }
+h2 .n { font-family: var(--sans); color: var(--navy); font-weight: 700; font-size: 0.8em; min-width: 1.4em; }
+h3 { font-size: 21px; margin: 30px 0 12px; display: flex; gap: 12px; align-items: baseline; }
+h3 .n { font-family: var(--sans); color: var(--navy); font-weight: 700; font-size: 0.85em; }
+
+/* timeline */
+.timeline { list-style: none; margin: 0 0 8px; padding: 0; border: 1px solid var(--rule); border-radius: 4px; }
+.timeline li { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 20px; padding: 18px 22px; border-bottom: 1px solid var(--hair); }
+.timeline li:last-child { border-bottom: none; }
+.timeline li.now { background: var(--blue-t); box-shadow: inset 3px 0 0 var(--blue); }
+.timeline .when { font-family: var(--sans); font-size: 14.5px; color: var(--muted); padding-top: 3px; }
+.timeline .what b { display: block; font-size: 18.5px; margin-bottom: 4px; }
+.timeline .what span { color: var(--ink2); font-size: 17px; }
+
+/* figures */
+.fig { margin: 26px 0 30px; border: 1px solid var(--rule); border-radius: 4px; background: #FFFFFF; padding: 22px 22px 0; }
+.fig .sx { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.fig svg { display: block; width: 100%; min-width: 720px; height: auto; }
+.fig figcaption { font-family: var(--sans); font-size: 15.5px; line-height: 1.5; color: var(--ink2); border-top: 1px solid var(--hair); margin: 18px -22px 0; padding: 12px 22px 14px; background: var(--panel); }
+.fig figcaption b { color: var(--ink); }
+figure { margin: 0; }
+.steps { display: flex; flex-wrap: wrap; gap: 0; margin-bottom: 16px; border: 1px solid var(--rule); border-radius: 4px; width: fit-content; max-width: 100%; overflow: hidden; }
+.steps button { font-family: var(--sans); font-size: 15px; padding: 8px 16px; border: none; border-right: 1px solid var(--rule); background: #FFFFFF; color: var(--ink2); cursor: pointer; }
+.steps button:last-child { border-right: none; }
+.steps button[aria-pressed="true"] { background: var(--navy); color: #FFFFFF; }
+.steps button:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.stepnote { font-family: var(--sans); font-size: 16px; color: var(--ink); min-height: 2.6em; margin-bottom: 8px; }
+#arch .layer { transition: opacity 0.5s ease, transform 0.5s ease; }
+#arch[data-step="1"] .l2, #arch[data-step="1"] .l3, #arch[data-step="1"] .l4,
+#arch[data-step="2"] .l3, #arch[data-step="2"] .l4, #arch[data-step="3"] .l4 { opacity: 0; transform: translateY(14px); pointer-events: none; }
+.walk { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-bottom: 16px; }
+.nav-btn { font-family: var(--sans); font-size: 15px; font-weight: 600; padding: 8px 16px; border: 1px solid var(--navy); border-radius: 4px; background: #FFFFFF; color: var(--navy); cursor: pointer; }
+.nav-btn.primary { background: var(--navy); color: #FFFFFF; }
+.nav-btn:disabled { border-color: var(--rule); color: var(--muted); background: var(--panel); cursor: default; }
+.nav-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.stepcount { font-family: var(--sans); font-size: 14px; color: var(--muted); }
+.fig.bleed { margin-left: calc(10px - var(--pad)); margin-right: calc(10px - var(--pad)); padding-left: 16px; padding-right: 16px; }
+.fig.bleed figcaption { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
+.fig.bleed .stepnote, .fig.bleed .walk { padding: 0 6px; }
+.walkfig .bm .fade { transition: opacity 0.45s ease 0.3s; }
+.walkfig .bm .slide { transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.25s ease; }
+#dmg[data-step="1"] :is(.m1, .m2, .m3, .m4) .fade, #dmg[data-step="2"] :is(.m2, .m3, .m4) .fade,
+#dmg[data-step="3"] :is(.m3, .m4) .fade, #dmg[data-step="4"] .m4 .fade,
+#rules5[data-step="1"] :is(.m1, .m2, .m3) .fade, #rules5[data-step="2"] :is(.m2, .m3) .fade, #rules5[data-step="3"] .m3 .fade { opacity: 0; transition-delay: 0s; }
+#dmg[data-step="1"] :is(.m1, .m2, .m3, .m4) .slide, #dmg[data-step="2"] :is(.m2, .m3, .m4) .slide,
+#dmg[data-step="3"] :is(.m3, .m4) .slide, #dmg[data-step="4"] .m4 .slide,
+#rules5[data-step="1"] :is(.m1, .m2, .m3) .slide, #rules5[data-step="2"] :is(.m2, .m3) .slide, #rules5[data-step="3"] .m3 .slide { opacity: 0; transform: translateX(var(--dx)); }
+@media (prefers-reduced-motion: reduce) { .walkfig .bm .fade, .walkfig .bm .slide { transition: none; } }
+@media (prefers-reduced-motion: reduce) { #arch .layer { transition: none; } }
+
+/* procedure, definitions, remarks */
+.proc { border: 1px solid var(--rule); border-radius: 4px; margin: 0 0 24px; }
+.proc .box-label { padding: 12px 20px 10px; margin: 0; border-bottom: 1px solid var(--rule); background: var(--panel); }
+.proc ol { margin: 0; padding: 6px 20px 8px 20px; list-style: none; counter-reset: s; }
+.proc li { counter-increment: s; display: grid; grid-template-columns: 34px minmax(0, 1fr); padding: 9px 0; border-bottom: 1px dotted var(--rule); font-size: 17.5px; }
+.proc li:last-child { border-bottom: none; }
+.proc li::before { content: counter(s); font-family: var(--sans); font-weight: 700; color: var(--navy); }
+.notation { border: 1px dashed var(--rule); border-radius: 4px; padding: 14px 18px; font-size: 17px; margin: 0 0 22px; }
+.defs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 0 0 22px; }
+.def { border: 1px solid var(--rule); border-top: 3px solid var(--navy); border-radius: 4px; padding: 16px 20px 18px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.def .hd { font-family: var(--sans); font-size: 16px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.def .hd b { color: var(--navy); }
+.def .good { font-size: 13.5px; color: var(--ink2); border: 1px solid var(--rule); border-radius: 99px; padding: 1px 10px; }
+.def math { font-size: 1.12em; }
+.def .mathbox { background: var(--panel); border: 1px solid var(--hair); border-radius: 4px; padding: 12px 10px; overflow-x: auto; }
+.def p { margin: 0; font-size: 16.5px; line-height: 1.55; }
+.def .ex { border-top: 1px dashed var(--rule); padding-top: 10px; color: var(--ink2); }
+.remark { border: 1px solid var(--rule); border-left: 4px solid var(--orange); border-radius: 4px; background: var(--orange-t); padding: 14px 20px; margin: 0 0 24px; font-size: 17.5px; }
+.remark b { font-family: var(--sans); }
+
+/* tables (booktabs) */
+.tbl { overflow-x: auto; margin: 18px 0 22px; }
+table.bk { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: 16px; font-variant-numeric: tabular-nums; }
+table.bk caption { caption-side: top; text-align: left; font-size: 15px; color: var(--ink2); padding-bottom: 8px; line-height: 1.45; }
+table.bk caption b { color: var(--ink); }
+table.bk thead th { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); font-weight: 600; padding: 8px 10px; text-align: right; white-space: nowrap; }
+table.bk td { padding: 7px 10px; text-align: right; border-bottom: 1px solid var(--hair); white-space: nowrap; }
+table.bk tbody tr:last-child td { border-bottom: 2px solid var(--ink); }
+table.bk .l { text-align: left; white-space: normal; }
+table.bk .c { color: var(--blue); font-weight: 700; }
+table.bk.small { font-size: 15px; }
+table.bk tfoot td { border: none; font-size: 14px; color: var(--muted); text-align: left; white-space: normal; padding-top: 8px; }
+.keyres { margin: 10px 0 0; }
+
+/* summary */
+.claims { border: 1px solid var(--rule); border-top: 3px solid var(--navy); border-radius: 4px; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
+.claims .nums { border-right: 1px solid var(--rule); padding: 22px 24px; background: var(--panel); }
+.claims table { width: 100%; border-collapse: collapse; font-family: var(--sans); }
+.claims th { font-size: 14px; font-weight: 600; color: var(--muted); text-align: center; padding: 4px; }
+.claims td { padding: 8px 4px; border-top: 1px solid var(--rule); }
+.claims td.big { font-family: var(--serif); font-size: 46px; font-weight: 600; color: var(--blue); text-align: center; line-height: 1.1; }
+.claims td.big.low { color: var(--grey); }
+.claims td.ds { font-weight: 700; font-size: 17px; }
+.claims .note { font-family: var(--sans); font-size: 14px; color: var(--muted); margin: 10px 0 0; }
+.claims ul { list-style: none; margin: 0; padding: 10px 24px; }
+.claims li { padding: 12px 0; border-bottom: 1px solid var(--hair); font-size: 17px; }
+.claims li:last-child { border-bottom: none; }
+.claims li b { display: block; font-family: var(--sans); font-size: 16.5px; }
+
+/* q&a, next */
+dl.qa { border: 1px solid var(--rule); border-radius: 4px; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+dl.qa div { padding: 16px 20px; border-bottom: 1px solid var(--hair); min-width: 0; }
+dl.qa div:nth-child(odd) { border-right: 1px solid var(--hair); }
+dl.qa div:nth-last-child(-n+2) { border-bottom: none; }
+dl.qa dt { font-family: var(--sans); font-weight: 700; font-size: 16.5px; margin-bottom: 4px; }
+dl.qa dd { margin: 0; font-size: 16.5px; color: var(--ink2); line-height: 1.55; }
+ol.next { margin: 0; padding: 0; list-style: none; counter-reset: n; border: 1px solid var(--rule); border-radius: 4px; }
+ol.next li { counter-increment: n; display: grid; grid-template-columns: 34px minmax(0, 1fr); padding: 14px 20px; border-bottom: 1px solid var(--hair); }
+ol.next li:last-child { border-bottom: none; }
+ol.next li::before { content: counter(n); font-family: var(--sans); font-weight: 700; color: var(--navy); }
+footer { margin-top: 44px; padding-top: 14px; border-top: 3px double var(--ink); font-family: var(--sans); font-size: 14.5px; color: var(--muted); }
+footer code { font-size: 13.5px; }
+
+@media (max-width: 760px) {
+  body { font-size: 17px; padding-block: 16px 32px; }
+  .toc ol { columns: 1; }
+  .timeline li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .defs, dl.qa, .claims { grid-template-columns: minmax(0, 1fr); }
+  dl.qa div:nth-child(odd) { border-right: none; }
+  dl.qa div:nth-last-child(2) { border-bottom: 1px solid var(--hair); }
+  .claims .nums { border-right: none; border-bottom: 1px solid var(--rule); }
+}
+</style>
+
+<main class="doc">
+<article class="page first">
+  <header class="masthead">
+    <div class="kicker">Progress report · ReTabSyn</div>
+    <h1>Calibrating the association rules that ReTabSyn’s DPO stage distorts</h1>
+    <div class="byline"><span><b>Atharva Lohare</b></span><span>29 October 2026</span><span>UCI Adult and Bank Marketing, three seeds each</span></div>
+  </header>
+
+  <div class="box abstract">
+    <div class="box-label">Abstract</div>
+    <p>ReTabSyn raises the downstream utility of LLM-generated tables with a DPO stage. We audit what that stage does to association rules mined from the training data. On two datasets, DPO raises utility slightly but makes rule confidences about three times less accurate: soft rules harden into near-certain ones and their real exceptions disappear. We add a calibration stage, Stage C, that continues DPO from ReTabSyn’s model with preference pairs drawn from its own samples and weighted toward the rule confidences of the training rows. Stage C repairs about half of the damage on the rules it is calibrated on, at almost no cost in utility. On rules it never sees, the repair carries over on Adult but not on Bank.</p>
+    <div class="tbl keyres"><table class="bk">
+      <thead><tr><th class="l">Dataset</th><th>Target-rule wMAE<br><span class="muted">floor / B / C</span></th><th>Damage repaired<br><span class="muted">target rules</span></th><th>Damage repaired<br><span class="muted">held-out rules</span></th><th>Utility, AUROC<br><span class="muted">B → C</span></th></tr></thead>
+      <tbody>
+        <tr><td class="l"><b>Adult</b></td><td>0.035 / 0.127 / <b>0.076</b></td><td class="c">52%</td><td class="c">39%</td><td>0.826 → 0.814</td></tr>
+        <tr><td class="l"><b>Bank</b></td><td>0.047 / 0.144 / <b>0.094</b></td><td class="c">55%</td><td>6%</td><td>0.681 → 0.676</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="5">Means of 3 seeds. Damage repaired = (B − C) / (B − floor), averaged over seeds; the floor is the score of the 1,000 real training rows.</td></tr></tfoot>
+    </table></div>
+  </div>
+
+  <nav class="box toc" aria-label="Contents">
+    <div class="box-label">Contents</div>
+    <ol>
+      <li><span>1</span><a href="#update">Work update</a></li>
+      <li><span>2</span><a href="#pipeline">The pipeline and our additions</a></li>
+      <li><span>3</span><a href="#mining">Finding the rules</a></li>
+      <li><span>4</span><a href="#metrics">Measuring the damage</a></li>
+      <li><span>5</span><a href="#audit">What ReTabSyn’s DPO does</a></li>
+      <li><span>6</span><a href="#stagec">Stage C</a></li>
+      <li><span>7</span><a href="#results">Results</a></li>
+      <li><span>8</span><a href="#summary">What we can claim</a></li>
+      <li><span>9</span><a href="#faq">Questions to expect</a></li>
+      <li><span>10</span><a href="#next">Next meeting</a></li>
+    </ol>
+  </nav>
+
+</article>
+<article class="page"><div class="run"><span>Calibrating ReTabSyn’s association rules</span><span>1 · Work update</span></div>
+  <section id="update">
+    <h2><span class="n">1</span>Work update</h2>
+    <ol class="timeline">
+      <li><div class="when">September 2026</div><div class="what"><b>Functional dependencies with DPO: stopped</b><span>An FD requires every row with the same A to have the same B, a property of pairs of rows. A DPO preference pair edits one row at a time, so it cannot enforce an FD across a table.</span></div></li>
+      <li class="now"><div class="when">From October 2026</div><div class="what"><b>Association-rule confidence</b><span>The rule <span class="rule-name">education = primary → job = blue-collar</span> holds for 57% of matching rows in Bank. Does ReTabSyn keep that 57%, and can a DPO stage restore it when it does not?</span></div></li>
+      <li><div class="when">Sync-up</div><div class="what"><b>Discussion with Srijith</b><span>His approach to preserving FDs.</span></div></li>
+    </ol>
+  </section>
+
+</article>
+<article class="page"><div class="run"><span>Calibrating ReTabSyn’s association rules</span><span>2 · The pipeline</span></div>
+  <section id="pipeline">
+    <h2><span class="n">2</span>The pipeline and our additions</h2>
+    <div class="col"><p>We leave ReTabSyn’s two stages unchanged and add three things around them: rule mining on the training rows, an audit of every table against a held-out test split, and the calibration stage C between B and the output. The figure starts with ReTabSyn alone; add the stages one at a time.</p></div>
+    {{FIG1}}
+  </section>
+
+</article>
+<article class="page"><div class="run"><span>Calibrating ReTabSyn’s association rules</span><span>3 · Finding the rules</span></div>
+  <section id="mining">
+    <h2><span class="n">3</span>Finding the rules</h2>
+    <div class="col"><p>Every rule, and every target Stage C is trained toward, comes from the 1,000 training rows a seed receives. The test split stays unseen until scoring.</p></div>
+    {{FIG2}}
+    <div class="col">
+      <div class="proc">
+        <div class="box-label">Procedure 1 · Rule mining, per seed</div>
+        <ol>
+          <li><span><b>Bin</b> numeric columns into 5 bins fitted on the training rows, so <i>age = 39</i> becomes the item <i>age in [33, 41)</i>.</span></li>
+          <li><span><b>Mine</b> the 500-row mining half with FP-growth: support ≥ 2%, confidence ≥ 0.5, lift ≥ 1.2, at most two items on the left.</span></li>
+          <li><span><b>Validate</b> on the other 500 rows with a one-sided Fisher exact test, Holm-corrected at α = 0.05.</span></li>
+          <li><span><b>Set targets:</b> each rule’s confidence on all 1,000 rows. Rules with a target of 0.98 or more are <i>hard</i>; the rest are <i>soft</i>.</span></li>
+          <li><span><b>De-duplicate</b> soft rules whose rows overlap more than 80% with a kept rule on the same right-hand side.</span></li>
+          <li><span><b>Split</b> by right-hand column: 60% of the columns give <i>target rules</i>, which Stage C calibrates; the rest give <i>held-out rules</i>, which it never sees.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+</article>
+<article class="page"><div class="run"><span>Calibrating ReTabSyn’s association rules</span><span>4 · Measuring the damage</span></div>
+  <section id="metrics">
+    <h2><span class="n">4</span>Measuring the damage</h2>
+    <div class="col">
+      <div class="notation"><b class="sans">Notation.</b> For rule <i>k</i>, “if A then b”: <i>c<sub>k</sub></i> is its confidence in the real test split, <i>ĉ<sub>k</sub></i> the same ratio in the synthetic table, <i>w<sub>k</sub></i> the share of test rows matching A, and <i>r<sub>k</sub></i> how common b is overall. <i>S</i> is the set of soft rules, those with 0.70 ≤ <i>c<sub>k</sub></i> ≤ 0.97. The examples use Adult’s <span class="rule-name">married → male</span>, with <i>c</i> = 0.888, <i>w</i> = 0.459, <i>r</i> = 0.669.</div>
+    </div>
+    <div class="defs">
+      <div class="def">
+        <div class="hd"><b>Definition 1 · wMAE</b><span class="good">lower is better</span></div>
+        <div class="mathbox"><math display="block"><mrow><mtext>wMAE</mtext><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>w</mi><mi>k</mi></msub><mo stretchy="false">|</mo><msub><mover accent="true"><mi>c</mi><mo>^</mo></mover><mi>k</mi></msub><mo>−</mo><msub><mi>c</mi><mi>k</mi></msub><mo stretchy="false">|</mo></mrow><mrow><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>w</mi><mi>k</mi></msub></mrow></mfrac></mrow></math></div>
+        <p>The average error in rule strength; rules about common situations weigh more.</p>
+        <p class="ex">Errors of 0.02 (<i>w</i> = 0.459) and 0.10 (<i>w</i> = 0.050) give (0.459 × 0.02 + 0.050 × 0.10) / 0.509 = <b>0.028</b>, where a plain average would say 0.060.</p>
+      </div>
+      <div class="def">
+        <div class="hd"><b>Definition 2 · Exaggeration</b><span class="good">0 is right</span></div>
+        <div class="mathbox"><math display="block"><mrow><mtext>Exag</mtext><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>w</mi><mi>k</mi></msub><mo stretchy="false">(</mo><msub><mover accent="true"><mi>c</mi><mo>^</mo></mover><mi>k</mi></msub><mo>−</mo><msub><mi>c</mi><mi>k</mi></msub><mo stretchy="false">)</mo><mspace width="0.2em"></mspace><mi>sign</mi><mo stretchy="false">(</mo><msub><mi>c</mi><mi>k</mi></msub><mo>−</mo><msub><mi>r</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><mrow><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>w</mi><mi>k</mi></msub></mrow></mfrac></mrow></math></div>
+        <p>Positive when associations come out too strong, negative when too weak, for positive and negative associations alike.</p>
+        <p class="ex">Married → male is a positive association (0.888 &gt; 0.669). A table at 0.950 gives <b>+0.062</b>; a table at 0.800 gives <b>−0.088</b>.</p>
+      </div>
+      <div class="def">
+        <div class="hd"><b>Definition 3 · Hardening rate</b><span class="good">0% is right</span></div>
+        <div class="mathbox"><math display="block"><mrow><mi>H</mi><mo>=</mo><mfrac><mrow><mo stretchy="false">|</mo><mo stretchy="false">{</mo><mi>k</mi><mo>∈</mo><mi>S</mi><mo>:</mo><msub><mover accent="true"><mi>c</mi><mo>^</mo></mover><mi>k</mi></msub><mo>≥</mo><mn>0.99</mn><mo stretchy="false">}</mo><mo stretchy="false">|</mo></mrow><mrow><mo stretchy="false">|</mo><mi>S</mi><mo stretchy="false">|</mo></mrow></mfrac></mrow></math></div>
+        <p>The share of soft rules that the table turns into near-certain ones.</p>
+        <p class="ex">If a table pushes 3 of 10 soft rules to 0.99 or more, <i>H</i> = <b>30%</b>.</p>
+      </div>
+      <div class="def">
+        <div class="hd"><b>Definition 4 · Exception retention</b><span class="good">1.0 is right</span></div>
+        <div class="mathbox"><math display="block"><mrow><mtext>ER</mtext><mo>=</mo><munder><mtext>median</mtext><mrow><mi>k</mi><mo>∈</mo><mi>S</mi></mrow></munder><mspace width="0.3em"></mspace><mfrac><mrow><mn>1</mn><mo>−</mo><msub><mover accent="true"><mi>c</mi><mo>^</mo></mover><mi>k</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>c</mi><mi>k</mi></msub></mrow></mfrac></mrow></math></div>
+        <p>How many of the real exceptions to a soft rule survive in the table.</p>
+        <p class="ex">11.2% of married people are not male. A table at 0.979 keeps 2.1%: ER = (1 − 0.979) / (1 − 0.888) = <b>0.19</b>, so four in five exceptions are gone.</p>
+      </div>
+    </div>
+    <div class="col"><p class="muted">Utility is measured as in ReTabSyn: six classifiers (logistic regression, naive Bayes, decision tree, random forest, XGBoost, CatBoost) are trained on the synthetic table and tested on the real test split, and we report their mean AUROC.</p></div>
+  </section>
+
+</article>
+<article class="page"><div class="run"><span>Calibrating ReTabSyn’s association rules</span><span>5 · What ReTabSyn’s DPO does</span></div>
+  <section id="audit">
+    <h2><span class="n">5</span>What ReTabSyn’s DPO does to the rules</h2>
+    <div class="col"><p>We compare the model before DPO (A) with ReTabSyn’s DPO model (B) on the same seeds and training rows. Figure 3 starts from A alone; each step shows what DPO does to one measure.</p></div>
+    {{FIG3}}
+    <div class="col"><p>ReTabSyn reports only rank-based utility. A ranking does not change when rules become over-confident, so AUROC cannot show this damage. Figure 4 shows it rule by rule.</p></div>
+    {{FIG4}}
+  </section>
+
+</article>
+<article class="page"><div class="run"><span>Calibrating ReTabSyn’s association rules</span><span>6 · Stage C</span></div>
+  <section id="stagec">
+    <h2><span class="n">6</span>Stage C: a second DPO stage that undoes the damage</h2>
+    <div class="col"><p>Stage C trains B a little further with DPO. It weights B’s own samples so that, taken together, they match the rule targets of the training rows, and then teaches the model to write that weighted mix by itself.</p></div>
+    {{FIG5}}
+    <div class="col"><div class="remark"><b>Remark (why whole rows).</b> Part of B’s error is in how many rows of each kind it writes: among divorced people, B writes 91% women against 60% in real data. A pair that changes one value inside an otherwise fixed row cannot change that mix; a pair of two whole rows can. Our first version used one-value pairs and repaired nothing.</div></div>
+  </section>
+
+</article>
+<article class="page"><div class="run"><span>Calibrating ReTabSyn’s association rules</span><span>7 · Results</span></div>
+  <section id="results">
+    <h2><span class="n">7</span>Results</h2>
+    <h3 id="adult"><span class="n">7.1</span>Adult</h3>
+    <div class="col"><p>UCI Adult: 45,222 rows, target income above 50K, test split 9,045 rows. Stage C repairs about half of B’s damage on target rules (per seed {{ADULT_SEEDS}}) and 39% on held-out rules, halves hardening and has the fewest broken rows of any model.</p></div>
+    {{FIG6}}
+    <div class="col">{{T1}}{{T2}}</div>
+  </section>
+</article>
+<article class="page"><div class="run"><span>Calibrating ReTabSyn’s association rules</span><span>7 · Results</span></div>
+  <section id="results-bank">
+    <h3 id="bank"><span class="n">7.2</span>Bank Marketing</h3>
+    <div class="col"><p>UCI Bank Marketing: 45,211 rows, target whether the client subscribed, test split 9,043 rows; the <i>duration</i> column is dropped because it is known only after the call. On target rules the picture matches Adult (per seed {{BANK_SEEDS}}). Held-out rules barely move: even reweighting B’s rows so that every target rule matches exactly leaves the held-out error where B put it, so this is a property of Bank rather than of Stage C.</p></div>
+    {{FIG7}}
+    <div class="col">{{T3}}{{T4}}</div>
+  </section>
+</article>
+<article class="page"><div class="run"><span>Calibrating ReTabSyn’s association rules</span><span>7 · Results</span></div>
+  <section id="results-more">
+    <h3><span class="n">7.3</span>The same three rules after Stage C</h3>
+    {{FIG8}}
+    <h3><span class="n">7.4</span>By confidence band</h3>
+    <div class="col"><p>Our mentor asked about rules with confidence above 0.8. We mine from 0.5 and report both bands: most of the damage sits below 0.8.</p></div>
+    {{FIG9}}
+  </section>
+
+</article>
+<article class="page"><div class="run"><span>Calibrating ReTabSyn’s association rules</span><span>8 · What we can claim</span></div>
+  <section id="summary">
+    <h2><span class="n">8</span>What we can claim</h2>
+    <div class="claims">
+      <div class="nums">
+        <table>
+          <thead><tr><th></th><th>target rules</th><th>held-out rules</th></tr></thead>
+          <tbody>
+            <tr><td class="ds">Adult</td><td class="big">52%</td><td class="big">39%</td></tr>
+            <tr><td class="ds">Bank</td><td class="big">55%</td><td class="big low">6%</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Share of B’s damage repaired by Stage C, mean of 3 seeds.</p>
+      </div>
+      <ul>
+        <li><b>DPO distorts rule strengths.</b>About three times the wMAE of the model before DPO; 16% (Adult) and 27% (Bank) of soft rules made near-certain.</li>
+        <li><b>Stage C repairs about half of it.</b>On every seed of both datasets, giving up at most 0.012 AUROC.</li>
+        <li><b>Carry-over depends on the dataset.</b>Rules Stage C never saw improve on Adult but barely on Bank.</li>
+        <li><b>Still open.</b>The other half of the damage, and the spread across seeds (37% to 78% repaired).</li>
+      </ul>
+    </div>
+  </section>
+
+</article>
+<article class="page"><div class="run"><span>Calibrating ReTabSyn’s association rules</span><span>9 · Questions to expect</span></div>
+  <section id="faq">
+    <h2><span class="n">9</span>Questions to expect</h2>
+    <dl class="qa">
+      <div><dt>Why not mine the full dataset?</dt><dd>ReTabSyn targets small data: the generator sees 1,000 rows. The test split has to stay unseen because it is the truth we score against.</dd></div>
+      <div><dt>Confidence on 1,000 rows or on all rows?</dt><dd>Targets use the 1,000 training rows. Scores use the test split, about 9,000 rows. The real 1,000 rows are scored too; that is the floor.</dd></div>
+      <div><dt>Why from confidence 0.5 and not 0.8?</dt><dd>Most of the damage is below 0.8 (Figure 9). Stage C improves both bands.</dd></div>
+      <div><dt>Why split the rows 500 / 500?</dt><dd>A rule tested on the rows it was found in always looks real. Confirming it on the other half removes chance patterns.</dd></div>
+      <div><dt>What happens to hard rules?</dt><dd>They are scored separately. Neither DPO stage breaks them much: hard-rule wMAE stays at 0.011 or below.</dd></div>
+      <div><dt>Does Stage C see the test split?</dt><dd>No. Mining, targets, pairs and tuning use the training rows only.</dd></div>
+    </dl>
+  </section>
+
+</article>
+<article class="page"><div class="run"><span>Calibrating ReTabSyn’s association rules</span><span>10 · Next meeting</span></div>
+  <section id="next">
+    <h2><span class="n">10</span>For the next meeting</h2>
+    <ol class="next">
+      <li><span>How Stage C got here: the first version, why it failed, and the switch to whole-row pairs.</span></li>
+      <li><span>Tuning and controls, including a run with randomly chosen preferred rows.</span></li>
+      <li><span>More datasets, and why held-out rules improve on Adult but not on Bank.</span></li>
+    </ol>
+  </section>
+
+  <footer>All numbers come from real runs on the cluster: three seeds per dataset, sampling at temperature 1.0, read from <code>runs/&lt;dataset&gt;/phase1/scores/*/score.json</code> on branch <code>exp/ar-mining</code>. Full per-seed tables: <code>docs/ar/results.md</code>.</footer>
+</article>
+</main>
+
+<script>
+const WALKS = {{WALK_NOTES}};
+document.querySelectorAll("[data-walk]").forEach(fig => {
+  const id = fig.dataset.walk, cfg = WALKS[id], target = document.getElementById(id);
+  if (!cfg || !target) return;
+  const last = cfg.notes.length;
+  const note = fig.querySelector(".stepnote"), prev = fig.querySelector(".prev"), next = fig.querySelector(".next"), count = fig.querySelector(".stepcount");
+  const btns = fig.querySelectorAll(".steps button");
+  let step = 1;
+  function set(n) {
+    step = Math.max(1, Math.min(last, n));
+    target.setAttribute("data-step", String(step));
+    if (note) note.textContent = cfg.notes[step - 1];
+    btns.forEach(b => b.setAttribute("aria-pressed", b.dataset.step === String(step) ? "true" : "false"));
+    if (prev) prev.disabled = step === 1;
+    if (next) { next.disabled = step === last; next.textContent = step === last ? cfg.done : cfg.next; }
+    if (count) count.textContent = "Step " + step + " of " + last;
+  }
+  btns.forEach(b => b.addEventListener("click", () => set(Number(b.dataset.step))));
+  if (prev) prev.addEventListener("click", () => set(step - 1));
+  if (next) next.addEventListener("click", () => set(step + 1));
+  fig.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { set(step + 1); e.preventDefault(); }
+    if (e.key === "ArrowLeft") { set(step - 1); e.preventDefault(); }
+  });
+  set(1);
+});
+</script>
