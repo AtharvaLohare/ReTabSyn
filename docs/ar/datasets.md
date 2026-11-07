@@ -197,6 +197,12 @@ DRAFT cards may be used only for profiling and smoke tests.
 - **Decisions:** keep 13 columns plus `income` (`age`, `class_of_worker`, `education`, `marital_stat`, `major_industry_code`, `major_occupation_code`, `race`, `sex`, `full_or_part_time_employment_stat`, `tax_filer_stat`, `detailed_household_summary_in_household`, `citizenship`, `weeks_worked_in_year`); drop the instance weight and year, recodes of kept columns, columns that are 87-100% "Not in universe" or one value, the half-"?" migration columns, the three 43-value birth-country columns, `hispanic_origin` (88% one value; its literal "NA" would read as missing) and four mostly-zero money columns. Two values lose a trailing space (`value_fixes`).
 - **Rules (ACTUAL rule mining):** target 163 / 167 / 288, held-out 217 / 173 / 91, Gate 1 PASS 397 / 373 / 382. 17-22% of target and held-out rules involve "Not in universe" (Bank: 21-24%, Adult: 0-2%).
 
+### 2.10 mushroom: UCI Mushroom (study, CONFIRMED 2026-11-07)
+- **Status:** drafted 2026-10-28 (`status.md` §2.26); CONFIRMED on 2026-11-07 when the user asked for two more datasets ("can we start the run for two new most suitable datasets"). The two open decisions were taken as recommended. Binding.
+- **Source:** UCI 73 (Schlimmer 1981), CC BY 4.0, `agaricus-lepiota.data` from UCI's zip. 8,124 rows, 22 categorical features, target `class` (`edible` 4,208 / `poisonous` 3,916).
+- **Decisions:** every one-letter code written as its word from `agaricus-lepiota.names` (`bruises` t/f as yes/no); `stalk-root` dropped (its 2,480 "?" would remove 31% of the rows). Test split 1,625 rows.
+- **Rules (ACTUAL rule mining):** target 952 / 861 / 988, held-out 748 / 816 / 729, Gate 1 PASS 1,936 / 1,974 / 2,066.
+
 ## 3. Datasets chosen for this build
 
 Decided by the user on 2026-10-11 (Prompt 1; `status.md` §6 Q10, §7). Order:
