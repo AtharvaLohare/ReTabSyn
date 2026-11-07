@@ -1,0 +1,238 @@
+{
+  "pairs": [
+    {
+      "pair": [
+        "assigned_room_type=A",
+        "reserved_room_type=C"
+      ],
+      "E_mine": 15.533333333333333,
+      "E_val": 12.506666666666666,
+      "p": 3.7018914483871406e-06
+    },
+    {
+      "pair": [
+        "assigned_room_type=A",
+        "reserved_room_type=E"
+      ],
+      "E_mine": 100.65599999999999,
+      "E_val": 105.05599999999998,
+      "p": 2.3700576452134532e-46
+    },
+    {
+      "pair": [
+        "assigned_room_type=A",
+        "reserved_room_type=F"
+      ],
+      "E_mine": 50.949333333333335,
+      "E_val": 36.894666666666666,
+      "p": 9.480906312030013e-17
+    },
+    {
+      "pair": [
+        "assigned_room_type=A",
+        "reserved_room_type=G"
+      ],
+      "E_mine": 31.066666666666666,
+      "E_val": 34.39333333333333,
+      "p": 1.1565518804676106e-15
+    },
+    {
+      "pair": [
+        "assigned_room_type=A",
+        "reserved_room_type=H"
+      ],
+      "E_mine": 9.941333333333333,
+      "E_val": 11.881333333333334,
+      "p": 6.918349465480629e-06
+    },
+    {
+      "pair": [
+        "assigned_room_type=C",
+        "deposit_type=Non Refund"
+      ],
+      "E_mine": 7.660000000000001,
+      "E_val": 5.916666666666666,
+      "p": 0.002694165778578227
+    },
+    {
+      "pair": [
+        "assigned_room_type=D",
+        "reserved_room_type=B"
+      ],
+      "E_mine": 6.549333333333333,
+      "E_val": 6.72,
+      "p": 0.0012065382139580404
+    },
+    {
+      "pair": [
+        "assigned_room_type=D",
+        "reserved_room_type=C"
+      ],
+      "E_mine": 5.116666666666666,
+      "E_val": 4.2,
+      "p": 0.014995576820477703
+    },
+    {
+      "pair": [
+        "assigned_room_type=D",
+        "reserved_room_type=F"
+      ],
+      "E_mine": 16.782666666666668,
+      "E_val": 12.39,
+      "p": 4.159981212197409e-06
+    },
+    {
+      "pair": [
+        "assigned_room_type=D",
+        "reserved_room_type=G"
+      ],
+      "E_mine": 10.233333333333333,
+      "E_val": 11.549999999999999,
+      "p": 9.636043103963868e-06
+    },
+    {
+      "pair": [
+        "assigned_room_type=G",
+        "deposit_type=Non Refund"
+      ],
+      "E_mine": 7.660000000000001,
+      "E_val": 8.283333333333333,
+      "p": 0.0002526934830108736
+    },
+    {
+      "pair": [
+        "assigned_room_type=G",
+        "meal=SC"
+      ],
+      "E_mine": 5.660000000000001,
+      "E_val": 6.580000000000001,
+      "p": 0.0013878492948359276
+    },
+    {
+      "pair": [
+        "assigned_room_type=H",
+        "hotel=City Hotel"
+      ],
+      "E_mine": 12.011999999999999,
+      "E_val": 13.313333333333333,
+      "p": 1.6523148178203621e-06
+    },
+    {
+      "pair": [
+        "deposit_type=Non Refund",
+        "meal=SC"
+      ],
+      "E_mine": 36.12966666666667,
+      "E_val": 33.370000000000005,
+      "p": 3.218052602953626e-15
+    },
+    {
+      "pair": [
+        "deposit_type=Non Refund",
+        "reserved_room_type=F"
+      ],
+      "E_mine": 10.468666666666667,
+      "E_val": 6.9816666666666665,
+      "p": 0.0009287539892365293
+    },
+    {
+      "pair": [
+        "deposit_type=Non Refund",
+        "reserved_room_type=G"
+      ],
+      "E_mine": 6.383333333333334,
+      "E_val": 6.508333333333333,
+      "p": 0.0014909625910798077
+    },
+    {
+      "pair": [
+        "deposit_type=Non Refund",
+        "total_of_special_requests=[1,2)"
+      ],
+      "E_mine": 105.06966666666668,
+      "E_val": 97.15166666666666,
+      "p": 6.420476473970702e-43
+    },
+    {
+      "pair": [
+        "hotel=City Hotel",
+        "meal=Undefined"
+      ],
+      "E_mine": 18.685333333333336,
+      "E_val": 19.304333333333332,
+      "p": 4.1327064355153855e-09
+    },
+    {
+      "pair": [
+        "hotel=City Hotel",
+        "reserved_room_type=C"
+      ],
+      "E_mine": 16.683333333333334,
+      "E_val": 13.313333333333333,
+      "p": 1.6523148178203621e-06
+    },
+    {
+      "pair": [
+        "hotel=City Hotel",
+        "reserved_room_type=H"
+      ],
+      "E_mine": 10.677333333333333,
+      "E_val": 12.647666666666666,
+      "p": 3.2150531559892307e-06
+    },
+    {
+      "pair": [
+        "hotel=Resort Hotel",
+        "reserved_room_type=B"
+      ],
+      "E_mine": 10.645333333333333,
+      "E_val": 10.698666666666666,
+      "p": 2.2575017879284248e-05
+    },
+    {
+      "pair": [
+        "lead_time=>=182",
+        "reserved_room_type=C"
+      ],
+      "E_mine": 5.108333333333333,
+      "E_val": 3.9400000000000004,
+      "p": 0.019448214745385384
+    },
+    {
+      "pair": [
+        "market_segment=Groups",
+        "reserved_room_type=B"
+      ],
+      "E_mine": 5.386666666666667,
+      "E_val": 5.013333333333333,
+      "p": 0.006648703981330893
+    },
+    {
+      "pair": [
+        "market_segment=Groups",
+        "reserved_room_type=F"
+      ],
+      "E_mine": 13.803333333333335,
+      "E_val": 9.243333333333334,
+      "p": 9.675453697713625e-05
+    },
+    {
+      "pair": [
+        "market_segment=Groups",
+        "reserved_room_type=G"
+      ],
+      "E_mine": 8.416666666666666,
+      "E_val": 8.616666666666667,
+      "p": 0.0001810627925552367
+    },
+    {
+      "pair": [
+        "market_segment=Online TA",
+        "meal=Undefined"
+      ],
+      "E_mine": 13.48666666666667,
+      "E_val": 14.132666666666669,
+      "p": 7.282170652308267e-07
+    }
+  ]
+}

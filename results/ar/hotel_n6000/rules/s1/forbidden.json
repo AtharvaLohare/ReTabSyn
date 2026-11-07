@@ -1,0 +1,211 @@
+{
+  "pairs": [
+    {
+      "pair": [
+        "assigned_room_type=A",
+        "reserved_room_type=G"
+      ],
+      "E_mine": 32.87766666666667,
+      "E_val": 29.408000000000005,
+      "p": 1.691483930291757e-13
+    },
+    {
+      "pair": [
+        "assigned_room_type=A",
+        "reserved_room_type=H"
+      ],
+      "E_mine": 9.305,
+      "E_val": 8.577333333333334,
+      "p": 0.00018832651242892804
+    },
+    {
+      "pair": [
+        "assigned_room_type=C",
+        "deposit_type=Non Refund"
+      ],
+      "E_mine": 7.604666666666666,
+      "E_val": 7.178333333333334,
+      "p": 0.0007629383470143861
+    },
+    {
+      "pair": [
+        "assigned_room_type=D",
+        "reserved_room_type=B"
+      ],
+      "E_mine": 6.235,
+      "E_val": 4.319333333333333,
+      "p": 0.013308753087658644
+    },
+    {
+      "pair": [
+        "assigned_room_type=D",
+        "reserved_room_type=G"
+      ],
+      "E_mine": 11.395,
+      "E_val": 10.912,
+      "p": 1.8238058880617203e-05
+    },
+    {
+      "pair": [
+        "assigned_room_type=G",
+        "deposit_type=Non Refund"
+      ],
+      "E_mine": 7.9786666666666655,
+      "E_val": 6.813333333333334,
+      "p": 0.001099023376228431
+    },
+    {
+      "pair": [
+        "assigned_room_type=G",
+        "meal=SC"
+      ],
+      "E_mine": 5.226666666666667,
+      "E_val": 5.133333333333334,
+      "p": 0.005896871438725093
+    },
+    {
+      "pair": [
+        "assigned_room_type=H",
+        "hotel=City Hotel"
+      ],
+      "E_mine": 12.356333333333334,
+      "E_val": 14.097999999999999,
+      "p": 7.539046016151527e-07
+    },
+    {
+      "pair": [
+        "assigned_room_type=I",
+        "hotel=City Hotel"
+      ],
+      "E_mine": 7.804,
+      "E_val": 6.042000000000001,
+      "p": 0.002376800555733638
+    },
+    {
+      "pair": [
+        "customer_type=Contract",
+        "distribution_channel=Direct"
+      ],
+      "E_mine": 13.17866666666667,
+      "E_val": 12.722666666666665,
+      "p": 2.982744623669068e-06
+    },
+    {
+      "pair": [
+        "customer_type=Contract",
+        "market_segment=Direct"
+      ],
+      "E_mine": 10.528,
+      "E_val": 11.093333333333334,
+      "p": 1.521340922227201e-05
+    },
+    {
+      "pair": [
+        "customer_type=Transient",
+        "deposit_type=Refundable"
+      ],
+      "E_mine": 5.1240000000000006,
+      "E_val": 4.562,
+      "p": 0.01044115573571539
+    },
+    {
+      "pair": [
+        "deposit_type=Non Refund",
+        "market_segment=Direct"
+      ],
+      "E_mine": 35.156,
+      "E_val": 38.93333333333334,
+      "p": 1.234434842047218e-17
+    },
+    {
+      "pair": [
+        "deposit_type=Non Refund",
+        "meal=SC"
+      ],
+      "E_mine": 30.543333333333333,
+      "E_val": 33.45833333333333,
+      "p": 2.9459845145004603e-15
+    },
+    {
+      "pair": [
+        "deposit_type=Non Refund",
+        "reserved_room_type=F"
+      ],
+      "E_mine": 8.851333333333333,
+      "E_val": 8.03,
+      "p": 0.00032554820892043796
+    },
+    {
+      "pair": [
+        "deposit_type=Non Refund",
+        "reserved_room_type=G"
+      ],
+      "E_mine": 6.607333333333333,
+      "E_val": 5.840000000000001,
+      "p": 0.0029088426258125815
+    },
+    {
+      "pair": [
+        "deposit_type=Non Refund",
+        "total_of_special_requests=>=2"
+      ],
+      "E_mine": 49.86666666666667,
+      "E_val": 47.57166666666667,
+      "p": 2.187195842619551e-21
+    },
+    {
+      "pair": [
+        "distribution_channel=Direct",
+        "market_segment=Offline TA/TO"
+      ],
+      "E_mine": 73.30633333333333,
+      "E_val": 74.62333333333333,
+      "p": 3.9038948546690015e-33
+    },
+    {
+      "pair": [
+        "hotel=City Hotel",
+        "meal=Undefined"
+      ],
+      "E_mine": 14.957666666666666,
+      "E_val": 18.125999999999998,
+      "p": 1.3426976259149385e-08
+    },
+    {
+      "pair": [
+        "hotel=City Hotel",
+        "reserved_room_type=H"
+      ],
+      "E_mine": 9.754999999999999,
+      "E_val": 9.398666666666667,
+      "p": 8.283443787590246e-05
+    },
+    {
+      "pair": [
+        "hotel=Resort Hotel",
+        "reserved_room_type=B"
+      ],
+      "E_mine": 10.140333333333334,
+      "E_val": 6.244666666666667,
+      "p": 0.0019407773958432936
+    },
+    {
+      "pair": [
+        "lead_time=>=186",
+        "market_segment=Corporate"
+      ],
+      "E_mine": 25.750666666666667,
+      "E_val": 23.36,
+      "p": 7.159470480028924e-11
+    },
+    {
+      "pair": [
+        "market_segment=Corporate",
+        "meal=SC"
+      ],
+      "E_mine": 10.126666666666665,
+      "E_val": 11.0,
+      "p": 1.670170079024566e-05
+    }
+  ]
+}

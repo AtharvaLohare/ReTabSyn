@@ -203,6 +203,16 @@ DRAFT cards may be used only for profiling and smoke tests.
 - **Decisions:** every one-letter code written as its word from `agaricus-lepiota.names` (`bruises` t/f as yes/no); `stalk-root` dropped (its 2,480 "?" would remove 31% of the rows). Test split 1,625 rows.
 - **Rules (ACTUAL rule mining):** target 952 / 861 / 988, held-out 748 / 816 / 729, Gate 1 PASS 1,936 / 1,974 / 2,066.
 
+### 2.11 hotel_n6000, acs_income_n6000, census_kdd_n6000: the 6,000-row arms (2026-11-07)
+- **Status:** CONFIRMED on 2026-11-07 by the user ("we need the results for all the datasets ... 1000 + Smote / 6000 for all 6"). Binding.
+- **Values:** each is its base card with three changes, as for adult_n6000 and bank_n6000: `name: <d>_n6000`, `split.n_train: 6000`, `split.n_aug: 0`. Same source, cleaning, columns, types, drops and expected counts; each `test.csv` is byte-identical to its base dataset's.
+- **Rules (ACTUAL rule mining, 2026-11-07), target / held-out, Gate 1:**
+  - hotel_n6000: 359 / 394, 400 / 389, 536 / 266; PASS 663 / 680 / 703.
+  - acs_income_n6000: 86 / 18, 59 / 43, 92 / 21; PASS 90 / 97 / 93.
+  - census_kdd_n6000: 241 / 501, 476 / 261, 473 / 219; PASS 782 / 762 / 727.
+  All under `results/ar/<d>_n6000/rules/`.
+- mushroom has no 6,000-row arm: it is replaced by credit_default (status.md §7, 2026-11-07).
+
 ## 3. Datasets chosen for this build
 
 Decided by the user on 2026-10-11 (Prompt 1; `status.md` §6 Q10, §7). Order:

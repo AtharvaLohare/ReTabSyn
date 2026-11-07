@@ -1,0 +1,209 @@
+{
+  "dataset": "census_kdd_n6000",
+  "card_sha256": "8265474062f50053d51675abeee7c45dd47df927f5c52688a2d38b6f2933927b",
+  "card_status": "CONFIRMED",
+  "git": {
+    "commit": "c2d830bf8da58b4e952139423a6146a663e55413",
+    "dirty": true,
+    "branch": "exp/ar-v2"
+  },
+  "command": [
+    "/home/student/2023/es23btech11010/.conda/envs/retabsyn_ar/bin/python",
+    "/u/student/2023/es23btech11010/ReTabSyn/assoc/prepare_data.py",
+    "--dataset",
+    "census_kdd_n6000",
+    "--seeds",
+    "0",
+    "1",
+    "2"
+  ],
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "smoke": false,
+    "card": "/u/student/2023/es23btech11010/ReTabSyn/configs/ar/datasets/census_kdd_n6000.yaml",
+    "split": {
+      "test_size": 0.2,
+      "random_state": 42,
+      "n_train": 6000,
+      "n_aug": 0
+    },
+    "verify_sha256": true
+  },
+  "inputs": {
+    "datasets/census_kdd/data/census_kdd_adults.csv": "33643d939f66846d379e767267e3f48ffaad82c7b78c1b584992f68e423bc8a1"
+  },
+  "env_lock_sha256": "a5a42cb62820e3cb5b910b45bac72dde8e4d39ab81ae1506a904039aeef9b672",
+  "versions": {
+    "python": "3.10.21",
+    "platform": "Linux-5.15.0-168-generic-x86_64-with-glibc2.35",
+    "torch": "2.6.0+cu118",
+    "transformers": "4.48.0",
+    "trl": "0.13.0",
+    "be-great": "0.0.9",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  },
+  "slurm": {
+    "job_id": null,
+    "array_task_id": null,
+    "node": "slurm-login00",
+    "gpu": null
+  },
+  "seeds": {
+    "seed_all": {
+      "python": 0,
+      "pythonhashseed": 0,
+      "numpy": 0,
+      "torch": 0
+    },
+    "data_seeds": [
+      0,
+      1,
+      2
+    ],
+    "split_random_state": 42
+  },
+  "started": "2026-11-07T16:15:06+0530",
+  "finished": "2026-11-07T16:15:20+0530",
+  "duration_s": 13.787,
+  "outputs": [
+    {
+      "path": "runs/census_kdd_n6000/data/clean.csv",
+      "sha256": "b349e2db9b9b87ff39808960c9a289270f35b4e5a38b465aad837f04a949dd9f",
+      "rows": 215574,
+      "bytes": 47528394
+    },
+    {
+      "path": "runs/census_kdd_n6000/data/test.csv",
+      "sha256": "a4868e07fbcead098afed7a7a7aaeb5b1e539d485d4d34d27653c07cf6c2d532",
+      "rows": 43115,
+      "bytes": 9508780
+    },
+    {
+      "path": "runs/census_kdd_n6000/data/s0/census_kdd_n6000_n6000_s0.csv",
+      "sha256": "4bc5b586621a985e701935ce087d04455468ce3b94d6d29a6871ee86fff8b508",
+      "rows": 6000,
+      "bytes": 1356551
+    },
+    {
+      "path": "runs/census_kdd_n6000/data/s0/mine_idx.json",
+      "sha256": "c2e92fb3e1eedb801c0bb5c3ea15bee065400eac559a85081d9896f358ba9a98",
+      "rows": 3000,
+      "bytes": 23441
+    },
+    {
+      "path": "runs/census_kdd_n6000/data/s0/val_idx.json",
+      "sha256": "39777c1d9707b64e89e9d7a5ff4161268a083ee9c15e5894ce04f7afa04194c7",
+      "rows": 3000,
+      "bytes": 23455
+    },
+    {
+      "path": "runs/census_kdd_n6000/data/s1/census_kdd_n6000_n6000_s1.csv",
+      "sha256": "11d82822dceb8c45e6f27b1ded15e07088d28bfbd318d8b6d475a7de105e19a6",
+      "rows": 6000,
+      "bytes": 1357425
+    },
+    {
+      "path": "runs/census_kdd_n6000/data/s1/mine_idx.json",
+      "sha256": "690ca69b9f27292fe312d55ed47517f7a5df7a137d1aa6b4abca672b5e21f45f",
+      "rows": 3000,
+      "bytes": 23451
+    },
+    {
+      "path": "runs/census_kdd_n6000/data/s1/val_idx.json",
+      "sha256": "1cda105398ff91a8cde2a3c342027c3ac8fec4f5026f23f9a4fe402bdbfbf89b",
+      "rows": 3000,
+      "bytes": 23445
+    },
+    {
+      "path": "runs/census_kdd_n6000/data/s2/census_kdd_n6000_n6000_s2.csv",
+      "sha256": "7f56a6dfed95fd601e108568a49474726acd614d07402d308ecd7508674b6bc0",
+      "rows": 6000,
+      "bytes": 1356818
+    },
+    {
+      "path": "runs/census_kdd_n6000/data/s2/mine_idx.json",
+      "sha256": "15ac646e62090407ca2e83d779577a4a17d7e9b43a18b9fe3d21087ea483776b",
+      "rows": 3000,
+      "bytes": 23493
+    },
+    {
+      "path": "runs/census_kdd_n6000/data/s2/val_idx.json",
+      "sha256": "826ed30a312d5afc2a873c468661ff2e0145c98f8573d6636a493c95d241d195",
+      "rows": 3000,
+      "bytes": 23403
+    }
+  ],
+  "data": {
+    "counts": {
+      "raw_rows": 215574,
+      "rows_with_na": 0,
+      "rows_dropped_by_target_classes": 0,
+      "clean_rows": 215574,
+      "class_counts": {
+        "<=50K": 197008,
+        ">50K": 18566
+      },
+      "pool_rows": 172459,
+      "test_rows": 43115
+    },
+    "per_seed": {
+      "0": {
+        "train_rows": 6000,
+        "mining_rows": 3000,
+        "validation_rows": 3000,
+        "train_file": "s0/census_kdd_n6000_n6000_s0.csv"
+      },
+      "1": {
+        "train_rows": 6000,
+        "mining_rows": 3000,
+        "validation_rows": 3000,
+        "train_file": "s1/census_kdd_n6000_n6000_s1.csv"
+      },
+      "2": {
+        "train_rows": 6000,
+        "mining_rows": 3000,
+        "validation_rows": 3000,
+        "train_file": "s2/census_kdd_n6000_n6000_s2.csv"
+      }
+    },
+    "columns": [
+      "age",
+      "class_of_worker",
+      "education",
+      "marital_stat",
+      "major_industry_code",
+      "major_occupation_code",
+      "race",
+      "sex",
+      "full_or_part_time_employment_stat",
+      "tax_filer_stat",
+      "detailed_household_summary_in_household",
+      "citizenship",
+      "weeks_worked_in_year",
+      "income"
+    ],
+    "dtypes": {
+      "age": "int64",
+      "class_of_worker": "object",
+      "education": "object",
+      "marital_stat": "object",
+      "major_industry_code": "object",
+      "major_occupation_code": "object",
+      "race": "object",
+      "sex": "object",
+      "full_or_part_time_employment_stat": "object",
+      "tax_filer_stat": "object",
+      "detailed_household_summary_in_household": "object",
+      "citizenship": "object",
+      "weeks_worked_in_year": "int64",
+      "income": "object"
+    },
+    "label": "ACTUAL (data preparation)"
+  }
+}

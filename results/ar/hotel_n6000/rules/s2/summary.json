@@ -1,0 +1,119 @@
+{
+  "dataset": "hotel_n6000",
+  "seed": 2,
+  "card_status": "CONFIRMED",
+  "card_sha256": "5d500578ddee7c508ec8f20e5db590e98cf18a3f9b07420dfb56a1e747dc2aa5",
+  "rows": {
+    "train": 6000,
+    "mining": 3000,
+    "validation": 3000
+  },
+  "transaction_columns": [
+    "hotel",
+    "arrival_date_month",
+    "meal",
+    "market_segment",
+    "distribution_channel",
+    "reserved_room_type",
+    "assigned_room_type",
+    "deposit_type",
+    "customer_type",
+    "is_repeated_guest",
+    "lead_time",
+    "stays_in_weekend_nights",
+    "stays_in_week_nights",
+    "adults",
+    "adr",
+    "total_of_special_requests",
+    "is_canceled"
+  ],
+  "near_constant_excluded": {},
+  "vocabulary_size": 83,
+  "counts": {
+    "candidates": 1087,
+    "validated": 946,
+    "hard": 38,
+    "soft": 908,
+    "soft_after_duplicate_removal": 802,
+    "target": 536,
+    "heldout": 266,
+    "forbidden": 31
+  },
+  "consequent_columns": {
+    "target": {
+      "adr": 13,
+      "assigned_room_type": 100,
+      "hotel": 125,
+      "lead_time": 33,
+      "reserved_room_type": 86,
+      "stays_in_week_nights": 38,
+      "stays_in_weekend_nights": 73,
+      "total_of_special_requests": 68
+    },
+    "heldout": {
+      "adults": 22,
+      "customer_type": 72,
+      "deposit_type": 13,
+      "distribution_channel": 5,
+      "market_segment": 135,
+      "meal": 19
+    }
+  },
+  "soft_target_range": [
+    0.46689895470383275,
+    0.9799107142857143
+  ],
+  "gate1": {
+    "count": 703,
+    "min_rules": 20,
+    "target_range": [
+      0.6,
+      0.97
+    ],
+    "passes": true
+  },
+  "settings": {
+    "itemizer": {
+      "n_bins": 5,
+      "point_mass_share": 0.2,
+      "near_constant_share": 0.99
+    },
+    "mining": {
+      "min_support": 0.02,
+      "max_lhs": 2,
+      "min_conf": 0.5,
+      "min_lift": 1.2,
+      "min_improvement": 0.02,
+      "explore_alpha": 0.05
+    },
+    "validation": {
+      "alpha": 0.05,
+      "method": "holm"
+    },
+    "groups": {
+      "hard_threshold": 0.98,
+      "max_jaccard": 0.8,
+      "frac_target": 0.6
+    },
+    "forbidden": {
+      "min_expected": 5.0,
+      "alpha": 0.05
+    },
+    "gate1": {
+      "min_rules": 20,
+      "target_range": [
+        0.6,
+        0.97
+      ]
+    },
+    "metrics": {
+      "soft_max": 0.97,
+      "high_min": 0.7,
+      "hardening_threshold": 0.99
+    },
+    "rake": {
+      "iters": 200,
+      "tol": 0.0001
+    }
+  }
+}

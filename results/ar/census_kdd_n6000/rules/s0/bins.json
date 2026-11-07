@@ -1,0 +1,59 @@
+{
+  "numeric_columns": [
+    "age",
+    "weeks_worked_in_year"
+  ],
+  "transaction_exclude": [],
+  "near_constant_excluded": {},
+  "columns": [
+    "age",
+    "class_of_worker",
+    "education",
+    "marital_stat",
+    "major_industry_code",
+    "major_occupation_code",
+    "race",
+    "sex",
+    "full_or_part_time_employment_stat",
+    "tax_filer_stat",
+    "detailed_household_summary_in_household",
+    "citizenship",
+    "weeks_worked_in_year",
+    "income"
+  ],
+  "settings": {
+    "n_bins": 5,
+    "point_mass_share": 0.2,
+    "near_constant_share": 0.99
+  },
+  "bins": {
+    "age": {
+      "mode": null,
+      "inner_edges": [
+        28.0,
+        37.0,
+        46.0,
+        61.0
+      ],
+      "labels": [
+        "age=<28",
+        "age=[28,37)",
+        "age=[37,46)",
+        "age=[46,61)",
+        "age=>=61"
+      ]
+    },
+    "weeks_worked_in_year": {
+      "mode": 52.0,
+      "inner_edges": [
+        0.0,
+        26.0
+      ],
+      "labels": [
+        "weeks_worked_in_year=<0",
+        "weeks_worked_in_year=[0,26)",
+        "weeks_worked_in_year=>=26"
+      ]
+    }
+  }
+}

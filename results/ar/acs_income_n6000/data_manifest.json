@@ -1,0 +1,199 @@
+{
+  "dataset": "acs_income_n6000",
+  "card_sha256": "c124e8d4182ad4c05f6b68526fa38350f8c6a05a229b022216d26829258858a6",
+  "card_status": "CONFIRMED",
+  "git": {
+    "commit": "c2d830bf8da58b4e952139423a6146a663e55413",
+    "dirty": true,
+    "branch": "exp/ar-v2"
+  },
+  "command": [
+    "/home/student/2023/es23btech11010/.conda/envs/retabsyn_ar/bin/python",
+    "/u/student/2023/es23btech11010/ReTabSyn/assoc/prepare_data.py",
+    "--dataset",
+    "acs_income_n6000",
+    "--seeds",
+    "0",
+    "1",
+    "2"
+  ],
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "smoke": false,
+    "card": "/u/student/2023/es23btech11010/ReTabSyn/configs/ar/datasets/acs_income_n6000.yaml",
+    "split": {
+      "test_size": 0.2,
+      "random_state": 42,
+      "n_train": 6000,
+      "n_aug": 0
+    },
+    "verify_sha256": true
+  },
+  "inputs": {
+    "datasets/acs_income/data/acs_income.csv": "2d7f63b0c66b0dab5bd097e0567bbd3a1a5c58cb2519f66618158992b450d6d2"
+  },
+  "env_lock_sha256": "a5a42cb62820e3cb5b910b45bac72dde8e4d39ab81ae1506a904039aeef9b672",
+  "versions": {
+    "python": "3.10.21",
+    "platform": "Linux-5.15.0-168-generic-x86_64-with-glibc2.35",
+    "torch": "2.6.0+cu118",
+    "transformers": "4.48.0",
+    "trl": "0.13.0",
+    "be-great": "0.0.9",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  },
+  "slurm": {
+    "job_id": null,
+    "array_task_id": null,
+    "node": "slurm-login00",
+    "gpu": null
+  },
+  "seeds": {
+    "seed_all": {
+      "python": 0,
+      "pythonhashseed": 0,
+      "numpy": 0,
+      "torch": 0
+    },
+    "data_seeds": [
+      0,
+      1,
+      2
+    ],
+    "split_random_state": 42
+  },
+  "started": "2026-11-07T16:15:06+0530",
+  "finished": "2026-11-07T16:15:33+0530",
+  "duration_s": 27.0,
+  "outputs": [
+    {
+      "path": "runs/acs_income_n6000/data/clean.csv",
+      "sha256": "ee6c921dae4e578bde796876829c2352d36897fc5940a609a2d840c3d27fc2d7",
+      "rows": 1664500,
+      "bytes": 108771705
+    },
+    {
+      "path": "runs/acs_income_n6000/data/test.csv",
+      "sha256": "c92875e68b15d935846822dfd8052b9b5399918f83e0581308b9989fd5eda383",
+      "rows": 332900,
+      "bytes": 21753166
+    },
+    {
+      "path": "runs/acs_income_n6000/data/s0/acs_income_n6000_n6000_s0.csv",
+      "sha256": "a3f9362e6923abff14cfa58347fde3fe9607b94d46199c8b635210554c635aab",
+      "rows": 6000,
+      "bytes": 427303
+    },
+    {
+      "path": "runs/acs_income_n6000/data/s0/mine_idx.json",
+      "sha256": "c2e92fb3e1eedb801c0bb5c3ea15bee065400eac559a85081d9896f358ba9a98",
+      "rows": 3000,
+      "bytes": 23441
+    },
+    {
+      "path": "runs/acs_income_n6000/data/s0/val_idx.json",
+      "sha256": "39777c1d9707b64e89e9d7a5ff4161268a083ee9c15e5894ce04f7afa04194c7",
+      "rows": 3000,
+      "bytes": 23455
+    },
+    {
+      "path": "runs/acs_income_n6000/data/s1/acs_income_n6000_n6000_s1.csv",
+      "sha256": "a76256e4ec5b0e86c820f3e500b85408ca0d74f14e510efec0deaae0ab4b5702",
+      "rows": 6000,
+      "bytes": 428302
+    },
+    {
+      "path": "runs/acs_income_n6000/data/s1/mine_idx.json",
+      "sha256": "690ca69b9f27292fe312d55ed47517f7a5df7a137d1aa6b4abca672b5e21f45f",
+      "rows": 3000,
+      "bytes": 23451
+    },
+    {
+      "path": "runs/acs_income_n6000/data/s1/val_idx.json",
+      "sha256": "1cda105398ff91a8cde2a3c342027c3ac8fec4f5026f23f9a4fe402bdbfbf89b",
+      "rows": 3000,
+      "bytes": 23445
+    },
+    {
+      "path": "runs/acs_income_n6000/data/s2/acs_income_n6000_n6000_s2.csv",
+      "sha256": "927ca82d597406bfeb8fb913c6b800821eec62eab4795cfa3ec57c68441c7ae4",
+      "rows": 6000,
+      "bytes": 428414
+    },
+    {
+      "path": "runs/acs_income_n6000/data/s2/mine_idx.json",
+      "sha256": "15ac646e62090407ca2e83d779577a4a17d7e9b43a18b9fe3d21087ea483776b",
+      "rows": 3000,
+      "bytes": 23493
+    },
+    {
+      "path": "runs/acs_income_n6000/data/s2/val_idx.json",
+      "sha256": "826ed30a312d5afc2a873c468661ff2e0145c98f8573d6636a493c95d241d195",
+      "rows": 3000,
+      "bytes": 23403
+    }
+  ],
+  "data": {
+    "counts": {
+      "raw_rows": 1664500,
+      "rows_with_na": 0,
+      "rows_dropped_by_target_classes": 0,
+      "clean_rows": 1664500,
+      "class_counts": {
+        "<=50K": 1050433,
+        ">50K": 614067
+      },
+      "pool_rows": 1331600,
+      "test_rows": 332900
+    },
+    "per_seed": {
+      "0": {
+        "train_rows": 6000,
+        "mining_rows": 3000,
+        "validation_rows": 3000,
+        "train_file": "s0/acs_income_n6000_n6000_s0.csv"
+      },
+      "1": {
+        "train_rows": 6000,
+        "mining_rows": 3000,
+        "validation_rows": 3000,
+        "train_file": "s1/acs_income_n6000_n6000_s1.csv"
+      },
+      "2": {
+        "train_rows": 6000,
+        "mining_rows": 3000,
+        "validation_rows": 3000,
+        "train_file": "s2/acs_income_n6000_n6000_s2.csv"
+      }
+    },
+    "columns": [
+      "AGEP",
+      "COW",
+      "SCHL",
+      "MAR",
+      "RELP",
+      "WKHP",
+      "SEX",
+      "RAC1P",
+      "income"
+    ],
+    "dtypes": {
+      "AGEP": "int64",
+      "COW": "object",
+      "SCHL": "object",
+      "MAR": "object",
+      "RELP": "object",
+      "WKHP": "int64",
+      "SEX": "object",
+      "RAC1P": "object",
+      "income": "object"
+    },
+    "label": "ACTUAL (data preparation)"
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "dataset": "hotel_n6000",
+  "card_sha256": "5d500578ddee7c508ec8f20e5db590e98cf18a3f9b07420dfb56a1e747dc2aa5",
+  "card_status": "CONFIRMED",
+  "git": {
+    "commit": "c2d830bf8da58b4e952139423a6146a663e55413",
+    "dirty": true,
+    "branch": "exp/ar-v2"
+  },
+  "command": [
+    "/home/student/2023/es23btech11010/.conda/envs/retabsyn_ar/bin/python",
+    "/u/student/2023/es23btech11010/ReTabSyn/assoc/prepare_data.py",
+    "--dataset",
+    "hotel_n6000",
+    "--seeds",
+    "0",
+    "1",
+    "2"
+  ],
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "smoke": false,
+    "card": "/u/student/2023/es23btech11010/ReTabSyn/configs/ar/datasets/hotel_n6000.yaml",
+    "split": {
+      "test_size": 0.2,
+      "random_state": 42,
+      "n_train": 6000,
+      "n_aug": 0
+    },
+    "verify_sha256": true
+  },
+  "inputs": {
+    "datasets/hotel/data/hotels.csv": "7c2ae42a7353905ea136e5c2287f17c92c5435826598bfbb8491c6f0c7b1fc06"
+  },
+  "env_lock_sha256": "a5a42cb62820e3cb5b910b45bac72dde8e4d39ab81ae1506a904039aeef9b672",
+  "versions": {
+    "python": "3.10.21",
+    "platform": "Linux-5.15.0-168-generic-x86_64-with-glibc2.35",
+    "torch": "2.6.0+cu118",
+    "transformers": "4.48.0",
+    "trl": "0.13.0",
+    "be-great": "0.0.9",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  },
+  "slurm": {
+    "job_id": null,
+    "array_task_id": null,
+    "node": "slurm-login00",
+    "gpu": null
+  },
+  "seeds": {
+    "seed_all": {
+      "python": 0,
+      "pythonhashseed": 0,
+      "numpy": 0,
+      "torch": 0
+    },
+    "data_seeds": [
+      0,
+      1,
+      2
+    ],
+    "split_random_state": 42
+  },
+  "started": "2026-11-07T16:15:06+0530",
+  "finished": "2026-11-07T16:15:12+0530",
+  "duration_s": 6.284,
+  "outputs": [
+    {
+      "path": "runs/hotel_n6000/data/clean.csv",
+      "sha256": "0cd3968b487be9f103a4fb52977b83204d826ead48a790b365907fd198364c90",
+      "rows": 119386,
+      "bytes": 12130402
+    },
+    {
+      "path": "runs/hotel_n6000/data/test.csv",
+      "sha256": "5ba5acafb3cfa14be87ade9148ad4dcb8bb1886feae85bebdec4450a0f4302b3",
+      "rows": 23878,
+      "bytes": 2425915
+    },
+    {
+      "path": "runs/hotel_n6000/data/s0/hotel_n6000_n6000_s0.csv",
+      "sha256": "1e05531e0fde86bc4171b2d59858ac691f70f921f54d54d0ef0a35674c990ec8",
+      "rows": 6000,
+      "bytes": 645930
+    },
+    {
+      "path": "runs/hotel_n6000/data/s0/mine_idx.json",
+      "sha256": "c2e92fb3e1eedb801c0bb5c3ea15bee065400eac559a85081d9896f358ba9a98",
+      "rows": 3000,
+      "bytes": 23441
+    },
+    {
+      "path": "runs/hotel_n6000/data/s0/val_idx.json",
+      "sha256": "39777c1d9707b64e89e9d7a5ff4161268a083ee9c15e5894ce04f7afa04194c7",
+      "rows": 3000,
+      "bytes": 23455
+    },
+    {
+      "path": "runs/hotel_n6000/data/s1/hotel_n6000_n6000_s1.csv",
+      "sha256": "bbee3c5f4e46360327cd9a7e0b2c456e95f0b9278b962808371c9ea44f62ad82",
+      "rows": 6000,
+      "bytes": 645953
+    },
+    {
+      "path": "runs/hotel_n6000/data/s1/mine_idx.json",
+      "sha256": "690ca69b9f27292fe312d55ed47517f7a5df7a137d1aa6b4abca672b5e21f45f",
+      "rows": 3000,
+      "bytes": 23451
+    },
+    {
+      "path": "runs/hotel_n6000/data/s1/val_idx.json",
+      "sha256": "1cda105398ff91a8cde2a3c342027c3ac8fec4f5026f23f9a4fe402bdbfbf89b",
+      "rows": 3000,
+      "bytes": 23445
+    },
+    {
+      "path": "runs/hotel_n6000/data/s2/hotel_n6000_n6000_s2.csv",
+      "sha256": "0f3f0174641a7e99f02d498fe7c6c03866fa5eeca97341c6d2c49d578dcf3c81",
+      "rows": 6000,
+      "bytes": 645895
+    },
+    {
+      "path": "runs/hotel_n6000/data/s2/mine_idx.json",
+      "sha256": "15ac646e62090407ca2e83d779577a4a17d7e9b43a18b9fe3d21087ea483776b",
+      "rows": 3000,
+      "bytes": 23493
+    },
+    {
+      "path": "runs/hotel_n6000/data/s2/val_idx.json",
+      "sha256": "826ed30a312d5afc2a873c468661ff2e0145c98f8573d6636a493c95d241d195",
+      "rows": 3000,
+      "bytes": 23403
+    }
+  ],
+  "data": {
+    "counts": {
+      "raw_rows": 119390,
+      "rows_with_na": 4,
+      "rows_dropped_by_target_classes": 0,
+      "clean_rows": 119386,
+      "class_counts": {
+        "not_canceled": 75166,
+        "canceled": 44220
+      },
+      "pool_rows": 95508,
+      "test_rows": 23878
+    },
+    "per_seed": {
+      "0": {
+        "train_rows": 6000,
+        "mining_rows": 3000,
+        "validation_rows": 3000,
+        "train_file": "s0/hotel_n6000_n6000_s0.csv"
+      },
+      "1": {
+        "train_rows": 6000,
+        "mining_rows": 3000,
+        "validation_rows": 3000,
+        "train_file": "s1/hotel_n6000_n6000_s1.csv"
+      },
+      "2": {
+        "train_rows": 6000,
+        "mining_rows": 3000,
+        "validation_rows": 3000,
+        "train_file": "s2/hotel_n6000_n6000_s2.csv"
+      }
+    },
+    "columns": [
+      "hotel",
+      "arrival_date_month",
+      "meal",
+      "market_segment",
+      "distribution_channel",
+      "reserved_room_type",
+      "assigned_room_type",
+      "deposit_type",
+      "customer_type",
+      "is_repeated_guest",
+      "previous_cancellations",
+      "lead_time",
+      "stays_in_weekend_nights",
+      "stays_in_week_nights",
+      "adults",
+      "children",
+      "adr",
+      "required_car_parking_spaces",
+      "total_of_special_requests",
+      "is_canceled"
+    ],
+    "dtypes": {
+      "hotel": "object",
+      "arrival_date_month": "object",
+      "meal": "object",
+      "market_segment": "object",
+      "distribution_channel": "object",
+      "reserved_room_type": "object",
+      "assigned_room_type": "object",
+      "deposit_type": "object",
+      "customer_type": "object",
+      "is_repeated_guest": "object",
+      "previous_cancellations": "int64",
+      "lead_time": "int64",
+      "stays_in_weekend_nights": "int64",
+      "stays_in_week_nights": "int64",
+      "adults": "int64",
+      "children": "int64",
+      "adr": "float64",
+      "required_car_parking_spaces": "int64",
+      "total_of_special_requests": "int64",
+      "is_canceled": "object"
+    },
+    "label": "ACTUAL (data preparation)"
+  }
+}

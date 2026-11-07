@@ -1,0 +1,56 @@
+{
+  "numeric_columns": [
+    "AGEP",
+    "WKHP"
+  ],
+  "transaction_exclude": [],
+  "near_constant_excluded": {},
+  "columns": [
+    "AGEP",
+    "COW",
+    "SCHL",
+    "MAR",
+    "RELP",
+    "WKHP",
+    "SEX",
+    "RAC1P",
+    "income"
+  ],
+  "settings": {
+    "n_bins": 5,
+    "point_mass_share": 0.2,
+    "near_constant_share": 0.99
+  },
+  "bins": {
+    "AGEP": {
+      "mode": null,
+      "inner_edges": [
+        28.0,
+        38.0,
+        48.0,
+        58.0
+      ],
+      "labels": [
+        "AGEP=<28",
+        "AGEP=[28,38)",
+        "AGEP=[38,48)",
+        "AGEP=[48,58)",
+        "AGEP=>=58"
+      ]
+    },
+    "WKHP": {
+      "mode": 40.0,
+      "inner_edges": [
+        25.0,
+        36.0,
+        50.0
+      ],
+      "labels": [
+        "WKHP=<25",
+        "WKHP=[25,36)",
+        "WKHP=[36,50)",
+        "WKHP=>=50"
+      ]
+    }
+  }
+}
