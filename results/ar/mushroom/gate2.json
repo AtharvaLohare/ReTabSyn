@@ -1,0 +1,594 @@
+{
+  "dataset": "mushroom",
+  "card_sha256": "6f64f867e12b04f70b7232dac65c15307df273773a47c99c3a7bd597e8a48a85",
+  "verdict": "STOP: precondition failed",
+  "reasons": [
+    "A/model seed 0: parse-failure rate 0.0572 is not below 0.05",
+    "B/model seed 0: parse-failure rate 0.0967 is not below 0.05",
+    "A/model seed 1: parse-failure rate 0.0546 is not below 0.05",
+    "A/model seed 2: parse-failure rate 0.0511 is not below 0.05"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "group": "target",
+  "inputs": {
+    "floor": {
+      "0": {
+        "n_rules_total": 952,
+        "n_rules": 952,
+        "MAE": 0.04105872244805593,
+        "wMAE": 0.032145369493065824,
+        "exaggeration": 0.010477034747101875,
+        "exception_retention": 0.9721561161351739,
+        "hardening_rate": 0.0,
+        "logit_slope": 0.9104483800180799,
+        "rules_missing_in_syn": 0,
+        "rules_missing_in_real": 0
+      },
+      "1": {
+        "n_rules_total": 861,
+        "n_rules": 861,
+        "MAE": 0.0487348937535844,
+        "wMAE": 0.03760109444805144,
+        "exaggeration": 0.021396508834697205,
+        "exception_retention": 0.8712186689714779,
+        "hardening_rate": 0.0,
+        "logit_slope": 0.9231549783294616,
+        "rules_missing_in_syn": 0,
+        "rules_missing_in_real": 0
+      },
+      "2": {
+        "n_rules_total": 988,
+        "n_rules": 988,
+        "MAE": 0.04065804879771213,
+        "wMAE": 0.03094525674705915,
+        "exaggeration": 0.016235923494123145,
+        "exception_retention": 0.9166218396987628,
+        "hardening_rate": 0.0,
+        "logit_slope": 0.947133472368568,
+        "rules_missing_in_syn": 0,
+        "rules_missing_in_real": 0
+      }
+    },
+    "metrics": {
+      "model": {
+        "A": {
+          "0": {
+            "n_rules_total": 952,
+            "n_rules": 952,
+            "MAE": 0.053253200046642045,
+            "wMAE": 0.04580503081640163,
+            "exaggeration": 0.01569191411775739,
+            "exception_retention": 0.9287961109522448,
+            "hardening_rate": 0.0,
+            "logit_slope": 0.9274676360396739,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "1": {
+            "n_rules_total": 861,
+            "n_rules": 861,
+            "MAE": 0.059469728972392444,
+            "wMAE": 0.05268099379672512,
+            "exaggeration": 0.018529203144218496,
+            "exception_retention": 0.8818843878015474,
+            "hardening_rate": 0.0,
+            "logit_slope": 0.9234012588639751,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "2": {
+            "n_rules_total": 988,
+            "n_rules": 988,
+            "MAE": 0.05479858170836369,
+            "wMAE": 0.04892401380573111,
+            "exaggeration": 0.023108936215962123,
+            "exception_retention": 0.8665966386554621,
+            "hardening_rate": 0.0031007751937984496,
+            "logit_slope": 0.9496748444452988,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          }
+        },
+        "B": {
+          "0": {
+            "n_rules_total": 952,
+            "n_rules": 910,
+            "MAE": 0.2900785112908812,
+            "wMAE": 0.2543529647478557,
+            "exaggeration": -0.08473238693309448,
+            "exception_retention": 0.5168849017912787,
+            "hardening_rate": 0.2965779467680608,
+            "logit_slope": 2.258292483856237,
+            "rules_missing_in_syn": 42,
+            "rules_missing_in_real": 0
+          },
+          "1": {
+            "n_rules_total": 861,
+            "n_rules": 853,
+            "MAE": 0.2679565154411559,
+            "wMAE": 0.23475685992538867,
+            "exaggeration": -0.05348616899907915,
+            "exception_retention": 0.44749509001837384,
+            "hardening_rate": 0.24517374517374518,
+            "logit_slope": 1.8472367514206316,
+            "rules_missing_in_syn": 8,
+            "rules_missing_in_real": 0
+          },
+          "2": {
+            "n_rules_total": 988,
+            "n_rules": 983,
+            "MAE": 0.18741144807091786,
+            "wMAE": 0.14980121900824486,
+            "exaggeration": -0.01732846557042408,
+            "exception_retention": 0.7430883344571815,
+            "hardening_rate": 0.20155038759689922,
+            "logit_slope": 1.189288287064996,
+            "rules_missing_in_syn": 5,
+            "rules_missing_in_real": 0
+          }
+        }
+      },
+      "default": {
+        "A": {
+          "0": {
+            "n_rules_total": 952,
+            "n_rules": 952,
+            "MAE": 0.07863002914982885,
+            "wMAE": 0.0676169222585793,
+            "exaggeration": 0.043684452854381065,
+            "exception_retention": 0.5905762496020375,
+            "hardening_rate": 0.03041144901610018,
+            "logit_slope": 1.165436153650095,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "1": {
+            "n_rules_total": 861,
+            "n_rules": 861,
+            "MAE": 0.0890976468064773,
+            "wMAE": 0.08038104116003665,
+            "exaggeration": 0.04672298047621457,
+            "exception_retention": 0.5128738621586475,
+            "hardening_rate": 0.0248565965583174,
+            "logit_slope": 1.2005846028467284,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "2": {
+            "n_rules_total": 988,
+            "n_rules": 988,
+            "MAE": 0.08455222247758827,
+            "wMAE": 0.0778107868172313,
+            "exaggeration": 0.053189392446329496,
+            "exception_retention": 0.5349721368678716,
+            "hardening_rate": 0.043410852713178294,
+            "logit_slope": 1.219742180870733,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          }
+        },
+        "B": {
+          "0": {
+            "n_rules_total": 952,
+            "n_rules": 850,
+            "MAE": 0.31302928248055545,
+            "wMAE": 0.2709566155002547,
+            "exaggeration": -0.0826320862452967,
+            "exception_retention": 0.11553818419230596,
+            "hardening_rate": 0.4895397489539749,
+            "logit_slope": 2.6475286777235376,
+            "rules_missing_in_syn": 102,
+            "rules_missing_in_real": 0
+          },
+          "1": {
+            "n_rules_total": 861,
+            "n_rules": 783,
+            "MAE": 0.28163505783709986,
+            "wMAE": 0.25140490943146804,
+            "exaggeration": -0.04277420811447722,
+            "exception_retention": 0.20539051741097752,
+            "hardening_rate": 0.3953488372093023,
+            "logit_slope": 2.2180315287471926,
+            "rules_missing_in_syn": 78,
+            "rules_missing_in_real": 0
+          },
+          "2": {
+            "n_rules_total": 988,
+            "n_rules": 973,
+            "MAE": 0.19812668965141264,
+            "wMAE": 0.15844129964507842,
+            "exaggeration": 0.006310583648090871,
+            "exception_retention": 0.505381855458739,
+            "hardening_rate": 0.304552590266876,
+            "logit_slope": 1.3659408772738137,
+            "rules_missing_in_syn": 15,
+            "rules_missing_in_real": 0
+          }
+        }
+      }
+    },
+    "utility": {
+      "A": {
+        "0": 0.9741989090236126,
+        "1": 0.9844927991311024,
+        "2": 0.9872577841286599
+      },
+      "B": {
+        "0": 0.9793458540773573,
+        "1": 0.9618369370544649,
+        "2": 0.9850615216430582
+      }
+    },
+    "tables": [
+      {
+        "stage": "A",
+        "setting": "model",
+        "seed": 0,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s0/samples/A_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.05722635995097577,
+        "sampling_seed": 7000,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "9d2141f8b52ee26ea8646e9c1e143c5b988402b30f98e72982b4f12edec76d24",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s0/samples/A_model/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "model",
+        "seed": 0,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s0/samples/B_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.0966576332429991,
+        "sampling_seed": 7100,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "9d2141f8b52ee26ea8646e9c1e143c5b988402b30f98e72982b4f12edec76d24",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s0/samples/B_model/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "default",
+        "seed": 0,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s0/samples/A_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.009802950787206654,
+        "sampling_seed": 7010,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "9d2141f8b52ee26ea8646e9c1e143c5b988402b30f98e72982b4f12edec76d24",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s0/samples/A_default/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "default",
+        "seed": 0,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s0/samples/B_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.028749028749028748,
+        "sampling_seed": 7110,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "9d2141f8b52ee26ea8646e9c1e143c5b988402b30f98e72982b4f12edec76d24",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s0/samples/B_default/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "model",
+        "seed": 1,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s1/samples/A_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.05455233052850525,
+        "sampling_seed": 8000,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "e0439864461b48a1c1e4080f49b9f4160a83d9f01ff046238fc6a41eadbc0fdd",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s1/samples/A_model/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "model",
+        "seed": 1,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s1/samples/B_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.0199921599372795,
+        "sampling_seed": 8100,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "e0439864461b48a1c1e4080f49b9f4160a83d9f01ff046238fc6a41eadbc0fdd",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s1/samples/B_model/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "default",
+        "seed": 1,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s1/samples/A_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.011271504844769626,
+        "sampling_seed": 8010,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "e0439864461b48a1c1e4080f49b9f4160a83d9f01ff046238fc6a41eadbc0fdd",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s1/samples/A_default/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "default",
+        "seed": 1,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s1/samples/B_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.0041824337781318464,
+        "sampling_seed": 8110,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "e0439864461b48a1c1e4080f49b9f4160a83d9f01ff046238fc6a41eadbc0fdd",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s1/samples/B_default/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "model",
+        "seed": 2,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s2/samples/A_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.05105333080280888,
+        "sampling_seed": 9000,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "f1a12253969ab2792ee4cd47f748d8bbeb0790e3ef8342a0cbeafed6eb610aab",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s2/samples/A_model/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "model",
+        "seed": 2,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s2/samples/B_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.023914104441190825,
+        "sampling_seed": 9100,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "f1a12253969ab2792ee4cd47f748d8bbeb0790e3ef8342a0cbeafed6eb610aab",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s2/samples/B_model/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "default",
+        "seed": 2,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s2/samples/A_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.007148530579825258,
+        "sampling_seed": 9010,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "f1a12253969ab2792ee4cd47f748d8bbeb0790e3ef8342a0cbeafed6eb610aab",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s2/samples/A_default/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "default",
+        "seed": 2,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s2/samples/B_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.0046780133373146215,
+        "sampling_seed": 9110,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "f1a12253969ab2792ee4cd47f748d8bbeb0790e3ef8342a0cbeafed6eb610aab",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s2/samples/B_default/samples.csv"
+      }
+    ],
+    "artifacts": {
+      "rules_s0": "/u/student/2023/es23btech11010/ReTabSyn/results/ar/mushroom/rules/s0",
+      "A_model_s0": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s0/samples/A_model",
+      "B_model_s0": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s0/samples/B_model",
+      "A_default_s0": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s0/samples/A_default",
+      "B_default_s0": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s0/samples/B_default",
+      "rules_s1": "/u/student/2023/es23btech11010/ReTabSyn/results/ar/mushroom/rules/s1",
+      "A_model_s1": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s1/samples/A_model",
+      "B_model_s1": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s1/samples/B_model",
+      "A_default_s1": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s1/samples/A_default",
+      "B_default_s1": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s1/samples/B_default",
+      "rules_s2": "/u/student/2023/es23btech11010/ReTabSyn/results/ar/mushroom/rules/s2",
+      "A_model_s2": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s2/samples/A_model",
+      "B_model_s2": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s2/samples/B_model",
+      "A_default_s2": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s2/samples/A_default",
+      "B_default_s2": "/u/student/2023/es23btech11010/ReTabSyn/runs/mushroom/phase1/s2/samples/B_default"
+    }
+  },
+  "preconditions": {
+    "passes": false,
+    "problems": [
+      "A/model seed 0: parse-failure rate 0.0572 is not below 0.05",
+      "B/model seed 0: parse-failure rate 0.0967 is not below 0.05",
+      "A/model seed 1: parse-failure rate 0.0546 is not below 0.05",
+      "A/model seed 2: parse-failure rate 0.0511 is not below 0.05"
+    ],
+    "tables_expected": 12,
+    "tables_verified": 12,
+    "rows_per_table": 10000,
+    "parse_failure_max": 0.05,
+    "utility_tolerance": 0.01,
+    "mean_primary_utility": {
+      "A": 0.9819831640944584,
+      "B": 0.9754147709249601
+    }
+  },
+  "model_setting": null,
+  "default_setting": null,
+  "strongest_case": null,
+  "no_problem": null,
+  "settled_questions": null,
+  "report": "/u/student/2023/es23btech11010/ReTabSyn/docs/ar/mushroom/gate2.md"
+}

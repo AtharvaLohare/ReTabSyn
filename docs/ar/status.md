@@ -1906,6 +1906,26 @@ a real subset, and they still close more than all rules do. Lever check: no esca
 (`results/ar/census_kdd/phase2/lever_check.json`). Go/no-go: STOP on preconditions (D2 174 / 180 / 168
 rows) -- noted, not blocking (`results/ar/census_kdd/phase2/gonogo.json`).
 
+### 2.42 mushroom: Phase 1 and Phase 2 results (ACTUAL, 2026-11-07)
+
+Original setting (1,000 rows + SMOTE). Phase 1 jobs 44659-44677 and Phase 2 jobs 44713-44738, all tasks
+COMPLETED; the 12 A/B and 12 C sample folders have 10,000 rows, all 36 score folders and the 6 C trainings
+have DONE and `manifest.json`; no traceback. Target rules 952 / 861 / 988, held-out 748 / 816 / 729.
+Model setting, from `runs/mushroom/phase1/scores/*/summary.json`:
+
+| | target wMAE (s0 / s1 / s2) | share closed, target | held-out | exaggeration (target) | hardening | exception retention | utility | parse failure |
+|---|---|---|---|---|---|---|---|---|
+| floor (real rows) | 0.032 / 0.038 / 0.031 | | | | | | | |
+| A | 0.046 / 0.053 / 0.049 | 90% | 88% | +0.019 | 0.00 | 0.89 | 0.982 | 0.054 |
+| B | 0.254 / 0.235 / 0.150 | 0% | 0% | -0.052 | 0.25 | 0.57 | 0.975 | 0.047 |
+| C, all rules | 0.254 / 0.290 / 0.127 | -3% (0 / -28 / 19) | -20% | -0.068 | 0.12 | 0.85 | 0.975 | 0.022 |
+| C_greedy20 | 0.258 / 0.198 / 0.190 | -6% (-2 / 18 / -33) | -18% | -0.083 | 0.12 | 1.08 | 0.972 | 0.021 |
+
+B's damage is the largest of the six datasets (4.8-7.9x the floor), but it is of a different kind: B
+weakens the rules on average (exaggeration -0.052) where on the other datasets it strengthens them. C
+does not undo it on either rule set. Gate 2: STOP (A and B parse failure 0.051-0.097 above 0.05) --
+noted, not blocking. Go/no-go: STOP on preconditions (B seed 0 parse 0.097; D2 27 / 21 / 25 rows).
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
