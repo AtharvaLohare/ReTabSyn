@@ -60,7 +60,7 @@ TABN = [0]
 def tabnum(): TABN[0] += 1; return TABN[0]
 
 # ---------------------------------------------------------------- figures
-def boxes_svg(spec, arrows, W, H, label, legend_items=None, defs=""):
+def boxes_svg(spec, arrows, W, H, label, legend_items=None, defs="", fs=(23, 20, 25)):
     """Box diagram in the style of page3.changed_svg: spec = (x, y, w, h, name, lines, kind)."""
     o = []
     for x, y, w, h, name, lines, kind in spec:
@@ -71,10 +71,10 @@ def boxes_svg(spec, arrows, W, H, label, legend_items=None, defs=""):
         else: o.append(R(x, y, w, h, BLUE_T, BLUE, 2, 10))
         hero, cx = kind == "hero", x + w / 2
         if lines:
-            o.append(T(cx, y + 36, name, 23, "#FFFFFF" if hero else INK, "middle", 700))
-            for j, l in enumerate(lines): o.append(T(cx, y + 66 + j * 25, l, 20, "#D6E2F3" if hero else BODY, "middle"))
+            o.append(T(cx, y + 38, name, fs[0], "#FFFFFF" if hero else INK, "middle", 700))
+            for j, l in enumerate(lines): o.append(T(cx, y + 40 + fs[2] + 6 + j * fs[2], l, fs[1], "#D6E2F3" if hero else BODY, "middle"))
         else:
-            o.append(T(cx, y + h / 2 + 8, name, 22, "#FFFFFF" if hero else INK, "middle", 700))
+            o.append(T(cx, y + h / 2 + 9, name, fs[0], "#FFFFFF" if hero else INK, "middle", 700))
     o += arrows
     if legend_items:
         ly = H - 14
@@ -82,94 +82,94 @@ def boxes_svg(spec, arrows, W, H, label, legend_items=None, defs=""):
         for kind, lab in legend_items:
             if kind == "new": o.append(R(lx, ly - 14, 22, 18, BLUE_T, BLUE, 2, 4))
             else: o.append(R(lx, ly - 14, 22, 18, "#FFFFFF", "#B9BFC7", 1.5, 4))
-            o.append(T(lx + 32, ly, lab, 20, BODY)); lx += 32 + len(lab) * 10.5 + 40
+            o.append(T(lx + 32, ly, lab, 22, BODY)); lx += 32 + len(lab) * 11.5 + 40
     return f'<svg role="img" aria-label="{esc(label)}" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg"><defs>{defs}</defs>{"".join(o)}</svg>'
 
 def retabsyn_svg():
-    y, h, w, g = 40, 130, 290, 44
+    y, h, w, g = 30, 150, 290, 44
     xs = [i * (w + g) for i in range(5)]
     spec = [(xs[0], y, w, h, "Training rows", ["1,000 real rows", "+ 5,000 SMOTE rows"], "orig"),
             (xs[1], y, w, h, "A · GReaT", ["GPT-2 fine-tuned on", "rows written as text"], "orig"),
             (xs[2], y, w, h, "B · ReTabSyn DPO", ["Type I: label replaced", "Type II: a column changed"], "orig"),
             (xs[3], y, w, h, "Synthetic table", ["10,000 rows", "per model and seed"], "orig"),
-            (xs[4], y, w, h, "Judged by", ["AUROC of six classifiers", "trained on the table"], "test")]
+            (xs[4], y, w, h, "Judged by", ["AUROC of classifiers", "trained on the table"], "test")]
     ar = [L(xs[i] + w + 2, y + h / 2, xs[i + 1] - 4, y + h / 2, OA, 1.75, "rs-a") for i in range(4)]
     ar.append(R(xs[1] + 14, y + 12, 26, 5, AGREY, rx=2.5)); ar.append(R(xs[2] + 14, y + 12, 26, 5, ORANGE, rx=2.5))
-    ar.append(T(xs[2] + w / 2, y + h + 44, "pairs: the real row is preferred over its edited copy", 20, MUTED, "middle"))
-    return boxes_svg(spec, ar, 1664, 230, "ReTabSyn: GReaT, then a DPO stage, judged by classifier AUROC", defs=marker("rs-a", OA))
+    ar.append(T(xs[2] + w / 2, y + h + 42, "pairs: the real row is preferred over its edited copy", 22, MUTED, "middle"))
+    return boxes_svg(spec, ar, 1664, 236, "ReTabSyn: GReaT, then a DPO stage, judged by classifier AUROC", defs=marker("rs-a", OA), fs=(27, 23, 29))
 
 def pipeline_svg():
-    spec = [(250, 10, 560, 96, "Rule mining", ["the M rules and their targets, from the training rows"], "new"),
-            (0, 200, 210, 110, "Training rows", ["1,000 + SMOTE,", "or 6,000 real"], "orig"),
-            (250, 200, 210, 110, "A · GReaT", ["unchanged"], "orig"),
-            (500, 200, 230, 110, "B · ReTabSyn DPO", ["unchanged"], "orig"),
+    spec = [(250, 10, 640, 100, "Rule mining", ["the M rules and their targets, from the training rows"], "new"),
+            (0, 200, 210, 120, "Training rows", ["1,000 + SMOTE,", "or 6,000 real"], "orig"),
+            (250, 200, 210, 120, "A · GReaT", ["unchanged"], "orig"),
+            (500, 200, 240, 120, "B · ReTabSyn", ["DPO, unchanged"], "orig"),
             (790, 186, 250, 62, "C, 20 rules", [], "hero"),
             (790, 262, 250, 62, "C, all M rules", [], "light"),
-            (1100, 186, 300, 138, "Audit", ["every table and the real", "rows, every rule, against", "the test split"], "new"),
-            (1440, 200, 224, 110, "Test split", ["20% of the data,", "read only here"], "test")]
-    a = [L(210, 255, 248, 255, OA, 1.75, "pp-a"), L(460, 255, 498, 255, OA, 1.75, "pp-a"),
-         f'<path d="M730,255 H758 V217 H788 M758,255 V293 H788" fill="none" stroke="{OA}" stroke-width="1.75"/>',
+            (1100, 186, 300, 148, "Audit", ["every table and the", "real rows, every rule,", "on the test split"], "new"),
+            (1440, 200, 224, 120, "Test split", ["20% of the data,", "read only here"], "test")]
+    a = [L(210, 260, 248, 260, OA, 1.75, "pp-a"), L(460, 260, 498, 260, OA, 1.75, "pp-a"),
+         f'<path d="M740,255 H758 V217 H788 M758,255 V293 H788" fill="none" stroke="{OA}" stroke-width="1.75"/>',
          L(770, 217, 788, 217, OA, 1.75, "pp-a"), L(770, 293, 788, 293, OA, 1.75, "pp-a"),
          f'<path d="M1040,217 H1070 V255 M1040,293 H1070 V255" fill="none" stroke="{OA}" stroke-width="1.75"/>', L(1070, 255, 1098, 255, OA, 1.75, "pp-a"),
-         L(1440, 255, 1402, 255, ORANGE, 1.75, "pp-o"),
+         L(1440, 260, 1402, 260, ORANGE, 1.75, "pp-o"),
          f'<path d="M105,200 V58 H248" fill="none" stroke="{BLUE}" stroke-width="1.75" marker-end="url(#pp-b)"/>',
-         f'<path d="M810,58 H915 V184" fill="none" stroke="{BLUE}" stroke-width="1.75" marker-end="url(#pp-b)"/>', T(927, 140, "targets", 19, BLUE),
-         f'<path d="M810,40 H1250 V184" fill="none" stroke="{BLUE}" stroke-width="1.75" marker-end="url(#pp-b)"/>', T(1262, 140, "rules", 19, BLUE),
-         T(615, 352, "B writes 30,000 rows for Stage C", 19, MUTED, "middle")]
-    return boxes_svg(spec, a, 1664, 410, "Our pipeline: rule mining, Stage C and the audit added to ReTabSyn",
-                     [("new", "added in this work"), ("orig", "ReTabSyn, unchanged")], marker("pp-a", OA) + marker("pp-b", BLUE) + marker("pp-o", ORANGE))
+         f'<path d="M890,70 H915 V184" fill="none" stroke="{BLUE}" stroke-width="1.75" marker-end="url(#pp-b)"/>', T(927, 146, "targets", 22, BLUE),
+         f'<path d="M890,40 H1250 V184" fill="none" stroke="{BLUE}" stroke-width="1.75" marker-end="url(#pp-b)"/>', T(1262, 146, "rules", 22, BLUE),
+         T(620, 362, "B writes 30,000 rows for Stage C", 22, MUTED, "middle")]
+    return boxes_svg(spec, a, 1664, 420, "Our pipeline: rule mining, Stage C and the audit added to the generator",
+                     [("new", "added in this work"), ("orig", "the generator (A, B), unchanged")], marker("pp-a", OA) + marker("pp-b", BLUE) + marker("pp-o", ORANGE), fs=(26, 22, 27))
 
 DSPEC = [("utility", "Utility", "AUROC, higher is better", (0.6, 1.0), [0.6, 0.8, 1.0], lambda v: f"{v:.2f}", lambda v: f"{v:.3f}"),
          ("target", "Rule error", "wMAE, lower is better", (0, 0.22), [0, 0.1, 0.2], lambda v: f"{v:.1f}", lambda v: f"{v:.3f}"),
          ("hardening", "Hardening", "lower is better", (0, 0.5), [0, 0.25, 0.5], lambda v: f"{round(v * 100)}%", lambda v: f"{round(v * 100)}%"),
          ("retention", "Exceptions kept", "1.0 is right", (0, 1.2), [0, 0.5, 1.0], lambda v: f"{v:.1f}", lambda v: f"{v:.2f}")]
 def dmg8_svg(fid):
-    W, top, rowH = 1664, 96, 47
-    H = top + len(IDS) * rowH + 44
-    lw, cw = 196, (1664 - 196) / 4
+    W, top, rowH = 1664, 100, 50
+    H = top + len(IDS) * rowH + 46
+    lw, cw = 206, (1664 - 206) / 4
     o = [legend([("dot", AGREY, "A: before DPO"), ("dot", ORANGE, "B: ReTabSyn DPO"), ("tick", INK, "real training rows")], gap=34),
          T(1664, 24, "means of 3 seeds", 20, MUTED, "end")]
     for i, d in enumerate(IDS):
         y = top + 26 + i * rowH
-        o.append(T(0, y + 7, NAME[d], 21, INK, weight=700))
+        o.append(T(0, y + 8, NAME[d], 24, INK, weight=700))
         if i == 6: o.append(L(0, y - rowH / 2, 1664, y - rowH / 2, RULE, 1.5))
     for k, (key, name, good, dom, ticks, tf, vf) in enumerate(DSPEC):
         ox = lw + k * cw
         x0, x1 = ox + 14, ox + cw - 96
         X = lambda v: x0 + (min(max(v, dom[0]), dom[1]) - dom[0]) / (dom[1] - dom[0]) * (x1 - x0)
-        o.append(T(ox + 14, 62, name, 22, INK, weight=700)); o.append(T(ox + 14, 84, good, 17, MUTED))
+        o.append(T(ox + 14, 64, name, 25, INK, weight=700)); o.append(T(ox + 14, 88, good, 19, MUTED))
         for t in ticks:
-            o.append(L(X(t), top + 4, X(t), H - 40, GRID, 1.5)); o.append(T(X(t), H - 16, tf(t), 17, MUTED, "middle"))
+            o.append(L(X(t), top + 4, X(t), H - 42, GRID, 1.5)); o.append(T(X(t), H - 14, tf(t), 19, MUTED, "middle"))
         for i, d in enumerate(IDS):
             y = top + 26 + i * rowH
             a, b, r = m(d, "A", key), m(d, "B", key), m(d, "floor", key)
             o.append(L(X(r), y - 15, X(r), y + 15, INK, 3.5))
             o.append(C(X(a), y, 9, AGREY, "#FFFFFF"))
-            o.append(f'<g class="bm m{k + 1}"><g class="fade">{L(X(a), y, X(b), y, "#D3D7DC", 3.5, cap="round")}{T(x1 + 14, y + 7, vf(b), 18, INK, weight=700)}</g>'
+            o.append(f'<g class="bm m{k + 1}"><g class="fade">{L(X(a), y, X(b), y, "#D3D7DC", 3.5, cap="round")}{T(x1 + 12, y + 8, vf(b), 21, INK, weight=700)}</g>'
                      f'<circle class="slide" style="--dx:{X(a) - X(b):.1f}px" cx="{X(b):.1f}" cy="{y}" r="9" fill="{ORANGE}" stroke="#FFFFFF" stroke-width="2.5"/></g>')
     return f'<svg id="{fid}" data-step="1" role="img" aria-label="Four measures, A against B, on all eight settings" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">{"".join(o)}</svg>'
 
 def util_svg():
-    W, top, rowH = 1664, 60, 46
-    H = top + len(IDS) * rowH + 40
+    W, top, rowH = 1664, 60, 50
+    H = top + len(IDS) * rowH + 42
     x0, x1, dom = 200, 1060, (0.6, 1.0)
     X = lambda v: x0 + (v - dom[0]) / (dom[1] - dom[0]) * (x1 - x0)
     o = [legend([("dot", AGREY, "A: before DPO"), ("dot", ORANGE, "B: ReTabSyn DPO")], gap=34), T(1664, 24, "mean AUROC, 3 seeds", 20, MUTED, "end")]
     for t in (0.6, 0.7, 0.8, 0.9, 1.0):
-        o.append(L(X(t), top, X(t), H - 34, GRID, 1.5)); o.append(T(X(t), H - 10, f"{t:.1f}", 17, MUTED, "middle"))
+        o.append(L(X(t), top, X(t), H - 36, GRID, 1.5)); o.append(T(X(t), H - 10, f"{t:.1f}", 19, MUTED, "middle"))
     for i, d in enumerate(IDS):
         y = top + 22 + i * rowH
         a, b = m(d, "A", "utility"), m(d, "B", "utility")
-        o.append(T(0, y + 7, NAME[d], 21, INK, weight=700))
+        o.append(T(0, y + 8, NAME[d], 24, INK, weight=700))
         o.append(L(X(a), y, X(b), y, "#D3D7DC", 3.5, cap="round")); o.append(C(X(a), y, 9, AGREY, "#FFFFFF")); o.append(C(X(b), y, 9, ORANGE, "#FFFFFF"))
         g = b - a
-        o.append(T(1110, y + 7, f"{a:.3f} → {b:.3f}", 20, BODY))
-        o.append(T(1330, y + 7, S(g), 21, BLUE if g > 0.01 else (ORANGE if g < -0.01 else MUTED), weight=700))
-        o.append(T(1420, y + 7, "gain above 0.01" if g > 0.01 else ("loss above 0.01" if g < -0.01 else "within ±0.01"), 18, MUTED))
+        o.append(T(1100, y + 8, f"{a:.3f} → {b:.3f}", 23, BODY))
+        o.append(T(1330, y + 8, S(g), 24, BLUE if g > 0.01 else (ORANGE if g < -0.01 else MUTED), weight=700))
+        o.append(T(1430, y + 8, "gain above 0.01" if g > 0.01 else ("loss above 0.01" if g < -0.01 else "within ±0.01"), 20, MUTED))
     return f'<svg role="img" aria-label="Utility of A and B on all eight settings" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">{"".join(o)}</svg>'
 
 def rules_svg(keys):
-    items = [("Adult", {**e, "C": e["C20"]}) for e in V3["examples_adult_s0"]]
+    items = [("", {**e, "C": e["C20"]}) for e in V3["examples_adult_s0"]]
     s = G["strip_size"](FF["rule_dots"](items, keys))
     return s.replace("C: calibration DPO", "C, 20 rules")
 
@@ -211,16 +211,16 @@ def results4(d, fid, walk=False):
             + "".join(parts) + gg + "".join(top) + "</svg>")
 
 def allset_svg():
-    W, H = 1664, 470
+    W, H = 1664, 400
     vals = [v for d in WITH_C for k in ("C", "C20") for v in rep(d, k, "target")]
     lo = pymath.floor(min(min(vals), 0) / 0.25) * 0.25; hi = 1.0
-    y0, ph = 70, 300
+    y0, ph = 64, 246
     Y = lambda v: y0 + (hi - v) / (hi - lo) * ph
     o = [legend([("sq", LBLUE, "C, all target rules"), ("sq", BLUE, "C, 20 rules"), ("dot", INK, "one seed")], gap=40)]
     t = lo
     while t <= hi + 1e-9:
         o.append(L(64, Y(t), W, Y(t), INK if abs(t) < 1e-9 else GRID, 2 if abs(t) < 1e-9 else 1.5))
-        o.append(T(50, Y(t) + 7, P(t), 19, MUTED, "end")); t += 0.25
+        o.append(T(50, Y(t) + 7, P(t), 21, MUTED, "end")); t += 0.25
     gw = (W - 80) / len(WITH_C); bw = 54
     for gi, d in enumerate(WITH_C):
         cx = 80 + gw * (gi + 0.5)
@@ -231,8 +231,8 @@ def allset_svg():
             o.append(bar(x, Y(0), Y(mv), bw, FILL[k]) if mv >= 0 else R(x, Y(0), bw, Y(mv) - Y(0), FILL[k]))
             for si, v in enumerate(vs): o.append(C(x + bw / 2 + (si - 1) * 13, Y(v), 5, INK, "#FFFFFF"))
             ty = Y(max(vs + [mv, 0])) - 12
-            o.append(T(x + bw / 2, ty, P(mv), 20, INK if k == "C20" else MUTED, "middle", 700))
-        o.append(T(cx, Y(lo) + 30, NAME[d], 21, INK, "middle", 700)); o.append(T(cx, Y(lo) + 54, TRAIN[d], 17, MUTED, "middle"))
+            o.append(T(x + bw / 2, ty, P(mv), 22, INK if k == "C20" else MUTED, "middle", 700))
+        o.append(T(cx, Y(lo) + 32, NAME[d], 23, INK, "middle", 700)); o.append(T(cx, Y(lo) + 58, TRAIN[d], 19, MUTED, "middle"))
     return f'<svg role="img" aria-label="Share of B’s damage repaired by C and by C with 20 rules, every setting" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">{"".join(o)}</svg>'
 
 def fig(inner, caption, cls="wide"):
@@ -253,12 +253,13 @@ def sup(a, b): return f"<msup>{a}{b}</msup>"
 def row(*xs): return "<mrow>" + "".join(xs) + "</mrow>"
 def frac(a, b): return f"<mfrac>{a}{b}</mfrac>"
 def math(*xs): return '<math display="block">' + row(*xs) + "</math>"
-def txt(x): return f"<mtext>{x}</mtext>"
-PI, PIREF, SIG, BETA, LAM = mi("π"), sub(mi("π"), txt("ref")), mi("σ"), mi("β"), mi("λ")
+def txt(x): return "<mtext>" + (x[:len(x) - len(x.lstrip())].replace(" ", "&#160;") + x.strip() + x[len(x.rstrip()):].replace(" ", "&#160;")) + "</mtext>"
+def gk(x): return f'<mi mathvariant="normal">{x}</mi>'
+PI, PIREF, SIG, BETA, LAM = gk("π"), sub(gk("π"), txt("ref")), gk("σ"), gk("β"), gk("λ")
 YP, YM = sup(mi("y"), mo("+")), sup(mi("y"), mo("−"))
-def lg(*xs): return row(mi("log"), mo("&#8289;"), *xs)
-def paren(*xs): return row(mo("("), *xs, mo(")"))
-def brack(*xs): return row(mo("["), *xs, mo("]"))
+def lg(*xs): return row(mi("log"), *xs)
+def paren(*xs): return row('<mo stretchy="false">(</mo>', *xs, '<mo stretchy="false">)</mo>')
+def brack(*xs): return row('<mo stretchy="false">[</mo>', *xs, '<mo stretchy="false">]</mo>')
 CHAT_K = sub(row('<mover accent="true"><mi>c</mi><mo>^</mo></mover>'), mi("k"))
 TK = sub(mi("t"), mi("k"))
 MM = row(brack(lg(PI, paren(YP)), mo("−"), lg(PIREF, paren(YP))), mo("−"), brack(lg(PI, paren(YM)), mo("−"), lg(PIREF, paren(YM))))
@@ -275,7 +276,7 @@ M74 = [
            math(sub(mi("L"), mi("A")), mo("="), mo("−"), row("<munder><mo>∑</mo><mi>t</mi></munder>"), lg(PI, paren(sub(mi("s"), mi("t")), mo("|"), sub(mi("s"), row(mo("&lt;"), mi("t")))))),
            "Next-token cross-entropy on rows written as text, <i>s</i> = “age is 39, sex is Male, …”, with the columns in a random order each time (Borisov et al., ICLR 2023)."),
     defbox("2 · RL fine-tuning and its best answer", "objective",
-           math(row("<munder><mi>max</mi><mi>π</mi></munder>"), sub(mi("E"), row(mi("x"), mo("∼"), PI)), brack(mi("R"), paren(mi("x"))), mo("−"), BETA, mo("·"), txt("KL"), paren(PI, mo("‖"), PIREF),
+           math(row('<munder><mi>max</mi><mi mathvariant="normal">π</mi></munder>'), sub(mi("E"), row(mi("x"), mo("∼"), PI)), brack(mi("R"), paren(mi("x"))), mo("−"), BETA, mo("·"), txt("KL"), paren(PI, mo("‖"), PIREF),
                 mo("⇒"), sup(PI, mo("*")), paren(mi("x")), mo("="), frac(row(PIREF, paren(mi("x")), mo("·"), mi("exp"), paren(mi("R"), paren(mi("x")), mo("/"), BETA)), mi("Z"))),
            "Earn reward <i>R</i> while staying close to the starting model. The best answer is the start, tilted by the reward."),
     defbox("3 · DPO: the same objective, from pairs", "DPO",
@@ -310,7 +311,7 @@ M76 = [
            math(sub(mi("L"), mi("C")), mo("="), mo("−"), mi("q"), lg(SIG, paren(BETA, mi("m"))), mo("−"), paren(mn("1"), mo("−"), mi("q")), lg(SIG, paren(mo("−"), BETA, mi("m")))) + math(DPOP),
            "Binary cross-entropy between <i>q</i> and the model’s preference σ(β<i>m</i>). Reference = frozen B, β = 1, λ = 0.1. With <i>q</i> = 1 it is exactly ReTabSyn’s loss."),
     defbox("4 · Where it lands", "result",
-           math(mi("σ"), paren(BETA, sup(mi("m"), mo("*"))), mo("="), mi("q"), mspace(), mo("⇒"), mspace(), sub(PI, mi("C")), paren(mi("x")), mo("∝"), sub(PI, mi("B")), paren(mi("x")), mo("·"), mi("w"), paren(mi("x"))),
+           math(SIG, paren(BETA, sup(mi("m"), mo("*"))), mo("="), mi("q"), mspace(), mo("⇒"), mspace(), sub(PI, mi("C")), paren(mi("x")), mo("∝"), sub(PI, mi("B")), paren(mi("x")), mo("·"), mi("w"), paren(mi("x"))),
            "C writes B’s rows in proportion to their weights, which is the corrected table. It is formula 2 of 7.4 with <i>R</i> = log <i>w</i> and β = 1."),
 ]
 
@@ -329,16 +330,17 @@ def tbl(head, rows, caption=None, cls="bk nt"):
 # 0 title
 page("title", "Title", '''<div class="titlepage">
   <div class="tp-kicker">Project presentation</div>
-  <h1>Keeping a table’s rules in ReTabSyn: audit and calibration</h1>
+  <h1>Keeping a table’s rules under RL fine-tuning</h1>
+  <p class="tp-sub">An audit of what reinforcement learning does to the relationships inside a synthetic table, and a stage that repairs them</p>
   <div class="tp-rule"></div>
   <div class="tp-meta"><b>Atharva Lohare</b><span>November 2026</span></div>
 </div>''', "titlep")
 
 # 1 work done
-page("work", "1 · Work done", title("1", "Work done", lead="We added rule mining to ReTabSyn, measured what its RL stage does to a table’s rules, built a stage that repairs them, and ran it on six datasets.")
+page("work", "1 · Work done", title("1", "Work done", lead="We measured what RL fine-tuning does to the relationships inside a table, built a stage that repairs them, and tested both on six datasets.")
      + f'''<ol class="timeline">
   <li><div class="when">Oct 11–12</div><div class="what"><b>Rule mining in the pipeline</b><span>Rules and their targets come from each seed’s training rows; the test split stays sealed. <a href="#rules" data-goto="rules">Section 7.1</a></span></div></li>
-  <li><div class="when">Oct 25–26</div><div class="what"><b>Audit of ReTabSyn on Adult, three seeds</b><span>Its DPO stage makes the rules several times less accurate. <a href="#dmg" data-goto="dmg">Section 5</a></span></div></li>
+  <li><div class="when">Oct 25–26</div><div class="what"><b>An audit of RL fine-tuning on Adult, three seeds</b><span>The DPO stage makes the rules several times less accurate. <a href="#dmg" data-goto="dmg">Section 5</a></span></div></li>
   <li><div class="when">Oct 26–28</div><div class="what"><b>Stage C, a second DPO stage that repairs them</b><span>The version that works uses pairs of whole rows; then Bank Marketing. <a href="#pipeline" data-goto="pipeline">Section 6</a></span></div></li>
   <li><div class="when">Oct 30 – Nov 5</div><div class="what"><b>Your suggestions</b><span>6,000 real rows instead of 1,000 + SMOTE, and fewer rules: “C, 20 rules”. <a href="#allset" data-goto="allset">Section 8.9</a></span></div></li>
   <li class="now"><div class="when">Nov 6–7</div><div class="what"><b>Four more datasets</b><span>Hotel, ACS Income, Census-KDD and Mushroom: six datasets and eight settings, three seeds each. <a href="#data" data-goto="data">Section 4.2</a></span></div></li>
@@ -351,12 +353,10 @@ page("synth", "2 · The setting", title("2.1", "Fully synthetic tables", lead="A
     <li><span><b>Sharing.</b> Data about people can be released without releasing the people.</span></li>
     <li><span><b>Privacy.</b> No synthetic row is a real person’s record.</span></li>
     <li><span><b>More rows.</b> Small tables can be enlarged for training other models.</span></li></ol></div>
-  <div class="npanel"><div class="nph">Existing work, by family</div>
-    <table class="bk nt src"><tbody>
-      <tr><td class="l"><b>GANs and VAEs</b></td><td class="l">CTGAN and TVAE (Xu et al., NeurIPS 2019)</td></tr>
-      <tr><td class="l"><b>Diffusion models</b></td><td class="l">TabDDPM (Kotelnikov et al., ICML 2023)</td></tr>
-      <tr><td class="l"><b>Language models</b></td><td class="l">GReaT (Borisov et al., ICLR 2023), then ReTabSyn (arXiv 2603.10823), which adds reinforcement learning</td></tr>
-    </tbody></table></div>
+  <div class="npanel"><div class="nph">What a good synthetic table keeps</div><ol class="abc">
+    <li><span><b>Each column on its own:</b> how often each value appears.</span></li>
+    <li><span><b>The label:</b> how it depends on the other columns, which is what classifiers learn.</span></li>
+    <li><span><b>The relationships between columns:</b> “married → male in 89% of rows”. This is our focus.</span></li></ol></div>
 </div>
 <div class="conclude"><div><b class="sans">Our scope.</b> “Relational” here means the relationships between the columns of one table, not links between tables.</div></div>''')
 
@@ -364,7 +364,7 @@ e0 = V3["examples_adult_s0"][0]
 rt = e0["real_test"]
 def rbar(lab, v, cls_m="m", note=None):
     return (f'<div class="rbar-lab">{lab}</div><div class="rbar"><span class="seg {cls_m}" style="width:{v * 100:.1f}%">male {round(v * 100)}%</span>'
-            f'<span class="seg f" style="width:{(1 - v) * 100:.1f}%">{"" if v > 0.97 else f"other {round((1 - v) * 100)}%"}</span></div>')
+            f'<span class="seg f" style="width:{(1 - v) * 100:.1f}%">{"" if v > 0.97 else (f"{round((1 - v) * 100)}%" if v > 0.8 else f"other {round((1 - v) * 100)}%")}</span></div>')
 page("problem", "2 · The setting", title("2.2", "The problem: M rules a user cares about",
      lead="A real table carries regularities. A user names M of them, and a good synthetic table keeps each one as strong as it really is.")
      + f'''<div class="rake">
@@ -373,8 +373,8 @@ page("problem", "2 · The setting", title("2.2", "The problem: M rules a user ca
     <p><span class="rule-name">married → male</span> holds in {round(rt * 100)}% of real rows: most married people in the census are recorded as husbands, and {round((1 - rt) * 100)}% are not.</p>
     <p>A synthetic table can get this wrong in two ways:</p>
     <ol class="rk">
-      <li><b>Too strong.</b> Every married person is male: the real exceptions are erased.</li>
-      <li><b>Too weak.</b> Married people are male only as often as anyone is: the rule is erased.</li>
+      <li><span><b>Too strong.</b> Every married person is male: the real exceptions are erased.</span></li>
+      <li><span><b>Too weak.</b> Married people are male only as often as anyone is: the rule is erased.</span></li>
     </ol>
     <p class="nnote">The task: given a table and M such rules, generate a table that keeps every rule’s strength, not only one that predicts the label.</p>
   </div>
@@ -387,34 +387,34 @@ page("problem", "2 · The setting", title("2.2", "The problem: M rules a user ca
   </div>
 </div>''')
 
-# 3 ReTabSyn
-page("retabsyn", "3 · ReTabSyn", title("3.1", "How ReTabSyn works", lead="ReTabSyn fine-tunes GReaT with DPO, on pairs built around the class label, and is judged by how well classifiers trained on its tables perform.")
-     + fig(retabsyn_svg(), "ReTabSyn as published. A is GReaT; B adds the DPO stage. Utility is the mean AUROC of six classifiers trained on the synthetic table and tested on the real test split.", "wide short"))
-page("why", "3 · ReTabSyn", title("3.2", "Why we picked ReTabSyn up", lead="It is the newest language-model generator with an RL stage, and its two models let us measure exactly what the RL stage changes.")
-     + '''<div class="numgrid2">
-  <div class="npanel"><div class="nph">What it offers</div><ol class="abc">
-    <li><span><b>Recent:</b> GReaT plus reinforcement learning (arXiv 2603.10823).</span></li>
-    <li><span><b>Open code,</b> which we run unchanged.</span></li>
-    <li><span><b>Two models from one base:</b> A (GReaT) and B (after DPO) share the model and the training rows, so any difference between them is the RL stage.</span></li></ol></div>
-  <div class="npanel"><div class="nph">What it does not check</div><ol class="abc">
-    <li><span><b>Its pairs touch only the label,</b> or one column of a correlated pair.</span></li>
-    <li><span><b>It reports utility only:</b> classifier AUROC, which ranks rows and cannot see whether a percentage is right.</span></li>
-    <li><span><b>Nothing measures the rest of the table:</b> whether the other regularities keep their strength.</span></li></ol></div>
-</div>''')
-page("whyrl", "3 · ReTabSyn", title("3.3", "Why reinforcement learning", lead="DPO is reinforcement learning without a separate reward model, and preferences are a natural way to state a property of a whole table.")
+# 3 available work: the families, why RL, then RL fine-tuning in practice (ReTabSyn), which leads into the audit
+page("avail", "3 · Available work", title("3.1", "From GANs to language models to RL fine-tuning",
+     lead="Table generators have moved from GANs and diffusion models to language models, and the newest add a reinforcement-learning stage.")
+     + '''<ol class="timeline">
+  <li><div class="when">2019</div><div class="what"><b>GANs and VAEs</b><span>CTGAN and TVAE (Xu et al., NeurIPS 2019): a generator network learns the table, trained against a critic (GAN) or as an autoencoder (VAE).</span></div></li>
+  <li><div class="when">2023</div><div class="what"><b>Diffusion models</b><span>TabDDPM (Kotelnikov et al., ICML 2023): rows are produced by gradually removing noise.</span></div></li>
+  <li><div class="when">2023</div><div class="what"><b>Language models</b><span>GReaT (Borisov et al., ICLR 2023): each row is written as a sentence, “age is 39, sex is Male, …”, and a language model learns to write new ones.</span></div></li>
+  <li class="now"><div class="when">2026</div><div class="what"><b>Reinforcement-learning fine-tuning</b><span>ReTabSyn (arXiv 2603.10823): GReaT, then fine-tuned with DPO so that classifiers trained on its tables do better.</span></div></li>
+</ol>''')
+page("whyrl", "3 · Available work", title("3.2", "Why reinforcement learning", lead="DPO is reinforcement learning without a separate reward model, and preferences are a natural way to state a property of a whole table.")
      + '''<div class="numgrid3">
   <div class="npanel"><div class="nph">1 · DPO is RL</div><p>It optimises the RL fine-tuning objective, “reward minus distance from the starting model” (Ouyang et al., NeurIPS 2022), solved directly from preference pairs (Rafailov et al., NeurIPS 2023).</p></div>
   <div class="npanel"><div class="nph">2 · Tables need preferences</div><p>“89% of married people are male” is true of a table, not of a row: no single row is right. But of two rows we can say which one moves the table toward 89%. That is a preference.</p></div>
-  <div class="npanel"><div class="nph">3 · Same tool, new target</div><p>ReTabSyn uses RL for the label. We use it for the user’s M rules, and the RL optimum turns out to be exactly the corrected table.</p></div>
+  <div class="npanel"><div class="nph">3 · Same tool, new target</div><p>RL fine-tuning has so far been aimed at the label. The same tool can aim at the user’s M rules, and its optimum is then exactly the corrected table.</p></div>
 </div>
 <div class="conclude"><div><b class="sans">The maths</b> is in Section 7: the losses in 7.4, and where Stage C lands in 7.6.</div>''' + go("loss", "7.4 The losses ›") + "</div>")
+page("retabsyn", "3 · Available work", title("3.3", "RL fine-tuning in practice: ReTabSyn",
+     lead="ReTabSyn fine-tunes GReaT with DPO on pairs built around the class label, and judges the result by how well classifiers trained on its tables perform.")
+     + fig(retabsyn_svg(), "ReTabSyn (arXiv 2603.10823). A is GReaT; B adds the DPO stage. Utility is the mean AUROC of six classifiers trained on the synthetic table and tested on the real test split.", "wide short")
+     + '<div class="conclude"><div><b class="sans">The open question.</b> Classifier scores say how well a table predicts the label, not whether its other relationships keep their strength. A and B share one base model and the same training rows, so comparing them shows exactly what the RL stage does.</div>'
+     + go("setup", "4. The audit ›", True) + "</div>")
 
-# 4 how we ran it
-page("setup", "4 · How we ran it", title("4.1", "Setup", lead="ReTabSyn’s own code, three seeds, a sealed test split, and the real training rows as the yardstick.")
+# 4 the audit
+page("setup", "4 · The audit", title("4.1", "How we audit the RL stage", lead="A against B, on the same rows and seeds, scored on a sealed test split, with the real training rows as the yardstick.")
      + fig(G["FIG"]["split"], "How one seed’s data is used: Adult with 1,000 training rows. The other datasets follow the same scheme; the 6,000-row settings draw 6,000 training rows. Only the training rows are used to find rules, set targets and train the models.", "wide short")
      + '''<div class="numgrid2">
-  <div class="npanel"><div class="nph">ReTabSyn, as published</div><ol class="abc">
-    <li><span>Vanilla code (<code>main@59f4898</code>), with its known quirks kept.</span></li>
+  <div class="npanel"><div class="nph">The generator, as published</div><ol class="abc">
+    <li><span>ReTabSyn’s own code (<code>main@59f4898</code>), with its known quirks kept.</span></li>
     <li><span>One added flag restores a missing separator. Without it, 80% of B’s rows on Adult seed 0 could not be read (0.80 → 0.07).</span></li></ol></div>
   <div class="npanel"><div class="nph">How every model is scored</div><ol class="abc">
     <li><span>10,000-row tables, three seeds; the test split is read only by the scorer.</span></li>
@@ -424,10 +424,9 @@ drow = []
 DOM = {"adult": "census income", "bank": "bank marketing calls", "hotel": "hotel bookings", "acs_income": "US census, 2018", "census_kdd": "US census", "mushroom": "biology"}
 for d in IDS:
     f = FACT[d]
-    full = d in DOM
     drow.append(f"<tr><td class='l'><b>{NAME[d]}</b></td><td class='l'>{DOM.get(d, '')}</td><td class='l'>{TRAIN[d]}</td>"
                 f"<td>{f['clean_rows']:,}</td><td>{f['columns']}</td><td>{f['test_rows']:,}</td><td>{' / '.join(str(x) for x in nt[d])}</td></tr>")
-page("data", "4 · How we ran it", title("4.2", "The data: six datasets, eight settings",
+page("data", "4 · The audit", title("4.2", "The data: six datasets, eight settings",
      lead="Six public datasets from four domains, run in ReTabSyn’s setting, plus Adult and Bank with 6,000 real rows.")
      + tbl("<tr><th class='l'>Dataset</th><th class='l'>Domain</th><th class='l'>Training rows</th><th>Rows</th><th>Columns</th><th>Test rows</th><th>Target rules per seed</th></tr>", drow,
            "Rows and columns after cleaning, from the dataset cards; target rules from the scored runs. ReTabSyn’s setting is 1,000 real rows plus 5,000 SMOTE rows; the 6,000-real-row runs follow your suggestion of October 30.")
@@ -443,25 +442,25 @@ DMG_NOTES = {"next": "Show next measure ›", "done": "All four shown", "notes":
     f"Rule error: B is {rng([ratio[d] for d in IDS], lambda v: f'{v:.1f}')}× the floor on every setting; A stays close.",
     f"Hardening: B makes {rng([m(d, 'B', 'hardening') for d in IDS])} of soft rules near-certain; A makes {rng([m(d, 'A', 'hardening') for d in IDS], lambda v: f'{v * 100:.1f}%')}.",
     f"Exceptions kept: B keeps {rng([m(d, 'B', 'retention') for d in IDS], lambda v: f'{v:.2f}')} of the real exceptions; the real rows keep {rng([m(d, 'floor', 'retention') for d in IDS], lambda v: f'{v:.2f}')}."]}
-page("dmg", "5 · What RL does to the rules", title("5.1", "Four measures on all eight settings",
+page("dmg", "5 · What the audit found", title("5.1", "Four measures on all eight settings",
      lead=f"On every setting, B misses the rules by {rng([ratio[d] for d in IDS], lambda v: f'{v:.1f}')}× more than the real rows do; A, without RL, stays close.")
      + walkfig("dmg8", dmg8_svg("dmg8"), "A (before DPO) against B (ReTabSyn’s DPO), means of 3 seeds. Rule error: how far each rule’s strength is from the test split, on average. Hardening: rules that really hold in 70–97% of rows but are written in 99% or more. Exceptions kept: how many real exceptions survive (1.0 is right).",
                ["Start", "1. Utility", "2. Rule error", "3. Hardening", "4. Exceptions"], "short"))
-page("rules3", "5 · What RL does to the rules", title("5.2", "The damage, rule by rule", lead="Three rules from Adult: DPO weakens one and over-strengthens two.")
+page("rules3", "5 · What the audit found", title("5.2", "The damage, rule by rule", lead="Three rules from Adult: DPO weakens one and over-strengthens two.")
      + fig(rules_svg(["A", "B"]), "Three Adult rules, seed 0, as each table writes them. A stays close to real data; B pulls married → male down and pushes the other two far past their real values.", "wide short"))
 FIG_RULES = FIGN[0]
-page("buys", "5 · What RL does to the rules", title("5.3", "What the damage buys", lead=f"The utility gain that would justify the damage appears in only {len(gain3)} of 8 settings.")
+page("buys", "5 · What the audit found", title("5.3", "What the damage buys", lead=f"The utility gain that would justify the damage appears in only {len(gain3)} of 8 settings.")
      + fig(util_svg(), "Mean AUROC of A and B, 3 seeds. Blue: B gains more than 0.01; orange: B loses more than 0.01.", "wide short")
      + '<div class="remark"><b>Our protocol.</b> 10,000-row tables and six classifiers on our datasets. ReTabSyn’s own datasets and settings differ, so this is not a re-test of its reported numbers.</div>')
 r6 = [("adult", "adult_n6000"), ("bank", "bank_n6000")]
 r6rows = [f"<tr><td class='l'><b>{NAME[a]}</b></td><td>{m(a, 'floor', 'target'):.3f} → {m(b, 'floor', 'target'):.3f}</td><td>{m(a, 'B', 'target'):.3f} → {m(b, 'B', 'target'):.3f}</td>"
           f"<td class='c'>{ratio[a]:.1f}× → {ratio[b]:.1f}×</td><td>{P(m(a, 'B', 'hardening'))} → {P(m(b, 'B', 'hardening'))}</td></tr>" for a, b in r6]
-page("more", "5 · What RL does to the rules", title("5.4", "More real data does not fix it",
+page("more", "5 · What the audit found", title("5.4", "More real data does not fix it",
      lead="With 6,000 real rows instead of 1,000 + SMOTE, the floor halves, but B does not follow it down.")
      + tbl("<tr><th class='l'>Dataset</th><th>Floor (rule error)</th><th>B (rule error)</th><th>B ÷ floor</th><th>B’s hardening</th></tr>", r6rows,
            "Each cell: 1,000 + SMOTE → 6,000 real rows, mean of 3 seeds.")
      + '<div class="conclude"><div><b class="sans">Reading.</b> The damage is not a SMOTE artefact: with more real rows the real data gets easier to match, and B moves further from it.</div></div>')
-page("whyhap", "5 · What RL does to the rules", title("5.5", "Why it happens", lead="ReTabSyn’s pairs teach “right label over wrong label”. No pair asks the model to keep the 11% of rows that are exceptions.")
+page("whyhap", "5 · What the audit found", title("5.5", "Why it happens", lead="The DPO pairs teach “right label over wrong label”. No pair asks the model to keep the 11% of rows that are exceptions.")
      + '''<ol class="next">
   <li><span><b>The pairs target the label.</b> Type I replaces the label; Type II changes one column of a correlated pair. Nothing else in the row is checked.</span></li>
   <li><span><b>DPO pushes probability toward the preferred rows.</b> The most common pattern in each context grows, and rare but real combinations shrink.</span></li>
@@ -470,7 +469,7 @@ page("whyhap", "5 · What RL does to the rules", title("5.5", "Why it happens", 
 <div class="conclude"><div><b class="sans">So:</b> the rules need their own training signal, built from the rules themselves.</div>''' + go("pipeline", "6. Our pipeline ›", True) + "</div>")
 
 # 6 pipeline
-page("pipeline", "6 · Our pipeline", title("6.1", "The pipeline and our additions", lead="ReTabSyn runs unchanged. We add rule mining, Stage C after B, and an audit against the test split.")
+page("pipeline", "6 · Our pipeline", title("6.1", "The pipeline and our additions", lead="A and B run unchanged. We add rule mining, Stage C after B, and the audit against the test split.")
      + fig(pipeline_svg(), "Blue boxes are added in this work; white boxes are ReTabSyn as published. Stage C reads only the training rows (through the rule targets) and B’s own samples; the test split is read only by the audit.", "wide tall"))
 page("stagec", "6 · Our pipeline", title("6.2", "Stage C in four steps", lead="Stage C keeps training B with DPO, using only the training rows, the rule targets, and B’s own samples.")
      + fig(G["FIG"]["stagec"], "Stage C. Step 2 is raking (7.5); steps 3 and 4 are the pairs and the loss (7.6).", "wide short")
@@ -589,7 +588,7 @@ better = [d for d in WITH_C if c20t[d] > c0t[d]]
 page("allset", "8 · Results", title("8.9", "All settings side by side",
      lead=f"“C, 20 rules” repairs {rng(good20)} of B’s damage on target rules in {len(GOOD)} of {len(WITH_C)} settings, and more than plain C in {len(better)}; on Mushroom it does not repair.")
      + fig(allset_svg(), "Share of B’s damage on target rules repaired, mean of 3 seeds; dots are single seeds. 100% would reach the floor.", "wide short")
-     + tbl("<tr><th class='l'>Setting</th><th class='l'>Training rows</th><th>Target: C</th><th class='c'>Target: C, 20 rules</th><th>Held-out: C</th><th class='c'>Held-out: C, 20 rules</th></tr>", allrows))
+     + tbl("<tr><th class='l'>Setting</th><th class='l'>Training rows</th><th>Target: C</th><th class='c'>Target: C, 20 rules</th><th>Held-out: C</th><th class='c'>Held-out: C, 20 rules</th></tr>", allrows, cls="bk nt compact"))
 def cell2(d, key, f):
     return f"<td>{f(m(d, 'B', key))}</td><td class='c'>{f(m(d, 'C20', key))}</td>"
 siderows = [f"<tr><td class='l'><b>{NAME[d]}</b></td>"
@@ -691,10 +690,66 @@ ol.rk li::before { content: counter(rk); font-family: var(--sans); font-weight: 
 .claims.c8 td { padding: 4px 4px; }
 .claims.c8 td.ds { font-size: 16px; }
 .claims.c8 li { padding: 10px 0; font-size: 17px; }
+table.bk.compact td { padding: 5px 12px; font-size: 17.5px; }
+table.bk.compact thead th { padding: 7px 12px; font-size: 17px; }
 @media (max-width: 860px) { .numgrid2, .numgrid3, .rake, .mathgrid { grid-template-columns: minmax(0, 1fr); } .rake-ex { border-left: none; padding-left: 0; } }
 """
+
+OVERRIDES = """
+/* deck 3: larger type throughout (the user, 2026-11-07); placed last so it wins */
+body { font-size: 21px; }
+.inner { max-width: 1440px; }
+.run { font-size: 14px; }
+.pfoot { font-size: 14.5px; }
+.ptitle h2 { font-size: 40px; }
+.lead { font-size: 22px; max-width: 1240px; line-height: 1.5; }
+.titlepage h1 { font-size: 72px; max-width: 20ch; }
+.tp-sub { font-size: 26px; color: var(--ink2); margin: 22px 0 0; max-width: 40ch; line-height: 1.4; }
+.tp-meta { font-size: 23px; }
+.timeline > li { grid-template-columns: 190px minmax(0, 1fr); padding: 17px 24px; }
+.timeline .when { font-size: 17px; }
+.timeline .what > b { font-size: 23px; }
+.timeline .what > span { font-size: 20.5px; }
+ol.abc li { font-size: 20px; }
+.npanel ol.abc li { font-size: 19.5px; }
+.npanel p { font-size: 21px; }
+.nph { font-size: 15px; }
+table.bk { font-size: 18px; }
+table.bk caption { font-size: 16.5px; }
+table.bk.nt { font-size: 19px; }
+table.bk.src td { font-size: 17.5px; }
+table.bk.side { font-size: 17.5px; }
+.def p { font-size: 18px; }
+.def .hd { font-size: 17.5px; }
+.def .good, .mp .good { font-size: 14px; }
+.notation { font-size: 18px; }
+.proc li { font-size: 19px; }
+.proc .box-label { font-size: 15px; }
+.remark, .conclude { font-size: 19.5px; }
+.callout { font-size: 18px; }
+.fig figcaption { font-size: 17px; }
+.stepnote { font-size: 19px; }
+.steps button, .nav-btn { font-size: 16px; }
+.go-btn, .pipe-btn { font-size: 16.5px; }
+.claims li, .claims li b { font-size: 19px; }
+.claims.c8 li { font-size: 18.5px; }
+.claims .note { font-size: 15.5px; }
+dl.qa dt { font-size: 19.5px; }
+dl.qa dd { font-size: 19px; }
+ol.next li { font-size: 22px; }
+.nnote { font-size: 16px; }
+.rake p { font-size: 20px; }
+ol.rk li { font-size: 19.5px; }
+.rbar-lab { font-size: 16.5px; }
+.rbar { font-size: 16.5px; height: 40px; }
+.legend { font-size: 17px; }
+.mathbox math, .mathbox math * { font-family: "Source Serif 4", Georgia, "Times New Roman", serif; }
+html.deck .fig svg { max-height: 470px; }
+html.deck .fig.short svg { max-height: 420px; }
+html.deck .fig.tall svg { max-height: 520px; }
+"""
 N = len(pages)
-RUN = "Keeping a table’s rules in ReTabSyn · Project presentation"
+RUN = "Keeping a table’s rules under RL fine-tuning · Project presentation"
 body = []
 for i, (pid, label, b, cls) in enumerate(pages, 1):
     head = "" if pid == "title" else f'<div class="run"><span>{RUN}</span><span>{label}</span></div>'
@@ -709,5 +764,6 @@ assert "{{" not in out
 out = out.replace("  set(1);\n});", "  set(/[?#&]static/.test(location.href) ? last : 1);\n});", 1)
 assert "static/.test" in out
 out = out.replace("<title>ReTabSyn Rule Calibration</title>", "<title>ReTabSyn Project Presentation</title>")
+out = out.replace("</style>", OVERRIDES + "</style>", 1)
 open(SP + "/deck/retabsyn_project.html", "w").write(out)
 print(N, "pages", len(out))

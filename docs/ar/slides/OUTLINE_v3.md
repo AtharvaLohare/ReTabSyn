@@ -4,6 +4,13 @@
 - generator `slides_gen/page4.py`, data `deck/data_v3.json` (from `slides_gen/collect_v3.py`);
 - deck `deck/retabsyn_project.html`, published privately at https://claude.ai/artifact/Gdhk19JyuUpeZ7iG2nyQbG.
 
+**Refined on 2026-11-07, at the user's request:**
+- the type is larger throughout;
+- the opening now runs from the general setting, to the available work (3.1 from GANs to RL fine-tuning, 3.2 why RL,
+  3.3 ReTabSyn as the latest step), to the audit (4);
+- the slide “Why we picked ReTabSyn up” is gone, and its point (A and B share one base model) is the bridge into the audit;
+- the title and running header no longer name ReTabSyn.
+
 The deck, not this outline, is the source of the final wording. The build changed six things:
 1. Mushroom's Stage C finished during the build. It passed the four checks, and it is the one setting where
    Stage C does not repair (−6%). 8.6 explains why from its raking facts (`runs/mushroom/phase2/s*/C*/pair_stats.json`).
