@@ -1882,6 +1882,30 @@ The highest share of any dataset (adult 52% / 59%, bank 55% / 52%, hotel 29% / 4
 34 / 20 / 21 target rules, so on seeds 1 and 2 the 20 rules are nearly all of them. Go/no-go: STOP on
 preconditions (D2 508 / 1,191 / 1,878 rows) -- noted, not blocking (`results/ar/acs_income/phase2/gonogo.json`).
 
+### 2.41 census_kdd: Phase 1 and Phase 2 results (ACTUAL, 2026-11-07)
+
+Original setting (1,000 rows + SMOTE). Phase 1 jobs 44635-44653, 23 tasks COMPLETED; the 12 A/B sample
+folders have 10,000 rows and all 36 score folders have DONE and `manifest.json`; no traceback. Gate 2
+**GO** (conditions a and c on every seed). Phase 2 chained by the watcher: jobs 44682-44705, all 30
+tasks COMPLETED; the 6 C trainings and 12 C sample and score runs have DONE and `manifest.json`, and every
+sample has 10,000 rows; no traceback in any log (only the harmless conda-libmamba line). C and
+C_greedy20 reuse adult's selected point. Target rules 163 / 167 / 288, held-out 217 / 173 / 91.
+Model setting, from `runs/census_kdd/phase1/scores/*/summary.json`:
+
+| | target wMAE (s0 / s1 / s2) | share closed, target | held-out | exaggeration (target) | hardening | exception retention | utility | parse failure |
+|---|---|---|---|---|---|---|---|---|
+| floor (real rows) | 0.036 / 0.037 / 0.032 | | | | | | | |
+| A | 0.039 / 0.056 / 0.051 | 80% | 88% | +0.036 | 0.00 | 0.79 | 0.760 | 0.049 |
+| B | 0.129 / 0.111 / 0.094 | 0% | 0% | +0.071 | 0.24 | 0.32 | 0.764 | 0.015 |
+| C, all rules | 0.082 / 0.080 / 0.081 | 38% (51 / 42 / 20) | 24% | +0.066 | 0.13 | 0.49 | 0.768 | 0.006 |
+| C_greedy20 | 0.070 / 0.071 / 0.058 | **59%** (63 / 54 / 58) | 21% | +0.047 | 0.13 | 0.55 | 0.773 | 0.007 |
+
+B's target wMAE is 3.0-3.6x the floor (A 1.1-1.6x); B hardens 0.24 of the target rules (A none) and keeps
+0.32 of the exceptions (A 0.79). Unlike acs_income, census has 160-290 target rules, so the 20 rules are
+a real subset, and they still close more than all rules do. Lever check: no escalation
+(`results/ar/census_kdd/phase2/lever_check.json`). Go/no-go: STOP on preconditions (D2 174 / 180 / 168
+rows) -- noted, not blocking (`results/ar/census_kdd/phase2/gonogo.json`).
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
