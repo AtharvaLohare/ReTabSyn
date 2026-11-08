@@ -1,5 +1,7 @@
 # Status, evidence and decision log
 
+Last updated: 2026-11-09. **All twelve settings are done (§2.44): six datasets (adult, bank, hotel, acs_income, census_kdd, credit_default) × {1,000 + SMOTE, 6,000 real rows}, each with C on all rules and "C, 20 rules".** "C, 20 rules" closes 25-74% of B's gap on target rules, above zero on every seed; C with all rules ranges from −25% to 71%. Next: the user decides whether credit_default stays.
+
 Last updated: 2026-11-03. **v2 complete on Adult and Bank (§2.34, §2.35, `docs/ar/results_v2.md`): with 6,000 real rows and no SMOTE, DPO still breaks the rules (B 5× / 7× the floor); C closes 33% / 16% of the gap, C_top20 43% / 26%.** Original results are unchanged under tag `results-v1-adult-bank`. Next: the user decides.
 
 Last updated: 2026-10-25. **The first real run is done: Adult Phase 1, seed 0, ACTUAL.** Gate 2's verdict is `STOP: precondition failed` -- B's two tables have parse-failure rates of 0.8005 and 0.6343, far above the 5% limit (S55), so §9.1 forbids interpreting the calibration comparison. B5 is complete; the run exposed four bugs in our own code, all fixed with tests. pytest 523. **Q16 settled and acted on 2026-10-26: the `", "` junction flag is in, B was retrained, and the parse-failure rate fell from 0.8005 to 0.0707 (§2.13). Gate 2 still reads `STOP: precondition failed`, now on one table and by a small margin, for a different reason: ReTabSyn's DPO degrades the high-entropy and point-mass numeric columns (`capital-loss` 0.980 → 0.617, `fnlwgt` 0.429 → 0.318), which is a finding, not a bug. Next is the user's call.** pytest 534.
@@ -1950,6 +1952,49 @@ preconditions for hotel_n6000, census_kdd_n6000, credit_default, credit_default_
 failure 0.051-0.127 above 0.05 on some seeds; credit_default also B's utility 0.669 against A's 0.702)
 (`results/ar/<d>/gate2.json`).
 
+### 2.44 Phase 2 for the five new runs: all twelve settings complete (ACTUAL, 2026-11-09)
+
+Jobs 44932-45051 (hotel_n6000, acs_income_n6000, census_kdd_n6000, credit_default, credit_default_n6000),
+30 tasks per run, all COMPLETED by 2026-11-09 02:09. Each run has the 6 C trainings (C and C_greedy20,
+3 seeds) with DONE and `manifest.json`, 12 C sample folders with 10,000 rows, 12 C score folders with
+DONE and `manifest.json`, and no traceback in any Phase 2 log. Target / held-out rules per seed:
+hotel_n6000 357/392, 399/382, 528/258; acs_income_n6000 86/18, 59/43, 92/21; census_kdd_n6000 241/501,
+476/261, 471/219; credit_default 471/189, 294/494, 455/227; credit_default_n6000 514/276, 473/349, 375/377.
+
+All twelve settings, model setting, share of B's gap closed = (B − X) / (B − floor) per seed, mean of 3
+seeds (per seed in brackets), from `runs/<d>/phase1/scores/*/summary.json`:
+
+| dataset | rows | target floor / B wMAE | C, all rules: target | C, 20 rules: target | held-out: all / 20 | utility B / C / C 20 |
+|---|---|---|---|---|---|---|
+| adult | 1,000 + SMOTE | 0.035 / 0.127 | 52% (69 / 51 / 37) | 59% (72 / 45 / 60) | 39% / 44% | 0.826 / 0.814 / 0.820 |
+| adult | 6,000 | 0.020 / 0.105 | 33% (20 / 32 / 47) | 53% (50 / 63 / 46) | 27% / 30% | 0.840 / 0.828 / 0.834 |
+| bank | 1,000 + SMOTE | 0.047 / 0.144 | 55% (39 / 78 / 49) | 52% (40 / 80 / 37) | 6% / −1% | 0.681 / 0.676 / 0.679 |
+| bank | 6,000 | 0.022 / 0.160 | 16% (12 / 15 / 20) | 25% (27 / 25 / 22) | −7% / 10% | 0.668 / 0.670 / 0.673 |
+| hotel | 1,000 + SMOTE | 0.030 / 0.134 | 29% (11 / 35 / 41) | 46% (37 / 54 / 46) | −6% / 7% | 0.756 / 0.755 / 0.748 |
+| hotel | 6,000 | 0.014 / 0.133 | 4% (12 / −18 / 17) | 34% (22 / 35 / 45) | −6% / 4% | 0.779 / 0.775 / 0.792 |
+| acs_income | 1,000 + SMOTE | 0.033 / 0.117 | 71% (50 / 76 / 89) | 74% (56 / 74 / 92) | 21% / 19% | 0.759 / 0.763 / 0.763 |
+| acs_income | 6,000 | 0.017 / 0.136 | 62% (66 / 40 / 79) | 60% (61 / 41 / 78) | 0% / 10% | 0.775 / 0.775 / 0.774 |
+| census_kdd | 1,000 + SMOTE | 0.035 / 0.111 | 38% (51 / 42 / 20) | 59% (63 / 54 / 58) | 24% / 21% | 0.764 / 0.768 / 0.773 |
+| census_kdd | 6,000 | 0.015 / 0.107 | 16% (6 / 25 / 18) | 41% (36 / 41 / 45) | 8% / 23% | 0.790 / 0.778 / 0.790 |
+| credit_default | 1,000 + SMOTE | 0.035 / 0.115 | **−25%** (−48 / −3 / −24) | 49% (54 / 49 / 45) | −9% / 44% | 0.669 / 0.666 / 0.666 |
+| credit_default | 6,000 | 0.021 / 0.151 | **−8%** (−13 / −10 / −2) | 42% (33 / 43 / 51) | −17% / 30% | 0.700 / 0.698 / 0.702 |
+
+What the table shows:
+- "C, 20 rules" closes 25-74% of B's gap on the target rules, and is above zero on every seed of every
+  setting (22-92%). It beats C with all rules in 10 of 12 settings (not bank 1,000 + SMOTE, 52 vs 55, or
+  acs_income 6,000, 60 vs 62). On held-out rules it is at or above zero in 11 of 12 (bank 1,000 + SMOTE −1%).
+- With 6,000 real rows both C variants close less of the gap than with 1,000 + SMOTE on every dataset
+  except credit_default's C with all rules (−25% to −8%, still below zero). B's damage itself does not
+  shrink with more data (§2.43).
+- credit_default is the first dataset where C with all rules makes the target rules worse than B on every
+  seed of both settings, while "C, 20 rules" closes 42-49% and also helps the held-out rules (44%, 30%).
+  B's damage on credit_default is ordinary (§2.43), unlike mushroom (§2.42). Not yet diagnosed.
+- Utility (AUROC) of B, C and "C, 20 rules" stays within 0.017 of each other in every setting.
+
+Lever check: no escalation on any of the five (`results/ar/<d>/phase2/lever_check.json`). Go/no-go: STOP on
+preconditions for all five, because D2 keeps only 26-485 of 10,000 rows (`results/ar/<d>/phase2/gonogo.json`)
+-- noted, not blocking.
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
@@ -2184,6 +2229,7 @@ Append entries; never edit past ones.
 
 | Date | Decision | By | Notes |
 |---|---|---|---|
+| 2026-11-09 | **All twelve settings complete (six datasets × {1,000 + SMOTE, 6,000 real rows}, each with C on all rules and "C, 20 rules").** No dataset swapped: credit_default's C with all rules is below zero on every seed, but "C, 20 rules" closes 42-49% there, so whether to replace it is left to the user | Claude Code | §2.44 |
 | 2026-11-07 | **Both settings for all six datasets; mushroom replaced by credit_default.** The user: "we need the results for all the datasets ... 1000 + Smote / 6000 for all 6 and then using all/20 rules", and "if dataset does not do well we can just change that dataset". Mushroom is the one dataset where C fails (share closed -3% all rules, -6% 20 rules, held-out -18 to -20%; §2.42), so the user chose to replace it with UCI Default of Credit Card Clients ("Replace with Credit Default"). Mushroom's result stays recorded as a case where C fails. New CONFIRMED cards hotel_n6000, acs_income_n6000, census_kdd_n6000 (base card + n_train 6000, n_aug 0); each run reuses adult's selected C point | User + Claude Code | `datasets.md` §2.11 |
 | 2026-11-07 | **Disk: 48 C and C_greedy20 model weight files and 3 smoke folders deleted** (23 GB + 9.4 GB: `runs/*/phase2/s*/{C,C_greedy20}/model/model.safetensors` for adult, bank, adult_n6000, bank_n6000, hotel, acs_income, census_kdd, mushroom; `runs/{bank,bank_n6000,adult_n6000}/smoke`), approved by the user ("Smoke tests + C weights"). Samples, scores, configs and results kept; 47 GB free afterwards | The user, Claude Code | |
 | 2026-11-07 | **Disk: the 27 Adult C-joint diagnostic model files deleted** (`runs/adult/diagnostic/*/**/model/model.safetensors`, 498 MB each, 13.4 GB), approved by the user ("Yes, delete them") when 8.3 GB was free and the queued census_kdd Phase 2 and mushroom B + Phase 2 needed about 7.3 GB. Samples, scores, manifests, scripts and logs in those folders are kept; the numbers stay in `results/ar/adult/diagnostic/cjoint/`. Mushroom's `trainer_great` (3 seeds) also removed after A finished | The user, Claude Code | `runs/adult/diagnostic/` |
