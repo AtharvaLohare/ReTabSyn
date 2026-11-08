@@ -1,0 +1,594 @@
+{
+  "dataset": "credit_default_n6000",
+  "card_sha256": "f68f27930fd2a7a66e0b953f5c7ffc5c2c597d569684eccd6884e91bc14eed37",
+  "verdict": "STOP: precondition failed",
+  "reasons": [
+    "A/model seed 1: parse-failure rate 0.1274 is not below 0.05",
+    "A/default seed 1: parse-failure rate 0.1087 is not below 0.05",
+    "A/model seed 2: parse-failure rate 0.0881 is not below 0.05",
+    "A/default seed 2: parse-failure rate 0.0781 is not below 0.05"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "group": "target",
+  "inputs": {
+    "floor": {
+      "0": {
+        "n_rules_total": 515,
+        "n_rules": 515,
+        "MAE": 0.026174914301657047,
+        "wMAE": 0.02036900881919475,
+        "exaggeration": 0.008450915325357496,
+        "exception_retention": 0.9643954417469369,
+        "hardening_rate": 0.0,
+        "logit_slope": 0.9828739030286817,
+        "rules_missing_in_syn": 0,
+        "rules_missing_in_real": 0
+      },
+      "1": {
+        "n_rules_total": 473,
+        "n_rules": 473,
+        "MAE": 0.024281071736923312,
+        "wMAE": 0.019303571431193836,
+        "exaggeration": -0.004256532283882079,
+        "exception_retention": 1.028608198045863,
+        "hardening_rate": 0.0,
+        "logit_slope": 0.9576335756592049,
+        "rules_missing_in_syn": 0,
+        "rules_missing_in_real": 0
+      },
+      "2": {
+        "n_rules_total": 375,
+        "n_rules": 375,
+        "MAE": 0.028205452960775774,
+        "wMAE": 0.022045813063361286,
+        "exaggeration": 0.00923435815932865,
+        "exception_retention": 0.9313481914504933,
+        "hardening_rate": 0.0,
+        "logit_slope": 1.0281976480331363,
+        "rules_missing_in_syn": 0,
+        "rules_missing_in_real": 0
+      }
+    },
+    "metrics": {
+      "model": {
+        "A": {
+          "0": {
+            "n_rules_total": 515,
+            "n_rules": 515,
+            "MAE": 0.030717908522874815,
+            "wMAE": 0.02611071059415448,
+            "exaggeration": 0.01665495418212233,
+            "exception_retention": 0.9172602816065688,
+            "hardening_rate": 0.0,
+            "logit_slope": 1.0006280120173285,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "1": {
+            "n_rules_total": 473,
+            "n_rules": 473,
+            "MAE": 0.03148201247123454,
+            "wMAE": 0.024258970265430037,
+            "exaggeration": 0.010746005895315177,
+            "exception_retention": 0.9803921568627448,
+            "hardening_rate": 0.0,
+            "logit_slope": 0.9352881991941153,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "2": {
+            "n_rules_total": 375,
+            "n_rules": 375,
+            "MAE": 0.03500348841220746,
+            "wMAE": 0.030497301784776297,
+            "exaggeration": 0.02152473411482368,
+            "exception_retention": 0.8968922734755732,
+            "hardening_rate": 0.0,
+            "logit_slope": 1.0145107637785211,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          }
+        },
+        "B": {
+          "0": {
+            "n_rules_total": 515,
+            "n_rules": 514,
+            "MAE": 0.1880982797419418,
+            "wMAE": 0.1722571009517512,
+            "exaggeration": 0.16850437662379042,
+            "exception_retention": 0.1695641819480827,
+            "hardening_rate": 0.22491349480968859,
+            "logit_slope": 1.6827866388201782,
+            "rules_missing_in_syn": 1,
+            "rules_missing_in_real": 0
+          },
+          "1": {
+            "n_rules_total": 473,
+            "n_rules": 473,
+            "MAE": 0.16766146065201606,
+            "wMAE": 0.15025085367879748,
+            "exaggeration": 0.1202103758789253,
+            "exception_retention": 0.2502768549280182,
+            "hardening_rate": 0.14624505928853754,
+            "logit_slope": 1.687998931566674,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "2": {
+            "n_rules_total": 375,
+            "n_rules": 375,
+            "MAE": 0.14521556966087973,
+            "wMAE": 0.13062461817738927,
+            "exaggeration": 0.11399589506256129,
+            "exception_retention": 0.38662950459291834,
+            "hardening_rate": 0.10612244897959183,
+            "logit_slope": 1.516992881619593,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          }
+        }
+      },
+      "default": {
+        "A": {
+          "0": {
+            "n_rules_total": 515,
+            "n_rules": 515,
+            "MAE": 0.13289198243080613,
+            "wMAE": 0.12744228489640652,
+            "exaggeration": 0.1271242526331103,
+            "exception_retention": 0.3939244548265449,
+            "hardening_rate": 0.013793103448275862,
+            "logit_slope": 1.2804659792689175,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "1": {
+            "n_rules_total": 473,
+            "n_rules": 473,
+            "MAE": 0.12687122938528358,
+            "wMAE": 0.11947860582277733,
+            "exaggeration": 0.11894225152197518,
+            "exception_retention": 0.4143038510368173,
+            "hardening_rate": 0.015810276679841896,
+            "logit_slope": 1.2362578387836887,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "2": {
+            "n_rules_total": 375,
+            "n_rules": 375,
+            "MAE": 0.12889600480072635,
+            "wMAE": 0.12533567205256188,
+            "exaggeration": 0.12423256891942014,
+            "exception_retention": 0.3658894941361192,
+            "hardening_rate": 0.02040816326530612,
+            "logit_slope": 1.333154040765351,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          }
+        },
+        "B": {
+          "0": {
+            "n_rules_total": 515,
+            "n_rules": 514,
+            "MAE": 0.23218696843049833,
+            "wMAE": 0.21137973272662017,
+            "exaggeration": 0.2065534434511596,
+            "exception_retention": 0.025569668624404896,
+            "hardening_rate": 0.5916955017301038,
+            "logit_slope": 1.4093561177224343,
+            "rules_missing_in_syn": 1,
+            "rules_missing_in_real": 0
+          },
+          "1": {
+            "n_rules_total": 473,
+            "n_rules": 465,
+            "MAE": 0.20693898449754214,
+            "wMAE": 0.18613506376372912,
+            "exaggeration": 0.16316958425261413,
+            "exception_retention": 0.041026096744571784,
+            "hardening_rate": 0.5622489959839357,
+            "logit_slope": 1.840765486775701,
+            "rules_missing_in_syn": 8,
+            "rules_missing_in_real": 0
+          },
+          "2": {
+            "n_rules_total": 375,
+            "n_rules": 375,
+            "MAE": 0.19443475850539899,
+            "wMAE": 0.1789216965183142,
+            "exaggeration": 0.175195664485598,
+            "exception_retention": 0.0945326278659612,
+            "hardening_rate": 0.3224489795918367,
+            "logit_slope": 1.646519332433524,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          }
+        }
+      }
+    },
+    "utility": {
+      "A": {
+        "0": 0.7108702139026165,
+        "1": 0.7055667523720089,
+        "2": 0.7068961384822403
+      },
+      "B": {
+        "0": 0.7099455895926859,
+        "1": 0.6984589856632181,
+        "2": 0.6917645388309982
+      }
+    },
+    "tables": [
+      {
+        "stage": "A",
+        "setting": "model",
+        "seed": 0,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s0/samples/A_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.0327884708385724,
+        "sampling_seed": 7000,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "2aec4698571d1308d7b345cca0e7aee2c39983c3584aed97669022defa294554",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s0/samples/A_model/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "model",
+        "seed": 0,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s0/samples/B_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.005173099880620772,
+        "sampling_seed": 7100,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "2aec4698571d1308d7b345cca0e7aee2c39983c3584aed97669022defa294554",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s0/samples/B_model/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "default",
+        "seed": 0,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s0/samples/A_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.009802950787206654,
+        "sampling_seed": 7010,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "2aec4698571d1308d7b345cca0e7aee2c39983c3584aed97669022defa294554",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s0/samples/A_default/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "default",
+        "seed": 0,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s0/samples/B_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.0012983121941476082,
+        "sampling_seed": 7110,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "2aec4698571d1308d7b345cca0e7aee2c39983c3584aed97669022defa294554",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s0/samples/B_default/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "model",
+        "seed": 1,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s1/samples/A_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.1273996509598604,
+        "sampling_seed": 8000,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "28715c8dca6becefaa9d687163d631eef9f8aafb658b3f5484dee209002cb859",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s1/samples/A_model/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "model",
+        "seed": 1,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s1/samples/B_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.0033884791708192145,
+        "sampling_seed": 8100,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "28715c8dca6becefaa9d687163d631eef9f8aafb658b3f5484dee209002cb859",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s1/samples/B_model/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "default",
+        "seed": 1,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s1/samples/A_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.10873440285204991,
+        "sampling_seed": 8010,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "28715c8dca6becefaa9d687163d631eef9f8aafb658b3f5484dee209002cb859",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s1/samples/A_default/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "default",
+        "seed": 1,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s1/samples/B_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.0001999600079984003,
+        "sampling_seed": 8110,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "28715c8dca6becefaa9d687163d631eef9f8aafb658b3f5484dee209002cb859",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s1/samples/B_default/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "model",
+        "seed": 2,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s2/samples/A_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.08809046142622652,
+        "sampling_seed": 9000,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "6e5faa4b599e637307903679e765e82fc333600f8779489e5653776f120b7897",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s2/samples/A_model/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "model",
+        "seed": 2,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s2/samples/B_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.0028916143184764182,
+        "sampling_seed": 9100,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "6e5faa4b599e637307903679e765e82fc333600f8779489e5653776f120b7897",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s2/samples/B_model/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "default",
+        "seed": 2,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s2/samples/A_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.07808610675762884,
+        "sampling_seed": 9010,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "6e5faa4b599e637307903679e765e82fc333600f8779489e5653776f120b7897",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s2/samples/A_default/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "default",
+        "seed": 2,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s2/samples/B_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.002593257530420906,
+        "sampling_seed": 9110,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "6e5faa4b599e637307903679e765e82fc333600f8779489e5653776f120b7897",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s2/samples/B_default/samples.csv"
+      }
+    ],
+    "artifacts": {
+      "rules_s0": "/u/student/2023/es23btech11010/ReTabSyn/results/ar/credit_default_n6000/rules/s0",
+      "A_model_s0": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s0/samples/A_model",
+      "B_model_s0": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s0/samples/B_model",
+      "A_default_s0": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s0/samples/A_default",
+      "B_default_s0": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s0/samples/B_default",
+      "rules_s1": "/u/student/2023/es23btech11010/ReTabSyn/results/ar/credit_default_n6000/rules/s1",
+      "A_model_s1": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s1/samples/A_model",
+      "B_model_s1": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s1/samples/B_model",
+      "A_default_s1": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s1/samples/A_default",
+      "B_default_s1": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s1/samples/B_default",
+      "rules_s2": "/u/student/2023/es23btech11010/ReTabSyn/results/ar/credit_default_n6000/rules/s2",
+      "A_model_s2": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s2/samples/A_model",
+      "B_model_s2": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s2/samples/B_model",
+      "A_default_s2": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s2/samples/A_default",
+      "B_default_s2": "/u/student/2023/es23btech11010/ReTabSyn/runs/credit_default_n6000/phase1/s2/samples/B_default"
+    }
+  },
+  "preconditions": {
+    "passes": false,
+    "problems": [
+      "A/model seed 1: parse-failure rate 0.1274 is not below 0.05",
+      "A/default seed 1: parse-failure rate 0.1087 is not below 0.05",
+      "A/model seed 2: parse-failure rate 0.0881 is not below 0.05",
+      "A/default seed 2: parse-failure rate 0.0781 is not below 0.05"
+    ],
+    "tables_expected": 12,
+    "tables_verified": 12,
+    "rows_per_table": 10000,
+    "parse_failure_max": 0.05,
+    "utility_tolerance": 0.01,
+    "mean_primary_utility": {
+      "A": 0.707777701585622,
+      "B": 0.7000563713623008
+    }
+  },
+  "model_setting": null,
+  "default_setting": null,
+  "strongest_case": null,
+  "no_problem": null,
+  "settled_questions": null,
+  "report": "/u/student/2023/es23btech11010/ReTabSyn/docs/ar/credit_default_n6000/gate2.md"
+}

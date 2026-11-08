@@ -1,0 +1,1921 @@
+{
+  "dataset": "acs_income_n6000",
+  "card_sha256": "c124e8d4182ad4c05f6b68526fa38350f8c6a05a229b022216d26829258858a6",
+  "seed": 0,
+  "label": "floor_and_real",
+  "rows": 6000,
+  "test_rows": 332900,
+  "train_rows": 6000,
+  "rules_folder": "/u/student/2023/es23btech11010/ReTabSyn/results/ar/acs_income_n6000/rules/s0",
+  "association": {
+    "target": {
+      "n_rules_total": 86,
+      "n_rules": 86,
+      "MAE": 0.019431744864545734,
+      "wMAE": 0.01539162886683743,
+      "exaggeration": 0.0007553683351467414,
+      "exception_retention": 0.982507859263877,
+      "hardening_rate": 0.0,
+      "logit_slope": 0.9669864865225054,
+      "rules_missing_in_syn": 0,
+      "rules_missing_in_real": 0
+    },
+    "heldout": {
+      "n_rules_total": 18,
+      "n_rules": 18,
+      "MAE": 0.01484138811228101,
+      "wMAE": 0.01256658704422583,
+      "exaggeration": -0.0037473006515469807,
+      "exception_retention": 1.0080369427751148,
+      "hardening_rate": 0.0,
+      "logit_slope": 0.9887232408850297,
+      "rules_missing_in_syn": 0,
+      "rules_missing_in_real": 0
+    },
+    "hard": {
+      "n_rules_total": 1,
+      "n_rules": 1,
+      "MAE": 0.0,
+      "wMAE": 0.0,
+      "exaggeration": 0.0,
+      "exception_retention": null,
+      "hardening_rate": null,
+      "logit_slope": 0.979467494214658,
+      "rules_missing_in_syn": 0,
+      "rules_missing_in_real": 0
+    }
+  },
+  "per_rule": {
+    "target": [
+      {
+        "rule": "{income=>50K} -> {RELP=Householder}",
+        "rhs_column": "RELP",
+        "target_train": 0.6026905829596413,
+        "test": {
+          "nA": 122526,
+          "nAb": 77443,
+          "conf": 0.6320536049491536,
+          "w": 0.36805647341544007,
+          "base": 0.4964523881045359
+        },
+        "table": {
+          "nA": 2230,
+          "nAb": 1344,
+          "conf": 0.6026905829596413
+        }
+      },
+      {
+        "rule": "{income=>50K} -> {MAR=Married}",
+        "rhs_column": "MAR",
+        "target_train": 0.7103139013452915,
+        "test": {
+          "nA": 122526,
+          "nAb": 86400,
+          "conf": 0.7051564565888057,
+          "w": 0.36805647341544007,
+          "base": 0.5454490838089516
+        },
+        "table": {
+          "nA": 2230,
+          "nAb": 1584,
+          "conf": 0.7103139013452915
+        }
+      },
+      {
+        "rule": "{income=>50K} -> {SEX=Male}",
+        "rhs_column": "SEX",
+        "target_train": 0.6246636771300449,
+        "test": {
+          "nA": 122526,
+          "nAb": 76428,
+          "conf": 0.6237696488908476,
+          "w": 0.36805647341544007,
+          "base": 0.5205256833884049
+        },
+        "table": {
+          "nA": 2230,
+          "nAb": 1393,
+          "conf": 0.6246636771300449
+        }
+      },
+      {
+        "rule": "{AGEP=>=58} -> {MAR=Married}",
+        "rhs_column": "MAR",
+        "target_train": 0.6736760124610592,
+        "test": {
+          "nA": 70591,
+          "nAb": 47852,
+          "conf": 0.6778767831593263,
+          "w": 0.21204866326224092,
+          "base": 0.5454490838089516
+        },
+        "table": {
+          "nA": 1284,
+          "nAb": 865,
+          "conf": 0.6736760124610592
+        }
+      },
+      {
+        "rule": "{AGEP=[48,58)} -> {MAR=Married}",
+        "rhs_column": "MAR",
+        "target_train": 0.6888708367181153,
+        "test": {
+          "nA": 69535,
+          "nAb": 47539,
+          "conf": 0.6836700941971668,
+          "w": 0.20887653950135177,
+          "base": 0.5454490838089516
+        },
+        "table": {
+          "nA": 1231,
+          "nAb": 848,
+          "conf": 0.6888708367181153
+        }
+      },
+      {
+        "rule": "{AGEP=<28} -> {MAR=Never-married}",
+        "rhs_column": "MAR",
+        "target_train": 0.8534031413612565,
+        "test": {
+          "nA": 63940,
+          "nAb": 54446,
+          "conf": 0.8515170472317798,
+          "w": 0.19206969059777712,
+          "base": 0.3094052267948333
+        },
+        "table": {
+          "nA": 1146,
+          "nAb": 978,
+          "conf": 0.8534031413612565
+        }
+      },
+      {
+        "rule": "{WKHP=>=50} -> {SEX=Male}",
+        "rhs_column": "SEX",
+        "target_train": 0.7078972407231209,
+        "test": {
+          "nA": 57104,
+          "nAb": 40287,
+          "conf": 0.7055022415242365,
+          "w": 0.1715349954941424,
+          "base": 0.5205256833884049
+        },
+        "table": {
+          "nA": 1051,
+          "nAb": 744,
+          "conf": 0.7078972407231209
+        }
+      },
+      {
+        "rule": "{WKHP=<25} -> {SEX=Female}",
+        "rhs_column": "SEX",
+        "target_train": 0.6016451233842538,
+        "test": {
+          "nA": 47982,
+          "nAb": 29686,
+          "conf": 0.6186903422116627,
+          "w": 0.14413337338540103,
+          "base": 0.47947431661159506
+        },
+        "table": {
+          "nA": 851,
+          "nAb": 512,
+          "conf": 0.6016451233842538
+        }
+      },
+      {
+        "rule": "{WKHP=[25,36)} -> {SEX=Female}",
+        "rhs_column": "SEX",
+        "target_train": 0.5943877551020408,
+        "test": {
+          "nA": 43492,
+          "nAb": 26445,
+          "conf": 0.6080428584567277,
+          "w": 0.13064583959146892,
+          "base": 0.47947431661159506
+        },
+        "table": {
+          "nA": 784,
+          "nAb": 466,
+          "conf": 0.5943877551020408
+        }
+      },
+      {
+        "rule": "{RELP=Own-child} -> {MAR=Never-married}",
+        "rhs_column": "MAR",
+        "target_train": 0.8655589123867069,
+        "test": {
+          "nA": 36041,
+          "nAb": 31088,
+          "conf": 0.86257318054438,
+          "w": 0.10826374286572545,
+          "base": 0.3094052267948333
+        },
+        "table": {
+          "nA": 662,
+          "nAb": 573,
+          "conf": 0.8655589123867069
+        }
+      },
+      {
+        "rule": "{MAR=Divorced} -> {RELP=Householder}",
+        "rhs_column": "RELP",
+        "target_train": 0.7200647249190939,
+        "test": {
+          "nA": 35660,
+          "nAb": 26173,
+          "conf": 0.7339596186203029,
+          "w": 0.107119255031541,
+          "base": 0.4964523881045359
+        },
+        "table": {
+          "nA": 618,
+          "nAb": 445,
+          "conf": 0.7200647249190939
+        }
+      },
+      {
+        "rule": "{SCHL=Masters} -> {MAR=Married}",
+        "rhs_column": "MAR",
+        "target_train": 0.6987522281639929,
+        "test": {
+          "nA": 32265,
+          "nAb": 22647,
+          "conf": 0.701906090190609,
+          "w": 0.09692099729648543,
+          "base": 0.5454490838089516
+        },
+        "table": {
+          "nA": 561,
+          "nAb": 392,
+          "conf": 0.6987522281639929
+        }
+      },
+      {
+        "rule": "{RAC1P=Black} -> {MAR=Never-married}",
+        "rhs_column": "MAR",
+        "target_train": 0.5075187969924813,
+        "test": {
+          "nA": 29279,
+          "nAb": 13639,
+          "conf": 0.46582875098193244,
+          "w": 0.08795133673775908,
+          "base": 0.3094052267948333
+        },
+        "table": {
+          "nA": 532,
+          "nAb": 270,
+          "conf": 0.5075187969924813
+        }
+      },
+      {
+        "rule": "{COW=Private-nonprofit} -> {SEX=Female}",
+        "rhs_column": "SEX",
+        "target_train": 0.6412213740458015,
+        "test": {
+          "nA": 28374,
+          "nAb": 18576,
+          "conf": 0.6546838655106788,
+          "w": 0.08523280264343647,
+          "base": 0.47947431661159506
+        },
+        "table": {
+          "nA": 524,
+          "nAb": 336,
+          "conf": 0.6412213740458015
+        }
+      },
+      {
+        "rule": "{SCHL=GED} -> {SEX=Male}",
+        "rhs_column": "SEX",
+        "target_train": 0.7063829787234043,
+        "test": {
+          "nA": 11339,
+          "nAb": 6833,
+          "conf": 0.6026104594761443,
+          "w": 0.03406127966356263,
+          "base": 0.5205256833884049
+        },
+        "table": {
+          "nA": 235,
+          "nAb": 166,
+          "conf": 0.7063829787234043
+        }
+      },
+      {
+        "rule": "{COW=Self-emp-inc} -> {MAR=Married}",
+        "rhs_column": "MAR",
+        "target_train": 0.7567567567567568,
+        "test": {
+          "nA": 13107,
+          "nAb": 9771,
+          "conf": 0.7454795147631037,
+          "w": 0.03937218383899069,
+          "base": 0.5454490838089516
+        },
+        "table": {
+          "nA": 222,
+          "nAb": 168,
+          "conf": 0.7567567567567568
+        }
+      },
+      {
+        "rule": "{RELP=Unmarried-partner} -> {MAR=Never-married}",
+        "rhs_column": "MAR",
+        "target_train": 0.6390243902439025,
+        "test": {
+          "nA": 11902,
+          "nAb": 7892,
+          "conf": 0.6630818349857167,
+          "w": 0.03575247822168819,
+          "base": 0.3094052267948333
+        },
+        "table": {
+          "nA": 205,
+          "nAb": 131,
+          "conf": 0.6390243902439025
+        }
+      },
+      {
+        "rule": "{RELP=Group-quarters-noninst} -> {MAR=Never-married}",
+        "rhs_column": "MAR",
+        "target_train": 0.8928571428571429,
+        "test": {
+          "nA": 9017,
+          "nAb": 8337,
+          "conf": 0.924586891427304,
+          "w": 0.027086212075698408,
+          "base": 0.3094052267948333
+        },
+        "table": {
+          "nA": 168,
+          "nAb": 150,
+          "conf": 0.8928571428571429
+        }
+      },
+      {
+        "rule": "{SCHL=Prof-school} -> {MAR=Married}",
+        "rhs_column": "MAR",
+        "target_train": 0.7439024390243902,
+        "test": {
+          "nA": 8109,
+          "nAb": 5991,
+          "conf": 0.7388087310395857,
+          "w": 0.024358666266145988,
+          "base": 0.5454490838089516
+        },
+        "table": {
+          "nA": 164,
+          "nAb": 122,
+          "conf": 0.7439024390243902
+        }
+      },
+      {
+        "rule": "{MAR=Married, income=<=50K} -> {RELP=Spouse}",
+        "rhs_column": "RELP",
+        "target_train": 0.4961470065204505,
+        "test": {
+          "nA": 95180,
+          "nAb": 46276,
+          "conf": 0.48619457869300275,
+          "w": 0.285911685190748,
+          "base": 0.24488134574947432
+        },
+        "table": {
+          "nA": 1687,
+          "nAb": 837,
+          "conf": 0.4961470065204505
+        }
+      },
+      {
+        "rule": "{MAR=Married, income=>50K} -> {SEX=Male}",
+        "rhs_column": "SEX",
+        "target_train": 0.6483585858585859,
+        "test": {
+          "nA": 86400,
+          "nAb": 57721,
+          "conf": 0.6680671296296297,
+          "w": 0.2595373986182037,
+          "base": 0.5205256833884049
+        },
+        "table": {
+          "nA": 1584,
+          "nAb": 1027,
+          "conf": 0.6483585858585859
+        }
+      },
+      {
+        "rule": "{RELP=Householder, income=<=50K} -> {SEX=Female}",
+        "rhs_column": "SEX",
+        "target_train": 0.5581395348837209,
+        "test": {
+          "nA": 87826,
+          "nAb": 49224,
+          "conf": 0.5604718420513287,
+          "w": 0.26382096725743465,
+          "base": 0.47947431661159506
+        },
+        "table": {
+          "nA": 1548,
+          "nAb": 864,
+          "conf": 0.5581395348837209
+        }
+      },
+      {
+        "rule": "{MAR=Married, SEX=Female} -> {RELP=Spouse}",
+        "rhs_column": "RELP",
+        "target_train": 0.5248807089297887,
+        "test": {
+          "nA": 82386,
+          "nAb": 43290,
+          "conf": 0.5254533537251475,
+          "w": 0.24747972364073295,
+          "base": 0.24488134574947432
+        },
+        "table": {
+          "nA": 1467,
+          "nAb": 770,
+          "conf": 0.5248807089297887
+        }
+      },
+      {
+        "rule": "{COW=Private, income=>50K} -> {SEX=Male}",
+        "rhs_column": "SEX",
+        "target_train": 0.6647605432451751,
+        "test": {
+          "nA": 75264,
+          "nAb": 49940,
+          "conf": 0.663531037414966,
+          "w": 0.22608591168519074,
+          "base": 0.5205256833884049
+        },
+        "table": {
+          "nA": 1399,
+          "nAb": 930,
+          "conf": 0.6647605432451751
+        }
+      },
+      {
+        "rule": "{SEX=Male, income=>50K} -> {MAR=Married}",
+        "rhs_column": "MAR",
+        "target_train": 0.7372577171572147,
+        "test": {
+          "nA": 76428,
+          "nAb": 57721,
+          "conf": 0.7552336839901607,
+          "w": 0.22958245719435266,
+          "base": 0.5454490838089516
+        },
+        "table": {
+          "nA": 1393,
+          "nAb": 1027,
+          "conf": 0.7372577171572147
+        }
+      },
+      {
+        "rule": "{RAC1P=White, WKHP=>=50} -> {RELP=Householder}",
+        "rhs_column": "RELP",
+        "target_train": 0.5810502283105022,
+        "test": {
+          "nA": 47767,
+          "nAb": 27591,
+          "conf": 0.5776163460129378,
+          "w": 0.14348753379393211,
+          "base": 0.4964523881045359
+        },
+        "table": {
+          "nA": 876,
+          "nAb": 509,
+          "conf": 0.5810502283105022
+        }
+      },
+      {
+        "rule": "{AGEP=>=58, MAR=Married} -> {RELP=Spouse}",
+        "rhs_column": "RELP",
+        "target_train": 0.48323699421965316,
+        "test": {
+          "nA": 47852,
+          "nAb": 20822,
+          "conf": 0.43513332776059516,
+          "w": 0.14374286572544306,
+          "base": 0.24488134574947432
+        },
+        "table": {
+          "nA": 865,
+          "nAb": 418,
+          "conf": 0.48323699421965316
+        }
+      },
+      {
+        "rule": "{RELP=Spouse, income=<=50K} -> {SEX=Female}",
+        "rhs_column": "SEX",
+        "target_train": 0.5854241338112306,
+        "test": {
+          "nA": 46276,
+          "nAb": 29115,
+          "conf": 0.6291598236666954,
+          "w": 0.13900871132472215,
+          "base": 0.47947431661159506
+        },
+        "table": {
+          "nA": 837,
+          "nAb": 490,
+          "conf": 0.5854241338112306
+        }
+      },
+      {
+        "rule": "{AGEP=>=58, SEX=Male} -> {MAR=Married}",
+        "rhs_column": "MAR",
+        "target_train": 0.7393162393162394,
+        "test": {
+          "nA": 37368,
+          "nAb": 28422,
+          "conf": 0.7605973025048169,
+          "w": 0.11224992490237308,
+          "base": 0.5454490838089516
+        },
+        "table": {
+          "nA": 702,
+          "nAb": 519,
+          "conf": 0.7393162393162394
+        }
+      },
+      {
+        "rule": "{COW=Private, WKHP=>=50} -> {SEX=Male}",
+        "rhs_column": "SEX",
+        "target_train": 0.7507374631268436,
+        "test": {
+          "nA": 36269,
+          "nAb": 26761,
+          "conf": 0.737847748766164,
+          "w": 0.10894863322319015,
+          "base": 0.5205256833884049
+        },
+        "table": {
+          "nA": 678,
+          "nAb": 509,
+          "conf": 0.7507374631268436
+        }
+      },
+      {
+        "rule": "{WKHP=>=50, income=>50K} -> {SEX=Male}",
+        "rhs_column": "SEX",
+        "target_train": 0.727810650887574,
+        "test": {
+          "nA": 35930,
+          "nAb": 26230,
+          "conf": 0.7300306150848873,
+          "w": 0.1079303094022229,
+          "base": 0.5205256833884049
+        },
+        "table": {
+          "nA": 676,
+          "nAb": 492,
+          "conf": 0.727810650887574
+        }
+      },
+      {
+        "rule": "{SCHL=Some-college, income=<=50K} -> {MAR=Never-married}",
+        "rhs_column": "MAR",
+        "target_train": 0.5307346326836582,
+        "test": {
+          "nA": 37650,
+          "nAb": 18476,
+          "conf": 0.490730411686587,
+          "w": 0.11309702613397417,
+          "base": 0.3094052267948333
+        },
+        "table": {
+          "nA": 667,
+          "nAb": 354,
+          "conf": 0.5307346326836582
+        }
+      },
+      {
+        "rule": "{AGEP=[48,58), SEX=Male} -> {MAR=Married}",
+        "rhs_column": "MAR",
+        "target_train": 0.7149532710280374,
+        "test": {
+          "nA": 35890,
+          "nAb": 25672,
+          "conf": 0.7152967400390081,
+          "w": 0.1078101531991589,
+          "base": 0.5454490838089516
+        },
+        "table": {
+          "nA": 642,
+          "nAb": 459,
+          "conf": 0.7149532710280374
+        }
+      },
+      {
+        "rule": "{AGEP=[38,48), SEX=Male} -> {MAR=Married}",
+        "rhs_column": "MAR",
+        "target_train": 0.6777251184834123,
+        "test": {
+          "nA": 32907,
+          "nAb": 22862,
+          "conf": 0.69474579876622,
+          "w": 0.09884950435566237,
+          "base": 0.5454490838089516
+        },
+        "table": {
+          "nA": 633,
+          "nAb": 429,
+          "conf": 0.6777251184834123
+        }
+      },
+      {
+        "rule": "{SCHL=Bachelors, income=<=50K} -> {SEX=Female}",
+        "rhs_column": "SEX",
+        "target_train": 0.6324237560192616,
+        "test": {
+          "nA": 34554,
+          "nAb": 21537,
+          "conf": 0.6232852925855183,
+          "w": 0.10379693601682187,
+          "base": 0.47947431661159506
+        },
+        "table": {
+          "nA": 623,
+          "nAb": 394,
+          "conf": 0.6324237560192616
+        }
+      },
+      {
+        "rule": "{AGEP=[48,58), income=>50K} -> {MAR=Married}",
+        "rhs_column": "MAR",
+        "target_train": 0.7364864864864865,
+        "test": {
+          "nA": 32567,
+          "nAb": 24256,
+          "conf": 0.7448030214634446,
+          "w": 0.0978281766296185,
+          "base": 0.5454490838089516
+        },
+        "table": {
+          "nA": 592,
+          "nAb": 436,
+          "conf": 0.7364864864864865
+        }
+      },
+      {
+        "rule": "{AGEP=[48,58), income=>50K} -> {RELP=Householder}",
+        "rhs_column": "RELP",
+        "target_train": 0.6368243243243243,
+        "test": {
+          "nA": 32567,
+          "nAb": 20752,
+          "conf": 0.6372094451438572,
+          "w": 0.0978281766296185,
+          "base": 0.4964523881045359
+        },
+        "table": {
+          "nA": 592,
+          "nAb": 377,
+          "conf": 0.6368243243243243
+        }
+      },
+      {
+        "rule": "{AGEP=>=58, income=>50K} -> {MAR=Married}",
+        "rhs_column": "MAR",
+        "target_train": 0.735593220338983,
+        "test": {
+          "nA": 32393,
+          "nAb": 23585,
+          "conf": 0.728089402031303,
+          "w": 0.09730549714629018,
+          "base": 0.5454490838089516
+        },
+        "table": {
+          "nA": 590,
+          "nAb": 434,
+          "conf": 0.735593220338983
+        }
+      },
+      {
+        "rule": "{AGEP=>=58, income=>50K} -> {SEX=Male}",
+        "rhs_column": "SEX",
+        "target_train": 0.6661016949152543,
+        "test": {
+          "nA": 32393,
+          "nAb": 20780,
+          "conf": 0.6414966196400457,
+          "w": 0.09730549714629018,
+          "base": 0.5205256833884049
+        },
+        "table": {
+          "nA": 590,
+          "nAb": 393,
+          "conf": 0.6661016949152543
+        }
+      },
+      {
+        "rule": "{AGEP=[48,58), WKHP=40} -> {MAR=Married}",
+        "rhs_column": "MAR",
+        "target_train": 0.7142857142857143,
+        "test": {
+          "nA": 32361,
+          "nAb": 21754,
+          "conf": 0.6722289175241803,
+          "w": 0.09720937218383899,
+          "base": 0.5454490838089516
+        },
+        "table": {
+          "nA": 567,
+          "nAb": 405,
+          "conf": 0.7142857142857143
+        }
+      },
+      {
+        "rule": "{COW=Private, WKHP=<25} -> {MAR=Never-married}",
+        "rhs_column": "MAR",
+        "target_train": 0.5160075329566854,
+        "test": {
+          "nA": 28870,
+          "nAb": 15740,
+          "conf": 0.5452026324904745,
+          "w": 0.08672273956142985,
+          "base": 0.3094052267948333
+        },
+        "table": {
+          "nA": 531,
+          "nAb": 274,
+          "conf": 0.5160075329566854
+        }
+      },
+      {
+        "rule": "{AGEP=[38,48), income=>50K} -> {MAR=Married}",
+        "rhs_column": "MAR",
+        "target_train": 0.7628083491461101,
+        "test": {
+          "nA": 28796,
+          "nAb": 21844,
+          "conf": 0.758577580219475,
+          "w": 0.08650045058576149,
+          "base": 0.5454490838089516
+        },
+        "table": {
+          "nA": 527,
+          "nAb": 402,
+          "conf": 0.7628083491461101
+        }
+      },
+      {
+        "rule": "{COW=Private, WKHP=[25,36)} -> {MAR=Never-married}",
+        "rhs_column": "MAR",
+        "target_train": 0.49298597194388777,
+        "test": {
+          "nA": 28559,
+          "nAb": 13861,
+          "conf": 0.4853461255646206,
+          "w": 0.08578852508260738,
+          "base": 0.3094052267948333
+        },
+        "table": {
+          "nA": 499,
+          "nAb": 246,
+          "conf": 0.49298597194388777
+        }
+      },
+      {
+        "rule": "{RAC1P=White, SCHL=Masters} -> {MAR=Married}",
+        "rhs_column": "MAR",
+        "target_train": 0.7297921478060047,
+        "test": {
+          "nA": 25507,
+          "nAb": 18335,
+          "conf": 0.7188222840788803,
+          "w": 0.07662060678882547,
+          "base": 0.5454490838089516
+        },
+        "table": {
+          "nA": 433,
+          "nAb": 316,
+          "conf": 0.7297921478060047
+        }
+      },
+      {
+        "rule": "{AGEP=<28, RELP=Own-child} -> {MAR=Never-married}",
+        "rhs_column": "MAR",
+        "target_train": 0.9618138424821002,
+        "test": {
+          "nA": 23693,
+          "nAb": 22922,
+          "conf": 0.967458743088676,
+          "w": 0.07117152297987384,
+          "base": 0.3094052267948333
+        },
+        "table": {
+          "nA": 419,
+          "nAb": 403,
+          "conf": 0.9618138424821002
+        }
+      },
+      {
+        "rule": "{RAC1P=Black, income=<=50K} -> {MAR=Never-married}",
+        "rhs_column": "MAR",
+        "target_train": 0.5746835443037974,
+        "test": {
+          "nA": 22108,
+          "nAb": 11705,
+          "conf": 0.529446354260901,
+          "w": 0.0664103334334635,
+          "base": 0.3094052267948333
+        },
+        "table": {
+          "nA": 395,
+          "nAb": 227,
+          "conf": 0.5746835443037974
+        }
+      },
+      {
+        "rule": "{MAR=Married, SCHL=Some-college} -> {RELP=Spouse}",
+        "rhs_column": "RELP",
+        "target_train": 0.47959183673469385,
+        "test": {
+          "nA": 23282,
+          "nAb": 10261,
+          "conf": 0.44072674168885834,
+          "w": 0.06993691799339141,
+          "base": 0.24488134574947432
+        },
+        "table": {
+          "nA": 392,
+          "nAb": 188,
+          "conf": 0.47959183673469385
+        }
+      },
+      {
+        "rule": "{SCHL=Masters, income=>50K} -> {MAR=Married}",
+        "rhs_column": "MAR",
+        "target_train": 0.7345844504021448,
+        "test": {
+          "nA": 22030,
+          "nAb": 16338,
+          "conf": 0.741625056740808,
+          "w": 0.06617602883748873,
+          "base": 0.5454490838089516
+        },
+        "table": {
+          "nA": 373,
+          "nAb": 274,
+          "conf": 0.7345844504021448
+        }
+      },
+      {
+        "rule": "{SCHL=Associate, income=<=50K} -> {SEX=Female}",
+        "rhs_column": "SEX",
+        "target_train": 0.6027027027027027,
+        "test": {
+          "nA": 19875,
+          "nAb": 12492,
+          "conf": 0.6285283018867924,
+          "w": 0.05970261339741664,
+          "base": 0.47947431661159506
+        },
+        "table": {
+          "nA": 370,
+          "nAb": 223,
+          "conf": 0.6027027027027027
+        }
+      },
+      {
+        "rule": "{MAR=Married, WKHP=<25} -> {SEX=Female}",
+        "rhs_column": "SEX",
+        "target_train": 0.6385869565217391,
+        "test": {
+          "nA": 20140,
+          "nAb": 13441,
+          "conf": 0.6673783515392254,
+          "w": 0.06049864824271553,
+          "base": 0.47947431661159506
+        },
+        "table": {
+          "nA": 368,
+          "nAb": 235,
+          "conf": 0.6385869565217391
+        }
+      },
+      {
+        "rule": "{MAR=Married, WKHP=<25} -> {RELP=Spouse}",
+        "rhs_column": "RELP",
+        "target_train": 0.5217391304347826,
+        "test": {
+          "nA": 20140,
+          "nAb": 9809,
+          "conf": 0.48704071499503476,
+          "w": 0.06049864824271553,
+          "base": 0.24488134574947432
+        },
+        "table": {
+          "nA": 368,
+          "nAb": 192,
+          "conf": 0.5217391304347826
+        }
+      },
+      {
+        "rule": "{WKHP=[36,50), income=>50K} -> {RELP=Householder}",
+        "rhs_column": "RELP",
+        "target_train": 0.6296296296296297,
+        "test": {
+          "nA": 20391,
+          "nAb": 13599,
+          "conf": 0.6669118728850963,
+          "w": 0.061252628416942026,
+          "base": 0.4964523881045359
+        },
+        "table": {
+          "nA": 351,
+          "nAb": 221,
+          "conf": 0.6296296296296297
+        }
+      },
+      {
+        "rule": "{MAR=Never-married, income=>50K} -> {RELP=Householder}",
+        "rhs_column": "RELP",
+        "target_train": 0.6911764705882353,
+        "test": {
+          "nA": 18628,
+          "nAb": 12765,
+          "conf": 0.6852587502684131,
+          "w": 0.055956743766896966,
+          "base": 0.4964523881045359
+        },
+        "table": {
+          "nA": 340,
+          "nAb": 235,
+          "conf": 0.6911764705882353
+        }
+      },
+      {
+        "rule": "{SEX=Male, WKHP=<25} -> {MAR=Never-married}",
+        "rhs_column": "MAR",
+        "target_train": 0.5073746312684366,
+        "test": {
+          "nA": 18296,
+          "nAb": 9783,
+          "conf": 0.534707039790118,
+          "w": 0.05495944728146591,
+          "base": 0.3094052267948333
+        },
+        "table": {
+          "nA": 339,
+          "nAb": 172,
+          "conf": 0.5073746312684366
+        }
+      },
+      {
+        "rule": "{RELP=Householder, WKHP=[25,36)} -> {SEX=Female}",
+        "rhs_column": "SEX",
+        "target_train": 0.6656441717791411,
+        "test": {
+          "nA": 18160,
+          "nAb": 11533,
+          "conf": 0.6350770925110132,
+          "w": 0.05455091619104836,
+          "base": 0.47947431661159506
+        },
+        "table": {
+          "nA": 326,
+          "nAb": 217,
+          "conf": 0.6656441717791411
+        }
+      },
+      {
+        "rule": "{MAR=Divorced, SEX=Female} -> {RELP=Householder}",
+        "rhs_column": "RELP",
+        "target_train": 0.7876923076923077,
+        "test": {
+          "nA": 20554,
+          "nAb": 15856,
+          "conf": 0.7714313515617398,
+          "w": 0.061742264944427756,
+          "base": 0.4964523881045359
+        },
+        "table": {
+          "nA": 325,
+          "nAb": 256,
+          "conf": 0.7876923076923077
+        }
+      },
+      {
+        "rule": "{COW=Private-nonprofit, income=<=50K} -> {SEX=Female}",
+        "rhs_column": "SEX",
+        "target_train": 0.6782334384858044,
+        "test": {
+          "nA": 17293,
+          "nAb": 11970,
+          "conf": 0.6921875903544787,
+          "w": 0.05194653048963653,
+          "base": 0.47947431661159506
+        },
+        "table": {
+          "nA": 317,
+          "nAb": 215,
+          "conf": 0.6782334384858044
+        }
+      },
+      {
+        "rule": "{AGEP=<28, WKHP=<25} -> {MAR=Never-married}",
+        "rhs_column": "MAR",
+        "target_train": 0.9437086092715232,
+        "test": {
+          "nA": 18098,
+          "nAb": 16972,
+          "conf": 0.9377831804619295,
+          "w": 0.05436467407629919,
+          "base": 0.3094052267948333
+        },
+        "table": {
+          "nA": 302,
+          "nAb": 285,
+          "conf": 0.9437086092715232
+        }
+      },
+      {
+        "rule": "{MAR=Married, SCHL=Associate} -> {RELP=Spouse}",
+        "rhs_column": "RELP",
+        "target_train": 0.46308724832214765,
+        "test": {
+          "nA": 17738,
+          "nAb": 8116,
+          "conf": 0.4575487653624986,
+          "w": 0.05328326824872334,
+          "base": 0.24488134574947432
+        },
+        "table": {
+          "nA": 298,
+          "nAb": 138,
+          "conf": 0.46308724832214765
+        }
+      },
+      {
+        "rule": "{AGEP=[48,58), SCHL=Bachelors} -> {MAR=Married}",
+        "rhs_column": "MAR",
+        "target_train": 0.7272727272727273,
+        "test": {
+          "nA": 15036,
+          "nAb": 10932,
+          "conf": 0.7270550678371908,
+          "w": 0.04516671673175127,
+          "base": 0.5454490838089516
+        },
+        "table": {
+          "nA": 286,
+          "nAb": 208,
+          "conf": 0.7272727272727273
+        }
+      },
+      {
+        "rule": "{COW=Private-nonprofit, RELP=Householder} -> {SEX=Female}",
+        "rhs_column": "SEX",
+        "target_train": 0.6725352112676056,
+        "test": {
+          "nA": 14962,
+          "nAb": 9666,
+          "conf": 0.6460366261195027,
+          "w": 0.04494442775608291,
+          "base": 0.47947431661159506
+        },
+        "table": {
+          "nA": 284,
+          "nAb": 191,
+          "conf": 0.6725352112676056
+        }
+      },
+      {
+        "rule": "{RAC1P=Black, SEX=Female} -> {MAR=Never-married}",
+        "rhs_column": "MAR",
+        "target_train": 0.5693950177935944,
+        "test": {
+          "nA": 15659,
+          "nAb": 7432,
+          "conf": 0.4746152372437576,
+          "w": 0.04703814959447281,
+          "base": 0.3094052267948333
+        },
+        "table": {
+          "nA": 281,
+          "nAb": 160,
+          "conf": 0.5693950177935944
+        }
+      },
+      {
+        "rule": "{AGEP=[38,48), SCHL=Bachelors} -> {MAR=Married}",
+        "rhs_column": "MAR",
+        "target_train": 0.7025089605734767,
+        "test": {
+          "nA": 15054,
+          "nAb": 11080,
+          "conf": 0.7360170054470573,
+          "w": 0.045220787023130066,
+          "base": 0.5454490838089516
+        },
+        "table": {
+          "nA": 279,
+          "nAb": 196,
+          "conf": 0.7025089605734767
+        }
+      },
+      {
+        "rule": "{AGEP=<28, SCHL=Some-college} -> {MAR=Never-married}",
+        "rhs_column": "MAR",
+        "target_train": 0.9028776978417267,
+        "test": {
+          "nA": 15238,
+          "nAb": 13456,
+          "conf": 0.8830555190969943,
+          "w": 0.04577350555722439,
+          "base": 0.3094052267948333
+        },
+        "table": {
+          "nA": 278,
+          "nAb": 251,
+          "conf": 0.9028776978417267
+        }
+      },
+      {
+        "rule": "{SCHL=HS-grad, income=>50K} -> {SEX=Male}",
+        "rhs_column": "SEX",
+        "target_train": 0.7902621722846442,
+        "test": {
+          "nA": 14858,
+          "nAb": 11368,
+          "conf": 0.7651097052093149,
+          "w": 0.04463202162811655,
+          "base": 0.5205256833884049
+        },
+        "table": {
+          "nA": 267,
+          "nAb": 211,
+          "conf": 0.7902621722846442
+        }
+      },
+      {
+        "rule": "{SCHL=Bachelors, WKHP=>=50} -> {MAR=Married}",
+        "rhs_column": "MAR",
+        "target_train": 0.6818181818181818,
+        "test": {
+          "nA": 14502,
+          "nAb": 9711,
+          "conf": 0.6696317749275962,
+          "w": 0.043562631420847105,
+          "base": 0.5454490838089516
+        },
+        "table": {
+          "nA": 264,
+          "nAb": 180,
+          "conf": 0.6818181818181818
+        }
+      },
+      {
+        "rule": "{MAR=Divorced, WKHP=40} -> {RELP=Householder}",
+        "rhs_column": "RELP",
+        "target_train": 0.7290076335877863,
+        "test": {
+          "nA": 16375,
+          "nAb": 11773,
+          "conf": 0.7189618320610687,
+          "w": 0.049188945629318116,
+          "base": 0.4964523881045359
+        },
+        "table": {
+          "nA": 262,
+          "nAb": 191,
+          "conf": 0.7290076335877863
+        }
+      },
+      {
+        "rule": "{AGEP=[38,48), WKHP=>=50} -> {MAR=Married}",
+        "rhs_column": "MAR",
+        "target_train": 0.7115384615384616,
+        "test": {
+          "nA": 13228,
+          "nAb": 9702,
+          "conf": 0.7334442092530995,
+          "w": 0.039735656353259236,
+          "base": 0.5454490838089516
+        },
+        "table": {
+          "nA": 260,
+          "nAb": 185,
+          "conf": 0.7115384615384616
+        }
+      },
+      {
+        "rule": "{AGEP=>=58, SCHL=Bachelors} -> {MAR=Married}",
+        "rhs_column": "MAR",
+        "target_train": 0.717741935483871,
+        "test": {
+          "nA": 13972,
+          "nAb": 9872,
+          "conf": 0.7065559690810191,
+          "w": 0.04197056173024932,
+          "base": 0.5454490838089516
+        },
+        "table": {
+          "nA": 248,
+          "nAb": 178,
+          "conf": 0.717741935483871
+        }
+      },
+      {
+        "rule": "{COW=Local-gov, MAR=Married} -> {RELP=Spouse}",
+        "rhs_column": "RELP",
+        "target_train": 0.49193548387096775,
+        "test": {
+          "nA": 14717,
+          "nAb": 6853,
+          "conf": 0.46565196711286266,
+          "w": 0.04420847101231601,
+          "base": 0.24488134574947432
+        },
+        "table": {
+          "nA": 248,
+          "nAb": 122,
+          "conf": 0.49193548387096775
+        }
+      },
+      {
+        "rule": "{SCHL=Some-college, income=>50K} -> {SEX=Male}",
+        "rhs_column": "SEX",
+        "target_train": 0.6788617886178862,
+        "test": {
+          "nA": 13601,
+          "nAb": 9463,
+          "conf": 0.6957576648775825,
+          "w": 0.04085611294683088,
+          "base": 0.5205256833884049
+        },
+        "table": {
+          "nA": 246,
+          "nAb": 167,
+          "conf": 0.6788617886178862
+        }
+      },
+      {
+        "rule": "{SCHL=Masters, SEX=Male} -> {MAR=Married}",
+        "rhs_column": "MAR",
+        "target_train": 0.7479674796747967,
+        "test": {
+          "nA": 14289,
+          "nAb": 10813,
+          "conf": 0.7567359507313318,
+          "w": 0.04292279963953139,
+          "base": 0.5454490838089516
+        },
+        "table": {
+          "nA": 246,
+          "nAb": 184,
+          "conf": 0.7479674796747967
+        }
+      },
+      {
+        "rule": "{RAC1P=Black, RELP=Householder} -> {SEX=Female}",
+        "rhs_column": "SEX",
+        "target_train": 0.6431535269709544,
+        "test": {
+          "nA": 14586,
+          "nAb": 8819,
+          "conf": 0.6046208693267516,
+          "w": 0.04381495944728147,
+          "base": 0.47947431661159506
+        },
+        "table": {
+          "nA": 241,
+          "nAb": 155,
+          "conf": 0.6431535269709544
+        }
+      },
+      {
+        "rule": "{MAR=Divorced, income=>50K} -> {RELP=Householder}",
+        "rhs_column": "RELP",
+        "target_train": 0.8717948717948718,
+        "test": {
+          "nA": 13561,
+          "nAb": 11422,
+          "conf": 0.8422682693016739,
+          "w": 0.0407359567437669,
+          "base": 0.4964523881045359
+        },
+        "table": {
+          "nA": 234,
+          "nAb": 204,
+          "conf": 0.8717948717948718
+        }
+      },
+      {
+        "rule": "{AGEP=<28, WKHP=[25,36)} -> {MAR=Never-married}",
+        "rhs_column": "MAR",
+        "target_train": 0.8903508771929824,
+        "test": {
+          "nA": 12809,
+          "nAb": 11461,
+          "conf": 0.8947614958232493,
+          "w": 0.03847702012616401,
+          "base": 0.3094052267948333
+        },
+        "table": {
+          "nA": 228,
+          "nAb": 203,
+          "conf": 0.8903508771929824
+        }
+      },
+      {
+        "rule": "{COW=Local-gov, income=<=50K} -> {SEX=Female}",
+        "rhs_column": "SEX",
+        "target_train": 0.6531531531531531,
+        "test": {
+          "nA": 13447,
+          "nAb": 8787,
+          "conf": 0.6534543020748123,
+          "w": 0.04039351156503455,
+          "base": 0.47947431661159506
+        },
+        "table": {
+          "nA": 222,
+          "nAb": 145,
+          "conf": 0.6531531531531531
+        }
+      },
+      {
+        "rule": "{AGEP=>=58, MAR=Divorced} -> {RELP=Householder}",
+        "rhs_column": "RELP",
+        "target_train": 0.7990196078431373,
+        "test": {
+          "nA": 11664,
+          "nAb": 9575,
+          "conf": 0.8209019204389575,
+          "w": 0.0350375488134575,
+          "base": 0.4964523881045359
+        },
+        "table": {
+          "nA": 204,
+          "nAb": 163,
+          "conf": 0.7990196078431373
+        }
+      },
+      {
+        "rule": "{AGEP=[48,58), MAR=Divorced} -> {RELP=Householder}",
+        "rhs_column": "RELP",
+        "target_train": 0.7743589743589744,
+        "test": {
+          "nA": 11398,
+          "nAb": 8577,
+          "conf": 0.7525004386734515,
+          "w": 0.034238510063082005,
+          "base": 0.4964523881045359
+        },
+        "table": {
+          "nA": 195,
+          "nAb": 151,
+          "conf": 0.7743589743589744
+        }
+      },
+      {
+        "rule": "{RELP=Spouse, WKHP=<25} -> {SEX=Female}",
+        "rhs_column": "SEX",
+        "target_train": 0.6979166666666666,
+        "test": {
+          "nA": 9809,
+          "nAb": 7589,
+          "conf": 0.7736772351921705,
+          "w": 0.029465304896365275,
+          "base": 0.47947431661159506
+        },
+        "table": {
+          "nA": 192,
+          "nAb": 134,
+          "conf": 0.6979166666666666
+        }
+      },
+      {
+        "rule": "{AGEP=>=58, WKHP=>=50} -> {SEX=Male}",
+        "rhs_column": "SEX",
+        "target_train": 0.7301587301587301,
+        "test": {
+          "nA": 11025,
+          "nAb": 7889,
+          "conf": 0.7155555555555555,
+          "w": 0.03311805346951036,
+          "base": 0.5205256833884049
+        },
+        "table": {
+          "nA": 189,
+          "nAb": 138,
+          "conf": 0.7301587301587301
+        }
+      },
+      {
+        "rule": "{SCHL=Masters, income=<=50K} -> {SEX=Female}",
+        "rhs_column": "SEX",
+        "target_train": 0.6595744680851063,
+        "test": {
+          "nA": 10235,
+          "nAb": 6993,
+          "conf": 0.6832437713727406,
+          "w": 0.030744968458996696,
+          "base": 0.47947431661159506
+        },
+        "table": {
+          "nA": 188,
+          "nAb": 124,
+          "conf": 0.6595744680851063
+        }
+      },
+      {
+        "rule": "{SCHL=HS-grad, WKHP=>=50} -> {SEX=Male}",
+        "rhs_column": "SEX",
+        "target_train": 0.8260869565217391,
+        "test": {
+          "nA": 10057,
+          "nAb": 8095,
+          "conf": 0.8049120015909317,
+          "w": 0.030210273355361972,
+          "base": 0.5205256833884049
+        },
+        "table": {
+          "nA": 184,
+          "nAb": 152,
+          "conf": 0.8260869565217391
+        }
+      },
+      {
+        "rule": "{RELP=Own-child, WKHP=<25} -> {MAR=Never-married}",
+        "rhs_column": "MAR",
+        "target_train": 0.9382022471910112,
+        "test": {
+          "nA": 10380,
+          "nAb": 9740,
+          "conf": 0.9383429672447013,
+          "w": 0.031180534695103634,
+          "base": 0.3094052267948333
+        },
+        "table": {
+          "nA": 178,
+          "nAb": 167,
+          "conf": 0.9382022471910112
+        }
+      },
+      {
+        "rule": "{RELP=Own-child, SCHL=HS-grad} -> {MAR=Never-married}",
+        "rhs_column": "MAR",
+        "target_train": 0.872093023255814,
+        "test": {
+          "nA": 9901,
+          "nAb": 8501,
+          "conf": 0.8586001413998586,
+          "w": 0.029741664163412437,
+          "base": 0.3094052267948333
+        },
+        "table": {
+          "nA": 172,
+          "nAb": 150,
+          "conf": 0.872093023255814
+        }
+      },
+      {
+        "rule": "{AGEP=<28, RAC1P=Black} -> {MAR=Never-married}",
+        "rhs_column": "MAR",
+        "target_train": 0.944,
+        "test": {
+          "nA": 6307,
+          "nAb": 5762,
+          "conf": 0.91358807674013,
+          "w": 0.018945629318113548,
+          "base": 0.3094052267948333
+        },
+        "table": {
+          "nA": 125,
+          "nAb": 118,
+          "conf": 0.944
+        }
+      },
+      {
+        "rule": "{RELP=Own-child, SCHL=Some-college} -> {MAR=Never-married}",
+        "rhs_column": "MAR",
+        "target_train": 0.904,
+        "test": {
+          "nA": 6897,
+          "nAb": 6073,
+          "conf": 0.8805277656952298,
+          "w": 0.0207179333133073,
+          "base": 0.3094052267948333
+        },
+        "table": {
+          "nA": 125,
+          "nAb": 113,
+          "conf": 0.904
+        }
+      }
+    ],
+    "heldout": [
+      {
+        "rule": "{MAR=Never-married} -> {AGEP=<28}",
+        "rhs_column": "AGEP",
+        "target_train": 0.5213219616204691,
+        "test": {
+          "nA": 103001,
+          "nAb": 54446,
+          "conf": 0.5285968097397112,
+          "w": 0.3094052267948333,
+          "base": 0.19206969059777712
+        },
+        "table": {
+          "nA": 1876,
+          "nAb": 978,
+          "conf": 0.5213219616204691
+        }
+      },
+      {
+        "rule": "{RELP=Own-child} -> {COW=Private}",
+        "rhs_column": "COW",
+        "target_train": 0.8081570996978852,
+        "test": {
+          "nA": 36041,
+          "nAb": 28946,
+          "conf": 0.8031408673455231,
+          "w": 0.10826374286572545,
+          "base": 0.6582457194352659
+        },
+        "table": {
+          "nA": 662,
+          "nAb": 535,
+          "conf": 0.8081570996978852
+        }
+      },
+      {
+        "rule": "{RELP=Own-child} -> {AGEP=<28}",
+        "rhs_column": "AGEP",
+        "target_train": 0.6329305135951662,
+        "test": {
+          "nA": 36041,
+          "nAb": 23693,
+          "conf": 0.6573901945007076,
+          "w": 0.10826374286572545,
+          "base": 0.19206969059777712
+        },
+        "table": {
+          "nA": 662,
+          "nAb": 419,
+          "conf": 0.6329305135951662
+        }
+      },
+      {
+        "rule": "{RELP=Group-quarters-noninst} -> {AGEP=<28}",
+        "rhs_column": "AGEP",
+        "target_train": 0.8214285714285714,
+        "test": {
+          "nA": 9017,
+          "nAb": 7552,
+          "conf": 0.8375291116779416,
+          "w": 0.027086212075698408,
+          "base": 0.19206969059777712
+        },
+        "table": {
+          "nA": 168,
+          "nAb": 138,
+          "conf": 0.8214285714285714
+        }
+      },
+      {
+        "rule": "{COW=Private, MAR=Never-married} -> {AGEP=<28}",
+        "rhs_column": "AGEP",
+        "target_train": 0.5523131672597865,
+        "test": {
+          "nA": 76711,
+          "nAb": 43238,
+          "conf": 0.5636479774738955,
+          "w": 0.23043256233103035,
+          "base": 0.19206969059777712
+        },
+        "table": {
+          "nA": 1405,
+          "nAb": 776,
+          "conf": 0.5523131672597865
+        }
+      },
+      {
+        "rule": "{MAR=Never-married, SCHL=HS-grad} -> {AGEP=<28}",
+        "rhs_column": "AGEP",
+        "target_train": 0.6042154566744731,
+        "test": {
+          "nA": 23809,
+          "nAb": 13842,
+          "conf": 0.5813767902893864,
+          "w": 0.07151997596875939,
+          "base": 0.19206969059777712
+        },
+        "table": {
+          "nA": 427,
+          "nAb": 258,
+          "conf": 0.6042154566744731
+        }
+      },
+      {
+        "rule": "{MAR=Never-married, SCHL=HS-grad} -> {COW=Private}",
+        "rhs_column": "COW",
+        "target_train": 0.8243559718969555,
+        "test": {
+          "nA": 23809,
+          "nAb": 19433,
+          "conf": 0.8162039564870427,
+          "w": 0.07151997596875939,
+          "base": 0.6582457194352659
+        },
+        "table": {
+          "nA": 427,
+          "nAb": 352,
+          "conf": 0.8243559718969555
+        }
+      },
+      {
+        "rule": "{MAR=Never-married, SCHL=Some-college} -> {AGEP=<28}",
+        "rhs_column": "AGEP",
+        "target_train": 0.6469072164948454,
+        "test": {
+          "nA": 20327,
+          "nAb": 13456,
+          "conf": 0.6619766812613765,
+          "w": 0.06106037849203965,
+          "base": 0.19206969059777712
+        },
+        "table": {
+          "nA": 388,
+          "nAb": 251,
+          "conf": 0.6469072164948454
+        }
+      },
+      {
+        "rule": "{MAR=Never-married, WKHP=<25} -> {AGEP=<28}",
+        "rhs_column": "AGEP",
+        "target_train": 0.76,
+        "test": {
+          "nA": 21540,
+          "nAb": 16972,
+          "conf": 0.7879294336118848,
+          "w": 0.06470411534995495,
+          "base": 0.19206969059777712
+        },
+        "table": {
+          "nA": 375,
+          "nAb": 285,
+          "conf": 0.76
+        }
+      },
+      {
+        "rule": "{MAR=Married, WKHP=<25} -> {AGEP=>=58}",
+        "rhs_column": "AGEP",
+        "target_train": 0.483695652173913,
+        "test": {
+          "nA": 20140,
+          "nAb": 9641,
+          "conf": 0.47869910625620654,
+          "w": 0.06049864824271553,
+          "base": 0.21204866326224092
+        },
+        "table": {
+          "nA": 368,
+          "nAb": 178,
+          "conf": 0.483695652173913
+        }
+      },
+      {
+        "rule": "{MAR=Never-married, WKHP=[25,36)} -> {AGEP=<28}",
+        "rhs_column": "AGEP",
+        "target_train": 0.6590909090909091,
+        "test": {
+          "nA": 17650,
+          "nAb": 11461,
+          "conf": 0.6493484419263456,
+          "w": 0.05301892460198258,
+          "base": 0.19206969059777712
+        },
+        "table": {
+          "nA": 308,
+          "nAb": 203,
+          "conf": 0.6590909090909091
+        }
+      },
+      {
+        "rule": "{RELP=Own-child, SEX=Female} -> {AGEP=<28}",
+        "rhs_column": "AGEP",
+        "target_train": 0.6722408026755853,
+        "test": {
+          "nA": 16406,
+          "nAb": 11011,
+          "conf": 0.6711568938193344,
+          "w": 0.0492820666866927,
+          "base": 0.19206969059777712
+        },
+        "table": {
+          "nA": 299,
+          "nAb": 201,
+          "conf": 0.6722408026755853
+        }
+      },
+      {
+        "rule": "{AGEP=<28, SCHL=HS-grad} -> {COW=Private}",
+        "rhs_column": "COW",
+        "target_train": 0.8271186440677966,
+        "test": {
+          "nA": 16110,
+          "nAb": 13436,
+          "conf": 0.834016139044072,
+          "w": 0.04839291078401922,
+          "base": 0.6582457194352659
+        },
+        "table": {
+          "nA": 295,
+          "nAb": 244,
+          "conf": 0.8271186440677966
+        }
+      },
+      {
+        "rule": "{RELP=Householder, WKHP=<25} -> {AGEP=>=58}",
+        "rhs_column": "AGEP",
+        "target_train": 0.5376712328767124,
+        "test": {
+          "nA": 17442,
+          "nAb": 9174,
+          "conf": 0.5259717922256621,
+          "w": 0.05239411234604986,
+          "base": 0.21204866326224092
+        },
+        "table": {
+          "nA": 292,
+          "nAb": 157,
+          "conf": 0.5376712328767124
+        }
+      },
+      {
+        "rule": "{AGEP=<28, WKHP=[25,36)} -> {COW=Private}",
+        "rhs_column": "COW",
+        "target_train": 0.8464912280701754,
+        "test": {
+          "nA": 12809,
+          "nAb": 10745,
+          "conf": 0.83886329924272,
+          "w": 0.03847702012616401,
+          "base": 0.6582457194352659
+        },
+        "table": {
+          "nA": 228,
+          "nAb": 193,
+          "conf": 0.8464912280701754
+        }
+      },
+      {
+        "rule": "{RELP=Spouse, WKHP=<25} -> {AGEP=>=58}",
+        "rhs_column": "AGEP",
+        "target_train": 0.4947916666666667,
+        "test": {
+          "nA": 9809,
+          "nAb": 4417,
+          "conf": 0.4503007442144969,
+          "w": 0.029465304896365275,
+          "base": 0.21204866326224092
+        },
+        "table": {
+          "nA": 192,
+          "nAb": 95,
+          "conf": 0.4947916666666667
+        }
+      },
+      {
+        "rule": "{RELP=Own-child, WKHP=<25} -> {AGEP=<28}",
+        "rhs_column": "AGEP",
+        "target_train": 0.8314606741573034,
+        "test": {
+          "nA": 10380,
+          "nAb": 8889,
+          "conf": 0.8563583815028901,
+          "w": 0.031180534695103634,
+          "base": 0.19206969059777712
+        },
+        "table": {
+          "nA": 178,
+          "nAb": 148,
+          "conf": 0.8314606741573034
+        }
+      },
+      {
+        "rule": "{RELP=Own-child, SCHL=HS-grad} -> {COW=Private}",
+        "rhs_column": "COW",
+        "target_train": 0.872093023255814,
+        "test": {
+          "nA": 9901,
+          "nAb": 8461,
+          "conf": 0.8545601454398546,
+          "w": 0.029741664163412437,
+          "base": 0.6582457194352659
+        },
+        "table": {
+          "nA": 172,
+          "nAb": 150,
+          "conf": 0.872093023255814
+        }
+      }
+    ],
+    "hard": [
+      {
+        "rule": "{RELP=Spouse} -> {MAR=Married}",
+        "rhs_column": "MAR",
+        "target_train": 1.0,
+        "test": {
+          "nA": 81521,
+          "nAb": 81521,
+          "conf": 1.0,
+          "w": 0.24488134574947432,
+          "base": 0.5454490838089516
+        },
+        "table": {
+          "nA": 1545,
+          "nAb": 1545,
+          "conf": 1.0
+        }
+      }
+    ]
+  },
+  "forbidden": {
+    "n_pairs": 9,
+    "rate": 0.0,
+    "real_test_rate": 0.0007810153199158907
+  },
+  "unseen_items": {
+    "table": [],
+    "test": [
+      "RELP=Foster-child"
+    ]
+  },
+  "utility": {
+    "target_type": "binary",
+    "metric": "auroc",
+    "classes": [
+      ">50K",
+      "<=50K"
+    ],
+    "class_order_source": "card positive_class first",
+    "rows": {
+      "train_used": 6000,
+      "train_dropped_bad_label": 0,
+      "test_used": 332900,
+      "test_dropped_bad_label": 0
+    },
+    "train_class_counts": {
+      ">50K": 2230,
+      "<=50K": 3770
+    },
+    "models": {
+      "logistic_regression": {
+        "auroc": 0.8460671130271303,
+        "ece": 0.011967316442139117,
+        "brier": 0.15357883723385762
+      },
+      "gaussian_nb": {
+        "auroc": 0.6004465496569132
+      },
+      "decision_tree": {
+        "auroc": 0.6846672691184228
+      },
+      "random_forest": {
+        "auroc": 0.8131019916142358
+      },
+      "xgboost": {
+        "auroc": 0.8415944715958904,
+        "ece": 0.03996058725368946,
+        "brier": 0.157535130603766
+      },
+      "catboost": {
+        "auroc": 0.8541840384584043
+      }
+    },
+    "primary": 0.7733435722451661,
+    "flags": []
+  },
+  "privacy": {
+    "dcr": {
+      "median": 0.0,
+      "p5": 0.0,
+      "mean": 1.5524089201512636e-09,
+      "zero_share": 0.9631666666666666,
+      "rows": 6000
+    },
+    "exact_copy_share": 1.0,
+    "train_rows": 6000,
+    "reference": {
+      "holdout_dcr": {
+        "median": 0.10284305394903669,
+        "p5": 0.0,
+        "mean": 0.43376159233624817,
+        "zero_share": 0.07398017422649444,
+        "rows": 332900
+      },
+      "holdout_exact_copy_share": 0.07595674376689697,
+      "smote_augmented_exact_copy_share": 1.0
+    }
+  },
+  "table_path": null,
+  "source": "the seed's 1,000 real training rows"
+}

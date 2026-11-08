@@ -1926,6 +1926,29 @@ weakens the rules on average (exaggeration -0.052) where on the other datasets i
 does not undo it on either rule set. Gate 2: STOP (A and B parse failure 0.051-0.097 above 0.05) --
 noted, not blocking. Go/no-go: STOP on preconditions (B seed 0 parse 0.097; D2 27 / 21 / 25 rows).
 
+### 2.43 Phase 1 for the five new runs (ACTUAL, 2026-11-08); Phase 2 queued
+
+hotel_n6000, acs_income_n6000, census_kdd_n6000 (jobs 44753-44809), credit_default and
+credit_default_n6000 (44810-44847): 23 tasks each, all COMPLETED. Each run has A and B DONE on 3
+seeds, 12 sample folders with 10,000 rows, 15 score folders with DONE and `manifest.json`, and no
+traceback. The watchers died with the session before chaining Phase 2, which was submitted by hand
+on 2026-11-08 (last jobs 44955, 44979, 45003, 45027, 45051). B's damage on target rules, model
+setting, from `runs/<d>/phase1/scores/*/score.json`, mean of 3 seeds:
+
+| dataset | 1,000 + SMOTE: floor / B wMAE | B / floor | 6,000 real: floor / B wMAE | B / floor | B hardening (1k / 6k) | B exception retention (1k / 6k) |
+|---|---|---|---|---|---|---|
+| adult | 0.035 / 0.127 | 2.5-5.0x | 0.020 / 0.105 | 3.9-6.1x | 0.16 / 0.22 | 0.51 / 0.62 |
+| bank | 0.047 / 0.144 | 2.1-4.3x | 0.022 / 0.160 | 6.0-10.0x | 0.27 / 0.49 | 0.24 / 0.06 |
+| hotel | 0.030 / 0.134 | 3.7-5.0x | 0.014 / 0.133 | 8.2-12.2x | 0.36 / 0.37 | 0.30 / 0.33 |
+| acs_income | 0.033 / 0.117 | 2.2-5.0x | 0.017 / 0.136 | 7.2-9.9x | 0.12 / 0.18 | 0.35 / 0.40 |
+| census_kdd | 0.035 / 0.111 | 2.9-3.6x | 0.015 / 0.107 | 6.4-7.9x | 0.24 / 0.24 | 0.32 / 0.52 |
+| credit_default | 0.035 / 0.115 | 2.4-4.1x | 0.021 / 0.151 | 5.9-8.5x | 0.13 / 0.16 | 0.38 / 0.27 |
+
+With 6,000 real rows the floor halves, but B's error stays at 0.105-0.160: more real data does not
+reduce the damage, so the ratio grows. Gate 2 (notes, not blocking): GO for acs_income_n6000; STOP on
+parse-failure preconditions for hotel_n6000, census_kdd_n6000, credit_default, credit_default_n6000
+(`results/ar/<d>/gate2.json`).
+
 ## 3. Failed or abandoned approaches, and corrected mistakes
 
 - **FDs via DPO (abandoned).** Preserving functional dependencies with DPO was unreliable. Diagnosis (reasoning and literature, not new experiments):
