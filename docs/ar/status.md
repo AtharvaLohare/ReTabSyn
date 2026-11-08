@@ -1946,7 +1946,8 @@ setting, from `runs/<d>/phase1/scores/*/score.json`, mean of 3 seeds:
 
 With 6,000 real rows the floor halves, but B's error stays at 0.105-0.160: more real data does not
 reduce the damage, so the ratio grows. Gate 2 (notes, not blocking): GO for acs_income_n6000; STOP on
-parse-failure preconditions for hotel_n6000, census_kdd_n6000, credit_default, credit_default_n6000
+preconditions for hotel_n6000, census_kdd_n6000, credit_default, credit_default_n6000 (A's parse
+failure 0.051-0.127 above 0.05 on some seeds; credit_default also B's utility 0.669 against A's 0.702)
 (`results/ar/<d>/gate2.json`).
 
 ## 3. Failed or abandoned approaches, and corrected mistakes
