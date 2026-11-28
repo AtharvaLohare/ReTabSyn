@@ -1,0 +1,120 @@
+{
+  "dataset": "shoppers_n6000",
+  "seed": 2,
+  "card_status": "CONFIRMED",
+  "card_sha256": "9f1c00cfc45dea1a5f6cf91405cc237cb24e1332b2df06093aa85b01600cee53",
+  "rows": {
+    "train": 6000,
+    "mining": 3000,
+    "validation": 3000
+  },
+  "transaction_columns": [
+    "Administrative",
+    "Administrative_Duration",
+    "Informational",
+    "Informational_Duration",
+    "ProductRelated",
+    "ProductRelated_Duration",
+    "BounceRates",
+    "ExitRates",
+    "PageValues",
+    "SpecialDay",
+    "Month",
+    "OperatingSystems",
+    "Browser",
+    "Region",
+    "TrafficType",
+    "VisitorType",
+    "Weekend",
+    "Revenue"
+  ],
+  "near_constant_excluded": {},
+  "vocabulary_size": 114,
+  "counts": {
+    "candidates": 1031,
+    "validated": 852,
+    "hard": 41,
+    "soft": 811,
+    "soft_after_duplicate_removal": 678,
+    "target": 435,
+    "heldout": 243,
+    "forbidden": 50
+  },
+  "consequent_columns": {
+    "target": {
+      "Administrative": 98,
+      "BounceRates": 128,
+      "Informational_Duration": 5,
+      "Month": 20,
+      "ProductRelated": 85,
+      "ProductRelated_Duration": 79,
+      "Region": 2,
+      "TrafficType": 18
+    },
+    "heldout": {
+      "Administrative_Duration": 83,
+      "Browser": 30,
+      "ExitRates": 42,
+      "Informational": 18,
+      "OperatingSystems": 56,
+      "PageValues": 14
+    }
+  },
+  "soft_target_range": [
+    0.4329896907216495,
+    0.9799227799227799
+  ],
+  "gate1": {
+    "count": 566,
+    "min_rules": 20,
+    "target_range": [
+      0.6,
+      0.97
+    ],
+    "passes": true
+  },
+  "settings": {
+    "itemizer": {
+      "n_bins": 5,
+      "point_mass_share": 0.2,
+      "near_constant_share": 0.99
+    },
+    "mining": {
+      "min_support": 0.02,
+      "max_lhs": 2,
+      "min_conf": 0.5,
+      "min_lift": 1.2,
+      "min_improvement": 0.02,
+      "explore_alpha": 0.05
+    },
+    "validation": {
+      "alpha": 0.05,
+      "method": "holm"
+    },
+    "groups": {
+      "hard_threshold": 0.98,
+      "max_jaccard": 0.8,
+      "frac_target": 0.6
+    },
+    "forbidden": {
+      "min_expected": 5.0,
+      "alpha": 0.05
+    },
+    "gate1": {
+      "min_rules": 20,
+      "target_range": [
+        0.6,
+        0.97
+      ]
+    },
+    "metrics": {
+      "soft_max": 0.97,
+      "high_min": 0.7,
+      "hardening_threshold": 0.99
+    },
+    "rake": {
+      "iters": 200,
+      "tol": 0.0001
+    }
+  }
+}

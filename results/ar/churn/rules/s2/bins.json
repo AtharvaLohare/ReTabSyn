@@ -1,0 +1,120 @@
+{
+  "numeric_columns": [
+    "credit_score",
+    "age",
+    "tenure",
+    "balance",
+    "products_number",
+    "estimated_salary"
+  ],
+  "transaction_exclude": [],
+  "near_constant_excluded": {},
+  "columns": [
+    "credit_score",
+    "country",
+    "gender",
+    "age",
+    "tenure",
+    "balance",
+    "products_number",
+    "credit_card",
+    "active_member",
+    "estimated_salary",
+    "churn"
+  ],
+  "settings": {
+    "n_bins": 5,
+    "point_mass_share": 0.2,
+    "near_constant_share": 0.99
+  },
+  "bins": {
+    "credit_score": {
+      "mode": null,
+      "inner_edges": [
+        568.8,
+        627.0,
+        681.0,
+        735.0
+      ],
+      "labels": [
+        "credit_score=<568.8",
+        "credit_score=[568.8,627)",
+        "credit_score=[627,681)",
+        "credit_score=[681,735)",
+        "credit_score=>=735"
+      ]
+    },
+    "age": {
+      "mode": null,
+      "inner_edges": [
+        30.0,
+        35.0,
+        40.0,
+        46.200000000000045
+      ],
+      "labels": [
+        "age=<30",
+        "age=[30,35)",
+        "age=[35,40)",
+        "age=[40,46.2)",
+        "age=>=46.2"
+      ]
+    },
+    "tenure": {
+      "mode": null,
+      "inner_edges": [
+        2.0,
+        4.0,
+        6.0,
+        8.0
+      ],
+      "labels": [
+        "tenure=<2",
+        "tenure=[2,4)",
+        "tenure=[4,6)",
+        "tenure=[6,8)",
+        "tenure=>=8"
+      ]
+    },
+    "balance": {
+      "mode": 0.0,
+      "inner_edges": [
+        100512.235,
+        121206.055,
+        139178.005
+      ],
+      "labels": [
+        "balance=<100512",
+        "balance=[100512,121206)",
+        "balance=[121206,139178)",
+        "balance=>=139178"
+      ]
+    },
+    "products_number": {
+      "mode": 1.0,
+      "inner_edges": [
+        2.0
+      ],
+      "labels": [
+        "products_number=<2",
+        "products_number=>=2"
+      ]
+    },
+    "estimated_salary": {
+      "mode": null,
+      "inner_edges": [
+        39480.564,
+        78774.414,
+        118724.07600000004,
+        160784.62600000002
+      ],
+      "labels": [
+        "estimated_salary=<39480.6",
+        "estimated_salary=[39480.6,78774.4)",
+        "estimated_salary=[78774.4,118724)",
+        "estimated_salary=[118724,160785)",
+        "estimated_salary=>=160785"
+      ]
+    }
+  }
+}

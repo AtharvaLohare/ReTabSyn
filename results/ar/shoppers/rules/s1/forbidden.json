@@ -1,0 +1,265 @@
+{
+  "pairs": [
+    {
+      "pair": [
+        "Administrative=0",
+        "Administrative_Duration=<37.5"
+      ],
+      "E_mine": 28.908,
+      "E_val": 32.294000000000004,
+      "p": 9.438304867485838e-15
+    },
+    {
+      "pair": [
+        "Administrative=0",
+        "Administrative_Duration=>=187.167"
+      ],
+      "E_mine": 32.849999999999994,
+      "E_val": 28.438,
+      "p": 4.4620406619997527e-13
+    },
+    {
+      "pair": [
+        "Administrative=0",
+        "Administrative_Duration=[37.5,83)"
+      ],
+      "E_mine": 28.032,
+      "E_val": 32.775999999999996,
+      "p": 5.8285974389552024e-15
+    },
+    {
+      "pair": [
+        "Administrative=0",
+        "Administrative_Duration=[83,187.167)"
+      ],
+      "E_mine": 32.412,
+      "E_val": 28.919999999999998,
+      "p": 2.755520100292477e-13
+    },
+    {
+      "pair": [
+        "Administrative=>=6",
+        "Administrative_Duration=0"
+      ],
+      "E_mine": 34.476,
+      "E_val": 31.488000000000003,
+      "p": 2.113174463418418e-14
+    },
+    {
+      "pair": [
+        "Administrative=[3,6)",
+        "Administrative_Duration=0"
+      ],
+      "E_mine": 44.2,
+      "E_val": 45.756,
+      "p": 1.3440693760867647e-20
+    },
+    {
+      "pair": [
+        "BounceRates=<0.00645161",
+        "ProductRelated_Duration=<118"
+      ],
+      "E_mine": 13.872,
+      "E_val": 13.192,
+      "p": 1.865465384635195e-06
+    },
+    {
+      "pair": [
+        "BounceRates=>=0.04",
+        "ExitRates=<0.0114444"
+      ],
+      "E_mine": 14.652,
+      "E_val": 12.928,
+      "p": 2.429075076556779e-06
+    },
+    {
+      "pair": [
+        "BounceRates=>=0.04",
+        "ExitRates=[0.0114444,0.0202699)"
+      ],
+      "E_mine": 14.947999999999999,
+      "E_val": 12.672,
+      "p": 3.1377643565125648e-06
+    },
+    {
+      "pair": [
+        "BounceRates=>=0.04",
+        "ExitRates=[0.0202699,0.0333333)"
+      ],
+      "E_mine": 12.875999999999998,
+      "E_val": 12.032000000000002,
+      "p": 5.9507101058906765e-06
+    },
+    {
+      "pair": [
+        "Browser=c1",
+        "OperatingSystems=c3"
+      ],
+      "E_mine": 25.740000000000002,
+      "E_val": 22.684,
+      "p": 1.407550458243493e-10
+    },
+    {
+      "pair": [
+        "Browser=c1",
+        "TrafficType=c13"
+      ],
+      "E_mine": 5.500000000000001,
+      "E_val": 6.359999999999999,
+      "p": 0.0017293667118571572
+    },
+    {
+      "pair": [
+        "Browser=c4",
+        "OperatingSystems=c3"
+      ],
+      "E_mine": 7.2540000000000004,
+      "E_val": 4.922000000000001,
+      "p": 0.007284547173629384
+    },
+    {
+      "pair": [
+        "Informational=0",
+        "Informational_Duration=<30.925"
+      ],
+      "E_mine": 14.895999999999999,
+      "E_val": 20.064,
+      "p": 1.933372402648241e-09
+    },
+    {
+      "pair": [
+        "Informational=0",
+        "Informational_Duration=>=154.625"
+      ],
+      "E_mine": 20.384,
+      "E_val": 14.212000000000002,
+      "p": 6.726773787674757e-07
+    },
+    {
+      "pair": [
+        "Informational=0",
+        "Informational_Duration=[30.925,67.1667)"
+      ],
+      "E_mine": 22.736000000000004,
+      "E_val": 11.703999999999999,
+      "p": 8.260710146288624e-06
+    },
+    {
+      "pair": [
+        "Informational=0",
+        "Informational_Duration=[67.1667,154.625)"
+      ],
+      "E_mine": 21.952,
+      "E_val": 12.54,
+      "p": 3.5805290111166955e-06
+    },
+    {
+      "pair": [
+        "Informational=>=3",
+        "Informational_Duration=0"
+      ],
+      "E_mine": 29.451999999999998,
+      "E_val": 16.34,
+      "p": 8.009919763207375e-08
+    },
+    {
+      "pair": [
+        "Informational=[2,3)",
+        "Informational_Duration=0"
+      ],
+      "E_mine": 27.064000000000004,
+      "E_val": 18.06,
+      "p": 1.4343054770776863e-08
+    },
+    {
+      "pair": [
+        "Month=Dec",
+        "TrafficType=c4"
+      ],
+      "E_mine": 6.132000000000001,
+      "E_val": 4.970000000000001,
+      "p": 0.0069431480347461084
+    },
+    {
+      "pair": [
+        "Month=Mar",
+        "TrafficType=c4"
+      ],
+      "E_mine": 6.5520000000000005,
+      "E_val": 6.16,
+      "p": 0.002112253271732714
+    },
+    {
+      "pair": [
+        "OperatingSystems=c1",
+        "TrafficType=c13"
+      ],
+      "E_mine": 5.750000000000001,
+      "E_val": 6.720000000000001,
+      "p": 0.0012065382139580395
+    },
+    {
+      "pair": [
+        "PageValues=<7.24091",
+        "ProductRelated=<5.8"
+      ],
+      "E_mine": 5.000000000000001,
+      "E_val": 6.6000000000000005,
+      "p": 0.0013603680375478928
+    },
+    {
+      "pair": [
+        "PageValues=[7.24091,18.3187)",
+        "ProductRelated=<5.8"
+      ],
+      "E_mine": 6.800000000000001,
+      "E_val": 4.6,
+      "p": 0.010051835744633586
+    },
+    {
+      "pair": [
+        "PageValues=[7.24091,18.3187)",
+        "ProductRelated_Duration=<118"
+      ],
+      "E_mine": 6.936,
+      "E_val": 4.462,
+      "p": 0.011539261670211397
+    },
+    {
+      "pair": [
+        "ProductRelated=<5.8",
+        "ProductRelated_Duration=>=1779.88"
+      ],
+      "E_mine": 22.6,
+      "E_val": 17.4,
+      "p": 2.7750832422407563e-08
+    },
+    {
+      "pair": [
+        "ProductRelated=>=44.2",
+        "ProductRelated_Duration=<118"
+      ],
+      "E_mine": 21.419999999999998,
+      "E_val": 18.430000000000003,
+      "p": 9.907240336387426e-09
+    },
+    {
+      "pair": [
+        "ProductRelated=>=44.2",
+        "ProductRelated_Duration=[118,404.138)"
+      ],
+      "E_mine": 20.369999999999997,
+      "E_val": 19.759999999999998,
+      "p": 2.620239791206907e-09
+    },
+    {
+      "pair": [
+        "ProductRelated=[24,44.2)",
+        "ProductRelated_Duration=<118"
+      ],
+      "E_mine": 21.827999999999996,
+      "E_val": 18.818,
+      "p": 6.721194131889258e-09
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "numeric_columns": [
+    "GLCM_Pan",
+    "Mean_G",
+    "Mean_R",
+    "Mean_NIR",
+    "SD_Plan"
+  ],
+  "transaction_exclude": [],
+  "near_constant_excluded": {},
+  "columns": [
+    "GLCM_Pan",
+    "Mean_G",
+    "Mean_R",
+    "Mean_NIR",
+    "SD_Plan",
+    "class"
+  ],
+  "settings": {
+    "n_bins": 5,
+    "point_mass_share": 0.2,
+    "near_constant_share": 0.99
+  },
+  "bins": {
+    "GLCM_Pan": {
+      "mode": null,
+      "inner_edges": [
+        116.9051832,
+        124.58485399999999,
+        130.5395132,
+        136.37127859999998
+      ],
+      "labels": [
+        "GLCM_Pan=<116.905",
+        "GLCM_Pan=[116.905,124.585)",
+        "GLCM_Pan=[124.585,130.54)",
+        "GLCM_Pan=[130.54,136.371)",
+        "GLCM_Pan=>=136.371"
+      ]
+    },
+    "Mean_G": {
+      "mode": null,
+      "inner_edges": [
+        200.1682004,
+        212.2140592,
+        225.71611120000003,
+        247.6163804
+      ],
+      "labels": [
+        "Mean_G=<200.168",
+        "Mean_G=[200.168,212.214)",
+        "Mean_G=[212.214,225.716)",
+        "Mean_G=[225.716,247.616)",
+        "Mean_G=>=247.616"
+      ]
+    },
+    "Mean_R": {
+      "mode": null,
+      "inner_edges": [
+        88.8417584,
+        96.8075,
+        107.3538458,
+        121.56459840000001
+      ],
+      "labels": [
+        "Mean_R=<88.8418",
+        "Mean_R=[88.8418,96.8075)",
+        "Mean_R=[96.8075,107.354)",
+        "Mean_R=[107.354,121.565)",
+        "Mean_R=>=121.565"
+      ]
+    },
+    "Mean_NIR": {
+      "mode": null,
+      "inner_edges": [
+        384.810112,
+        470.9590908,
+        563.7010526000001,
+        658.7198632
+      ],
+      "labels": [
+        "Mean_NIR=<384.81",
+        "Mean_NIR=[384.81,470.959)",
+        "Mean_NIR=[470.959,563.701)",
+        "Mean_NIR=[563.701,658.72)",
+        "Mean_NIR=>=658.72"
+      ]
+    },
+    "SD_Plan": {
+      "mode": null,
+      "inner_edges": [
+        16.7544804,
+        21.117595599999998,
+        25.2335924,
+        30.476090600000003
+      ],
+      "labels": [
+        "SD_Plan=<16.7545",
+        "SD_Plan=[16.7545,21.1176)",
+        "SD_Plan=[21.1176,25.2336)",
+        "SD_Plan=[25.2336,30.4761)",
+        "SD_Plan=>=30.4761"
+      ]
+    }
+  }
+}

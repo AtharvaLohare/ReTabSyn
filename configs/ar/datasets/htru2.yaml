@@ -1,0 +1,40 @@
+# Dataset card: htru2 -- HTRU2 pulsar candidates (Lyon et al., MNRAS 459(1), 2016; UCI id 372,
+# CC BY 4.0). One of the ReTabSyn paper's ten benchmarks (Table 1: 17,898 rows, 8 numeric,
+# 1 categorical). Read straight from UCI's zip; the CSV has no header, so the names below follow
+# UCI's Readme order: mean, standard deviation, excess kurtosis and skewness of the integrated
+# profile (ip_*) and of the DM-SNR curve (dm_*), then the class.
+#
+# CONFIRMED (2026-11-24): the user asked to run the ReTabSyn paper's datasets ("yes run GO !");
+# the column choices below are the recommended defaults, taken as for hotel and credit_default.
+name: htru2
+role: study
+status: CONFIRMED
+source:
+  files:
+    - path: datasets/htru2/data/htru2.zip
+      sha256: ba442c076dd22a8952700f26e38499fc1806037dcf7bea0e125e6bfba393f379
+      members: [HTRU_2.csv]
+  reader:
+    header: none
+  na_values: []
+  value_fixes:
+    - column: class                  # decided: UCI's 0/1 written as words
+      map: {0: "noise", 1: "pulsar"}
+columns: [ip_mean, ip_sd, ip_kurtosis, ip_skewness, dm_mean, dm_sd, dm_kurtosis, dm_skewness, class]
+types:
+  numeric: [ip_mean, ip_sd, ip_kurtosis, ip_skewness, dm_mean, dm_sd, dm_kurtosis, dm_skewness]
+  categorical: [class]
+target_type: binary
+positive_class: "pulsar"
+target_classes: null
+drop_columns: []
+transaction_exclude: []
+text_codes: []
+split: {test_size: 0.2, random_state: 42, n_train: 1000}
+expected:
+  raw_rows: 17898
+  rows_with_na: 0
+  clean_rows: 17898
+  class_counts: {"noise": 16259, "pulsar": 1639}
+  pool_rows: 14318
+  test_rows: 3580

@@ -1,0 +1,50 @@
+# Dataset card: shoppers_n6000 -- shoppers with 6,000 training rows and no SMOTE (the 6,000-row arm,
+# as adult_n6000 and credit_default_n6000). Exactly the shoppers card below except: the name,
+# split.n_train 6000 and split.n_aug 0. Same source, cleaning, columns and test split.
+#
+# Dataset card: shoppers -- Online Shoppers Purchasing Intention (Sakar et al., Neural Computing and
+# Applications 31, 2019; UCI id 468, CC BY 4.0; the ReTabSyn paper links Kaggle's copy of the same
+# file). One of the paper's ten benchmarks (Table 1: 12,330 rows). Read straight from UCI's zip.
+#
+# CONFIRMED (2026-11-24): the user asked to run the ReTabSyn paper's datasets ("yes run GO !");
+# the column choices below are the recommended defaults, taken as for hotel and credit_default.
+name: shoppers_n6000
+role: study
+status: CONFIRMED
+source:
+  files:
+    - path: datasets/shoppers/data/shoppers.zip
+      sha256: 2972e6184d3ad7beaaa831d9fc2b059dc3ee29df69d1ec593c466a5cd8485d14
+      members: [online_shoppers_intention.csv]
+  reader:
+    header: 0
+    sep: ","
+  na_values: []
+  value_fixes:                       # decided: TRUE/FALSE (read as booleans) written as words
+    - column: Weekend
+      map: {true: "yes", false: "no"}
+    - column: Revenue
+      map: {true: "yes", false: "no"}
+columns: [Administrative, Administrative_Duration, Informational, Informational_Duration,
+          ProductRelated, ProductRelated_Duration, BounceRates, ExitRates, PageValues, SpecialDay,
+          Month, OperatingSystems, Browser, Region, TrafficType, VisitorType, Weekend, Revenue]
+types:
+  numeric: [Administrative, Administrative_Duration, Informational, Informational_Duration,
+            ProductRelated, ProductRelated_Duration, BounceRates, ExitRates, PageValues, SpecialDay]
+  categorical: [Month, OperatingSystems, Browser, Region, TrafficType, VisitorType, Weekend, Revenue]
+target_type: binary
+positive_class: "yes"
+target_classes: null
+drop_columns: []
+transaction_exclude: []
+# decided: the four integer-coded categories (8, 13, 9 and 20 codes, no labels published) written
+# as text codes (c2 for 2) so that they stay categorical, as BRFSS's coded columns
+text_codes: [OperatingSystems, Browser, Region, TrafficType]
+split: {test_size: 0.2, random_state: 42, n_train: 6000, n_aug: 0}
+expected:
+  raw_rows: 12330
+  rows_with_na: 0
+  clean_rows: 12330
+  class_counts: {"no": 10422, "yes": 1908}
+  pool_rows: 9864
+  test_rows: 2466

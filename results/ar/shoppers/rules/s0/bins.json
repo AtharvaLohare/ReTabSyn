@@ -1,0 +1,189 @@
+{
+  "numeric_columns": [
+    "Administrative",
+    "Administrative_Duration",
+    "Informational",
+    "Informational_Duration",
+    "ProductRelated",
+    "ProductRelated_Duration",
+    "BounceRates",
+    "ExitRates",
+    "PageValues",
+    "SpecialDay"
+  ],
+  "transaction_exclude": [],
+  "near_constant_excluded": {},
+  "columns": [
+    "Administrative",
+    "Administrative_Duration",
+    "Informational",
+    "Informational_Duration",
+    "ProductRelated",
+    "ProductRelated_Duration",
+    "BounceRates",
+    "ExitRates",
+    "PageValues",
+    "SpecialDay",
+    "Month",
+    "OperatingSystems",
+    "Browser",
+    "Region",
+    "TrafficType",
+    "VisitorType",
+    "Weekend",
+    "Revenue"
+  ],
+  "settings": {
+    "n_bins": 5,
+    "point_mass_share": 0.2,
+    "near_constant_share": 0.99
+  },
+  "bins": {
+    "Administrative": {
+      "mode": 0.0,
+      "inner_edges": [
+        2.0,
+        3.0,
+        6.0
+      ],
+      "labels": [
+        "Administrative=<2",
+        "Administrative=[2,3)",
+        "Administrative=[3,6)",
+        "Administrative=>=6"
+      ]
+    },
+    "Administrative_Duration": {
+      "mode": 0.0,
+      "inner_edges": [
+        43.4,
+        86.6,
+        175.0
+      ],
+      "labels": [
+        "Administrative_Duration=<43.4",
+        "Administrative_Duration=[43.4,86.6)",
+        "Administrative_Duration=[86.6,175)",
+        "Administrative_Duration=>=175"
+      ]
+    },
+    "Informational": {
+      "mode": 0.0,
+      "inner_edges": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "labels": [
+        "Informational=<1",
+        "Informational=[1,2)",
+        "Informational=[2,3)",
+        "Informational=>=3"
+      ]
+    },
+    "Informational_Duration": {
+      "mode": 0.0,
+      "inner_edges": [
+        24.15,
+        85.3,
+        231.7
+      ],
+      "labels": [
+        "Informational_Duration=<24.15",
+        "Informational_Duration=[24.15,85.3)",
+        "Informational_Duration=[85.3,231.7)",
+        "Informational_Duration=>=231.7"
+      ]
+    },
+    "ProductRelated": {
+      "mode": null,
+      "inner_edges": [
+        6.0,
+        13.0,
+        24.0,
+        45.0
+      ],
+      "labels": [
+        "ProductRelated=<6",
+        "ProductRelated=[6,13)",
+        "ProductRelated=[13,24)",
+        "ProductRelated=[24,45)",
+        "ProductRelated=>=45"
+      ]
+    },
+    "ProductRelated_Duration": {
+      "mode": null,
+      "inner_edges": [
+        116.5,
+        408.05,
+        915.5340000000011,
+        1876.5621798000004
+      ],
+      "labels": [
+        "ProductRelated_Duration=<116.5",
+        "ProductRelated_Duration=[116.5,408.05)",
+        "ProductRelated_Duration=[408.05,915.534)",
+        "ProductRelated_Duration=[915.534,1876.56)",
+        "ProductRelated_Duration=>=1876.56"
+      ]
+    },
+    "BounceRates": {
+      "mode": 0.0,
+      "inner_edges": [
+        0.00672112125,
+        0.015620915499999999,
+        0.044444444
+      ],
+      "labels": [
+        "BounceRates=<0.00672112",
+        "BounceRates=[0.00672112,0.0156209)",
+        "BounceRates=[0.0156209,0.0444444)",
+        "BounceRates=>=0.0444444"
+      ]
+    },
+    "ExitRates": {
+      "mode": null,
+      "inner_edges": [
+        0.011111111,
+        0.0203021952,
+        0.031034758800000006,
+        0.06
+      ],
+      "labels": [
+        "ExitRates=<0.0111111",
+        "ExitRates=[0.0111111,0.0203022)",
+        "ExitRates=[0.0203022,0.0310348)",
+        "ExitRates=[0.0310348,0.06)",
+        "ExitRates=>=0.06"
+      ]
+    },
+    "PageValues": {
+      "mode": 0.0,
+      "inner_edges": [
+        6.721210005250001,
+        17.125777795,
+        34.9454389375
+      ],
+      "labels": [
+        "PageValues=<6.72121",
+        "PageValues=[6.72121,17.1258)",
+        "PageValues=[17.1258,34.9454)",
+        "PageValues=>=34.9454"
+      ]
+    },
+    "SpecialDay": {
+      "mode": 0.0,
+      "inner_edges": [
+        0.4,
+        0.6,
+        0.8
+      ],
+      "labels": [
+        "SpecialDay=<0.4",
+        "SpecialDay=[0.4,0.6)",
+        "SpecialDay=[0.6,0.8)",
+        "SpecialDay=>=0.8"
+      ]
+    }
+  }
+}

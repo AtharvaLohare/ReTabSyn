@@ -1,0 +1,52 @@
+# Dataset card: bean_n6000 -- bean with 6,000 training rows and no SMOTE (the 6,000-row arm,
+# as adult_n6000 and credit_default_n6000). Exactly the bean card below except: the name,
+# split.n_train 6000 and split.n_aug 0. Same source, cleaning, columns and test split.
+#
+# Dataset card: bean -- Dry Bean (Koklu and Ozkan, Computers and Electronics in Agriculture 174,
+# 2020; UCI id 602, CC BY 4.0). One of the ReTabSyn paper's ten benchmarks (Table 1: 13,611 rows,
+# 16 numeric, 1 categorical). UCI's zip holds an ARFF, converted once to CSV by
+# configs/ar/datasets/sources/arff_to_csv.py (values unchanged).
+#   zip  sha256 0a64eff5be87f48c3dbbfc0a12a56c5d5b5167ef8e61cd45d69b3e7c7130c06f
+#   ARFF sha256 b2a4a76a2aedfb8ed415adfc1bfc70b5f202cb00cb72e500766e364c14834014
+#
+# CONFIRMED (2026-11-24): the user asked to run the ReTabSyn paper's datasets ("yes run GO !");
+# the column choices below are the recommended defaults, taken as for hotel and credit_default.
+name: bean_n6000
+role: study
+status: CONFIRMED
+source:
+  files:
+    - path: datasets/bean/data/bean.csv
+      sha256: 41457e55bb07426ecf613c95b9429660e2c4c43ecf4673d8b5c7a69ac88055ef
+  reader:
+    header: 0
+    sep: ","
+  na_values: []
+  value_fixes: []
+columns: [Area, Perimeter, MajorAxisLength, MinorAxisLength, AspectRation, Eccentricity,
+          ConvexArea, EquivDiameter, Extent, Solidity, roundness, Compactness,
+          ShapeFactor1, ShapeFactor2, ShapeFactor3, ShapeFactor4, Class]
+types:
+  numeric: [Area, Perimeter, MajorAxisLength, MinorAxisLength, AspectRation, Eccentricity,
+            ConvexArea, EquivDiameter, Extent, Solidity, roundness, Compactness,
+            ShapeFactor1, ShapeFactor2, ShapeFactor3, ShapeFactor4]
+  categorical: [Class]
+target_type: multiclass
+# The class order is the order of the kept values in target_classes (protocol §7.3): the ARFF's
+# own order. All seven classes kept.
+target_classes: {SEKER: SEKER, BARBUNYA: BARBUNYA, BOMBAY: BOMBAY, CALI: CALI, HOROZ: HOROZ,
+                 SIRA: SIRA, DERMASON: DERMASON}
+drop_columns: []                     # decided: all 16 features kept, as in the paper
+# decided: exact one-column transforms kept in the table but left out of the rules, as Adult's
+# education-num: EquivDiameter = sqrt(4 Area / pi), Eccentricity = sqrt(1 - 1 / AspectRation^2),
+# ShapeFactor3 = Compactness^2 (Koklu and Ozkan 2020, Table 1).
+transaction_exclude: [EquivDiameter, Eccentricity, ShapeFactor3]
+text_codes: []
+split: {test_size: 0.2, random_state: 42, n_train: 6000, n_aug: 0}
+expected:
+  raw_rows: 13611
+  rows_with_na: 0
+  clean_rows: 13611
+  class_counts: {"DERMASON": 3546, "SIRA": 2636, "SEKER": 2027, "HOROZ": 1928, "CALI": 1630, "BARBUNYA": 1322, "BOMBAY": 522}
+  pool_rows: 10888
+  test_rows: 2723

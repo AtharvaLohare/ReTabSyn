@@ -1,0 +1,373 @@
+{
+  "pairs": [
+    {
+      "pair": [
+        "Age=<19.0245",
+        "NObeyesdad=Obesity_Type_II"
+      ],
+      "E_mine": 14.7,
+      "E_val": 12.035999999999998,
+      "p": 5.926954807737167e-06
+    },
+    {
+      "pair": [
+        "Age=>=28.8252",
+        "NObeyesdad=Obesity_Type_III"
+      ],
+      "E_mine": 15.260000000000002,
+      "E_val": 16.016,
+      "p": 1.1074893990841794e-07
+    },
+    {
+      "pair": [
+        "CAEC=Frequently",
+        "NObeyesdad=Obesity_Type_II"
+      ],
+      "E_mine": 8.849999999999998,
+      "E_val": 6.726,
+      "p": 0.0011993206589918425
+    },
+    {
+      "pair": [
+        "CAEC=Frequently",
+        "NObeyesdad=Obesity_Type_III"
+      ],
+      "E_mine": 8.26,
+      "E_val": 10.032,
+      "p": 4.3970130800899836e-05
+    },
+    {
+      "pair": [
+        "CAEC=Frequently",
+        "Weight=>=111.74"
+      ],
+      "E_mine": 12.035999999999998,
+      "E_val": 11.172,
+      "p": 1.4062484221878713e-05
+    },
+    {
+      "pair": [
+        "CH2O=2",
+        "NObeyesdad=Obesity_Type_III"
+      ],
+      "E_mine": 13.3,
+      "E_val": 19.887999999999998,
+      "p": 2.305426834462653e-09
+    },
+    {
+      "pair": [
+        "CH2O=[1.33378,2.02749)",
+        "NObeyesdad=Normal_Weight"
+      ],
+      "E_mine": 10.528,
+      "E_val": 14.352,
+      "p": 5.847976189979876e-07
+    },
+    {
+      "pair": [
+        "CH2O=[2.02749,2.62792)",
+        "NObeyesdad=Normal_Weight"
+      ],
+      "E_mine": 10.64,
+      "E_val": 14.214,
+      "p": 6.713333684682442e-07
+    },
+    {
+      "pair": [
+        "FAF=[0.0109654,0.791421)",
+        "NObeyesdad=Normal_Weight"
+      ],
+      "E_mine": 10.416,
+      "E_val": 14.766000000000002,
+      "p": 3.8655178245570985e-07
+    },
+    {
+      "pair": [
+        "FCVC=<2",
+        "NObeyesdad=Obesity_Type_III"
+      ],
+      "E_mine": 7.28,
+      "E_val": 7.216,
+      "p": 0.00073473549078905
+    },
+    {
+      "pair": [
+        "FCVC=>=2.43249",
+        "NObeyesdad=Normal_Weight"
+      ],
+      "E_mine": 9.632,
+      "E_val": 11.730000000000002,
+      "p": 8.048699760616004e-06
+    },
+    {
+      "pair": [
+        "FCVC=>=2.43249",
+        "NObeyesdad=Obesity_Type_III"
+      ],
+      "E_mine": 12.040000000000001,
+      "E_val": 14.959999999999999,
+      "p": 3.1838643102875365e-07
+    },
+    {
+      "pair": [
+        "FCVC=[2,2.43249)",
+        "NObeyesdad=Obesity_Type_III"
+      ],
+      "E_mine": 30.240000000000002,
+      "E_val": 35.903999999999996,
+      "p": 2.5532357795315856e-16
+    },
+    {
+      "pair": [
+        "Gender=Male",
+        "NObeyesdad=Obesity_Type_III"
+      ],
+      "E_mine": 34.72,
+      "E_val": 41.35999999999999,
+      "p": 1.090385903937093e-18
+    },
+    {
+      "pair": [
+        "Height=<1.61404",
+        "Weight=>=111.74"
+      ],
+      "E_mine": 19.38,
+      "E_val": 20.580000000000002,
+      "p": 1.1540365464437078e-09
+    },
+    {
+      "pair": [
+        "NCP=<1.0542",
+        "NObeyesdad=Obesity_Type_III"
+      ],
+      "E_mine": 7.980000000000001,
+      "E_val": 9.152,
+      "p": 0.00010600757543901582
+    },
+    {
+      "pair": [
+        "NCP=>=2.97782",
+        "NObeyesdad=Obesity_Type_III"
+      ],
+      "E_mine": 7.28,
+      "E_val": 10.032,
+      "p": 4.3970130800899836e-05
+    },
+    {
+      "pair": [
+        "NCP=[1.0542,2.1699)",
+        "NObeyesdad=Normal_Weight"
+      ],
+      "E_mine": 5.152,
+      "E_val": 8.556000000000001,
+      "p": 0.0001923873058153526
+    },
+    {
+      "pair": [
+        "NCP=[1.0542,2.1699)",
+        "NObeyesdad=Obesity_Type_III"
+      ],
+      "E_mine": 6.44,
+      "E_val": 10.911999999999999,
+      "p": 1.8238058880617237e-05
+    },
+    {
+      "pair": [
+        "NCP=[2.1699,2.97782)",
+        "NObeyesdad=Normal_Weight"
+      ],
+      "E_mine": 6.384,
+      "E_val": 7.038,
+      "p": 0.0008778805688046356
+    },
+    {
+      "pair": [
+        "NCP=[2.1699,2.97782)",
+        "NObeyesdad=Obesity_Type_III"
+      ],
+      "E_mine": 7.980000000000001,
+      "E_val": 8.975999999999999,
+      "p": 0.00012640746745876444
+    },
+    {
+      "pair": [
+        "NObeyesdad=Insufficient_Weight",
+        "Weight=>=111.74"
+      ],
+      "E_mine": 12.851999999999999,
+      "E_val": 12.544,
+      "p": 3.566235501150165e-06
+    },
+    {
+      "pair": [
+        "NObeyesdad=Insufficient_Weight",
+        "Weight=[78.3154,90)"
+      ],
+      "E_mine": 13.356,
+      "E_val": 11.904,
+      "p": 6.7632974390298035e-06
+    },
+    {
+      "pair": [
+        "NObeyesdad=Insufficient_Weight",
+        "Weight=[90,111.74)"
+      ],
+      "E_mine": 12.6,
+      "E_val": 12.928,
+      "p": 2.429075076556779e-06
+    },
+    {
+      "pair": [
+        "NObeyesdad=Normal_Weight",
+        "TUE=<0.521623"
+      ],
+      "E_mine": 10.08,
+      "E_val": 12.696000000000002,
+      "p": 3.0633545018509363e-06
+    },
+    {
+      "pair": [
+        "NObeyesdad=Normal_Weight",
+        "TUE=[0.521623,0.927273)"
+      ],
+      "E_mine": 10.192,
+      "E_val": 12.42,
+      "p": 4.037035187022686e-06
+    },
+    {
+      "pair": [
+        "NObeyesdad=Normal_Weight",
+        "Weight=>=111.74"
+      ],
+      "E_mine": 11.424,
+      "E_val": 13.524000000000001,
+      "p": 1.3384477646995395e-06
+    },
+    {
+      "pair": [
+        "NObeyesdad=Normal_Weight",
+        "Weight=[90,111.74)"
+      ],
+      "E_mine": 11.200000000000001,
+      "E_val": 13.938000000000002,
+      "p": 8.847152456861285e-07
+    },
+    {
+      "pair": [
+        "NObeyesdad=Obesity_Type_I",
+        "Weight=<61.5458"
+      ],
+      "E_mine": 17.4,
+      "E_val": 14.8,
+      "p": 3.73629937988526e-07
+    },
+    {
+      "pair": [
+        "NObeyesdad=Obesity_Type_II",
+        "Weight=<61.5458"
+      ],
+      "E_mine": 15.0,
+      "E_val": 11.799999999999999,
+      "p": 7.504557915076872e-06
+    },
+    {
+      "pair": [
+        "NObeyesdad=Obesity_Type_II",
+        "Weight=[61.5458,78.3154)"
+      ],
+      "E_mine": 13.799999999999999,
+      "E_val": 12.743999999999998,
+      "p": 2.919786677510116e-06
+    },
+    {
+      "pair": [
+        "NObeyesdad=Obesity_Type_II",
+        "Weight=[78.3154,90)"
+      ],
+      "E_mine": 15.899999999999997,
+      "E_val": 10.974,
+      "p": 1.7141639430180365e-05
+    },
+    {
+      "pair": [
+        "NObeyesdad=Obesity_Type_II",
+        "family_history_with_overweight=no"
+      ],
+      "E_mine": 14.7,
+      "E_val": 10.030000000000001,
+      "p": 4.405815906141936e-05
+    },
+    {
+      "pair": [
+        "NObeyesdad=Obesity_Type_III",
+        "TUE=>=1.0153"
+      ],
+      "E_mine": 12.32,
+      "E_val": 16.544,
+      "p": 6.53178816312504e-08
+    },
+    {
+      "pair": [
+        "NObeyesdad=Obesity_Type_III",
+        "Weight=<61.5458"
+      ],
+      "E_mine": 14.000000000000002,
+      "E_val": 17.6,
+      "p": 2.2720459927738556e-08
+    },
+    {
+      "pair": [
+        "NObeyesdad=Obesity_Type_III",
+        "Weight=[61.5458,78.3154)"
+      ],
+      "E_mine": 12.88,
+      "E_val": 19.007999999999996,
+      "p": 5.558152878372382e-09
+    },
+    {
+      "pair": [
+        "NObeyesdad=Obesity_Type_III",
+        "Weight=[78.3154,90)"
+      ],
+      "E_mine": 14.840000000000002,
+      "E_val": 16.368000000000002,
+      "p": 7.788752796754232e-08
+    },
+    {
+      "pair": [
+        "NObeyesdad=Obesity_Type_III",
+        "family_history_with_overweight=no"
+      ],
+      "E_mine": 13.72,
+      "E_val": 14.959999999999999,
+      "p": 3.1838643102875365e-07
+    },
+    {
+      "pair": [
+        "NObeyesdad=Overweight_Level_I",
+        "Weight=>=111.74"
+      ],
+      "E_mine": 14.687999999999997,
+      "E_val": 14.7,
+      "p": 4.129249415873272e-07
+    },
+    {
+      "pair": [
+        "NObeyesdad=Overweight_Level_II",
+        "Weight=>=111.74"
+      ],
+      "E_mine": 15.708,
+      "E_val": 13.916,
+      "p": 9.043946609288833e-07
+    },
+    {
+      "pair": [
+        "Weight=>=111.74",
+        "family_history_with_overweight=no"
+      ],
+      "E_mine": 19.992,
+      "E_val": 16.66,
+      "p": 5.81639552309056e-08
+    }
+  ]
+}

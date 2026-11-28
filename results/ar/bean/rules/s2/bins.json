@@ -1,0 +1,257 @@
+{
+  "numeric_columns": [
+    "Area",
+    "Perimeter",
+    "MajorAxisLength",
+    "MinorAxisLength",
+    "AspectRation",
+    "Eccentricity",
+    "ConvexArea",
+    "EquivDiameter",
+    "Extent",
+    "Solidity",
+    "roundness",
+    "Compactness",
+    "ShapeFactor1",
+    "ShapeFactor2",
+    "ShapeFactor3",
+    "ShapeFactor4"
+  ],
+  "transaction_exclude": [
+    "Eccentricity",
+    "EquivDiameter",
+    "ShapeFactor3"
+  ],
+  "near_constant_excluded": {},
+  "columns": [
+    "Area",
+    "Perimeter",
+    "MajorAxisLength",
+    "MinorAxisLength",
+    "AspectRation",
+    "ConvexArea",
+    "Extent",
+    "Solidity",
+    "roundness",
+    "Compactness",
+    "ShapeFactor1",
+    "ShapeFactor2",
+    "ShapeFactor4",
+    "Class"
+  ],
+  "settings": {
+    "n_bins": 5,
+    "point_mass_share": 0.2,
+    "near_constant_share": 0.99
+  },
+  "bins": {
+    "Area": {
+      "mode": null,
+      "inner_edges": [
+        34907.8,
+        41461.2,
+        49074.600000000006,
+        68902.8
+      ],
+      "labels": [
+        "Area=<34907.8",
+        "Area=[34907.8,41461.2)",
+        "Area=[41461.2,49074.6)",
+        "Area=[49074.6,68902.8)",
+        "Area=>=68902.8"
+      ]
+    },
+    "Perimeter": {
+      "mode": null,
+      "inner_edges": [
+        689.2556000000001,
+        760.1393999999999,
+        850.7578000000001,
+        1022.8028
+      ],
+      "labels": [
+        "Perimeter=<689.256",
+        "Perimeter=[689.256,760.139)",
+        "Perimeter=[760.139,850.758)",
+        "Perimeter=[850.758,1022.8)",
+        "Perimeter=>=1022.8"
+      ]
+    },
+    "MajorAxisLength": {
+      "mode": null,
+      "inner_edges": [
+        247.88766898715616,
+        278.517525203614,
+        330.4929653187522,
+        391.5362557783876
+      ],
+      "labels": [
+        "MajorAxisLength=<247.888",
+        "MajorAxisLength=[247.888,278.518)",
+        "MajorAxisLength=[278.518,330.493)",
+        "MajorAxisLength=[330.493,391.536)",
+        "MajorAxisLength=>=391.536"
+      ]
+    },
+    "MinorAxisLength": {
+      "mode": null,
+      "inner_edges": [
+        171.7176379144664,
+        187.2651818003409,
+        199.71163054208864,
+        230.77013668854687
+      ],
+      "labels": [
+        "MinorAxisLength=<171.718",
+        "MinorAxisLength=[171.718,187.265)",
+        "MinorAxisLength=[187.265,199.712)",
+        "MinorAxisLength=[199.712,230.77)",
+        "MinorAxisLength=>=230.77"
+      ]
+    },
+    "AspectRation": {
+      "mode": null,
+      "inner_edges": [
+        1.3834596638360055,
+        1.5098202982360622,
+        1.6124338686432451,
+        1.7487395063009623
+      ],
+      "labels": [
+        "AspectRation=<1.38346",
+        "AspectRation=[1.38346,1.50982)",
+        "AspectRation=[1.50982,1.61243)",
+        "AspectRation=[1.61243,1.74874)",
+        "AspectRation=>=1.74874"
+      ]
+    },
+    "ConvexArea": {
+      "mode": null,
+      "inner_edges": [
+        35275.8,
+        41911.4,
+        49652.4,
+        69850.80000000002
+      ],
+      "labels": [
+        "ConvexArea=<35275.8",
+        "ConvexArea=[35275.8,41911.4)",
+        "ConvexArea=[41911.4,49652.4)",
+        "ConvexArea=[49652.4,69850.8)",
+        "ConvexArea=>=69850.8"
+      ]
+    },
+    "Extent": {
+      "mode": null,
+      "inner_edges": [
+        0.7104457782567095,
+        0.7459315175890162,
+        0.7715412529872395,
+        0.791488668266126
+      ],
+      "labels": [
+        "Extent=<0.710446",
+        "Extent=[0.710446,0.745932)",
+        "Extent=[0.745932,0.771541)",
+        "Extent=[0.771541,0.791489)",
+        "Extent=>=0.791489"
+      ]
+    },
+    "Solidity": {
+      "mode": null,
+      "inner_edges": [
+        0.9847763442119177,
+        0.9874299424931345,
+        0.9889295929958343,
+        0.9903421753557413
+      ],
+      "labels": [
+        "Solidity=<0.984776",
+        "Solidity=[0.984776,0.98743)",
+        "Solidity=[0.98743,0.98893)",
+        "Solidity=[0.98893,0.990342)",
+        "Solidity=>=0.990342"
+      ]
+    },
+    "roundness": {
+      "mode": null,
+      "inner_edges": [
+        0.8203237929963947,
+        0.8646114075207755,
+        0.8963263889127255,
+        0.9220729085602313
+      ],
+      "labels": [
+        "roundness=<0.820324",
+        "roundness=[0.820324,0.864611)",
+        "roundness=[0.864611,0.896326)",
+        "roundness=[0.896326,0.922073)",
+        "roundness=>=0.922073"
+      ]
+    },
+    "Compactness": {
+      "mode": null,
+      "inner_edges": [
+        0.7520867614111652,
+        0.7852172236866599,
+        0.8120830042420857,
+        0.8491274852661843
+      ],
+      "labels": [
+        "Compactness=<0.752087",
+        "Compactness=[0.752087,0.785217)",
+        "Compactness=[0.785217,0.812083)",
+        "Compactness=[0.812083,0.849127)",
+        "Compactness=>=0.849127"
+      ]
+    },
+    "ShapeFactor1": {
+      "mode": null,
+      "inner_edges": [
+        0.00555866221743216,
+        0.00639528222332906,
+        0.006835335321029681,
+        0.00744109414654442
+      ],
+      "labels": [
+        "ShapeFactor1=<0.00555866",
+        "ShapeFactor1=[0.00555866,0.00639528)",
+        "ShapeFactor1=[0.00639528,0.00683534)",
+        "ShapeFactor1=[0.00683534,0.00744109)",
+        "ShapeFactor1=>=0.00744109"
+      ]
+    },
+    "ShapeFactor2": {
+      "mode": null,
+      "inner_edges": [
+        0.00107820791861796,
+        0.0014637982818831803,
+        0.0018578592064011003,
+        0.00226834228079228
+      ],
+      "labels": [
+        "ShapeFactor2=<0.00107821",
+        "ShapeFactor2=[0.00107821,0.0014638)",
+        "ShapeFactor2=[0.0014638,0.00185786)",
+        "ShapeFactor2=[0.00185786,0.00226834)",
+        "ShapeFactor2=>=0.00226834"
+      ]
+    },
+    "ShapeFactor4": {
+      "mode": null,
+      "inner_edges": [
+        0.9924194961333809,
+        0.9953299307315822,
+        0.9969406528624237,
+        0.9980731512847516
+      ],
+      "labels": [
+        "ShapeFactor4=<0.992419",
+        "ShapeFactor4=[0.992419,0.99533)",
+        "ShapeFactor4=[0.99533,0.996941)",
+        "ShapeFactor4=[0.996941,0.998073)",
+        "ShapeFactor4=>=0.998073"
+      ]
+    }
+  }
+}

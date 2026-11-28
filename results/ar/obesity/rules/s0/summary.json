@@ -1,0 +1,119 @@
+{
+  "dataset": "obesity",
+  "seed": 0,
+  "card_status": "CONFIRMED",
+  "card_sha256": "615afa0343186cc2f02f5dbe74d5a9a8e5d226541f0ac7b1a913e6460b8ebddd",
+  "rows": {
+    "train": 1000,
+    "mining": 500,
+    "validation": 500
+  },
+  "transaction_columns": [
+    "Gender",
+    "Age",
+    "Height",
+    "Weight",
+    "family_history_with_overweight",
+    "FAVC",
+    "FCVC",
+    "NCP",
+    "CAEC",
+    "SMOKE",
+    "CH2O",
+    "SCC",
+    "FAF",
+    "TUE",
+    "CALC",
+    "MTRANS",
+    "NObeyesdad"
+  ],
+  "near_constant_excluded": {},
+  "vocabulary_size": 69,
+  "counts": {
+    "candidates": 2414,
+    "validated": 716,
+    "hard": 63,
+    "soft": 653,
+    "soft_after_duplicate_removal": 591,
+    "target": 264,
+    "heldout": 327,
+    "forbidden": 38
+  },
+  "consequent_columns": {
+    "target": {
+      "Age": 68,
+      "CALC": 19,
+      "CH2O": 17,
+      "FAF": 32,
+      "FAVC": 1,
+      "Gender": 58,
+      "NCP": 29,
+      "family_history_with_overweight": 40
+    },
+    "heldout": {
+      "CAEC": 15,
+      "FCVC": 49,
+      "Height": 39,
+      "MTRANS": 24,
+      "TUE": 59,
+      "Weight": 141
+    }
+  },
+  "soft_target_range": [
+    0.4326923076923077,
+    0.979381443298969
+  ],
+  "gate1": {
+    "count": 450,
+    "min_rules": 20,
+    "target_range": [
+      0.6,
+      0.97
+    ],
+    "passes": true
+  },
+  "settings": {
+    "itemizer": {
+      "n_bins": 5,
+      "point_mass_share": 0.2,
+      "near_constant_share": 0.99
+    },
+    "mining": {
+      "min_support": 0.02,
+      "max_lhs": 2,
+      "min_conf": 0.5,
+      "min_lift": 1.2,
+      "min_improvement": 0.02,
+      "explore_alpha": 0.05
+    },
+    "validation": {
+      "alpha": 0.05,
+      "method": "holm"
+    },
+    "groups": {
+      "hard_threshold": 0.98,
+      "max_jaccard": 0.8,
+      "frac_target": 0.6
+    },
+    "forbidden": {
+      "min_expected": 5.0,
+      "alpha": 0.05
+    },
+    "gate1": {
+      "min_rules": 20,
+      "target_range": [
+        0.6,
+        0.97
+      ]
+    },
+    "metrics": {
+      "soft_max": 0.97,
+      "high_min": 0.7,
+      "hardening_threshold": 0.99
+    },
+    "rake": {
+      "iters": 200,
+      "tol": 0.0001
+    }
+  }
+}

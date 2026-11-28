@@ -1,0 +1,104 @@
+{
+  "dataset": "churn",
+  "seed": 0,
+  "card_status": "CONFIRMED",
+  "card_sha256": "fc4f7df71addfe29b08c8975d5485b9415979ef8642279167a29e2bcc58bf871",
+  "rows": {
+    "train": 1000,
+    "mining": 500,
+    "validation": 500
+  },
+  "transaction_columns": [
+    "credit_score",
+    "country",
+    "gender",
+    "age",
+    "tenure",
+    "balance",
+    "products_number",
+    "credit_card",
+    "active_member",
+    "estimated_salary",
+    "churn"
+  ],
+  "near_constant_excluded": {},
+  "vocabulary_size": 38,
+  "counts": {
+    "candidates": 262,
+    "validated": 26,
+    "hard": 0,
+    "soft": 26,
+    "soft_after_duplicate_removal": 24,
+    "target": 19,
+    "heldout": 5,
+    "forbidden": 1
+  },
+  "consequent_columns": {
+    "target": {
+      "balance": 5,
+      "country": 4,
+      "products_number": 10
+    },
+    "heldout": {
+      "active_member": 1,
+      "age": 4
+    }
+  },
+  "soft_target_range": [
+    0.5208333333333334,
+    0.8142857142857143
+  ],
+  "gate1": {
+    "count": 21,
+    "min_rules": 20,
+    "target_range": [
+      0.6,
+      0.97
+    ],
+    "passes": true
+  },
+  "settings": {
+    "itemizer": {
+      "n_bins": 5,
+      "point_mass_share": 0.2,
+      "near_constant_share": 0.99
+    },
+    "mining": {
+      "min_support": 0.02,
+      "max_lhs": 2,
+      "min_conf": 0.5,
+      "min_lift": 1.2,
+      "min_improvement": 0.02,
+      "explore_alpha": 0.05
+    },
+    "validation": {
+      "alpha": 0.05,
+      "method": "holm"
+    },
+    "groups": {
+      "hard_threshold": 0.98,
+      "max_jaccard": 0.8,
+      "frac_target": 0.6
+    },
+    "forbidden": {
+      "min_expected": 5.0,
+      "alpha": 0.05
+    },
+    "gate1": {
+      "min_rules": 20,
+      "target_range": [
+        0.6,
+        0.97
+      ]
+    },
+    "metrics": {
+      "soft_max": 0.97,
+      "high_min": 0.7,
+      "hardening_threshold": 0.99
+    },
+    "rake": {
+      "iters": 200,
+      "tol": 0.0001
+    }
+  }
+}

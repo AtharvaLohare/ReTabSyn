@@ -1,0 +1,160 @@
+{
+  "numeric_columns": [
+    "ip_mean",
+    "ip_sd",
+    "ip_kurtosis",
+    "ip_skewness",
+    "dm_mean",
+    "dm_sd",
+    "dm_kurtosis",
+    "dm_skewness"
+  ],
+  "transaction_exclude": [],
+  "near_constant_excluded": {},
+  "columns": [
+    "ip_mean",
+    "ip_sd",
+    "ip_kurtosis",
+    "ip_skewness",
+    "dm_mean",
+    "dm_sd",
+    "dm_kurtosis",
+    "dm_skewness",
+    "class"
+  ],
+  "settings": {
+    "n_bins": 5,
+    "point_mass_share": 0.2,
+    "near_constant_share": 0.99
+  },
+  "bins": {
+    "ip_mean": {
+      "mode": null,
+      "inner_edges": [
+        96.271875,
+        108.7984375,
+        118.85468750000001,
+        128.62187500000002
+      ],
+      "labels": [
+        "ip_mean=<96.2719",
+        "ip_mean=[96.2719,108.798)",
+        "ip_mean=[108.798,118.855)",
+        "ip_mean=[118.855,128.622)",
+        "ip_mean=>=128.622"
+      ]
+    },
+    "ip_sd": {
+      "mode": null,
+      "inner_edges": [
+        41.040327850000004,
+        44.878588627999996,
+        48.63496163200001,
+        52.123723858
+      ],
+      "labels": [
+        "ip_sd=<41.0403",
+        "ip_sd=[41.0403,44.8786)",
+        "ip_sd=[44.8786,48.635)",
+        "ip_sd=[48.635,52.1237)",
+        "ip_sd=>=52.1237"
+      ]
+    },
+    "ip_kurtosis": {
+      "mode": null,
+      "inner_edges": [
+        -0.01810996479999999,
+        0.1567548048,
+        0.31961598980000006,
+        0.5537409598
+      ],
+      "labels": [
+        "ip_kurtosis=<-0.01811",
+        "ip_kurtosis=[-0.01811,0.156755)",
+        "ip_kurtosis=[0.156755,0.319616)",
+        "ip_kurtosis=[0.319616,0.553741)",
+        "ip_kurtosis=>=0.553741"
+      ]
+    },
+    "ip_skewness": {
+      "mode": null,
+      "inner_edges": [
+        -0.26495792819999997,
+        0.06332357720000002,
+        0.4399994482000004,
+        1.2701898932000004
+      ],
+      "labels": [
+        "ip_skewness=<-0.264958",
+        "ip_skewness=[-0.264958,0.0633236)",
+        "ip_skewness=[0.0633236,0.439999)",
+        "ip_skewness=[0.439999,1.27019)",
+        "ip_skewness=>=1.27019"
+      ]
+    },
+    "dm_mean": {
+      "mode": null,
+      "inner_edges": [
+        1.7036789298,
+        2.369565217,
+        3.301170568400001,
+        6.8546822742
+      ],
+      "labels": [
+        "dm_mean=<1.70368",
+        "dm_mean=[1.70368,2.36957)",
+        "dm_mean=[2.36957,3.30117)",
+        "dm_mean=[3.30117,6.85468)",
+        "dm_mean=>=6.85468"
+      ]
+    },
+    "dm_sd": {
+      "mode": null,
+      "inner_edges": [
+        13.5109435,
+        16.286583562,
+        20.414485138000003,
+        32.73139537
+      ],
+      "labels": [
+        "dm_sd=<13.5109",
+        "dm_sd=[13.5109,16.2866)",
+        "dm_sd=[16.2866,20.4145)",
+        "dm_sd=[20.4145,32.7314)",
+        "dm_sd=>=32.7314"
+      ]
+    },
+    "dm_kurtosis": {
+      "mode": null,
+      "inner_edges": [
+        5.0573539912,
+        7.6816209954,
+        9.387555839000001,
+        11.418300338000002
+      ],
+      "labels": [
+        "dm_kurtosis=<5.05735",
+        "dm_kurtosis=[5.05735,7.68162)",
+        "dm_kurtosis=[7.68162,9.38756)",
+        "dm_kurtosis=[9.38756,11.4183)",
+        "dm_kurtosis=>=11.4183"
+      ]
+    },
+    "dm_skewness": {
+      "mode": null,
+      "inner_edges": [
+        26.045045022000004,
+        66.14193439,
+        104.57177250000001,
+        161.12671840000002
+      ],
+      "labels": [
+        "dm_skewness=<26.045",
+        "dm_skewness=[26.045,66.1419)",
+        "dm_skewness=[66.1419,104.572)",
+        "dm_skewness=[104.572,161.127)",
+        "dm_skewness=>=161.127"
+      ]
+    }
+  }
+}

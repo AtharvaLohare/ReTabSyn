@@ -1,0 +1,115 @@
+{
+  "dataset": "bean_n6000",
+  "seed": 0,
+  "card_status": "CONFIRMED",
+  "card_sha256": "f045d661eccde88cdfa7e6bc799e36cc501af6456ef62da4d2ef5a5a19e34d5a",
+  "rows": {
+    "train": 6000,
+    "mining": 3000,
+    "validation": 3000
+  },
+  "transaction_columns": [
+    "Area",
+    "Perimeter",
+    "MajorAxisLength",
+    "MinorAxisLength",
+    "AspectRation",
+    "ConvexArea",
+    "Extent",
+    "Solidity",
+    "roundness",
+    "Compactness",
+    "ShapeFactor1",
+    "ShapeFactor2",
+    "ShapeFactor4",
+    "Class"
+  ],
+  "near_constant_excluded": {},
+  "vocabulary_size": 72,
+  "counts": {
+    "candidates": 5327,
+    "validated": 5327,
+    "hard": 604,
+    "soft": 4723,
+    "soft_after_duplicate_removal": 2727,
+    "target": 1735,
+    "heldout": 992,
+    "forbidden": 218
+  },
+  "consequent_columns": {
+    "target": {
+      "Area": 292,
+      "Compactness": 196,
+      "ConvexArea": 288,
+      "Extent": 33,
+      "MajorAxisLength": 264,
+      "Perimeter": 293,
+      "ShapeFactor4": 97,
+      "roundness": 272
+    },
+    "heldout": {
+      "AspectRation": 195,
+      "MinorAxisLength": 206,
+      "ShapeFactor1": 206,
+      "ShapeFactor2": 308,
+      "Solidity": 77
+    }
+  },
+  "soft_target_range": [
+    0.4246575342465753,
+    0.9797979797979798
+  ],
+  "gate1": {
+    "count": 3161,
+    "min_rules": 20,
+    "target_range": [
+      0.6,
+      0.97
+    ],
+    "passes": true
+  },
+  "settings": {
+    "itemizer": {
+      "n_bins": 5,
+      "point_mass_share": 0.2,
+      "near_constant_share": 0.99
+    },
+    "mining": {
+      "min_support": 0.02,
+      "max_lhs": 2,
+      "min_conf": 0.5,
+      "min_lift": 1.2,
+      "min_improvement": 0.02,
+      "explore_alpha": 0.05
+    },
+    "validation": {
+      "alpha": 0.05,
+      "method": "holm"
+    },
+    "groups": {
+      "hard_threshold": 0.98,
+      "max_jaccard": 0.8,
+      "frac_target": 0.6
+    },
+    "forbidden": {
+      "min_expected": 5.0,
+      "alpha": 0.05
+    },
+    "gate1": {
+      "min_rules": 20,
+      "target_range": [
+        0.6,
+        0.97
+      ]
+    },
+    "metrics": {
+      "soft_max": 0.97,
+      "high_min": 0.7,
+      "hardening_threshold": 0.99
+    },
+    "rake": {
+      "iters": 200,
+      "tol": 0.0001
+    }
+  }
+}

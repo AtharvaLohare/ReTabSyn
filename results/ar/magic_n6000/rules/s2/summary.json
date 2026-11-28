@@ -1,0 +1,109 @@
+{
+  "dataset": "magic_n6000",
+  "seed": 2,
+  "card_status": "CONFIRMED",
+  "card_sha256": "4783a667c8e5f2cca3acc8cbd087cafc245e95a7efea3270e2410baf8b1d23b7",
+  "rows": {
+    "train": 6000,
+    "mining": 3000,
+    "validation": 3000
+  },
+  "transaction_columns": [
+    "fLength",
+    "fWidth",
+    "fSize",
+    "fConc",
+    "fConc1",
+    "fAsym",
+    "fM3Long",
+    "fM3Trans",
+    "fAlpha",
+    "fDist",
+    "class"
+  ],
+  "near_constant_excluded": {},
+  "vocabulary_size": 52,
+  "counts": {
+    "candidates": 984,
+    "validated": 984,
+    "hard": 0,
+    "soft": 984,
+    "soft_after_duplicate_removal": 901,
+    "target": 546,
+    "heldout": 355,
+    "forbidden": 27
+  },
+  "consequent_columns": {
+    "target": {
+      "fAlpha": 11,
+      "fConc": 162,
+      "fLength": 159,
+      "fM3Long": 95,
+      "fM3Trans": 10,
+      "fWidth": 109
+    },
+    "heldout": {
+      "fAsym": 34,
+      "fConc1": 140,
+      "fDist": 46,
+      "fSize": 135
+    }
+  },
+  "soft_target_range": [
+    0.41295546558704455,
+    0.9739454094292804
+  ],
+  "gate1": {
+    "count": 592,
+    "min_rules": 20,
+    "target_range": [
+      0.6,
+      0.97
+    ],
+    "passes": true
+  },
+  "settings": {
+    "itemizer": {
+      "n_bins": 5,
+      "point_mass_share": 0.2,
+      "near_constant_share": 0.99
+    },
+    "mining": {
+      "min_support": 0.02,
+      "max_lhs": 2,
+      "min_conf": 0.5,
+      "min_lift": 1.2,
+      "min_improvement": 0.02,
+      "explore_alpha": 0.05
+    },
+    "validation": {
+      "alpha": 0.05,
+      "method": "holm"
+    },
+    "groups": {
+      "hard_threshold": 0.98,
+      "max_jaccard": 0.8,
+      "frac_target": 0.6
+    },
+    "forbidden": {
+      "min_expected": 5.0,
+      "alpha": 0.05
+    },
+    "gate1": {
+      "min_rules": 20,
+      "target_range": [
+        0.6,
+        0.97
+      ]
+    },
+    "metrics": {
+      "soft_max": 0.97,
+      "high_min": 0.7,
+      "hardening_threshold": 0.99
+    },
+    "rake": {
+      "iters": 200,
+      "tol": 0.0001
+    }
+  }
+}

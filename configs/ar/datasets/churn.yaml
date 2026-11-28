@@ -1,0 +1,46 @@
+# Dataset card: churn -- Churn Modelling (10,000 customers of a European bank; Kaggle
+# "shrutimechlearn/churn-modelling", the ReTabSyn paper's source; Table 1: 10,000 rows, 6 numeric,
+# 4 categorical). Kaggle needs a login, so the OpenML copy is used: id 46911 "Bank_Customer_Churn"
+# (TabArena curation of the same 10,000 customers, public; ARFF md5 6ddf75fffeef527a8a3f38179c4353c5
+# as OpenML lists it; 2,037 churners as in Kaggle's file). It has Kaggle's 11 modelling columns
+# under snake_case names; RowNumber, CustomerId and Surname are not in it. Converted once to CSV by
+# configs/ar/datasets/sources/arff_to_csv.py (values unchanged).
+#   ARFF sha256 88fcfc1f7709a6d914a1c908b4bedfd3fe51ba81ef9bf12207d1fed087d736ed
+#
+# CONFIRMED (2026-11-24): the user asked to run the ReTabSyn paper's datasets ("yes run GO !");
+# the column choices below are the recommended defaults, taken as for hotel and credit_default.
+name: churn
+role: study
+status: CONFIRMED
+source:
+  files:
+    - path: datasets/churn/data/churn.csv
+      sha256: 1c36a137371f598dbb23d1de48d1a1e5590080d6ee4c442f3e58a24a9f796119
+  reader:
+    header: 0
+    sep: ","
+  na_values: []
+  value_fixes:                       # decided: 0/1 written as words for the LLM
+    - column: credit_card
+      map: {0: "no", 1: "yes"}
+    - column: active_member
+      map: {0: "no", 1: "yes"}
+columns: [credit_score, country, gender, age, tenure, balance, products_number, credit_card,
+          active_member, estimated_salary, churn]
+types:
+  numeric: [credit_score, age, tenure, balance, products_number, estimated_salary]
+  categorical: [country, gender, credit_card, active_member, churn]
+target_type: binary
+positive_class: "Yes"
+target_classes: null
+drop_columns: []
+transaction_exclude: []
+text_codes: []
+split: {test_size: 0.2, random_state: 42, n_train: 1000}
+expected:
+  raw_rows: 10000
+  rows_with_na: 0
+  clean_rows: 10000
+  class_counts: {"No": 7963, "Yes": 2037}
+  pool_rows: 8000
+  test_rows: 2000

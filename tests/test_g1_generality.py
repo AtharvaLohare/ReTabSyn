@@ -28,6 +28,7 @@ _JOB_SCRIPT_WORDS = {
     "default": "the S40 sampling setting, not a column",
     "no": "English prose in the comments",
     "previous": "English prose in the comments",
+    "noise": "English prose in the comments (the htru2 card, 2026-11-24)",
 }
 
 # (file name, literal) -> reason. Every entry is a deliberate exception.
@@ -38,6 +39,10 @@ ALLOW: dict[tuple[str, str], str] = {
     ("calibrate.py", "no"): "TRL's save_strategy=\"no\" (S82)",
     ("vanilla.py", "no"): "the vanilla trainer's --save_strategy no (S82)",
     **{(p.name, word): why for p in SCAN_SH for word, why in _JOB_SCRIPT_WORDS.items()},
+    # The obesity card, 2026-11-24: its smoking column is called SMOKE, which is also the
+    # project's label for smoke-test numbers (CLAUDE.md), used throughout the code.
+    **{(p.name, "SMOKE"): "the SMOKE result label (CLAUDE.md), not obesity's smoking column"
+       for p in (*SCAN_PY, *SCAN_SH)},
 }
 
 

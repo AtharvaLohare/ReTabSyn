@@ -1,0 +1,215 @@
+{
+  "dataset": "bean",
+  "card_sha256": "632ee07de06bac96d9bfda2f5c0380dc73340583c584314661b59bff477c78f0",
+  "card_status": "CONFIRMED",
+  "git": {
+    "commit": "cb61cc0c03535e5a51abf931ff475198e9206af7",
+    "dirty": true,
+    "branch": "exp/ar-v2"
+  },
+  "command": [
+    "/home/student/2023/es23btech11010/.conda/envs/retabsyn_ar/bin/python",
+    "/u/student/2023/es23btech11010/ReTabSyn/assoc/prepare_data.py",
+    "--dataset",
+    "bean"
+  ],
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "smoke": false,
+    "card": "/u/student/2023/es23btech11010/ReTabSyn/configs/ar/datasets/bean.yaml",
+    "split": {
+      "test_size": 0.2,
+      "random_state": 42,
+      "n_train": 1000
+    },
+    "verify_sha256": true
+  },
+  "inputs": {
+    "datasets/bean/data/bean.csv": "41457e55bb07426ecf613c95b9429660e2c4c43ecf4673d8b5c7a69ac88055ef"
+  },
+  "env_lock_sha256": "a5a42cb62820e3cb5b910b45bac72dde8e4d39ab81ae1506a904039aeef9b672",
+  "versions": {
+    "python": "3.10.21",
+    "platform": "Linux-5.15.0-203-generic-x86_64-with-glibc2.35",
+    "torch": "2.6.0+cu118",
+    "transformers": "4.48.0",
+    "trl": "0.13.0",
+    "be-great": "0.0.9",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  },
+  "slurm": {
+    "job_id": null,
+    "array_task_id": null,
+    "node": "slurm-login00",
+    "gpu": null
+  },
+  "seeds": {
+    "seed_all": {
+      "python": 0,
+      "pythonhashseed": 0,
+      "numpy": 0,
+      "torch": 0
+    },
+    "data_seeds": [
+      0,
+      1,
+      2
+    ],
+    "split_random_state": 42
+  },
+  "started": "2026-11-24T12:39:27+0530",
+  "finished": "2026-11-24T12:39:31+0530",
+  "duration_s": 4.573,
+  "outputs": [
+    {
+      "path": "runs/bean/data/clean.csv",
+      "sha256": "36eabaee8ff1fbb7c98236ec6b9c527b8a6ce589096f3ffb7a652a132d6cb19e",
+      "rows": 13611,
+      "bytes": 3727787
+    },
+    {
+      "path": "runs/bean/data/test.csv",
+      "sha256": "b61e673728f3290a5524376ed38c0932195ca08e281a682b9a546299b90c6aac",
+      "rows": 2723,
+      "bytes": 745725
+    },
+    {
+      "path": "runs/bean/data/s0/bean_n1000_s0.csv",
+      "sha256": "a3ba8d2ae69ace7b6832963ae0f0d1016f666f76247ee12c5e7f1be339f2b788",
+      "rows": 1000,
+      "bytes": 280193
+    },
+    {
+      "path": "runs/bean/data/s0/mine_idx.json",
+      "sha256": "01875fdb79cecb35e99718b2b8922b76ba8870424627a3d4bd8b2059d4752f39",
+      "rows": 500,
+      "bytes": 3447
+    },
+    {
+      "path": "runs/bean/data/s0/val_idx.json",
+      "sha256": "ff34c52300e4dcd140fdb19278c6947f2666d1894404818d75e0e8dbe6340a79",
+      "rows": 500,
+      "bytes": 3449
+    },
+    {
+      "path": "runs/bean/data/s1/bean_n1000_s1.csv",
+      "sha256": "102d62cc060d4841802d28a14dcd21d2db835157c0c6d4cefffd8dd7085c14a1",
+      "rows": 1000,
+      "bytes": 280208
+    },
+    {
+      "path": "runs/bean/data/s1/mine_idx.json",
+      "sha256": "41d0004d5da53a5fb9730f64425429440f2dbd709afe7f75f18f8ede8f8c2d79",
+      "rows": 500,
+      "bytes": 3456
+    },
+    {
+      "path": "runs/bean/data/s1/val_idx.json",
+      "sha256": "4d5d2928493290ea504eae45ef9629dea9a7561569b5db51520184c841efb398",
+      "rows": 500,
+      "bytes": 3440
+    },
+    {
+      "path": "runs/bean/data/s2/bean_n1000_s2.csv",
+      "sha256": "1ffd4b16f68fac640de1daada5f1549a2cf1d76b810bc32a0ae5861a75895507",
+      "rows": 1000,
+      "bytes": 280145
+    },
+    {
+      "path": "runs/bean/data/s2/mine_idx.json",
+      "sha256": "882b5aaa2fbd1b8b6311a3cd81cec8453c290d6aea50bd6ccd8e8e22fc48a019",
+      "rows": 500,
+      "bytes": 3440
+    },
+    {
+      "path": "runs/bean/data/s2/val_idx.json",
+      "sha256": "3c2906f070a67a9bc36b0f5f4d9254023e276c5da1c6ab2b6deefe89567d30b0",
+      "rows": 500,
+      "bytes": 3456
+    }
+  ],
+  "data": {
+    "counts": {
+      "raw_rows": 13611,
+      "rows_with_na": 0,
+      "rows_dropped_by_target_classes": 0,
+      "clean_rows": 13611,
+      "class_counts": {
+        "DERMASON": 3546,
+        "SIRA": 2636,
+        "SEKER": 2027,
+        "HOROZ": 1928,
+        "CALI": 1630,
+        "BARBUNYA": 1322,
+        "BOMBAY": 522
+      },
+      "pool_rows": 10888,
+      "test_rows": 2723
+    },
+    "per_seed": {
+      "0": {
+        "train_rows": 1000,
+        "mining_rows": 500,
+        "validation_rows": 500,
+        "train_file": "s0/bean_n1000_s0.csv"
+      },
+      "1": {
+        "train_rows": 1000,
+        "mining_rows": 500,
+        "validation_rows": 500,
+        "train_file": "s1/bean_n1000_s1.csv"
+      },
+      "2": {
+        "train_rows": 1000,
+        "mining_rows": 500,
+        "validation_rows": 500,
+        "train_file": "s2/bean_n1000_s2.csv"
+      }
+    },
+    "columns": [
+      "Area",
+      "Perimeter",
+      "MajorAxisLength",
+      "MinorAxisLength",
+      "AspectRation",
+      "Eccentricity",
+      "ConvexArea",
+      "EquivDiameter",
+      "Extent",
+      "Solidity",
+      "roundness",
+      "Compactness",
+      "ShapeFactor1",
+      "ShapeFactor2",
+      "ShapeFactor3",
+      "ShapeFactor4",
+      "Class"
+    ],
+    "dtypes": {
+      "Area": "int64",
+      "Perimeter": "float64",
+      "MajorAxisLength": "float64",
+      "MinorAxisLength": "float64",
+      "AspectRation": "float64",
+      "Eccentricity": "float64",
+      "ConvexArea": "int64",
+      "EquivDiameter": "float64",
+      "Extent": "float64",
+      "Solidity": "float64",
+      "roundness": "float64",
+      "Compactness": "float64",
+      "ShapeFactor1": "float64",
+      "ShapeFactor2": "float64",
+      "ShapeFactor3": "float64",
+      "ShapeFactor4": "float64",
+      "Class": "object"
+    },
+    "label": "ACTUAL (data preparation)"
+  }
+}

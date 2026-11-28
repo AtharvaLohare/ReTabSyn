@@ -1,0 +1,715 @@
+{
+  "dataset": "churn",
+  "seed": 2,
+  "vocabulary": [
+    "active_member=no",
+    "active_member=yes",
+    "age=<30",
+    "age=>=46.2",
+    "age=[30,35)",
+    "age=[35,40)",
+    "age=[40,46.2)",
+    "balance=0",
+    "balance=<100512",
+    "balance=>=139178",
+    "balance=[100512,121206)",
+    "balance=[121206,139178)",
+    "churn=No",
+    "churn=Yes",
+    "country=France",
+    "country=Germany",
+    "country=Spain",
+    "credit_card=no",
+    "credit_card=yes",
+    "credit_score=<568.8",
+    "credit_score=>=735",
+    "credit_score=[568.8,627)",
+    "credit_score=[627,681)",
+    "credit_score=[681,735)",
+    "estimated_salary=<39480.6",
+    "estimated_salary=>=160785",
+    "estimated_salary=[118724,160785)",
+    "estimated_salary=[39480.6,78774.4)",
+    "estimated_salary=[78774.4,118724)",
+    "gender=Female",
+    "gender=Male",
+    "products_number=1",
+    "products_number=>=2",
+    "tenure=<2",
+    "tenure=>=8",
+    "tenure=[2,4)",
+    "tenure=[4,6)",
+    "tenure=[6,8)"
+  ],
+  "rules": [
+    {
+      "name": "{balance=0} -> {products_number=>=2}",
+      "lhs": [
+        "balance=0"
+      ],
+      "rhs": "products_number=>=2",
+      "rhs_column": "products_number",
+      "stats": {
+        "conf_mine": 0.7314285714285715,
+        "lift_mine": 1.5301852958756728,
+        "supp_mine": 0.256,
+        "p_mine": 3.763269432465535e-17,
+        "nA_val": 173,
+        "conf_val": 0.7341040462427746,
+        "p_val": 1.048986698498181e-17,
+        "nA_train": 348,
+        "nAb_train": 255,
+        "nb_train": 476,
+        "target": 0.7327586206896551,
+        "target_lo": 0.6839077702846301,
+        "target_hi": 0.7765266979533496,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{products_number=>=2} -> {balance=0}",
+      "lhs": [
+        "products_number=>=2"
+      ],
+      "rhs": "balance=0",
+      "rhs_column": "balance",
+      "stats": {
+        "conf_mine": 0.5355648535564854,
+        "lift_mine": 1.5301852958756728,
+        "supp_mine": 0.256,
+        "p_mine": 3.763269432465535e-17,
+        "nA_val": 237,
+        "conf_val": 0.5358649789029536,
+        "p_val": 1.048986698498181e-17,
+        "nA_train": 476,
+        "nAb_train": 255,
+        "nb_train": 348,
+        "target": 0.5357142857142857,
+        "target_lo": 0.4908036577149614,
+        "target_hi": 0.5800530583346682,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{balance=0} -> {country=France}",
+      "lhs": [
+        "balance=0"
+      ],
+      "rhs": "country=France",
+      "rhs_column": "country",
+      "stats": {
+        "conf_mine": 0.6514285714285715,
+        "lift_mine": 1.302857142857143,
+        "supp_mine": 0.228,
+        "p_mine": 4.7384785082738767e-07,
+        "nA_val": 173,
+        "conf_val": 0.653179190751445,
+        "p_val": 1.5935420337639913e-07,
+        "nA_train": 348,
+        "nAb_train": 227,
+        "nb_train": 497,
+        "target": 0.6522988505747126,
+        "target_lo": 0.6008449296333793,
+        "target_hi": 0.7004270063741875,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{balance=0, churn=No} -> {products_number=>=2}",
+      "lhs": [
+        "balance=0",
+        "churn=No"
+      ],
+      "rhs": "products_number=>=2",
+      "rhs_column": "products_number",
+      "stats": {
+        "conf_mine": 0.8163265306122449,
+        "lift_mine": 1.707796089146956,
+        "supp_mine": 0.24,
+        "p_mine": 1.5819763109112967e-23,
+        "nA_val": 146,
+        "conf_val": 0.8082191780821918,
+        "p_val": 1.0078803216410226e-22,
+        "nA_train": 293,
+        "nAb_train": 238,
+        "nb_train": 476,
+        "target": 0.8122866894197952,
+        "target_lo": 0.7636399643090477,
+        "target_hi": 0.8528504467384606,
+        "kind": "soft"
+      }
+    },
+    {
+      "name": "{churn=No, products_number=>=2} -> {balance=0}",
+      "lhs": [
+        "churn=No",
+        "products_number=>=2"
+      ],
+      "rhs": "balance=0",
+      "rhs_column": "balance",
+      "stats": {
+        "conf_mine": 0.576923076923077,
+        "lift_mine": 1.6483516483516487,
+        "supp_mine": 0.24,
+        "p_mine": 2.1658295724078936e-19,
+        "nA_val": 210,
+        "conf_val": 0.5619047619047619,
+        "p_val": 4.732197687579871e-18,
+        "nA_train": 418,
+        "nAb_train": 238,
+        "nb_train": 348,
+        "target": 0.569377990430622,
+        "target_lo": 0.5214889127681285,
+        "target_hi": 0.6160034540349558,
+        "kind": "soft"
+      }
+    },
+    {
+      "name": "{balance=0, country=France} -> {products_number=>=2}",
+      "lhs": [
+        "balance=0",
+        "country=France"
+      ],
+      "rhs": "products_number=>=2",
+      "rhs_column": "products_number",
+      "stats": {
+        "conf_mine": 0.763157894736842,
+        "lift_mine": 1.5965646333406738,
+        "supp_mine": 0.174,
+        "p_mine": 1.932757265817722e-12,
+        "nA_val": 113,
+        "conf_val": 0.7610619469026548,
+        "p_val": 1.8935089349946665e-12,
+        "nA_train": 227,
+        "nAb_train": 173,
+        "nb_train": 476,
+        "target": 0.762114537444934,
+        "target_lo": 0.7026516572291696,
+        "target_hi": 0.8128533470681495,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{country=France, products_number=>=2} -> {balance=0}",
+      "lhs": [
+        "country=France",
+        "products_number=>=2"
+      ],
+      "rhs": "balance=0",
+      "rhs_column": "balance",
+      "stats": {
+        "conf_mine": 0.7190082644628099,
+        "lift_mine": 2.0543093270365995,
+        "supp_mine": 0.174,
+        "p_mine": 7.693826534477956e-22,
+        "nA_val": 120,
+        "conf_val": 0.7166666666666667,
+        "p_val": 7.5628495126667665e-22,
+        "nA_train": 241,
+        "nAb_train": 173,
+        "nb_train": 348,
+        "target": 0.7178423236514523,
+        "target_lo": 0.6579474619176029,
+        "target_hi": 0.77090123046147,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{balance=0, products_number=>=2} -> {country=France}",
+      "lhs": [
+        "balance=0",
+        "products_number=>=2"
+      ],
+      "rhs": "country=France",
+      "rhs_column": "country",
+      "stats": {
+        "conf_mine": 0.6796874999999999,
+        "lift_mine": 1.3593749999999998,
+        "supp_mine": 0.174,
+        "p_mine": 1.6762546036750799e-06,
+        "nA_val": 127,
+        "conf_val": 0.6771653543307087,
+        "p_val": 1.2285493341525638e-06,
+        "nA_train": 255,
+        "nAb_train": 173,
+        "nb_train": 497,
+        "target": 0.6784313725490196,
+        "target_lo": 0.6188194221886999,
+        "target_hi": 0.7327469411779305,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{active_member=yes, balance=0} -> {products_number=>=2}",
+      "lhs": [
+        "active_member=yes",
+        "balance=0"
+      ],
+      "rhs": "products_number=>=2",
+      "rhs_column": "products_number",
+      "stats": {
+        "conf_mine": 0.7835051546391752,
+        "lift_mine": 1.6391321226760989,
+        "supp_mine": 0.152,
+        "p_mine": 8.645699319266818e-12,
+        "nA_val": 92,
+        "conf_val": 0.7717391304347826,
+        "p_val": 1.286604593372119e-10,
+        "nA_train": 189,
+        "nAb_train": 147,
+        "nb_train": 476,
+        "target": 0.7777777777777778,
+        "target_lo": 0.7133055600940731,
+        "target_hi": 0.8311827660762138,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{credit_card=yes, products_number=>=2} -> {balance=0}",
+      "lhs": [
+        "credit_card=yes",
+        "products_number=>=2"
+      ],
+      "rhs": "balance=0",
+      "rhs_column": "balance",
+      "stats": {
+        "conf_mine": 0.5562499999999999,
+        "lift_mine": 1.5892857142857142,
+        "supp_mine": 0.178,
+        "p_mine": 5.0009708362435366e-11,
+        "nA_val": 172,
+        "conf_val": 0.5406976744186046,
+        "p_val": 4.722045975578575e-11,
+        "nA_train": 332,
+        "nAb_train": 182,
+        "nb_train": 348,
+        "target": 0.5481927710843374,
+        "target_lo": 0.49441164314459846,
+        "target_hi": 0.6008713712288445,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{products_number=>=2, tenure=>=8} -> {balance=0}",
+      "lhs": [
+        "products_number=>=2",
+        "tenure=>=8"
+      ],
+      "rhs": "balance=0",
+      "rhs_column": "balance",
+      "stats": {
+        "conf_mine": 0.5625,
+        "lift_mine": 1.6071428571428572,
+        "supp_mine": 0.072,
+        "p_mine": 0.00016096829020424176,
+        "nA_val": 55,
+        "conf_val": 0.5818181818181818,
+        "p_val": 0.0001284247045901076,
+        "nA_train": 119,
+        "nAb_train": 68,
+        "nb_train": 348,
+        "target": 0.5714285714285714,
+        "target_lo": 0.48165262171710516,
+        "target_hi": 0.6567369791998481,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{age=>=46.2, churn=No} -> {active_member=yes}",
+      "lhs": [
+        "age=>=46.2",
+        "churn=No"
+      ],
+      "rhs": "active_member=yes",
+      "rhs_column": "active_member",
+      "stats": {
+        "conf_mine": 0.96,
+        "lift_mine": 1.7391304347826084,
+        "supp_mine": 0.096,
+        "p_mine": 1.7154006564367527e-11,
+        "nA_val": 55,
+        "conf_val": 0.8181818181818182,
+        "p_val": 6.77333693702546e-07,
+        "nA_train": 105,
+        "nAb_train": 93,
+        "nb_train": 532,
+        "target": 0.8857142857142857,
+        "target_lo": 0.8107971091681477,
+        "target_hi": 0.9334036376051448,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{age=>=46.2, products_number=>=2} -> {active_member=yes}",
+      "lhs": [
+        "age=>=46.2",
+        "products_number=>=2"
+      ],
+      "rhs": "active_member=yes",
+      "rhs_column": "active_member",
+      "stats": {
+        "conf_mine": 0.775,
+        "lift_mine": 1.4039855072463767,
+        "supp_mine": 0.062,
+        "p_mine": 0.0020847816879951526,
+        "nA_val": 41,
+        "conf_val": 0.8292682926829268,
+        "p_val": 1.1760806938598714e-05,
+        "nA_train": 81,
+        "nAb_train": 65,
+        "nb_train": 532,
+        "target": 0.8024691358024691,
+        "target_lo": 0.7029540686276727,
+        "target_hi": 0.8745927951749901,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{age=[35,40), balance=0} -> {products_number=>=2}",
+      "lhs": [
+        "age=[35,40)",
+        "balance=0"
+      ],
+      "rhs": "products_number=>=2",
+      "rhs_column": "products_number",
+      "stats": {
+        "conf_mine": 0.7837837837837839,
+        "lift_mine": 1.639715028836368,
+        "supp_mine": 0.058,
+        "p_mine": 8.161456842919859e-05,
+        "nA_val": 35,
+        "conf_val": 0.8285714285714286,
+        "p_val": 8.62444011801397e-06,
+        "nA_train": 72,
+        "nAb_train": 58,
+        "nb_train": 476,
+        "target": 0.8055555555555556,
+        "target_lo": 0.6996702472161007,
+        "target_hi": 0.8804862895658236,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{churn=Yes} -> {products_number=1}",
+      "lhs": [
+        "churn=Yes"
+      ],
+      "rhs": "products_number=1",
+      "rhs_column": "products_number",
+      "stats": {
+        "conf_mine": 0.7075471698113207,
+        "lift_mine": 1.3554543482975492,
+        "supp_mine": 0.15,
+        "p_mine": 1.0587145891768674e-05,
+        "nA_val": 105,
+        "conf_val": 0.7428571428571429,
+        "p_val": 3.0658477824806017e-07,
+        "nA_train": 211,
+        "nAb_train": 153,
+        "nb_train": 524,
+        "target": 0.7251184834123223,
+        "target_lo": 0.6612575938256762,
+        "target_hi": 0.7809286494344747,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{churn=Yes, credit_card=yes} -> {products_number=1}",
+      "lhs": [
+        "churn=Yes",
+        "credit_card=yes"
+      ],
+      "rhs": "products_number=1",
+      "rhs_column": "products_number",
+      "stats": {
+        "conf_mine": 0.736842105263158,
+        "lift_mine": 1.4115749142972374,
+        "supp_mine": 0.112,
+        "p_mine": 2.9493271645617947e-05,
+        "nA_val": 74,
+        "conf_val": 0.7702702702702703,
+        "p_val": 2.79665940322114e-06,
+        "nA_train": 150,
+        "nAb_train": 113,
+        "nb_train": 524,
+        "target": 0.7533333333333333,
+        "target_lo": 0.6785952428848271,
+        "target_hi": 0.8154193799480086,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{balance=[121206,139178), country=France} -> {products_number=1}",
+      "lhs": [
+        "balance=[121206,139178)",
+        "country=France"
+      ],
+      "rhs": "products_number=1",
+      "rhs_column": "products_number",
+      "stats": {
+        "conf_mine": 0.7272727272727273,
+        "lift_mine": 1.3932427725531173,
+        "supp_mine": 0.048,
+        "p_mine": 0.010884994292891647,
+        "nA_val": 39,
+        "conf_val": 0.8461538461538461,
+        "p_val": 1.4578653014485913e-05,
+        "nA_train": 72,
+        "nAb_train": 57,
+        "nb_train": 524,
+        "target": 0.7916666666666666,
+        "target_lo": 0.6843051941004199,
+        "target_hi": 0.8694805910095988,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{active_member=no, balance=[121206,139178)} -> {products_number=1}",
+      "lhs": [
+        "active_member=no",
+        "balance=[121206,139178)"
+      ],
+      "rhs": "products_number=1",
+      "rhs_column": "products_number",
+      "stats": {
+        "conf_mine": 0.71875,
+        "lift_mine": 1.3769157088122606,
+        "supp_mine": 0.046,
+        "p_mine": 0.015908378238856286,
+        "nA_val": 42,
+        "conf_val": 0.8333333333333334,
+        "p_val": 1.537272587049215e-05,
+        "nA_train": 74,
+        "nAb_train": 58,
+        "nb_train": 524,
+        "target": 0.7837837837837838,
+        "target_lo": 0.6772606074069529,
+        "target_hi": 0.862296647325735,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{balance=<100512, churn=Yes} -> {age=>=46.2}",
+      "lhs": [
+        "balance=<100512",
+        "churn=Yes"
+      ],
+      "rhs": "age=>=46.2",
+      "rhs_column": "age",
+      "stats": {
+        "conf_mine": 0.5185185185185185,
+        "lift_mine": 2.700617283950617,
+        "supp_mine": 0.028,
+        "p_mine": 8.752019277518483e-05,
+        "nA_val": 12,
+        "conf_val": 0.8333333333333334,
+        "p_val": 4.7767873582355936e-06,
+        "nA_train": 39,
+        "nAb_train": 24,
+        "nb_train": 200,
+        "target": 0.6153846153846154,
+        "target_lo": 0.45898781310078474,
+        "target_hi": 0.7510883745299295,
+        "kind": "soft",
+        "group": "held-out"
+      }
+    },
+    {
+      "name": "{active_member=no, balance=[100512,121206)} -> {country=Germany}",
+      "lhs": [
+        "active_member=no",
+        "balance=[100512,121206)"
+      ],
+      "rhs": "country=Germany",
+      "rhs_column": "country",
+      "stats": {
+        "conf_mine": 0.5666666666666668,
+        "lift_mine": 2.4425287356321843,
+        "supp_mine": 0.034,
+        "p_mine": 4.488092038915766e-05,
+        "nA_val": 46,
+        "conf_val": 0.6086956521739131,
+        "p_val": 3.910155920317705e-07,
+        "nA_train": 76,
+        "nAb_train": 45,
+        "nb_train": 251,
+        "target": 0.5921052631578947,
+        "target_lo": 0.47978347984220315,
+        "target_hi": 0.6955637075889103,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{balance=[100512,121206), churn=Yes} -> {country=Germany}",
+      "lhs": [
+        "balance=[100512,121206)",
+        "churn=Yes"
+      ],
+      "rhs": "country=Germany",
+      "rhs_column": "country",
+      "stats": {
+        "conf_mine": 0.8421052631578948,
+        "lift_mine": 3.6297640653357535,
+        "supp_mine": 0.032,
+        "p_mine": 1.5369064951703582e-08,
+        "nA_val": 26,
+        "conf_val": 0.8076923076923077,
+        "p_val": 6.133854355403893e-09,
+        "nA_train": 45,
+        "nAb_train": 37,
+        "nb_train": 251,
+        "target": 0.8222222222222222,
+        "target_lo": 0.6866989315634587,
+        "target_hi": 0.9070572107414617,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{balance=[100512,121206), products_number=>=2} -> {country=Germany}",
+      "lhs": [
+        "balance=[100512,121206)",
+        "products_number=>=2"
+      ],
+      "rhs": "country=Germany",
+      "rhs_column": "country",
+      "stats": {
+        "conf_mine": 0.6923076923076923,
+        "lift_mine": 2.9840848806366047,
+        "supp_mine": 0.036,
+        "p_mine": 3.5974044528809543e-07,
+        "nA_val": 30,
+        "conf_val": 0.7,
+        "p_val": 4.7111692260803615e-07,
+        "nA_train": 56,
+        "nAb_train": 39,
+        "nb_train": 251,
+        "target": 0.6964285714285714,
+        "target_lo": 0.5666388751588567,
+        "target_hi": 0.8009983537922407,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{age=<30, balance=0} -> {products_number=>=2}",
+      "lhs": [
+        "age=<30",
+        "balance=0"
+      ],
+      "rhs": "products_number=>=2",
+      "rhs_column": "products_number",
+      "stats": {
+        "conf_mine": 0.7692307692307693,
+        "lift_mine": 1.60926939169617,
+        "supp_mine": 0.04,
+        "p_mine": 0.0018943113575507493,
+        "nA_val": 28,
+        "conf_val": 0.8571428571428571,
+        "p_val": 1.877256960887106e-05,
+        "nA_train": 54,
+        "nAb_train": 44,
+        "nb_train": 476,
+        "target": 0.8148148148148148,
+        "target_lo": 0.6916379770862061,
+        "target_hi": 0.8961742549405703,
+        "kind": "soft",
+        "group": "target"
+      }
+    },
+    {
+      "name": "{country=Spain, products_number=>=2} -> {balance=0}",
+      "lhs": [
+        "country=Spain",
+        "products_number=>=2"
+      ],
+      "rhs": "balance=0",
+      "rhs_column": "balance",
+      "stats": {
+        "conf_mine": 0.6833333333333333,
+        "lift_mine": 1.9523809523809526,
+        "supp_mine": 0.082,
+        "p_mine": 2.0532893503387834e-08,
+        "nA_val": 57,
+        "conf_val": 0.7192982456140351,
+        "p_val": 1.0655504138998014e-09,
+        "nA_train": 117,
+        "nAb_train": 82,
+        "nb_train": 348,
+        "target": 0.7008547008547008,
+        "target_lo": 0.6125801461386321,
+        "target_hi": 0.7763587623167342,
+        "kind": "soft",
+        "group": "target"
+      }
+    }
+  ],
+  "soft_after_duplicate_removal": [
+    "{products_number=>=2} -> {balance=0}",
+    "{balance=0} -> {products_number=>=2}",
+    "{balance=0} -> {country=France}",
+    "{churn=Yes} -> {products_number=1}",
+    "{credit_card=yes, products_number=>=2} -> {balance=0}",
+    "{balance=0, products_number=>=2} -> {country=France}",
+    "{country=France, products_number=>=2} -> {balance=0}",
+    "{balance=0, country=France} -> {products_number=>=2}",
+    "{active_member=yes, balance=0} -> {products_number=>=2}",
+    "{churn=Yes, credit_card=yes} -> {products_number=1}",
+    "{products_number=>=2, tenure=>=8} -> {balance=0}",
+    "{country=Spain, products_number=>=2} -> {balance=0}",
+    "{age=>=46.2, churn=No} -> {active_member=yes}",
+    "{age=>=46.2, products_number=>=2} -> {active_member=yes}",
+    "{active_member=no, balance=[100512,121206)} -> {country=Germany}",
+    "{active_member=no, balance=[121206,139178)} -> {products_number=1}",
+    "{age=[35,40), balance=0} -> {products_number=>=2}",
+    "{balance=[121206,139178), country=France} -> {products_number=1}",
+    "{balance=[100512,121206), products_number=>=2} -> {country=Germany}",
+    "{age=<30, balance=0} -> {products_number=>=2}",
+    "{balance=[100512,121206), churn=Yes} -> {country=Germany}",
+    "{balance=<100512, churn=Yes} -> {age=>=46.2}"
+  ],
+  "target": [
+    "{products_number=>=2} -> {balance=0}",
+    "{balance=0} -> {products_number=>=2}",
+    "{balance=0} -> {country=France}",
+    "{churn=Yes} -> {products_number=1}",
+    "{credit_card=yes, products_number=>=2} -> {balance=0}",
+    "{balance=0, products_number=>=2} -> {country=France}",
+    "{country=France, products_number=>=2} -> {balance=0}",
+    "{balance=0, country=France} -> {products_number=>=2}",
+    "{active_member=yes, balance=0} -> {products_number=>=2}",
+    "{churn=Yes, credit_card=yes} -> {products_number=1}",
+    "{products_number=>=2, tenure=>=8} -> {balance=0}",
+    "{country=Spain, products_number=>=2} -> {balance=0}",
+    "{active_member=no, balance=[100512,121206)} -> {country=Germany}",
+    "{active_member=no, balance=[121206,139178)} -> {products_number=1}",
+    "{age=[35,40), balance=0} -> {products_number=>=2}",
+    "{balance=[121206,139178), country=France} -> {products_number=1}",
+    "{balance=[100512,121206), products_number=>=2} -> {country=Germany}",
+    "{age=<30, balance=0} -> {products_number=>=2}",
+    "{balance=[100512,121206), churn=Yes} -> {country=Germany}"
+  ],
+  "heldout": [
+    "{age=>=46.2, churn=No} -> {active_member=yes}",
+    "{age=>=46.2, products_number=>=2} -> {active_member=yes}",
+    "{balance=<100512, churn=Yes} -> {age=>=46.2}"
+  ],
+  "hard": []
+}

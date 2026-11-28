@@ -1,0 +1,97 @@
+{
+  "dataset": "wilt",
+  "seed": 1,
+  "card_status": "CONFIRMED",
+  "card_sha256": "6df18f1f15d06f0744b9b977b02ad359186505f004051acdc40e0a7e40d81abd",
+  "rows": {
+    "train": 1000,
+    "mining": 500,
+    "validation": 500
+  },
+  "transaction_columns": [
+    "GLCM_Pan",
+    "Mean_G",
+    "Mean_R",
+    "Mean_NIR",
+    "SD_Plan",
+    "class"
+  ],
+  "near_constant_excluded": {},
+  "vocabulary_size": 27,
+  "counts": {
+    "candidates": 121,
+    "validated": 96,
+    "hard": 2,
+    "soft": 94,
+    "soft_after_duplicate_removal": 87,
+    "target": 52,
+    "heldout": 35,
+    "forbidden": 8
+  },
+  "consequent_columns": {
+    "target": {
+      "Mean_G": 36,
+      "Mean_NIR": 16
+    },
+    "heldout": {
+      "Mean_R": 35
+    }
+  },
+  "soft_target_range": [
+    0.45,
+    0.975609756097561
+  ],
+  "gate1": {
+    "count": 76,
+    "min_rules": 20,
+    "target_range": [
+      0.6,
+      0.97
+    ],
+    "passes": true
+  },
+  "settings": {
+    "itemizer": {
+      "n_bins": 5,
+      "point_mass_share": 0.2,
+      "near_constant_share": 0.99
+    },
+    "mining": {
+      "min_support": 0.02,
+      "max_lhs": 2,
+      "min_conf": 0.5,
+      "min_lift": 1.2,
+      "min_improvement": 0.02,
+      "explore_alpha": 0.05
+    },
+    "validation": {
+      "alpha": 0.05,
+      "method": "holm"
+    },
+    "groups": {
+      "hard_threshold": 0.98,
+      "max_jaccard": 0.8,
+      "frac_target": 0.6
+    },
+    "forbidden": {
+      "min_expected": 5.0,
+      "alpha": 0.05
+    },
+    "gate1": {
+      "min_rules": 20,
+      "target_range": [
+        0.6,
+        0.97
+      ]
+    },
+    "metrics": {
+      "soft_max": 0.97,
+      "high_min": 0.7,
+      "hardening_threshold": 0.99
+    },
+    "rake": {
+      "iters": 200,
+      "tol": 0.0001
+    }
+  }
+}

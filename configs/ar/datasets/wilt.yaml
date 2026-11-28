@@ -1,12 +1,16 @@
-# Dataset card: wilt -- PIPELINE CHECK ONLY (datasets.md §2.6, §3).
+# Dataset card: wilt -- Wilt (Johnson et al., International Journal of Remote Sensing 34(20), 2013;
+# UCI id 285, OpenML 40983). One of the ReTabSyn paper's ten benchmarks (Table 1: 4,839 rows,
+# 5 numeric, 1 categorical). The file is the paper's own copy, csv/example/wilt.csv from its public
+# repository. Its labels look swapped relative to UCI (UCI has 261 diseased trees; this file has 261
+# "all other land cover"); the file is used as the paper used it.
+# Small: the pool is 3,871 rows and the test split 968, so it has the 1,000-row arm only. All five
+# features are numeric, so every rule item is a bin.
 #
-# DRAFT: a DRAFT card may be used only for profiling and smoke tests (§13 G10).
-# wilt is never a study result and gets no prereg tag. All five features are
-# numeric, so every item is a bin and the test split is small (968 rows).
+# CONFIRMED (2026-11-24), role study: until now this card was a DRAFT pipeline check (datasets.md
+# §2.6); the user asked to run the ReTabSyn paper's datasets ("yes run GO !"), wilt among them.
 name: wilt
-role: pipeline-check
-status: DRAFT
-
+role: study
+status: CONFIRMED
 source:
   files:
     - path: csv/example/wilt.csv
@@ -15,22 +19,17 @@ source:
     header: 0
   na_values: []
   value_fixes: []
-
 columns: [GLCM_Pan, Mean_G, Mean_R, Mean_NIR, SD_Plan, class]
-
 types:
   numeric: [GLCM_Pan, Mean_G, Mean_R, Mean_NIR, SD_Plan]
   categorical: [class]
-
 target_type: binary
-positive_class: "all other land cover"     # the labels look swapped relative to UCI; irrelevant here
+positive_class: "all other land cover"     # the minority class (261 rows), as for the other datasets
 target_classes: null
 drop_columns: []
 transaction_exclude: []
 text_codes: []
-
 split: {test_size: 0.2, random_state: 42, n_train: 1000}
-
 expected:
   raw_rows: 4839
   rows_with_na: 0

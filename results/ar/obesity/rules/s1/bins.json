@@ -1,0 +1,156 @@
+{
+  "numeric_columns": [
+    "Age",
+    "Height",
+    "Weight",
+    "FCVC",
+    "NCP",
+    "CH2O",
+    "FAF",
+    "TUE"
+  ],
+  "transaction_exclude": [],
+  "near_constant_excluded": {},
+  "columns": [
+    "Gender",
+    "Age",
+    "Height",
+    "Weight",
+    "family_history_with_overweight",
+    "FAVC",
+    "FCVC",
+    "NCP",
+    "CAEC",
+    "SMOKE",
+    "CH2O",
+    "SCC",
+    "FAF",
+    "TUE",
+    "CALC",
+    "MTRANS",
+    "NObeyesdad"
+  ],
+  "settings": {
+    "n_bins": 5,
+    "point_mass_share": 0.2,
+    "near_constant_share": 0.99
+  },
+  "bins": {
+    "Age": {
+      "mode": null,
+      "inner_edges": [
+        19.346887199999998,
+        21.5036542,
+        24.0,
+        28.609754200000005
+      ],
+      "labels": [
+        "Age=<19.3469",
+        "Age=[19.3469,21.5037)",
+        "Age=[21.5037,24)",
+        "Age=[24,28.6098)",
+        "Age=>=28.6098"
+      ]
+    },
+    "Height": {
+      "mode": null,
+      "inner_edges": [
+        1.6110464,
+        1.6622874,
+        1.7213684000000002,
+        1.78
+      ],
+      "labels": [
+        "Height=<1.61105",
+        "Height=[1.61105,1.66229)",
+        "Height=[1.66229,1.72137)",
+        "Height=[1.72137,1.78)",
+        "Height=>=1.78"
+      ]
+    },
+    "Weight": {
+      "mode": null,
+      "inner_edges": [
+        62.0,
+        79.09731260000001,
+        90.0,
+        111.7398594
+      ],
+      "labels": [
+        "Weight=<62",
+        "Weight=[62,79.0973)",
+        "Weight=[79.0973,90)",
+        "Weight=[90,111.74)",
+        "Weight=>=111.74"
+      ]
+    },
+    "FCVC": {
+      "mode": 3.0,
+      "inner_edges": [
+        2.0,
+        2.4837230000000003
+      ],
+      "labels": [
+        "FCVC=<2",
+        "FCVC=[2,2.48372)",
+        "FCVC=>=2.48372"
+      ]
+    },
+    "NCP": {
+      "mode": 3.0,
+      "inner_edges": [
+        1.015488,
+        2.122545,
+        2.9948
+      ],
+      "labels": [
+        "NCP=<1.01549",
+        "NCP=[1.01549,2.12255)",
+        "NCP=[2.12255,2.9948)",
+        "NCP=>=2.9948"
+      ]
+    },
+    "CH2O": {
+      "mode": 2.0,
+      "inner_edges": [
+        1.30491,
+        2.041462,
+        2.638164
+      ],
+      "labels": [
+        "CH2O=<1.30491",
+        "CH2O=[1.30491,2.04146)",
+        "CH2O=[2.04146,2.63816)",
+        "CH2O=>=2.63816"
+      ]
+    },
+    "FAF": {
+      "mode": 0.0,
+      "inner_edges": [
+        0.68155,
+        1.0,
+        1.9109542499999999
+      ],
+      "labels": [
+        "FAF=<0.68155",
+        "FAF=[0.68155,1)",
+        "FAF=[1,1.91095)",
+        "FAF=>=1.91095"
+      ]
+    },
+    "TUE": {
+      "mode": 0.0,
+      "inner_edges": [
+        0.4918595,
+        0.9123475,
+        1.0
+      ],
+      "labels": [
+        "TUE=<0.49186",
+        "TUE=[0.49186,0.912347)",
+        "TUE=[0.912347,1)",
+        "TUE=>=1"
+      ]
+    }
+  }
+}

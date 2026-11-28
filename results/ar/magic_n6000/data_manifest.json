@@ -1,0 +1,199 @@
+{
+  "dataset": "magic_n6000",
+  "card_sha256": "4783a667c8e5f2cca3acc8cbd087cafc245e95a7efea3270e2410baf8b1d23b7",
+  "card_status": "CONFIRMED",
+  "git": {
+    "commit": "cb61cc0c03535e5a51abf931ff475198e9206af7",
+    "dirty": true,
+    "branch": "exp/ar-v2"
+  },
+  "command": [
+    "/home/student/2023/es23btech11010/.conda/envs/retabsyn_ar/bin/python",
+    "/u/student/2023/es23btech11010/ReTabSyn/assoc/prepare_data.py",
+    "--dataset",
+    "magic_n6000"
+  ],
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "smoke": false,
+    "card": "/u/student/2023/es23btech11010/ReTabSyn/configs/ar/datasets/magic_n6000.yaml",
+    "split": {
+      "test_size": 0.2,
+      "random_state": 42,
+      "n_train": 6000,
+      "n_aug": 0
+    },
+    "verify_sha256": true
+  },
+  "inputs": {
+    "datasets/magic/data/magic.zip": "252e0a78333c108d0ea54537b61154aa781e95a15675e65ddf9b76993617191d"
+  },
+  "env_lock_sha256": "a5a42cb62820e3cb5b910b45bac72dde8e4d39ab81ae1506a904039aeef9b672",
+  "versions": {
+    "python": "3.10.21",
+    "platform": "Linux-5.15.0-203-generic-x86_64-with-glibc2.35",
+    "torch": "2.6.0+cu118",
+    "transformers": "4.48.0",
+    "trl": "0.13.0",
+    "be-great": "0.0.9",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  },
+  "slurm": {
+    "job_id": null,
+    "array_task_id": null,
+    "node": "slurm-login00",
+    "gpu": null
+  },
+  "seeds": {
+    "seed_all": {
+      "python": 0,
+      "pythonhashseed": 0,
+      "numpy": 0,
+      "torch": 0
+    },
+    "data_seeds": [
+      0,
+      1,
+      2
+    ],
+    "split_random_state": 42
+  },
+  "started": "2026-11-24T12:39:27+0530",
+  "finished": "2026-11-24T12:39:31+0530",
+  "duration_s": 3.987,
+  "outputs": [
+    {
+      "path": "runs/magic_n6000/data/clean.csv",
+      "sha256": "7d56cb4cf7967eeaff294c9fc7bba9cdf52ba5658b23644004a66959c493e0d4",
+      "rows": 19020,
+      "bytes": 1560817
+    },
+    {
+      "path": "runs/magic_n6000/data/test.csv",
+      "sha256": "65614a9b8b74fe345ee1f124b855aca8f0d925883e18894a4071259322878eea",
+      "rows": 3804,
+      "bytes": 312183
+    },
+    {
+      "path": "runs/magic_n6000/data/s0/magic_n6000_n6000_s0.csv",
+      "sha256": "56d1ef14cd173ae62fb80dab639d0e7fe53096d86503146b9941f7875f6906d8",
+      "rows": 6000,
+      "bytes": 528584
+    },
+    {
+      "path": "runs/magic_n6000/data/s0/mine_idx.json",
+      "sha256": "c2e92fb3e1eedb801c0bb5c3ea15bee065400eac559a85081d9896f358ba9a98",
+      "rows": 3000,
+      "bytes": 23441
+    },
+    {
+      "path": "runs/magic_n6000/data/s0/val_idx.json",
+      "sha256": "39777c1d9707b64e89e9d7a5ff4161268a083ee9c15e5894ce04f7afa04194c7",
+      "rows": 3000,
+      "bytes": 23455
+    },
+    {
+      "path": "runs/magic_n6000/data/s1/magic_n6000_n6000_s1.csv",
+      "sha256": "06b3f8c69d03f92499e5f305cc15298ffa327298b3ce8863019fa465f319c331",
+      "rows": 6000,
+      "bytes": 528283
+    },
+    {
+      "path": "runs/magic_n6000/data/s1/mine_idx.json",
+      "sha256": "690ca69b9f27292fe312d55ed47517f7a5df7a137d1aa6b4abca672b5e21f45f",
+      "rows": 3000,
+      "bytes": 23451
+    },
+    {
+      "path": "runs/magic_n6000/data/s1/val_idx.json",
+      "sha256": "1cda105398ff91a8cde2a3c342027c3ac8fec4f5026f23f9a4fe402bdbfbf89b",
+      "rows": 3000,
+      "bytes": 23445
+    },
+    {
+      "path": "runs/magic_n6000/data/s2/magic_n6000_n6000_s2.csv",
+      "sha256": "c8ab4164bd1c9cb322f86fd462657ed3cc119c4b284f6b96e44d76339cf4d5d8",
+      "rows": 6000,
+      "bytes": 528686
+    },
+    {
+      "path": "runs/magic_n6000/data/s2/mine_idx.json",
+      "sha256": "15ac646e62090407ca2e83d779577a4a17d7e9b43a18b9fe3d21087ea483776b",
+      "rows": 3000,
+      "bytes": 23493
+    },
+    {
+      "path": "runs/magic_n6000/data/s2/val_idx.json",
+      "sha256": "826ed30a312d5afc2a873c468661ff2e0145c98f8573d6636a493c95d241d195",
+      "rows": 3000,
+      "bytes": 23403
+    }
+  ],
+  "data": {
+    "counts": {
+      "raw_rows": 19020,
+      "rows_with_na": 0,
+      "rows_dropped_by_target_classes": 0,
+      "clean_rows": 19020,
+      "class_counts": {
+        "gamma": 12332,
+        "hadron": 6688
+      },
+      "pool_rows": 15216,
+      "test_rows": 3804
+    },
+    "per_seed": {
+      "0": {
+        "train_rows": 6000,
+        "mining_rows": 3000,
+        "validation_rows": 3000,
+        "train_file": "s0/magic_n6000_n6000_s0.csv"
+      },
+      "1": {
+        "train_rows": 6000,
+        "mining_rows": 3000,
+        "validation_rows": 3000,
+        "train_file": "s1/magic_n6000_n6000_s1.csv"
+      },
+      "2": {
+        "train_rows": 6000,
+        "mining_rows": 3000,
+        "validation_rows": 3000,
+        "train_file": "s2/magic_n6000_n6000_s2.csv"
+      }
+    },
+    "columns": [
+      "fLength",
+      "fWidth",
+      "fSize",
+      "fConc",
+      "fConc1",
+      "fAsym",
+      "fM3Long",
+      "fM3Trans",
+      "fAlpha",
+      "fDist",
+      "class"
+    ],
+    "dtypes": {
+      "fLength": "float64",
+      "fWidth": "float64",
+      "fSize": "float64",
+      "fConc": "float64",
+      "fConc1": "float64",
+      "fAsym": "float64",
+      "fM3Long": "float64",
+      "fM3Trans": "float64",
+      "fAlpha": "float64",
+      "fDist": "float64",
+      "class": "object"
+    },
+    "label": "ACTUAL (data preparation)"
+  }
+}
