@@ -18,6 +18,7 @@ AR_DRY=0
 AR_EXPLORATORY=0
 AR_C_SELECTION=""
 AR_C_VARIANTS=()
+AR_ABC_ONLY=0
 
 ar_pipeline_usage() {
   cat >&2 <<USAGE
@@ -35,6 +36,8 @@ usage: ${1} --dataset <name> [--seeds 0 1 2] [--smoke] [--dry-run] [--explorator
   --c-variant     Phase 2 only, repeatable: NAME=CONFIG, a C variant C_<name>
                   trained with that Phase-2 config beside C, sampled and scored
                   the same way (e.g. C_top20=configs/ar/phase2_top20.yaml)
+  --abc-only      Phase 2 only: the pools, C and every --c-variant, each sampled and
+                  scored; no lever check, no D1-D3, no go/no-go (the user, 2026-11-28)
 USAGE
 }
 
@@ -58,6 +61,7 @@ ar_pipeline_parse() {
           echo "--c-variant needs C_<name>=<phase-2 config>, got '${2:-}'" >&2; exit 2
         fi
         AR_C_VARIANTS+=("${2}"); shift 2 ;;
+      --abc-only) AR_ABC_ONLY=1; shift ;;
       -h|--help) ar_pipeline_usage "${who}"; exit 0 ;;
       *) echo "unknown argument: ${1}" >&2; ar_pipeline_usage "${who}"; exit 2 ;;
     esac

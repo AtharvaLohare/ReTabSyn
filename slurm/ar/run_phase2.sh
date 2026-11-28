@@ -43,6 +43,12 @@ fi
 POOL="$(ar_pipeline_submit pool pool.sbatch "${AR_TIME_POOL}" - "${AR_ARRAY}" \
   "${AR_DATASET}" auto - "${AR_POOL_ROWS}" "${AR_SHORT_ARGS[@]}" "${AR_SMOKE_ARGS[@]}")"
 
+# --abc-only (the user, 2026-11-28): steps 2, 3 and 7 are not submitted; C waits
+# for the pools alone and is scored on its own, like a C variant.
+if [ "${AR_ABC_ONLY}" -eq 1 ]; then
+  echo "abc-only:   no lever check, no D1-D3, no go/no-go" >&2
+  LEVER="${POOL}"
+else
 # 2. the lever check (§10.1). It runs first and stops the chain if it escalates.
 LEVER="$(ar_pipeline_submit lever lever.sbatch "${AR_TIME_LEVER}" "${POOL}" - \
   "${AR_DATASET}" "${AR_SEEDS_CSV}" - "${AR_CONFIG_ARGS[@]}" "${AR_SMOKE_ARGS[@]}")"
@@ -50,6 +56,7 @@ LEVER="$(ar_pipeline_submit lever lever.sbatch "${AR_TIME_LEVER}" "${POOL}" - \
 # 3. D1, D2 and D3 for every seed (§10.3-§10.5, CPU).
 D123="$(ar_pipeline_submit d123 d123.sbatch "${AR_TIME_D123}" "${LEVER}" - \
   "${AR_DATASET}" "${AR_SEEDS_CSV}" - "${AR_CONFIG_ARGS[@]}" "${AR_SMOKE_ARGS[@]}")"
+fi
 
 # 4. the tuning grid, on the tuning seed only (§10.7, S74). --c-selection skips
 #    it and hands C an existing selection instead (user, 2026-11-02).
@@ -109,7 +116,8 @@ done
 # 6. C's two tables per seed, then scoring for that seed (§10.6 step 4, §7).
 SCORE_IDS=()
 for seed in "${AR_SEED_ARGS[@]}"; do
-  SEED_SAMPLES=("${D123}")
+  SEED_SAMPLES=()
+  if [ "${AR_ABC_ONLY}" -eq 0 ]; then SEED_SAMPLES=("${D123}"); fi
   for setting in model default; do
     id="$(ar_pipeline_submit "sample_C_${setting}_s${seed}" sample.sbatch \
       "${AR_TIME_SAMPLE}" "${TRAIN_C}" - \
@@ -117,11 +125,23 @@ for seed in "${AR_SEED_ARGS[@]}"; do
       "${AR_SHORT_ARGS[@]}" "${AR_SMOKE_ARGS[@]}")"
     SEED_SAMPLES+=("${id}")
   done
-  id="$(ar_pipeline_submit "score2_s${seed}" score.sbatch "${AR_TIME_SCORE}" \
-    "$(ar_pipeline_join "${SEED_SAMPLES[@]}")" - \
-    "${AR_DATASET}" "${seed}" - 2 "${AR_SMOKE_ARGS[@]}")"
+  if [ "${AR_ABC_ONLY}" -eq 1 ]; then
+    # C's two tables alone: score.sbatch's C-variant branch with stage C.
+    id="$(ar_pipeline_submit "score_C_s${seed}" score.sbatch "${AR_TIME_SCORE}" \
+      "$(ar_pipeline_join "${SEED_SAMPLES[@]}")" - \
+      "${AR_DATASET}" "${seed}" - C "${AR_SMOKE_ARGS[@]}")"
+  else
+    id="$(ar_pipeline_submit "score2_s${seed}" score.sbatch "${AR_TIME_SCORE}" \
+      "$(ar_pipeline_join "${SEED_SAMPLES[@]}")" - \
+      "${AR_DATASET}" "${seed}" - 2 "${AR_SMOKE_ARGS[@]}")"
+  fi
   SCORE_IDS+=("${id}")
 done
+
+if [ "${AR_ABC_ONLY}" -eq 1 ]; then
+  ar_pipeline_finish 2 "$(ar_pipeline_join "${SCORE_IDS[@]}")"
+  exit 0
+fi
 
 # 7. the go/no-go (§11). It re-scores every table itself and then stops.
 GONOGO="$(ar_pipeline_submit gonogo gonogo.sbatch "${AR_TIME_GONOGO}" \

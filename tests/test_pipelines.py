@@ -146,6 +146,21 @@ def test_phase2_pipeline_submits_the_whole_matrix():
     assert text.index("lever.sbatch") < text.index("tune.sbatch") < text.index("train_C.sbatch")
 
 
+def test_phase2_abc_only_leaves_out_lever_d_and_gonogo():
+    """--abc-only (the user, 2026-11-28): pools, C and the C variants only."""
+    assert "--abc-only) AR_ABC_ONLY=1" in (JOB_DIR / "pipeline.sh").read_text()
+    text = (JOB_DIR / "run_phase2.sh").read_text()
+    guard = text.index('if [ "${AR_ABC_ONLY}" -eq 1 ]; then')
+    else_ = text.index("else", guard)
+    fi = text.index("\nfi\n", guard)
+    # lever and D1-D3 are submitted only in the else branch of the guard
+    assert else_ < text.index("lever.sbatch") < text.index("d123.sbatch") < fi
+    # C's own score replaces score2, and the chain ends before the go/no-go
+    assert '"score_C_s${seed}"' in text and "- C " in text
+    stop = text.index("exit 0")
+    assert text.index("train_C.sbatch") < stop < text.index("gonogo.sbatch")
+
+
 # ------------------------------------------------------------- time limits
 def test_time_limits_are_wall_clock_strings():
     for job in plan.JOB_MINUTES:
