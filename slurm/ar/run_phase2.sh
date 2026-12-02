@@ -40,7 +40,8 @@ if [ "${AR_DRY}" -eq 1 ]; then
 fi
 
 # 1. the pools: rows from B in the model setting, one GPU task per seed (§10.2).
-POOL="$(ar_pipeline_submit pool pool.sbatch "${AR_TIME_POOL}" - "${AR_ARRAY}" \
+#    --after <id>: they wait for that job first (e.g. Phase 1's train_B array).
+POOL="$(ar_pipeline_submit pool pool.sbatch "${AR_TIME_POOL}" "${AR_AFTER}" "${AR_ARRAY}" \
   "${AR_DATASET}" auto - "${AR_POOL_ROWS}" "${AR_SHORT_ARGS[@]}" "${AR_SMOKE_ARGS[@]}")"
 
 # --abc-only (the user, 2026-11-28): steps 2, 3 and 7 are not submitted; C waits

@@ -161,6 +161,15 @@ def test_phase2_abc_only_leaves_out_lever_d_and_gonogo():
     assert text.index("train_C.sbatch") < stop < text.index("gonogo.sbatch")
 
 
+def test_phase2_after_defaults_to_no_dependency():
+    """--after (2026-12-03) only adds a dependency to the pools; absent, nothing changes."""
+    helper = (JOB_DIR / "pipeline.sh").read_text()
+    assert 'AR_AFTER="-"' in helper and 'AR_AFTER="${2}"' in helper
+    text = (JOB_DIR / "run_phase2.sh").read_text()
+    assert 'pool.sbatch "${AR_TIME_POOL}" "${AR_AFTER}"' in text
+    assert text.count("AR_AFTER") == 1, "only the pools wait for --after"
+
+
 # ------------------------------------------------------------- time limits
 def test_time_limits_are_wall_clock_strings():
     for job in plan.JOB_MINUTES:

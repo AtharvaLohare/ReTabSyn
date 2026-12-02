@@ -19,6 +19,7 @@ AR_EXPLORATORY=0
 AR_C_SELECTION=""
 AR_C_VARIANTS=()
 AR_ABC_ONLY=0
+AR_AFTER="-"
 
 ar_pipeline_usage() {
   cat >&2 <<USAGE
@@ -38,6 +39,9 @@ usage: ${1} --dataset <name> [--seeds 0 1 2] [--smoke] [--dry-run] [--explorator
                   the same way (e.g. C_top20=configs/ar/phase2_top20.yaml)
   --abc-only      Phase 2 only: the pools, C and every --c-variant, each sampled and
                   scored; no lever check, no D1-D3, no go/no-go (the user, 2026-11-28)
+  --after         Phase 2 only: a SLURM job id (e.g. Phase 1's train_B array) the
+                  pools wait for with afterok, so Phase 2 can be queued before
+                  Phase 1 has finished (2026-12-03)
 USAGE
 }
 
@@ -62,6 +66,11 @@ ar_pipeline_parse() {
         fi
         AR_C_VARIANTS+=("${2}"); shift 2 ;;
       --abc-only) AR_ABC_ONLY=1; shift ;;
+      --after)
+        if [[ ! "${2:-}" =~ ^[0-9]+(:[0-9]+)*$ ]]; then
+          echo "--after needs a job id (or ids joined by ':'), got '${2:-}'" >&2; exit 2
+        fi
+        AR_AFTER="${2}"; shift 2 ;;
       -h|--help) ar_pipeline_usage "${who}"; exit 0 ;;
       *) echo "unknown argument: ${1}" >&2; ar_pipeline_usage "${who}"; exit 2 ;;
     esac
