@@ -1,0 +1,320 @@
+setting,stage,label,seed,metric,value
+bean,Real,floor_and_real,0,target_wMAE,0.04401645890810434
+bean,Real,floor_and_real,0,heldout_wMAE,0.04804490058262724
+bean,Real,floor_and_real,0,primary_utility,0.9819034976149043
+bean,Real,floor_and_real,1,target_wMAE,0.049612734776851956
+bean,Real,floor_and_real,1,heldout_wMAE,0.050886257059168466
+bean,Real,floor_and_real,1,primary_utility,0.9826993126381841
+bean,Real,floor_and_real,2,target_wMAE,0.0452818911480041
+bean,Real,floor_and_real,2,heldout_wMAE,0.042867817944209484
+bean,Real,floor_and_real,2,primary_utility,0.9818651027170645
+bean,GReaT (A),A_model,0,target_wMAE,0.08358046225634506
+bean,GReaT (A),A_model,0,heldout_wMAE,0.13833613174156278
+bean,GReaT (A),A_model,0,primary_utility,0.9783187967207456
+bean,GReaT (A),A_model,0,parse_failure_rate,0.14449482419368637
+bean,GReaT (A),A_model,1,target_wMAE,0.11172330303161002
+bean,GReaT (A),A_model,1,heldout_wMAE,0.093437230676229
+bean,GReaT (A),A_model,1,primary_utility,0.9778189408748309
+bean,GReaT (A),A_model,1,parse_failure_rate,0.16359986617597858
+bean,GReaT (A),A_model,2,target_wMAE,0.11241861545247991
+bean,GReaT (A),A_model,2,heldout_wMAE,0.11119843191369588
+bean,GReaT (A),A_model,2,primary_utility,0.9771081652694971
+bean,GReaT (A),A_model,2,parse_failure_rate,0.15888636554798552
+bean,ReTabSyn (B),B_model,0,target_wMAE,0.17984899573275198
+bean,ReTabSyn (B),B_model,0,heldout_wMAE,0.2177276210948441
+bean,ReTabSyn (B),B_model,0,primary_utility,0.9569457648039111
+bean,ReTabSyn (B),B_model,0,parse_failure_rate,0.9493962978331495
+bean,ReTabSyn (B),B_model,1,target_wMAE,0.2292401687230243
+bean,ReTabSyn (B),B_model,1,heldout_wMAE,0.20382330322465872
+bean,ReTabSyn (B),B_model,1,primary_utility,0.9611625474838541
+bean,ReTabSyn (B),B_model,1,parse_failure_rate,0.9797191096689145
+bean,ReTabSyn (B),B_model,2,target_wMAE,0.1826920336215933
+bean,ReTabSyn (B),B_model,2,heldout_wMAE,0.19888444074634928
+bean,ReTabSyn (B),B_model,2,primary_utility,0.9654249503109411
+bean,ReTabSyn (B),B_model,2,parse_failure_rate,0.9434321950005374
+churn,Real,floor_and_real,0,target_wMAE,0.03251618325263087
+churn,Real,floor_and_real,0,heldout_wMAE,0.07824885553598916
+churn,Real,floor_and_real,0,primary_utility,0.7681484061560692
+churn,Real,floor_and_real,1,target_wMAE,0.0512898857194308
+churn,Real,floor_and_real,1,heldout_wMAE,0.06722262197445897
+churn,Real,floor_and_real,1,primary_utility,0.7674534618212779
+churn,Real,floor_and_real,2,target_wMAE,0.03367073291856607
+churn,Real,floor_and_real,2,heldout_wMAE,0.1192427800990492
+churn,Real,floor_and_real,2,primary_utility,0.77334146058284
+churn,GReaT (A),A_model,0,target_wMAE,0.02700578697061679
+churn,GReaT (A),A_model,0,heldout_wMAE,0.05174507540500253
+churn,GReaT (A),A_model,0,primary_utility,0.7563061005972883
+churn,GReaT (A),A_model,0,parse_failure_rate,0.02056807051909892
+churn,GReaT (A),A_model,1,target_wMAE,0.05790141169314837
+churn,GReaT (A),A_model,1,heldout_wMAE,0.06322646984651503
+churn,GReaT (A),A_model,1,primary_utility,0.767529961169808
+churn,GReaT (A),A_model,1,parse_failure_rate,0.028088249586937505
+churn,GReaT (A),A_model,2,target_wMAE,0.03009921969185918
+churn,GReaT (A),A_model,2,heldout_wMAE,0.038896872868545325
+churn,GReaT (A),A_model,2,primary_utility,0.7615075402814867
+churn,GReaT (A),A_model,2,parse_failure_rate,0.025626035272337522
+churn,ReTabSyn (B),B_model,0,target_wMAE,0.1376547927722553
+churn,ReTabSyn (B),B_model,0,heldout_wMAE,0.2674378379429097
+churn,ReTabSyn (B),B_model,0,primary_utility,0.718125185443193
+churn,ReTabSyn (B),B_model,0,parse_failure_rate,0.06410856340664482
+churn,ReTabSyn (B),B_model,1,target_wMAE,0.2587267165643459
+churn,ReTabSyn (B),B_model,1,heldout_wMAE,0.26848592300371077
+churn,ReTabSyn (B),B_model,1,primary_utility,0.712767134951043
+churn,ReTabSyn (B),B_model,1,parse_failure_rate,0.045437189767086675
+churn,ReTabSyn (B),B_model,2,target_wMAE,0.25158481915172676
+churn,ReTabSyn (B),B_model,2,heldout_wMAE,0.12224897512723687
+churn,ReTabSyn (B),B_model,2,primary_utility,0.7249110517692894
+churn,ReTabSyn (B),B_model,2,parse_failure_rate,0.10514541387024609
+churn_n6000,Real,floor_and_real,0,target_wMAE,0.028665352023654295
+churn_n6000,Real,floor_and_real,0,heldout_wMAE,0.0265919652429096
+churn_n6000,Real,floor_and_real,0,primary_utility,0.7855986428783363
+churn_n6000,Real,floor_and_real,1,target_wMAE,0.02671958767276448
+churn_n6000,Real,floor_and_real,1,heldout_wMAE,0.03717109700563965
+churn_n6000,Real,floor_and_real,1,primary_utility,0.7896381438910174
+churn_n6000,Real,floor_and_real,2,target_wMAE,0.029102076038926387
+churn_n6000,Real,floor_and_real,2,heldout_wMAE,0.040921095824009324
+churn_n6000,Real,floor_and_real,2,primary_utility,0.7881241534115097
+churn_n6000,GReaT (A),A_model,0,target_wMAE,0.03249523007583023
+churn_n6000,GReaT (A),A_model,0,heldout_wMAE,0.061506987268964086
+churn_n6000,GReaT (A),A_model,0,primary_utility,0.7615281809151542
+churn_n6000,GReaT (A),A_model,0,parse_failure_rate,0.022196147452820964
+churn_n6000,GReaT (A),A_model,1,target_wMAE,0.04186401643225704
+churn_n6000,GReaT (A),A_model,1,heldout_wMAE,0.03255979402359696
+churn_n6000,GReaT (A),A_model,1,primary_utility,0.7733440406620483
+churn_n6000,GReaT (A),A_model,1,parse_failure_rate,0.022482893450635387
+churn_n6000,GReaT (A),A_model,2,target_wMAE,0.030830764315271448
+churn_n6000,GReaT (A),A_model,2,heldout_wMAE,0.059057933581257875
+churn_n6000,GReaT (A),A_model,2,primary_utility,0.7673345201697693
+churn_n6000,GReaT (A),A_model,2,parse_failure_rate,0.022960429897410845
+churn_n6000,ReTabSyn (B),B_model,0,target_wMAE,0.170585720796954
+churn_n6000,ReTabSyn (B),B_model,0,heldout_wMAE,0.19340683786874346
+churn_n6000,ReTabSyn (B),B_model,0,primary_utility,0.7252278854960847
+churn_n6000,ReTabSyn (B),B_model,0,parse_failure_rate,0.0041824337781318464
+churn_n6000,ReTabSyn (B),B_model,1,target_wMAE,0.19428903588091992
+churn_n6000,ReTabSyn (B),B_model,1,heldout_wMAE,0.21780705171228534
+churn_n6000,ReTabSyn (B),B_model,1,primary_utility,0.7061665183121123
+churn_n6000,ReTabSyn (B),B_model,1,parse_failure_rate,0.007247096197756379
+churn_n6000,ReTabSyn (B),B_model,2,target_wMAE,0.19757424035302565
+churn_n6000,ReTabSyn (B),B_model,2,heldout_wMAE,0.18238450440522422
+churn_n6000,ReTabSyn (B),B_model,2,primary_utility,0.7216865977785517
+churn_n6000,ReTabSyn (B),B_model,2,parse_failure_rate,0.006260558481566134
+htru2,Real,floor_and_real,0,target_wMAE,0.04850787335722603
+htru2,Real,floor_and_real,0,heldout_wMAE,0.04389293066641291
+htru2,Real,floor_and_real,0,primary_utility,0.9527879819667048
+htru2,Real,floor_and_real,1,target_wMAE,0.046700353386679896
+htru2,Real,floor_and_real,1,heldout_wMAE,0.04974991326570721
+htru2,Real,floor_and_real,1,primary_utility,0.9528740125993455
+htru2,Real,floor_and_real,2,target_wMAE,0.047533190200625186
+htru2,Real,floor_and_real,2,heldout_wMAE,0.04225394719015099
+htru2,Real,floor_and_real,2,primary_utility,0.9530889298649606
+htru2,GReaT (A),A_model,0,target_wMAE,0.059633135392213606
+htru2,GReaT (A),A_model,0,heldout_wMAE,0.0934352409788749
+htru2,GReaT (A),A_model,0,primary_utility,0.9542046993755133
+htru2,GReaT (A),A_model,0,parse_failure_rate,0.11213708603391637
+htru2,GReaT (A),A_model,1,target_wMAE,0.08133593179613761
+htru2,GReaT (A),A_model,1,heldout_wMAE,0.05267214574269431
+htru2,GReaT (A),A_model,1,primary_utility,0.9572411027597671
+htru2,GReaT (A),A_model,1,parse_failure_rate,0.04997149914497435
+htru2,GReaT (A),A_model,2,target_wMAE,0.05546848044874662
+htru2,GReaT (A),A_model,2,heldout_wMAE,0.08486709325360528
+htru2,GReaT (A),A_model,2,primary_utility,0.9526132123296555
+htru2,GReaT (A),A_model,2,parse_failure_rate,0.10442414472505822
+htru2,ReTabSyn (B),B_model,0,target_wMAE,0.16799204768749804
+htru2,ReTabSyn (B),B_model,0,heldout_wMAE,0.19857969048509394
+htru2,ReTabSyn (B),B_model,0,primary_utility,0.9535095240689812
+htru2,ReTabSyn (B),B_model,0,parse_failure_rate,0.5497320905939034
+htru2,ReTabSyn (B),B_model,1,target_wMAE,0.17220784327583255
+htru2,ReTabSyn (B),B_model,1,heldout_wMAE,0.24680082424374863
+htru2,ReTabSyn (B),B_model,1,primary_utility,0.9464149442218801
+htru2,ReTabSyn (B),B_model,1,parse_failure_rate,0.29976892374483577
+htru2,ReTabSyn (B),B_model,2,target_wMAE,0.17866543942645755
+htru2,ReTabSyn (B),B_model,2,heldout_wMAE,0.1799199509362102
+htru2,ReTabSyn (B),B_model,2,primary_utility,0.947655219175782
+htru2,ReTabSyn (B),B_model,2,parse_failure_rate,0.6260424067910699
+htru2_n6000,Real,floor_and_real,0,target_wMAE,0.024248067231144126
+htru2_n6000,Real,floor_and_real,0,heldout_wMAE,0.022507234871931663
+htru2_n6000,Real,floor_and_real,0,primary_utility,0.9581337502314065
+htru2_n6000,Real,floor_and_real,1,target_wMAE,0.02366274711691534
+htru2_n6000,Real,floor_and_real,1,heldout_wMAE,0.02987174363887872
+htru2_n6000,Real,floor_and_real,1,primary_utility,0.9598346873599014
+htru2_n6000,Real,floor_and_real,2,target_wMAE,0.025734418022560622
+htru2_n6000,Real,floor_and_real,2,heldout_wMAE,0.018934303628357105
+htru2_n6000,Real,floor_and_real,2,primary_utility,0.9596032012317037
+htru2_n6000,GReaT (A),A_model,0,target_wMAE,0.043413515265683086
+htru2_n6000,GReaT (A),A_model,0,heldout_wMAE,0.07719965976743279
+htru2_n6000,GReaT (A),A_model,0,primary_utility,0.9501337776337562
+htru2_n6000,GReaT (A),A_model,0,parse_failure_rate,0.011369253583786456
+htru2_n6000,GReaT (A),A_model,1,target_wMAE,0.07121584612163494
+htru2_n6000,GReaT (A),A_model,1,heldout_wMAE,0.05423129421274209
+htru2_n6000,GReaT (A),A_model,1,primary_utility,0.9531434159322995
+htru2_n6000,GReaT (A),A_model,1,parse_failure_rate,0.011760055341436901
+htru2_n6000,GReaT (A),A_model,2,target_wMAE,0.046162734590627856
+htru2_n6000,GReaT (A),A_model,2,heldout_wMAE,0.09157888862834192
+htru2_n6000,GReaT (A),A_model,2,primary_utility,0.9550579161405257
+htru2_n6000,GReaT (A),A_model,2,parse_failure_rate,0.011857707509881422
+htru2_n6000,ReTabSyn (B),B_model,0,target_wMAE,0.15462066768291494
+htru2_n6000,ReTabSyn (B),B_model,0,heldout_wMAE,0.16331015803197743
+htru2_n6000,ReTabSyn (B),B_model,0,primary_utility,0.9554978672368905
+htru2_n6000,ReTabSyn (B),B_model,0,parse_failure_rate,0.778746376971923
+htru2_n6000,ReTabSyn (B),B_model,1,target_wMAE,0.15787637781147626
+htru2_n6000,ReTabSyn (B),B_model,1,heldout_wMAE,0.17905331259386073
+htru2_n6000,ReTabSyn (B),B_model,1,primary_utility,0.9413420842418327
+htru2_n6000,ReTabSyn (B),B_model,1,parse_failure_rate,0.9011183514451553
+htru2_n6000,ReTabSyn (B),B_model,2,target_wMAE,0.14408083697430216
+htru2_n6000,ReTabSyn (B),B_model,2,heldout_wMAE,0.12719711463417613
+htru2_n6000,ReTabSyn (B),B_model,2,primary_utility,0.9538037010378161
+htru2_n6000,ReTabSyn (B),B_model,2,parse_failure_rate,0.7830990803401007
+magic,Real,floor_and_real,0,target_wMAE,0.04676834898541268
+magic,Real,floor_and_real,0,heldout_wMAE,0.05365948411709912
+magic,Real,floor_and_real,0,primary_utility,0.8436402580171635
+magic,Real,floor_and_real,1,target_wMAE,0.05059979350432263
+magic,Real,floor_and_real,1,heldout_wMAE,0.05207549436987704
+magic,Real,floor_and_real,1,primary_utility,0.8450449503564976
+magic,Real,floor_and_real,2,target_wMAE,0.04394989380780417
+magic,Real,floor_and_real,2,heldout_wMAE,0.045658129705429415
+magic,Real,floor_and_real,2,primary_utility,0.8461908391405344
+magic,GReaT (A),A_model,0,target_wMAE,0.056544304768068564
+magic,GReaT (A),A_model,0,heldout_wMAE,0.0692084428196445
+magic,GReaT (A),A_model,0,primary_utility,0.824511454098916
+magic,GReaT (A),A_model,0,parse_failure_rate,0.19846104520679705
+magic,GReaT (A),A_model,1,target_wMAE,0.05854081926266012
+magic,GReaT (A),A_model,1,heldout_wMAE,0.054296365575728985
+magic,GReaT (A),A_model,1,primary_utility,0.8231879970399406
+magic,GReaT (A),A_model,1,parse_failure_rate,0.11276727885724426
+magic,GReaT (A),A_model,2,target_wMAE,0.04983603165770429
+magic,GReaT (A),A_model,2,heldout_wMAE,0.06609413970778917
+magic,GReaT (A),A_model,2,primary_utility,0.8149934921038199
+magic,GReaT (A),A_model,2,parse_failure_rate,0.18560143334147733
+magic,ReTabSyn (B),B_model,0,target_wMAE,0.12881638581592694
+magic,ReTabSyn (B),B_model,0,heldout_wMAE,0.14156326567353064
+magic,ReTabSyn (B),B_model,0,primary_utility,0.7673816782810686
+magic,ReTabSyn (B),B_model,0,parse_failure_rate,0.04113529580976124
+magic,ReTabSyn (B),B_model,1,target_wMAE,0.11069045165395533
+magic,ReTabSyn (B),B_model,1,heldout_wMAE,0.1057328083178272
+magic,ReTabSyn (B),B_model,1,primary_utility,0.8310936542215125
+magic,ReTabSyn (B),B_model,1,parse_failure_rate,0.027048063825647013
+magic,ReTabSyn (B),B_model,2,target_wMAE,0.1007391924689639
+magic,ReTabSyn (B),B_model,2,heldout_wMAE,0.12257857057113539
+magic,ReTabSyn (B),B_model,2,primary_utility,0.8259693287037037
+magic,ReTabSyn (B),B_model,2,parse_failure_rate,0.023055881203595155
+magic_n6000,Real,floor_and_real,0,target_wMAE,0.027039515230529155
+magic_n6000,Real,floor_and_real,0,heldout_wMAE,0.028815353692040427
+magic_n6000,Real,floor_and_real,0,primary_utility,0.8643525323832107
+magic_n6000,Real,floor_and_real,1,target_wMAE,0.0269808979754537
+magic_n6000,Real,floor_and_real,1,heldout_wMAE,0.029294474775767843
+magic_n6000,Real,floor_and_real,1,primary_utility,0.8597357572348044
+magic_n6000,Real,floor_and_real,2,target_wMAE,0.024727547118159544
+magic_n6000,Real,floor_and_real,2,heldout_wMAE,0.025211320064460228
+magic_n6000,Real,floor_and_real,2,primary_utility,0.8599804964753517
+magic_n6000,GReaT (A),A_model,0,target_wMAE,0.042515218983955515
+magic_n6000,GReaT (A),A_model,0,heldout_wMAE,0.0552194962877682
+magic_n6000,GReaT (A),A_model,0,primary_utility,0.8183483100642018
+magic_n6000,GReaT (A),A_model,0,parse_failure_rate,0.021239111285113046
+magic_n6000,GReaT (A),A_model,1,target_wMAE,0.044019641264813905
+magic_n6000,GReaT (A),A_model,1,heldout_wMAE,0.04364168034481785
+magic_n6000,GReaT (A),A_model,1,primary_utility,0.812004623580462
+magic_n6000,GReaT (A),A_model,1,parse_failure_rate,0.023723518500439324
+magic_n6000,GReaT (A),A_model,2,target_wMAE,0.03810950366035151
+magic_n6000,GReaT (A),A_model,2,heldout_wMAE,0.03832483386091326
+magic_n6000,GReaT (A),A_model,2,primary_utility,0.817189768437863
+magic_n6000,GReaT (A),A_model,2,parse_failure_rate,0.023342123254224044
+magic_n6000,ReTabSyn (B),B_model,0,target_wMAE,0.0847755824971759
+magic_n6000,ReTabSyn (B),B_model,0,heldout_wMAE,0.10123760269012032
+magic_n6000,ReTabSyn (B),B_model,0,primary_utility,0.7765167279648987
+magic_n6000,ReTabSyn (B),B_model,0,parse_failure_rate,0.0403991939353229
+magic_n6000,ReTabSyn (B),B_model,1,target_wMAE,0.08542064362400154
+magic_n6000,ReTabSyn (B),B_model,1,heldout_wMAE,0.06802955494529397
+magic_n6000,ReTabSyn (B),B_model,1,primary_utility,0.809362397567428
+magic_n6000,ReTabSyn (B),B_model,1,parse_failure_rate,0.027804783200466653
+magic_n6000,ReTabSyn (B),B_model,2,target_wMAE,0.0717379648035357
+magic_n6000,ReTabSyn (B),B_model,2,heldout_wMAE,0.09865233380972627
+magic_n6000,ReTabSyn (B),B_model,2,primary_utility,0.8072386860401343
+magic_n6000,ReTabSyn (B),B_model,2,parse_failure_rate,0.022482893450635387
+shoppers,Real,floor_and_real,0,target_wMAE,0.04063815429251708
+shoppers,Real,floor_and_real,0,heldout_wMAE,0.04188156991005988
+shoppers,Real,floor_and_real,0,primary_utility,0.8127058407973747
+shoppers,Real,floor_and_real,1,target_wMAE,0.03902586253002002
+shoppers,Real,floor_and_real,1,heldout_wMAE,0.042560795009212185
+shoppers,Real,floor_and_real,1,primary_utility,0.83082614555522
+shoppers,GReaT (A),A_model,0,target_wMAE,0.06197021255681494
+shoppers,GReaT (A),A_model,0,heldout_wMAE,0.06382293918152163
+shoppers,GReaT (A),A_model,0,primary_utility,0.8063409325463776
+shoppers,GReaT (A),A_model,0,parse_failure_rate,0.08717480602464628
+shoppers,GReaT (A),A_model,1,target_wMAE,0.057837152600050644
+shoppers,GReaT (A),A_model,1,heldout_wMAE,0.0679581274819071
+shoppers,GReaT (A),A_model,1,primary_utility,0.8039719750652673
+shoppers,GReaT (A),A_model,1,parse_failure_rate,0.08265296761764976
+shoppers,ReTabSyn (B),B_model,0,target_wMAE,0.12225504979698423
+shoppers,ReTabSyn (B),B_model,0,heldout_wMAE,0.16479243011801517
+shoppers,ReTabSyn (B),B_model,0,primary_utility,0.802906980186004
+shoppers,ReTabSyn (B),B_model,0,parse_failure_rate,0.6977208149446829
+shoppers,ReTabSyn (B),B_model,1,target_wMAE,0.15691435715007676
+shoppers,ReTabSyn (B),B_model,1,heldout_wMAE,0.13939998406359574
+shoppers,ReTabSyn (B),B_model,1,primary_utility,0.7871318545355521
+shoppers,ReTabSyn (B),B_model,1,parse_failure_rate,0.5116472139473556
+obesity,Real,floor_and_real,0,target_wMAE,0.07220037333207548
+obesity,Real,floor_and_real,0,heldout_wMAE,0.06469735713223658
+obesity,Real,floor_and_real,0,primary_utility,0.962468532792299
+obesity,Real,floor_and_real,1,target_wMAE,0.061570331769264304
+obesity,Real,floor_and_real,1,heldout_wMAE,0.0674187916166862
+obesity,Real,floor_and_real,1,primary_utility,0.9689483857164384
+obesity,Real,floor_and_real,2,target_wMAE,0.0684119896760768
+obesity,Real,floor_and_real,2,heldout_wMAE,0.0862594402131149
+obesity,Real,floor_and_real,2,primary_utility,0.9640540877340901
+obesity,GReaT (A),A_model,0,target_wMAE,0.10121380669547063
+obesity,GReaT (A),A_model,0,heldout_wMAE,0.13331348429404663
+obesity,GReaT (A),A_model,0,primary_utility,0.9256522326471829
+obesity,GReaT (A),A_model,0,parse_failure_rate,0.08700812562768191
+obesity,GReaT (A),A_model,1,target_wMAE,0.09703457544692848
+obesity,GReaT (A),A_model,1,heldout_wMAE,0.10447207305014043
+obesity,GReaT (A),A_model,1,primary_utility,0.9304343343452005
+obesity,GReaT (A),A_model,1,parse_failure_rate,0.07261430028748957
+obesity,GReaT (A),A_model,2,target_wMAE,0.09249579852403629
+obesity,GReaT (A),A_model,2,heldout_wMAE,0.09429379079740226
+obesity,GReaT (A),A_model,2,primary_utility,0.9285719016906174
+obesity,GReaT (A),A_model,2,parse_failure_rate,0.07011344615956853
+obesity,ReTabSyn (B),B_model,0,target_wMAE,0.17497022090028305
+obesity,ReTabSyn (B),B_model,0,heldout_wMAE,0.20121924600084565
+obesity,ReTabSyn (B),B_model,0,primary_utility,0.8705262864986714
+obesity,ReTabSyn (B),B_model,0,parse_failure_rate,0.15340331865899084
+obesity,ReTabSyn (B),B_model,1,target_wMAE,0.1771063629108956
+obesity,ReTabSyn (B),B_model,1,heldout_wMAE,0.2211625788438429
+obesity,ReTabSyn (B),B_model,1,primary_utility,0.7402836577406081
+obesity,ReTabSyn (B),B_model,1,parse_failure_rate,0.20388504099992039
+obesity,ReTabSyn (B),B_model,2,target_wMAE,0.20166513557247645
+obesity,ReTabSyn (B),B_model,2,heldout_wMAE,0.20313982028463343
+obesity,ReTabSyn (B),B_model,2,primary_utility,0.7598918055907942
+obesity,ReTabSyn (B),B_model,2,parse_failure_rate,0.19041450777202074
+wilt,Real,floor_and_real,0,target_wMAE,0.04750266139217098
+wilt,Real,floor_and_real,0,heldout_wMAE,0.06044720909556104
+wilt,Real,floor_and_real,0,primary_utility,0.9250860649603353
+wilt,Real,floor_and_real,1,target_wMAE,0.06451093259363294
+wilt,Real,floor_and_real,1,heldout_wMAE,0.06777915800478772
+wilt,Real,floor_and_real,1,primary_utility,0.9122404687065666
+wilt,Real,floor_and_real,2,target_wMAE,0.0633175560346333
+wilt,Real,floor_and_real,2,heldout_wMAE,0.06238709633257137
+wilt,Real,floor_and_real,2,primary_utility,0.9246744499326449
+wilt,GReaT (A),A_model,0,target_wMAE,0.04798562090671739
+wilt,GReaT (A),A_model,0,heldout_wMAE,0.07173015486832325
+wilt,GReaT (A),A_model,0,primary_utility,0.894530331216456
+wilt,GReaT (A),A_model,0,parse_failure_rate,0.017102417928051897
+wilt,GReaT (A),A_model,1,target_wMAE,0.05679408662021678
+wilt,GReaT (A),A_model,1,heldout_wMAE,0.04899816491255254
+wilt,GReaT (A),A_model,1,primary_utility,0.890154025986985
+wilt,GReaT (A),A_model,1,parse_failure_rate,0.016619136591601927
+wilt,GReaT (A),A_model,2,target_wMAE,0.04320899062364472
+wilt,GReaT (A),A_model,2,heldout_wMAE,0.0643438398904573
+wilt,GReaT (A),A_model,2,primary_utility,0.8798618684114867
+wilt,GReaT (A),A_model,2,parse_failure_rate,0.012735709349392832
+wilt,ReTabSyn (B),B_model,0,target_wMAE,0.13264478483815326
+wilt,ReTabSyn (B),B_model,0,heldout_wMAE,0.10834800928829695
+wilt,ReTabSyn (B),B_model,0,primary_utility,0.7945381715026977
+wilt,ReTabSyn (B),B_model,0,parse_failure_rate,0.10063854663189135
+wilt,ReTabSyn (B),B_model,1,target_wMAE,0.14020908781367056
+wilt,ReTabSyn (B),B_model,1,heldout_wMAE,0.13074612725851528
+wilt,ReTabSyn (B),B_model,1,primary_utility,0.573041175757835
+wilt,ReTabSyn (B),B_model,1,parse_failure_rate,0.061209162598573036
+wilt,ReTabSyn (B),B_model,2,target_wMAE,0.15253642667200024
+wilt,ReTabSyn (B),B_model,2,heldout_wMAE,0.113191885360576
+wilt,ReTabSyn (B),B_model,2,primary_utility,0.745689624450289
+wilt,ReTabSyn (B),B_model,2,parse_failure_rate,0.03502846666023352

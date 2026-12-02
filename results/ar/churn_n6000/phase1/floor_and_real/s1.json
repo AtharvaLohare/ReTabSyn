@@ -1,0 +1,1518 @@
+{
+  "dataset": "churn_n6000",
+  "card_sha256": "bdff1e281d0a7a981f1bbb8010a8d1c653a73c66550d9382168d890fe7535555",
+  "seed": 1,
+  "label": "floor_and_real",
+  "rows": 6000,
+  "test_rows": 2000,
+  "train_rows": 6000,
+  "rules_folder": "/u/student/2023/es23btech11010/ReTabSyn/results/ar/churn_n6000/rules/s1",
+  "association": {
+    "target": {
+      "n_rules_total": 29,
+      "n_rules": 29,
+      "MAE": 0.03603899355109623,
+      "wMAE": 0.02671958767276448,
+      "exaggeration": 0.018393542042438104,
+      "exception_retention": 0.9993868185774193,
+      "hardening_rate": 0.0,
+      "logit_slope": 0.75603363518881,
+      "rules_missing_in_syn": 0,
+      "rules_missing_in_real": 0
+    },
+    "heldout": {
+      "n_rules_total": 53,
+      "n_rules": 53,
+      "MAE": 0.046536072679067834,
+      "wMAE": 0.03717109700563965,
+      "exaggeration": 0.010954712646826925,
+      "exception_retention": 1.0900145942794768,
+      "hardening_rate": 0.0,
+      "logit_slope": 0.6632110294556173,
+      "rules_missing_in_syn": 0,
+      "rules_missing_in_real": 0
+    },
+    "hard": {
+      "n_rules": 0,
+      "note": "no rules in this group for this seed"
+    }
+  },
+  "per_rule": {
+    "target": [
+      {
+        "rule": "{products_number=>=2} -> {balance=0}",
+        "rhs_column": "balance",
+        "target_train": 0.552345343303875,
+        "test": {
+          "nA": 994,
+          "nAb": 541,
+          "conf": 0.5442655935613682,
+          "w": 0.497,
+          "base": 0.349
+        },
+        "table": {
+          "nA": 2942,
+          "nAb": 1625,
+          "conf": 0.552345343303875
+        }
+      },
+      {
+        "rule": "{churn=Yes} -> {active_member=no}",
+        "rhs_column": "active_member",
+        "target_train": 0.6379170056956875,
+        "test": {
+          "nA": 405,
+          "nAb": 264,
+          "conf": 0.6518518518518519,
+          "w": 0.2025,
+          "base": 0.487
+        },
+        "table": {
+          "nA": 1229,
+          "nAb": 784,
+          "conf": 0.6379170056956875
+        }
+      },
+      {
+        "rule": "{churn=Yes} -> {gender=Female}",
+        "rhs_column": "gender",
+        "target_train": 0.5736371033360456,
+        "test": {
+          "nA": 405,
+          "nAb": 228,
+          "conf": 0.562962962962963,
+          "w": 0.2025,
+          "base": 0.4575
+        },
+        "table": {
+          "nA": 1229,
+          "nAb": 705,
+          "conf": 0.5736371033360456
+        }
+      },
+      {
+        "rule": "{country=France, products_number=>=2} -> {balance=0}",
+        "rhs_column": "balance",
+        "target_train": 0.728629579375848,
+        "test": {
+          "nA": 514,
+          "nAb": 372,
+          "conf": 0.7237354085603113,
+          "w": 0.257,
+          "base": 0.349
+        },
+        "table": {
+          "nA": 1474,
+          "nAb": 1074,
+          "conf": 0.728629579375848
+        }
+      },
+      {
+        "rule": "{country=Spain, products_number=>=2} -> {balance=0}",
+        "rhs_column": "balance",
+        "target_train": 0.7193211488250653,
+        "test": {
+          "nA": 235,
+          "nAb": 169,
+          "conf": 0.7191489361702128,
+          "w": 0.1175,
+          "base": 0.349
+        },
+        "table": {
+          "nA": 766,
+          "nAb": 551,
+          "conf": 0.7193211488250653
+        }
+      },
+      {
+        "rule": "{active_member=no, country=Spain} -> {balance=0}",
+        "rhs_column": "balance",
+        "target_train": 0.5244755244755245,
+        "test": {
+          "nA": 239,
+          "nAb": 108,
+          "conf": 0.45188284518828453,
+          "w": 0.1195,
+          "base": 0.349
+        },
+        "table": {
+          "nA": 715,
+          "nAb": 375,
+          "conf": 0.5244755244755245
+        }
+      },
+      {
+        "rule": "{age=>=46, churn=No} -> {active_member=yes}",
+        "rhs_column": "active_member",
+        "target_train": 0.7623906705539358,
+        "test": {
+          "nA": 230,
+          "nAb": 182,
+          "conf": 0.7913043478260869,
+          "w": 0.115,
+          "base": 0.513
+        },
+        "table": {
+          "nA": 686,
+          "nAb": 523,
+          "conf": 0.7623906705539358
+        }
+      },
+      {
+        "rule": "{country=France, tenure=[6,8)} -> {balance=0}",
+        "rhs_column": "balance",
+        "target_train": 0.49842271293375395,
+        "test": {
+          "nA": 200,
+          "nAb": 97,
+          "conf": 0.485,
+          "w": 0.1,
+          "base": 0.349
+        },
+        "table": {
+          "nA": 634,
+          "nAb": 316,
+          "conf": 0.49842271293375395
+        }
+      },
+      {
+        "rule": "{age=<31, products_number=>=2} -> {balance=0}",
+        "rhs_column": "balance",
+        "target_train": 0.6009538950715422,
+        "test": {
+          "nA": 218,
+          "nAb": 126,
+          "conf": 0.5779816513761468,
+          "w": 0.109,
+          "base": 0.349
+        },
+        "table": {
+          "nA": 629,
+          "nAb": 378,
+          "conf": 0.6009538950715422
+        }
+      },
+      {
+        "rule": "{products_number=>=2, tenure=[6,8)} -> {balance=0}",
+        "rhs_column": "balance",
+        "target_train": 0.5815485996705108,
+        "test": {
+          "nA": 192,
+          "nAb": 115,
+          "conf": 0.5989583333333334,
+          "w": 0.096,
+          "base": 0.349
+        },
+        "table": {
+          "nA": 607,
+          "nAb": 353,
+          "conf": 0.5815485996705108
+        }
+      },
+      {
+        "rule": "{credit_score=[567,626), products_number=>=2} -> {balance=0}",
+        "rhs_column": "balance",
+        "target_train": 0.5757071547420965,
+        "test": {
+          "nA": 186,
+          "nAb": 98,
+          "conf": 0.5268817204301075,
+          "w": 0.093,
+          "base": 0.349
+        },
+        "table": {
+          "nA": 601,
+          "nAb": 346,
+          "conf": 0.5757071547420965
+        }
+      },
+      {
+        "rule": "{credit_score=[677,734), products_number=>=2} -> {balance=0}",
+        "rhs_column": "balance",
+        "target_train": 0.5841750841750841,
+        "test": {
+          "nA": 212,
+          "nAb": 120,
+          "conf": 0.5660377358490566,
+          "w": 0.106,
+          "base": 0.349
+        },
+        "table": {
+          "nA": 594,
+          "nAb": 347,
+          "conf": 0.5841750841750841
+        }
+      },
+      {
+        "rule": "{country=France, credit_score=[567,626)} -> {balance=0}",
+        "rhs_column": "balance",
+        "target_train": 0.512998266897747,
+        "test": {
+          "nA": 178,
+          "nAb": 88,
+          "conf": 0.4943820224719101,
+          "w": 0.089,
+          "base": 0.349
+        },
+        "table": {
+          "nA": 577,
+          "nAb": 296,
+          "conf": 0.512998266897747
+        }
+      },
+      {
+        "rule": "{age=>=46, products_number=>=2} -> {active_member=yes}",
+        "rhs_column": "active_member",
+        "target_train": 0.6361904761904762,
+        "test": {
+          "nA": 172,
+          "nAb": 118,
+          "conf": 0.686046511627907,
+          "w": 0.086,
+          "base": 0.513
+        },
+        "table": {
+          "nA": 525,
+          "nAb": 334,
+          "conf": 0.6361904761904762
+        }
+      },
+      {
+        "rule": "{age=[31,35), products_number=>=2} -> {balance=0}",
+        "rhs_column": "balance",
+        "target_train": 0.5817120622568094,
+        "test": {
+          "nA": 177,
+          "nAb": 95,
+          "conf": 0.536723163841808,
+          "w": 0.0885,
+          "base": 0.349
+        },
+        "table": {
+          "nA": 514,
+          "nAb": 299,
+          "conf": 0.5817120622568094
+        }
+      },
+      {
+        "rule": "{churn=Yes, credit_card=no} -> {age=>=46}",
+        "rhs_column": "age",
+        "target_train": 0.5342105263157895,
+        "test": {
+          "nA": 125,
+          "nAb": 51,
+          "conf": 0.408,
+          "w": 0.0625,
+          "base": 0.204
+        },
+        "table": {
+          "nA": 380,
+          "nAb": 203,
+          "conf": 0.5342105263157895
+        }
+      },
+      {
+        "rule": "{products_number=>=2, tenure=<2} -> {balance=0}",
+        "rhs_column": "balance",
+        "target_train": 0.5526315789473685,
+        "test": {
+          "nA": 141,
+          "nAb": 72,
+          "conf": 0.5106382978723404,
+          "w": 0.0705,
+          "base": 0.349
+        },
+        "table": {
+          "nA": 380,
+          "nAb": 210,
+          "conf": 0.5526315789473685
+        }
+      },
+      {
+        "rule": "{churn=Yes, products_number=>=2} -> {gender=Female}",
+        "rhs_column": "gender",
+        "target_train": 0.6310160427807486,
+        "test": {
+          "nA": 135,
+          "nAb": 80,
+          "conf": 0.5925925925925926,
+          "w": 0.0675,
+          "base": 0.4575
+        },
+        "table": {
+          "nA": 374,
+          "nAb": 236,
+          "conf": 0.6310160427807486
+        }
+      },
+      {
+        "rule": "{age=>=46, country=Spain} -> {active_member=yes}",
+        "rhs_column": "active_member",
+        "target_train": 0.6448598130841121,
+        "test": {
+          "nA": 94,
+          "nAb": 58,
+          "conf": 0.6170212765957447,
+          "w": 0.047,
+          "base": 0.513
+        },
+        "table": {
+          "nA": 321,
+          "nAb": 207,
+          "conf": 0.6448598130841121
+        }
+      },
+      {
+        "rule": "{country=Spain, tenure=[2,4)} -> {balance=0}",
+        "rhs_column": "balance",
+        "target_train": 0.512987012987013,
+        "test": {
+          "nA": 104,
+          "nAb": 43,
+          "conf": 0.41346153846153844,
+          "w": 0.052,
+          "base": 0.349
+        },
+        "table": {
+          "nA": 308,
+          "nAb": 158,
+          "conf": 0.512987012987013
+        }
+      },
+      {
+        "rule": "{balance=0, churn=Yes} -> {gender=Female}",
+        "rhs_column": "gender",
+        "target_train": 0.6148648648648649,
+        "test": {
+          "nA": 93,
+          "nAb": 55,
+          "conf": 0.5913978494623656,
+          "w": 0.0465,
+          "base": 0.4575
+        },
+        "table": {
+          "nA": 296,
+          "nAb": 182,
+          "conf": 0.6148648648648649
+        }
+      },
+      {
+        "rule": "{age=<31, country=Spain} -> {balance=0}",
+        "rhs_column": "balance",
+        "target_train": 0.5389830508474577,
+        "test": {
+          "nA": 88,
+          "nAb": 39,
+          "conf": 0.4431818181818182,
+          "w": 0.044,
+          "base": 0.349
+        },
+        "table": {
+          "nA": 295,
+          "nAb": 159,
+          "conf": 0.5389830508474577
+        }
+      },
+      {
+        "rule": "{churn=Yes, credit_score=<567} -> {active_member=no}",
+        "rhs_column": "active_member",
+        "target_train": 0.6619217081850534,
+        "test": {
+          "nA": 97,
+          "nAb": 59,
+          "conf": 0.6082474226804123,
+          "w": 0.0485,
+          "base": 0.487
+        },
+        "table": {
+          "nA": 281,
+          "nAb": 186,
+          "conf": 0.6619217081850534
+        }
+      },
+      {
+        "rule": "{balance=[100212,120393), churn=Yes} -> {age=>=46}",
+        "rhs_column": "age",
+        "target_train": 0.49808429118773945,
+        "test": {
+          "nA": 100,
+          "nAb": 48,
+          "conf": 0.48,
+          "w": 0.05,
+          "base": 0.204
+        },
+        "table": {
+          "nA": 261,
+          "nAb": 130,
+          "conf": 0.49808429118773945
+        }
+      },
+      {
+        "rule": "{churn=Yes, estimated_salary=[119710,159837)} -> {gender=Female}",
+        "rhs_column": "gender",
+        "target_train": 0.6317829457364341,
+        "test": {
+          "nA": 77,
+          "nAb": 46,
+          "conf": 0.5974025974025974,
+          "w": 0.0385,
+          "base": 0.4575
+        },
+        "table": {
+          "nA": 258,
+          "nAb": 163,
+          "conf": 0.6317829457364341
+        }
+      },
+      {
+        "rule": "{balance=>=139826, churn=Yes} -> {active_member=no}",
+        "rhs_column": "active_member",
+        "target_train": 0.6708333333333333,
+        "test": {
+          "nA": 59,
+          "nAb": 39,
+          "conf": 0.6610169491525424,
+          "w": 0.0295,
+          "base": 0.487
+        },
+        "table": {
+          "nA": 240,
+          "nAb": 161,
+          "conf": 0.6708333333333333
+        }
+      },
+      {
+        "rule": "{churn=Yes, credit_score=>=734} -> {age=>=46}",
+        "rhs_column": "age",
+        "target_train": 0.49159663865546216,
+        "test": {
+          "nA": 93,
+          "nAb": 41,
+          "conf": 0.44086021505376344,
+          "w": 0.0465,
+          "base": 0.204
+        },
+        "table": {
+          "nA": 238,
+          "nAb": 117,
+          "conf": 0.49159663865546216
+        }
+      },
+      {
+        "rule": "{churn=Yes, estimated_salary=[79629.3,119710)} -> {age=>=46}",
+        "rhs_column": "age",
+        "target_train": 0.4957627118644068,
+        "test": {
+          "nA": 80,
+          "nAb": 36,
+          "conf": 0.45,
+          "w": 0.04,
+          "base": 0.204
+        },
+        "table": {
+          "nA": 236,
+          "nAb": 117,
+          "conf": 0.4957627118644068
+        }
+      },
+      {
+        "rule": "{churn=Yes, credit_score=[677,734)} -> {gender=Female}",
+        "rhs_column": "gender",
+        "target_train": 0.603448275862069,
+        "test": {
+          "nA": 64,
+          "nAb": 39,
+          "conf": 0.609375,
+          "w": 0.032,
+          "base": 0.4575
+        },
+        "table": {
+          "nA": 232,
+          "nAb": 140,
+          "conf": 0.603448275862069
+        }
+      }
+    ],
+    "heldout": [
+      {
+        "rule": "{balance=0} -> {products_number=>=2}",
+        "rhs_column": "products_number",
+        "target_train": 0.7471264367816092,
+        "test": {
+          "nA": 698,
+          "nAb": 541,
+          "conf": 0.7750716332378224,
+          "w": 0.349,
+          "base": 0.497
+        },
+        "table": {
+          "nA": 2175,
+          "nAb": 1625,
+          "conf": 0.7471264367816092
+        }
+      },
+      {
+        "rule": "{balance=0} -> {country=France}",
+        "rhs_column": "country",
+        "target_train": 0.6565517241379311,
+        "test": {
+          "nA": 698,
+          "nAb": 488,
+          "conf": 0.6991404011461319,
+          "w": 0.349,
+          "base": 0.5065
+        },
+        "table": {
+          "nA": 2175,
+          "nAb": 1428,
+          "conf": 0.6565517241379311
+        }
+      },
+      {
+        "rule": "{churn=Yes} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.6956875508543532,
+        "test": {
+          "nA": 405,
+          "nAb": 270,
+          "conf": 0.6666666666666666,
+          "w": 0.2025,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 1229,
+          "nAb": 855,
+          "conf": 0.6956875508543532
+        }
+      },
+      {
+        "rule": "{balance=>=139826} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.6603970741901777,
+        "test": {
+          "nA": 310,
+          "nAb": 197,
+          "conf": 0.635483870967742,
+          "w": 0.155,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 957,
+          "nAb": 632,
+          "conf": 0.6603970741901777
+        }
+      },
+      {
+        "rule": "{balance=[120393,139826)} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.647489539748954,
+        "test": {
+          "nA": 314,
+          "nAb": 213,
+          "conf": 0.678343949044586,
+          "w": 0.157,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 956,
+          "nAb": 619,
+          "conf": 0.647489539748954
+        }
+      },
+      {
+        "rule": "{balance=[100212,120393)} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.6600418410041841,
+        "test": {
+          "nA": 347,
+          "nAb": 229,
+          "conf": 0.659942363112392,
+          "w": 0.1735,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 956,
+          "nAb": 631,
+          "conf": 0.6600418410041841
+        }
+      },
+      {
+        "rule": "{balance=<100212} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.6548117154811716,
+        "test": {
+          "nA": 331,
+          "nAb": 210,
+          "conf": 0.6344410876132931,
+          "w": 0.1655,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 956,
+          "nAb": 626,
+          "conf": 0.6548117154811716
+        }
+      },
+      {
+        "rule": "{balance=0, country=France} -> {products_number=>=2}",
+        "rhs_column": "products_number",
+        "target_train": 0.7521008403361344,
+        "test": {
+          "nA": 488,
+          "nAb": 372,
+          "conf": 0.7622950819672131,
+          "w": 0.244,
+          "base": 0.497
+        },
+        "table": {
+          "nA": 1428,
+          "nAb": 1074,
+          "conf": 0.7521008403361344
+        }
+      },
+      {
+        "rule": "{active_member=yes, balance=0} -> {products_number=>=2}",
+        "rhs_column": "products_number",
+        "target_train": 0.7624113475177305,
+        "test": {
+          "nA": 357,
+          "nAb": 286,
+          "conf": 0.8011204481792717,
+          "w": 0.1785,
+          "base": 0.497
+        },
+        "table": {
+          "nA": 1128,
+          "nAb": 860,
+          "conf": 0.7624113475177305
+        }
+      },
+      {
+        "rule": "{balance=[100212,120393), credit_card=yes} -> {country=Germany}",
+        "rhs_column": "country",
+        "target_train": 0.48091603053435117,
+        "test": {
+          "nA": 245,
+          "nAb": 102,
+          "conf": 0.4163265306122449,
+          "w": 0.1225,
+          "base": 0.2505
+        },
+        "table": {
+          "nA": 655,
+          "nAb": 315,
+          "conf": 0.48091603053435117
+        }
+      },
+      {
+        "rule": "{balance=<100212, credit_card=yes} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.665648854961832,
+        "test": {
+          "nA": 229,
+          "nAb": 148,
+          "conf": 0.6462882096069869,
+          "w": 0.1145,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 655,
+          "nAb": 436,
+          "conf": 0.665648854961832
+        }
+      },
+      {
+        "rule": "{active_member=no, age=>=46} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.6456400742115028,
+        "test": {
+          "nA": 163,
+          "nAb": 109,
+          "conf": 0.6687116564417178,
+          "w": 0.0815,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 539,
+          "nAb": 348,
+          "conf": 0.6456400742115028
+        }
+      },
+      {
+        "rule": "{churn=Yes, gender=Male} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.7366412213740458,
+        "test": {
+          "nA": 177,
+          "nAb": 122,
+          "conf": 0.6892655367231638,
+          "w": 0.0885,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 524,
+          "nAb": 386,
+          "conf": 0.7366412213740458
+        }
+      },
+      {
+        "rule": "{active_member=yes, balance=[100212,120393)} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.6712598425196851,
+        "test": {
+          "nA": 160,
+          "nAb": 100,
+          "conf": 0.625,
+          "w": 0.08,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 508,
+          "nAb": 341,
+          "conf": 0.6712598425196851
+        }
+      },
+      {
+        "rule": "{age=[35,40), balance=0} -> {products_number=>=2}",
+        "rhs_column": "products_number",
+        "target_train": 0.7672583826429981,
+        "test": {
+          "nA": 166,
+          "nAb": 132,
+          "conf": 0.7951807228915663,
+          "w": 0.083,
+          "base": 0.497
+        },
+        "table": {
+          "nA": 507,
+          "nAb": 389,
+          "conf": 0.7672583826429981
+        }
+      },
+      {
+        "rule": "{balance=<100212, gender=Male} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.6646706586826348,
+        "test": {
+          "nA": 185,
+          "nAb": 119,
+          "conf": 0.6432432432432432,
+          "w": 0.0925,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 501,
+          "nAb": 333,
+          "conf": 0.6646706586826348
+        }
+      },
+      {
+        "rule": "{active_member=no, balance=[120393,139826)} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.6801705756929638,
+        "test": {
+          "nA": 148,
+          "nAb": 100,
+          "conf": 0.6756756756756757,
+          "w": 0.074,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 469,
+          "nAb": 319,
+          "conf": 0.6801705756929638
+        }
+      },
+      {
+        "rule": "{balance=0, tenure=[6,8)} -> {country=France}",
+        "rhs_column": "country",
+        "target_train": 0.6869565217391305,
+        "test": {
+          "nA": 144,
+          "nAb": 97,
+          "conf": 0.6736111111111112,
+          "w": 0.072,
+          "base": 0.5065
+        },
+        "table": {
+          "nA": 460,
+          "nAb": 316,
+          "conf": 0.6869565217391305
+        }
+      },
+      {
+        "rule": "{age=<31, balance=0} -> {products_number=>=2}",
+        "rhs_column": "products_number",
+        "target_train": 0.8307692307692308,
+        "test": {
+          "nA": 148,
+          "nAb": 126,
+          "conf": 0.8513513513513513,
+          "w": 0.074,
+          "base": 0.497
+        },
+        "table": {
+          "nA": 455,
+          "nAb": 378,
+          "conf": 0.8307692307692308
+        }
+      },
+      {
+        "rule": "{active_member=no, balance=[100212,120393)} -> {country=Germany}",
+        "rhs_column": "country",
+        "target_train": 0.4955357142857143,
+        "test": {
+          "nA": 187,
+          "nAb": 76,
+          "conf": 0.40641711229946526,
+          "w": 0.0935,
+          "base": 0.2505
+        },
+        "table": {
+          "nA": 448,
+          "nAb": 222,
+          "conf": 0.4955357142857143
+        }
+      },
+      {
+        "rule": "{balance=0, credit_score=<567} -> {country=France}",
+        "rhs_column": "country",
+        "target_train": 0.6959459459459459,
+        "test": {
+          "nA": 138,
+          "nAb": 97,
+          "conf": 0.7028985507246377,
+          "w": 0.069,
+          "base": 0.5065
+        },
+        "table": {
+          "nA": 444,
+          "nAb": 309,
+          "conf": 0.6959459459459459
+        }
+      },
+      {
+        "rule": "{balance=>=139826, gender=Female} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.6784037558685446,
+        "test": {
+          "nA": 150,
+          "nAb": 94,
+          "conf": 0.6266666666666667,
+          "w": 0.075,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 426,
+          "nAb": 289,
+          "conf": 0.6784037558685446
+        }
+      },
+      {
+        "rule": "{balance=<100212, country=France} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.7322274881516587,
+        "test": {
+          "nA": 138,
+          "nAb": 103,
+          "conf": 0.7463768115942029,
+          "w": 0.069,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 422,
+          "nAb": 309,
+          "conf": 0.7322274881516587
+        }
+      },
+      {
+        "rule": "{balance=>=139826, country=France} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.7398568019093079,
+        "test": {
+          "nA": 132,
+          "nAb": 92,
+          "conf": 0.696969696969697,
+          "w": 0.066,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 419,
+          "nAb": 310,
+          "conf": 0.7398568019093079
+        }
+      },
+      {
+        "rule": "{age=[40,46), balance=0} -> {country=France}",
+        "rhs_column": "country",
+        "target_train": 0.6585365853658537,
+        "test": {
+          "nA": 128,
+          "nAb": 93,
+          "conf": 0.7265625,
+          "w": 0.064,
+          "base": 0.5065
+        },
+        "table": {
+          "nA": 410,
+          "nAb": 270,
+          "conf": 0.6585365853658537
+        }
+      },
+      {
+        "rule": "{balance=0, credit_score=[626,677)} -> {products_number=>=2}",
+        "rhs_column": "products_number",
+        "target_train": 0.7611940298507462,
+        "test": {
+          "nA": 148,
+          "nAb": 118,
+          "conf": 0.7972972972972973,
+          "w": 0.074,
+          "base": 0.497
+        },
+        "table": {
+          "nA": 402,
+          "nAb": 306,
+          "conf": 0.7611940298507462
+        }
+      },
+      {
+        "rule": "{age=[31,35), balance=0} -> {products_number=>=2}",
+        "rhs_column": "products_number",
+        "target_train": 0.791005291005291,
+        "test": {
+          "nA": 123,
+          "nAb": 95,
+          "conf": 0.7723577235772358,
+          "w": 0.0615,
+          "base": 0.497
+        },
+        "table": {
+          "nA": 378,
+          "nAb": 299,
+          "conf": 0.791005291005291
+        }
+      },
+      {
+        "rule": "{age=[31,35), balance=0} -> {country=France}",
+        "rhs_column": "country",
+        "target_train": 0.7063492063492064,
+        "test": {
+          "nA": 123,
+          "nAb": 83,
+          "conf": 0.6747967479674797,
+          "w": 0.0615,
+          "base": 0.5065
+        },
+        "table": {
+          "nA": 378,
+          "nAb": 267,
+          "conf": 0.7063492063492064
+        }
+      },
+      {
+        "rule": "{balance=[120393,139826), country=France} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.7431693989071039,
+        "test": {
+          "nA": 115,
+          "nAb": 84,
+          "conf": 0.7304347826086957,
+          "w": 0.0575,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 366,
+          "nAb": 272,
+          "conf": 0.7431693989071039
+        }
+      },
+      {
+        "rule": "{balance=[100212,120393), country=France} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.7543859649122807,
+        "test": {
+          "nA": 140,
+          "nAb": 104,
+          "conf": 0.7428571428571429,
+          "w": 0.07,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 342,
+          "nAb": 258,
+          "conf": 0.7543859649122807
+        }
+      },
+      {
+        "rule": "{balance=[120393,139826), products_number=>=2} -> {country=Germany}",
+        "rhs_column": "country",
+        "target_train": 0.5637982195845698,
+        "test": {
+          "nA": 101,
+          "nAb": 58,
+          "conf": 0.5742574257425742,
+          "w": 0.0505,
+          "base": 0.2505
+        },
+        "table": {
+          "nA": 337,
+          "nAb": 190,
+          "conf": 0.5637982195845698
+        }
+      },
+      {
+        "rule": "{balance=[100212,120393), products_number=>=2} -> {country=Germany}",
+        "rhs_column": "country",
+        "target_train": 0.6123076923076923,
+        "test": {
+          "nA": 118,
+          "nAb": 65,
+          "conf": 0.5508474576271186,
+          "w": 0.059,
+          "base": 0.2505
+        },
+        "table": {
+          "nA": 325,
+          "nAb": 199,
+          "conf": 0.6123076923076923
+        }
+      },
+      {
+        "rule": "{churn=Yes, tenure=>=8} -> {country=Germany}",
+        "rhs_column": "country",
+        "target_train": 0.46621621621621623,
+        "test": {
+          "nA": 122,
+          "nAb": 44,
+          "conf": 0.36065573770491804,
+          "w": 0.061,
+          "base": 0.2505
+        },
+        "table": {
+          "nA": 296,
+          "nAb": 138,
+          "conf": 0.46621621621621623
+        }
+      },
+      {
+        "rule": "{balance=[100212,120393), churn=Yes} -> {country=Germany}",
+        "rhs_column": "country",
+        "target_train": 0.735632183908046,
+        "test": {
+          "nA": 100,
+          "nAb": 62,
+          "conf": 0.62,
+          "w": 0.05,
+          "base": 0.2505
+        },
+        "table": {
+          "nA": 261,
+          "nAb": 192,
+          "conf": 0.735632183908046
+        }
+      },
+      {
+        "rule": "{balance=[100212,120393), tenure=>=8} -> {country=Germany}",
+        "rhs_column": "country",
+        "target_train": 0.47950819672131145,
+        "test": {
+          "nA": 95,
+          "nAb": 39,
+          "conf": 0.4105263157894737,
+          "w": 0.0475,
+          "base": 0.2505
+        },
+        "table": {
+          "nA": 244,
+          "nAb": 117,
+          "conf": 0.47950819672131145
+        }
+      },
+      {
+        "rule": "{balance=>=139826, churn=Yes} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.7333333333333333,
+        "test": {
+          "nA": 59,
+          "nAb": 40,
+          "conf": 0.6779661016949152,
+          "w": 0.0295,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 240,
+          "nAb": 176,
+          "conf": 0.7333333333333333
+        }
+      },
+      {
+        "rule": "{churn=Yes, estimated_salary=<40353.9} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.7394957983193278,
+        "test": {
+          "nA": 84,
+          "nAb": 62,
+          "conf": 0.7380952380952381,
+          "w": 0.042,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 238,
+          "nAb": 176,
+          "conf": 0.7394957983193278
+        }
+      },
+      {
+        "rule": "{balance=[120393,139826), churn=Yes} -> {country=Germany}",
+        "rhs_column": "country",
+        "target_train": 0.6767241379310345,
+        "test": {
+          "nA": 89,
+          "nAb": 49,
+          "conf": 0.550561797752809,
+          "w": 0.0445,
+          "base": 0.2505
+        },
+        "table": {
+          "nA": 232,
+          "nAb": 157,
+          "conf": 0.6767241379310345
+        }
+      },
+      {
+        "rule": "{age=>=46, balance=[100212,120393)} -> {country=Germany}",
+        "rhs_column": "country",
+        "target_train": 0.5753424657534246,
+        "test": {
+          "nA": 84,
+          "nAb": 41,
+          "conf": 0.4880952380952381,
+          "w": 0.042,
+          "base": 0.2505
+        },
+        "table": {
+          "nA": 219,
+          "nAb": 126,
+          "conf": 0.5753424657534246
+        }
+      },
+      {
+        "rule": "{balance=<100212, tenure=>=8} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.6940639269406392,
+        "test": {
+          "nA": 79,
+          "nAb": 54,
+          "conf": 0.6835443037974683,
+          "w": 0.0395,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 219,
+          "nAb": 152,
+          "conf": 0.6940639269406392
+        }
+      },
+      {
+        "rule": "{balance=<100212, country=Spain} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.7109004739336493,
+        "test": {
+          "nA": 81,
+          "nAb": 57,
+          "conf": 0.7037037037037037,
+          "w": 0.0405,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 211,
+          "nAb": 150,
+          "conf": 0.7109004739336493
+        }
+      },
+      {
+        "rule": "{age=>=46, balance=<100212} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.680952380952381,
+        "test": {
+          "nA": 69,
+          "nAb": 50,
+          "conf": 0.7246376811594203,
+          "w": 0.0345,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 210,
+          "nAb": 143,
+          "conf": 0.680952380952381
+        }
+      },
+      {
+        "rule": "{balance=<100212, credit_score=[626,677)} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.6859903381642513,
+        "test": {
+          "nA": 71,
+          "nAb": 44,
+          "conf": 0.6197183098591549,
+          "w": 0.0355,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 207,
+          "nAb": 142,
+          "conf": 0.6859903381642513
+        }
+      },
+      {
+        "rule": "{balance=>=139826, credit_score=[626,677)} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.6811594202898551,
+        "test": {
+          "nA": 53,
+          "nAb": 31,
+          "conf": 0.5849056603773585,
+          "w": 0.0265,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 207,
+          "nAb": 141,
+          "conf": 0.6811594202898551
+        }
+      },
+      {
+        "rule": "{age=>=46, balance=>=139826} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.7219512195121951,
+        "test": {
+          "nA": 59,
+          "nAb": 45,
+          "conf": 0.7627118644067796,
+          "w": 0.0295,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 205,
+          "nAb": 148,
+          "conf": 0.7219512195121951
+        }
+      },
+      {
+        "rule": "{balance=>=139826, country=Spain} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.7107843137254902,
+        "test": {
+          "nA": 64,
+          "nAb": 51,
+          "conf": 0.796875,
+          "w": 0.032,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 204,
+          "nAb": 145,
+          "conf": 0.7107843137254902
+        }
+      },
+      {
+        "rule": "{churn=Yes, tenure=<2} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.7623762376237624,
+        "test": {
+          "nA": 68,
+          "nAb": 41,
+          "conf": 0.6029411764705882,
+          "w": 0.034,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 202,
+          "nAb": 154,
+          "conf": 0.7623762376237624
+        }
+      },
+      {
+        "rule": "{balance=>=139826, credit_score=[677,734)} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.7091836734693877,
+        "test": {
+          "nA": 56,
+          "nAb": 32,
+          "conf": 0.5714285714285714,
+          "w": 0.028,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 196,
+          "nAb": 139,
+          "conf": 0.7091836734693877
+        }
+      },
+      {
+        "rule": "{balance=>=139826, tenure=[6,8)} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.711340206185567,
+        "test": {
+          "nA": 48,
+          "nAb": 31,
+          "conf": 0.6458333333333334,
+          "w": 0.024,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 194,
+          "nAb": 138,
+          "conf": 0.711340206185567
+        }
+      },
+      {
+        "rule": "{balance=>=139826, estimated_salary=<40353.9} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.7157894736842105,
+        "test": {
+          "nA": 69,
+          "nAb": 41,
+          "conf": 0.5942028985507246,
+          "w": 0.0345,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 190,
+          "nAb": 136,
+          "conf": 0.7157894736842105
+        }
+      },
+      {
+        "rule": "{balance=[100212,120393), estimated_salary=>=159837} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.6898395721925134,
+        "test": {
+          "nA": 68,
+          "nAb": 44,
+          "conf": 0.6470588235294118,
+          "w": 0.034,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 187,
+          "nAb": 129,
+          "conf": 0.6898395721925134
+        }
+      },
+      {
+        "rule": "{balance=[120393,139826), tenure=[4,6)} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.7417582417582418,
+        "test": {
+          "nA": 71,
+          "nAb": 49,
+          "conf": 0.6901408450704225,
+          "w": 0.0355,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 182,
+          "nAb": 135,
+          "conf": 0.7417582417582418
+        }
+      },
+      {
+        "rule": "{balance=[100212,120393), country=Spain} -> {products_number=1}",
+        "rhs_column": "products_number",
+        "target_train": 0.7543859649122807,
+        "test": {
+          "nA": 67,
+          "nAb": 50,
+          "conf": 0.746268656716418,
+          "w": 0.0335,
+          "base": 0.503
+        },
+        "table": {
+          "nA": 171,
+          "nAb": 129,
+          "conf": 0.7543859649122807
+        }
+      }
+    ]
+  },
+  "forbidden": {
+    "n_pairs": 1,
+    "rate": 0.0,
+    "real_test_rate": 0.0
+  },
+  "unseen_items": {
+    "table": [],
+    "test": []
+  },
+  "utility": {
+    "target_type": "binary",
+    "metric": "auroc",
+    "classes": [
+      "Yes",
+      "No"
+    ],
+    "class_order_source": "card positive_class first",
+    "rows": {
+      "train_used": 6000,
+      "train_dropped_bad_label": 0,
+      "test_used": 2000,
+      "test_dropped_bad_label": 0
+    },
+    "train_class_counts": {
+      "Yes": 1229,
+      "No": 4771
+    },
+    "models": {
+      "logistic_regression": {
+        "auroc": 0.7583668098610628,
+        "ece": 0.01458222288607943,
+        "brier": 0.13757364218119256
+      },
+      "gaussian_nb": {
+        "auroc": 0.7789682263245482
+      },
+      "decision_tree": {
+        "auroc": 0.6947018073454856
+      },
+      "random_forest": {
+        "auroc": 0.8367119470567747
+      },
+      "xgboost": {
+        "auroc": 0.8259282479972136,
+        "ece": 0.06482713595032694,
+        "brier": 0.11945637611272265
+      },
+      "catboost": {
+        "auroc": 0.84315182476102
+      }
+    },
+    "primary": 0.7896381438910174,
+    "flags": []
+  },
+  "privacy": {
+    "dcr": {
+      "median": 0.0,
+      "p5": 0.0,
+      "mean": 6.317705653362954e-09,
+      "zero_share": 0.851,
+      "rows": 6000
+    },
+    "exact_copy_share": 1.0,
+    "train_rows": 6000,
+    "reference": {
+      "holdout_dcr": {
+        "median": 0.20492871151022812,
+        "p5": 0.09951623814723348,
+        "mean": 0.22011622856887902,
+        "zero_share": 0.0,
+        "rows": 2000
+      },
+      "holdout_exact_copy_share": 0.0,
+      "smote_augmented_exact_copy_share": 1.0
+    }
+  },
+  "table_path": null,
+  "source": "the seed's 1,000 real training rows"
+}

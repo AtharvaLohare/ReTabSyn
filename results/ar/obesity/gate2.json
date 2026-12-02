@@ -1,0 +1,606 @@
+{
+  "dataset": "obesity",
+  "card_sha256": "615afa0343186cc2f02f5dbe74d5a9a8e5d226541f0ac7b1a913e6460b8ebddd",
+  "verdict": "STOP: precondition failed",
+  "reasons": [
+    "A/model seed 0: parse-failure rate 0.0870 is not below 0.05",
+    "B/model seed 0: parse-failure rate 0.1534 is not below 0.05",
+    "B/default seed 0: parse-failure rate 0.0593 is not below 0.05",
+    "A/model seed 1: parse-failure rate 0.0726 is not below 0.05",
+    "B/model seed 1: parse-failure rate 0.2039 is not below 0.05",
+    "B/default seed 1: parse-failure rate 0.1151 is not below 0.05",
+    "A/model seed 2: parse-failure rate 0.0701 is not below 0.05",
+    "B/model seed 2: parse-failure rate 0.1904 is not below 0.05",
+    "B/default seed 2: parse-failure rate 0.1161 is not below 0.05",
+    "utility sanity: B's mean primary utility 0.7902 is more than 0.01 below A's 0.9282"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "group": "target",
+  "inputs": {
+    "floor": {
+      "0": {
+        "n_rules_total": 264,
+        "n_rules": 264,
+        "MAE": 0.08740112787477168,
+        "wMAE": 0.07220037333207548,
+        "exaggeration": 0.04070973930457387,
+        "exception_retention": 0.9696969696969688,
+        "hardening_rate": 0.0,
+        "logit_slope": 0.49039463498077085,
+        "rules_missing_in_syn": 0,
+        "rules_missing_in_real": 0
+      },
+      "1": {
+        "n_rules_total": 268,
+        "n_rules": 268,
+        "MAE": 0.07407300410420604,
+        "wMAE": 0.061570331769264304,
+        "exaggeration": 0.041588367701688896,
+        "exception_retention": 0.8686868686868678,
+        "hardening_rate": 0.0,
+        "logit_slope": 0.5528128643613507,
+        "rules_missing_in_syn": 0,
+        "rules_missing_in_real": 0
+      },
+      "2": {
+        "n_rules_total": 431,
+        "n_rules": 431,
+        "MAE": 0.08713829560735523,
+        "wMAE": 0.0684119896760768,
+        "exaggeration": 0.030192335201332108,
+        "exception_retention": 0.9276659959758548,
+        "hardening_rate": 0.0,
+        "logit_slope": 0.49700419017344366,
+        "rules_missing_in_syn": 0,
+        "rules_missing_in_real": 0
+      }
+    },
+    "metrics": {
+      "model": {
+        "A": {
+          "0": {
+            "n_rules_total": 264,
+            "n_rules": 264,
+            "MAE": 0.12478207756692984,
+            "wMAE": 0.10121380669547063,
+            "exaggeration": -0.060015720522860534,
+            "exception_retention": 1.486285714285714,
+            "hardening_rate": 0.0,
+            "logit_slope": 0.37132132868252277,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "1": {
+            "n_rules_total": 268,
+            "n_rules": 268,
+            "MAE": 0.12397668699067697,
+            "wMAE": 0.09703457544692848,
+            "exaggeration": -0.06774212170225843,
+            "exception_retention": 1.5098911968348172,
+            "hardening_rate": 0.0,
+            "logit_slope": 0.48062165288491365,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "2": {
+            "n_rules_total": 431,
+            "n_rules": 431,
+            "MAE": 0.11934040812196403,
+            "wMAE": 0.09249579852403629,
+            "exaggeration": -0.05142632943342218,
+            "exception_retention": 1.4936816319880832,
+            "hardening_rate": 0.0,
+            "logit_slope": 0.3554967555956583,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          }
+        },
+        "B": {
+          "0": {
+            "n_rules_total": 264,
+            "n_rules": 264,
+            "MAE": 0.19179286834777937,
+            "wMAE": 0.17497022090028305,
+            "exaggeration": -0.05789490413935185,
+            "exception_retention": 1.0285714285714285,
+            "hardening_rate": 0.06315789473684211,
+            "logit_slope": 0.685476958743758,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "1": {
+            "n_rules_total": 268,
+            "n_rules": 267,
+            "MAE": 0.19792981668859558,
+            "wMAE": 0.1771063629108956,
+            "exaggeration": -0.041868941824197675,
+            "exception_retention": 0.39156783952432245,
+            "hardening_rate": 0.21052631578947367,
+            "logit_slope": 0.9573449186670362,
+            "rules_missing_in_syn": 1,
+            "rules_missing_in_real": 0
+          },
+          "2": {
+            "n_rules_total": 431,
+            "n_rules": 429,
+            "MAE": 0.22116519703103693,
+            "wMAE": 0.20166513557247645,
+            "exaggeration": -0.09873313578770217,
+            "exception_retention": 1.4530477759472817,
+            "hardening_rate": 0.03067484662576687,
+            "logit_slope": 0.5461795146124209,
+            "rules_missing_in_syn": 2,
+            "rules_missing_in_real": 0
+          }
+        }
+      },
+      "default": {
+        "A": {
+          "0": {
+            "n_rules_total": 264,
+            "n_rules": 264,
+            "MAE": 0.1243455256573302,
+            "wMAE": 0.1045987085551565,
+            "exaggeration": -0.007209887574014418,
+            "exception_retention": 1.1074681238615665,
+            "hardening_rate": 0.042105263157894736,
+            "logit_slope": 0.401095294852932,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "1": {
+            "n_rules_total": 268,
+            "n_rules": 268,
+            "MAE": 0.1382855800741922,
+            "wMAE": 0.11126807356254843,
+            "exaggeration": -0.037332807998360654,
+            "exception_retention": 1.240780394955984,
+            "hardening_rate": 0.02608695652173913,
+            "logit_slope": 0.5686462788753138,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "2": {
+            "n_rules_total": 431,
+            "n_rules": 431,
+            "MAE": 0.13683206585022278,
+            "wMAE": 0.11927228953901892,
+            "exaggeration": 0.0015861047090969275,
+            "exception_retention": 1.1881941902087827,
+            "hardening_rate": 0.012195121951219513,
+            "logit_slope": 0.37988422251466086,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          }
+        },
+        "B": {
+          "0": {
+            "n_rules_total": 264,
+            "n_rules": 264,
+            "MAE": 0.22407210954145654,
+            "wMAE": 0.21120049822525558,
+            "exaggeration": -0.04898391325995845,
+            "exception_retention": 0.6977519941986949,
+            "hardening_rate": 0.14736842105263157,
+            "logit_slope": 0.7875889625697767,
+            "rules_missing_in_syn": 0,
+            "rules_missing_in_real": 0
+          },
+          "1": {
+            "n_rules_total": 268,
+            "n_rules": 266,
+            "MAE": 0.20403490046063588,
+            "wMAE": 0.18045556473157995,
+            "exaggeration": -0.01560434842107481,
+            "exception_retention": 0.23809523809523842,
+            "hardening_rate": 0.37168141592920356,
+            "logit_slope": 0.9656257478654321,
+            "rules_missing_in_syn": 2,
+            "rules_missing_in_real": 0
+          },
+          "2": {
+            "n_rules_total": 431,
+            "n_rules": 429,
+            "MAE": 0.24407570356241592,
+            "wMAE": 0.22689740028155855,
+            "exaggeration": -0.10757418649130716,
+            "exception_retention": 1.1501176470588228,
+            "hardening_rate": 0.09202453987730061,
+            "logit_slope": 0.6747439589491357,
+            "rules_missing_in_syn": 2,
+            "rules_missing_in_real": 0
+          }
+        }
+      }
+    },
+    "utility": {
+      "A": {
+        "0": 0.9256522326471829,
+        "1": 0.9304343343452005,
+        "2": 0.9285719016906174
+      },
+      "B": {
+        "0": 0.8705262864986714,
+        "1": 0.7402836577406081,
+        "2": 0.7598918055907942
+      }
+    },
+    "tables": [
+      {
+        "stage": "A",
+        "setting": "model",
+        "seed": 0,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s0/samples/A_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.08700812562768191,
+        "sampling_seed": 7000,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "8c3991bf091949397f7d8bdb1c9e8307ef17ea44de33ad378ed9ee6f2c2e7ad8",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s0/samples/A_model/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "model",
+        "seed": 0,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s0/samples/B_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.15340331865899084,
+        "sampling_seed": 7100,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "8c3991bf091949397f7d8bdb1c9e8307ef17ea44de33ad378ed9ee6f2c2e7ad8",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s0/samples/B_model/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "default",
+        "seed": 0,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s0/samples/A_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.022864959937463358,
+        "sampling_seed": 7010,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "8c3991bf091949397f7d8bdb1c9e8307ef17ea44de33ad378ed9ee6f2c2e7ad8",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s0/samples/A_default/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "default",
+        "seed": 0,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s0/samples/B_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.059266227657572904,
+        "sampling_seed": 7110,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "8c3991bf091949397f7d8bdb1c9e8307ef17ea44de33ad378ed9ee6f2c2e7ad8",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s0/samples/B_default/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "model",
+        "seed": 1,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s1/samples/A_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.07261430028748957,
+        "sampling_seed": 8000,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "f0ced37b6c5f09643bc033d6c0a693b97775f56d977fffa7e6c961fc0eb3b1af",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s1/samples/A_model/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "model",
+        "seed": 1,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s1/samples/B_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.20388504099992039,
+        "sampling_seed": 8100,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "f0ced37b6c5f09643bc033d6c0a693b97775f56d977fffa7e6c961fc0eb3b1af",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s1/samples/B_model/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "default",
+        "seed": 1,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s1/samples/A_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.018163966617574866,
+        "sampling_seed": 8010,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "f0ced37b6c5f09643bc033d6c0a693b97775f56d977fffa7e6c961fc0eb3b1af",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s1/samples/A_default/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "default",
+        "seed": 1,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s1/samples/B_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.11512255552605964,
+        "sampling_seed": 8110,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "f0ced37b6c5f09643bc033d6c0a693b97775f56d977fffa7e6c961fc0eb3b1af",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s1/samples/B_default/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "model",
+        "seed": 2,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s2/samples/A_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.07011344615956853,
+        "sampling_seed": 9000,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "0f6341dcf8983fde8e1a9b6bf714a32d24a20de5c7610638b2141d499d2ff5cf",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s2/samples/A_model/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "model",
+        "seed": 2,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s2/samples/B_model",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.19041450777202074,
+        "sampling_seed": 9100,
+        "generation_config": {
+          "setting": "model",
+          "requested": {
+            "temperature": 1.0,
+            "top_k": 0,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 1.0,
+          "top_k": 0,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "0f6341dcf8983fde8e1a9b6bf714a32d24a20de5c7610638b2141d499d2ff5cf",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s2/samples/B_model/samples.csv"
+      },
+      {
+        "stage": "A",
+        "setting": "default",
+        "seed": 2,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s2/samples/A_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.011466982997232108,
+        "sampling_seed": 9010,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "0f6341dcf8983fde8e1a9b6bf714a32d24a20de5c7610638b2141d499d2ff5cf",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s2/samples/A_default/samples.csv"
+      },
+      {
+        "stage": "B",
+        "setting": "default",
+        "seed": 2,
+        "folder": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s2/samples/B_default",
+        "verified": true,
+        "note": null,
+        "rows": 10000,
+        "parse_failure_rate": 0.11613929644687997,
+        "sampling_seed": 9110,
+        "generation_config": {
+          "setting": "default",
+          "requested": {
+            "temperature": 0.7,
+            "top_k": 50,
+            "top_p": 1.0
+          },
+          "do_sample": true,
+          "temperature": 0.7,
+          "top_k": 50,
+          "top_p": 1.0,
+          "pad_token_id": 50256,
+          "num_beams": 1
+        },
+        "augmented_frame_sha256": "0f6341dcf8983fde8e1a9b6bf714a32d24a20de5c7610638b2141d499d2ff5cf",
+        "samples": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s2/samples/B_default/samples.csv"
+      }
+    ],
+    "artifacts": {
+      "rules_s0": "/u/student/2023/es23btech11010/ReTabSyn/results/ar/obesity/rules/s0",
+      "A_model_s0": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s0/samples/A_model",
+      "B_model_s0": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s0/samples/B_model",
+      "A_default_s0": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s0/samples/A_default",
+      "B_default_s0": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s0/samples/B_default",
+      "rules_s1": "/u/student/2023/es23btech11010/ReTabSyn/results/ar/obesity/rules/s1",
+      "A_model_s1": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s1/samples/A_model",
+      "B_model_s1": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s1/samples/B_model",
+      "A_default_s1": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s1/samples/A_default",
+      "B_default_s1": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s1/samples/B_default",
+      "rules_s2": "/u/student/2023/es23btech11010/ReTabSyn/results/ar/obesity/rules/s2",
+      "A_model_s2": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s2/samples/A_model",
+      "B_model_s2": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s2/samples/B_model",
+      "A_default_s2": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s2/samples/A_default",
+      "B_default_s2": "/u/student/2023/es23btech11010/ReTabSyn/runs/obesity/phase1/s2/samples/B_default"
+    }
+  },
+  "preconditions": {
+    "passes": false,
+    "problems": [
+      "A/model seed 0: parse-failure rate 0.0870 is not below 0.05",
+      "B/model seed 0: parse-failure rate 0.1534 is not below 0.05",
+      "B/default seed 0: parse-failure rate 0.0593 is not below 0.05",
+      "A/model seed 1: parse-failure rate 0.0726 is not below 0.05",
+      "B/model seed 1: parse-failure rate 0.2039 is not below 0.05",
+      "B/default seed 1: parse-failure rate 0.1151 is not below 0.05",
+      "A/model seed 2: parse-failure rate 0.0701 is not below 0.05",
+      "B/model seed 2: parse-failure rate 0.1904 is not below 0.05",
+      "B/default seed 2: parse-failure rate 0.1161 is not below 0.05",
+      "utility sanity: B's mean primary utility 0.7902 is more than 0.01 below A's 0.9282"
+    ],
+    "tables_expected": 12,
+    "tables_verified": 12,
+    "rows_per_table": 10000,
+    "parse_failure_max": 0.05,
+    "utility_tolerance": 0.01,
+    "mean_primary_utility": {
+      "A": 0.9282194895610002,
+      "B": 0.7902339166100245
+    }
+  },
+  "model_setting": null,
+  "default_setting": null,
+  "strongest_case": null,
+  "no_problem": null,
+  "settled_questions": null,
+  "report": "/u/student/2023/es23btech11010/ReTabSyn/docs/ar/obesity/gate2.md"
+}
