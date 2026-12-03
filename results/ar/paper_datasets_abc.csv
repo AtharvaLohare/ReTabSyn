@@ -65,6 +65,10 @@ churn,ReTabSyn (B),B_model,2,target_wMAE,0.25158481915172676
 churn,ReTabSyn (B),B_model,2,heldout_wMAE,0.12224897512723687
 churn,ReTabSyn (B),B_model,2,primary_utility,0.7249110517692894
 churn,ReTabSyn (B),B_model,2,parse_failure_rate,0.10514541387024609
+churn,"CaRTS (C, all rules)",C_model,0,target_wMAE,0.0922284047849732
+churn,"CaRTS (C, all rules)",C_model,0,heldout_wMAE,0.2558964038381358
+churn,"CaRTS (C, all rules)",C_model,0,primary_utility,0.7236726137492421
+churn,"CaRTS (C, all rules)",C_model,0,parse_failure_rate,0.02742657070608831
 churn_n6000,Real,floor_and_real,0,target_wMAE,0.028665352023654295
 churn_n6000,Real,floor_and_real,0,heldout_wMAE,0.0265919652429096
 churn_n6000,Real,floor_and_real,0,primary_utility,0.7855986428783363

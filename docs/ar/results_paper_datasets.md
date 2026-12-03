@@ -1,6 +1,6 @@
 # ReTabSyn paper datasets: A, B, C (ACTUAL)
 
-Generated 2026-12-03 00:14 from `runs/<setting>/phase1/scores/<label>_s<k>/summary.json` (scored folders with `DONE` only). Mean over seeds 0-2; `(k/3)` marks a mean over fewer seeds, `--` not scored yet. Every number per seed: `results/ar/paper_datasets_abc.csv`.
+Generated 2026-12-03 14:27 from `runs/<setting>/phase1/scores/<label>_s<k>/summary.json` (scored folders with `DONE` only). Mean over seeds 0-2; `(k/3)` marks a mean over fewer seeds, `--` not scored yet. Every number per seed: `results/ar/paper_datasets_abc.csv`.
 
 Settings: 1,000 real rows + SMOTE, and 6,000 real rows (`_n6000`). C = CaRTS calibration DPO on all target rules, adult's selected point. Gap closed = (B - C) / (B - Real) on target-rule error, per seed.
 
@@ -30,12 +30,12 @@ C not scored yet. Utility metric: ?.
 
 | | Real | GReaT (A) | ReTabSyn (B) | CaRTS (C, all rules) |
 |---|---|---|---|---|
-| target-rule error (wMAE, lower better) | 0.039 | 0.038 | 0.216 | -- |
-| held-out-rule error (wMAE, lower better) | 0.088 | 0.051 | 0.219 | -- |
-| utility (AUROC; macro one-vs-rest for multiclass) | 0.770 | 0.762 | 0.719 | -- |
-| unreadable rows | n/a | 0.025 | 0.072 | -- |
+| target-rule error (wMAE, lower better) | 0.039 | 0.038 | 0.216 | 0.092 (1/3) |
+| held-out-rule error (wMAE, lower better) | 0.088 | 0.051 | 0.219 | 0.256 (1/3) |
+| utility (AUROC; macro one-vs-rest for multiclass) | 0.770 | 0.762 | 0.719 | 0.724 (1/3) |
+| unreadable rows | n/a | 0.025 | 0.072 | 0.027 (1/3) |
 
-C not scored yet. Utility metric: auroc.
+C closes **43%** of B's target-rule gap (seeds: 43%). Utility metric: auroc.
 
 ## churn_n6000
 
