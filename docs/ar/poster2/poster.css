@@ -1,0 +1,122 @@
+/* A1 portrait poster, 594 x 841 mm, printed by Chromium (render.py). */
+@font-face { font-family: "Source Serif 4"; src: url(fonts/SourceSerif4-Regular.ttf); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Source Serif 4"; src: url(fonts/SourceSerif4-It.ttf); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Source Serif 4"; src: url(fonts/SourceSerif4-Semibold.ttf); font-weight: 600; font-style: normal; }
+@font-face { font-family: "Source Serif 4"; src: url(fonts/SourceSerif4-SemiboldIt.ttf); font-weight: 600; font-style: italic; }
+@font-face { font-family: "Source Serif 4"; src: url(fonts/SourceSerif4-Bold.ttf); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Source Sans 3"; src: url(fonts/SourceSans3-Regular.ttf); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Source Sans 3"; src: url(fonts/SourceSans3-It.ttf); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Source Sans 3"; src: url(fonts/SourceSans3-Semibold.ttf); font-weight: 600; font-style: normal; }
+@font-face { font-family: "Source Sans 3"; src: url(fonts/SourceSans3-Bold.ttf); font-weight: 700; font-style: normal; }
+@font-face { font-family: "STIX Two Math"; src: url(fonts/STIXTwoMath-Regular.otf); }
+
+@page { size: 594mm 841mm; margin: 0; }
+:root {
+  --ink: #1B1F24; --ink2: #4A515A; --muted: #7A818B; --rule: #C3C9D1; --hair: #E4E7EB; --panel: #F4F5F7;
+  --navy: #1F3A68; --orange: #C4663A; --orange-t: #F5E2D7; --blue: #1F5BAA; --blue-t: #E5EDF8;
+  --serif: "Source Serif 4", Georgia, serif; --sans: "Source Sans 3", Arial, sans-serif;
+  --body: 18.5pt; --gap: 13mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #FFFFFF; }
+body {
+  width: 594mm; height: 841mm; overflow: hidden; color: var(--ink); font-family: var(--serif);
+  font-size: var(--body); line-height: 1.3; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  font-kerning: normal; font-variant-numeric: lining-nums; hyphens: manual;
+}
+.sheet { width: 594mm; height: 841mm; padding: 0 18mm 9mm; display: flex; flex-direction: column; }
+.topband { height: 4.5mm; margin: 0 -18mm; background: var(--navy); }
+
+/* header */
+header { display: grid; grid-template-columns: 104mm minmax(0, 1fr); column-gap: 14mm; align-items: center;
+         padding: 8mm 0 6.5mm; border-bottom: 0.7mm solid var(--navy); position: relative; }
+header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2mm; border-bottom: 0.25mm solid var(--navy); }
+.logo { width: 104mm; display: block; }
+h1 { font-family: var(--serif); font-weight: 600; font-size: 52pt; line-height: 1.06; color: var(--navy); margin: 0;
+     letter-spacing: -0.006em; text-wrap: balance; }
+.sub { font-family: var(--serif); font-style: italic; font-size: 21pt; line-height: 1.3; color: var(--ink2); margin: 3mm 0 0;
+       max-width: 400mm; }
+.who { font-family: var(--sans); font-size: 21pt; margin: 3.5mm 0 0; color: var(--ink); }
+.who b { font-weight: 700; }
+.who .sep { display: inline-block; width: 12mm; }
+.dept { font-family: var(--sans); font-size: 16.5pt; color: var(--ink2); margin: 1mm 0 0; }
+
+/* body grid */
+main { flex: 1; display: flex; flex-direction: column; gap: 6.5mm; padding-top: 7.5mm; min-height: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap); }
+section { min-width: 0; }
+h2 { font-family: var(--serif); font-weight: 600; font-size: 27pt; line-height: 1.15; color: var(--navy); margin: 0 0 3mm;
+     padding-bottom: 1.8mm; border-bottom: 0.45mm solid var(--navy); display: flex; align-items: baseline; gap: 4.5mm; }
+h2 .n { font-family: var(--sans); font-weight: 700; font-size: 0.86em; color: var(--navy); }
+p { margin: 0 0 2mm; }
+p.lead { font-weight: 600; font-size: 19.5pt; line-height: 1.28; margin-bottom: 2.4mm; }
+p.small { font-size: 15.5pt; line-height: 1.3; color: var(--ink2); }
+b { font-weight: 600; }
+ul { margin: 1.5mm 0 0; padding: 0; list-style: none; }
+li { position: relative; padding-left: 6mm; margin: 0 0 1.4mm; }
+li::before { content: ""; position: absolute; left: 0.6mm; top: 0.52em; width: 2.1mm; height: 2.1mm; background: var(--navy); }
+.code { font-family: var(--sans); font-size: 0.86em; background: var(--panel); border: 0.25mm solid var(--hair);
+        border-radius: 1mm; padding: 0 1.4mm; white-space: nowrap; }
+
+/* maths */
+math { font-family: "STIX Two Math", serif; font-size: 1.04em; }
+.eq { display: grid; grid-template-columns: minmax(0, 1fr) 13mm; align-items: center; margin: 0.6mm 0 1.6mm; }
+.eq math { font-size: 21pt; justify-self: center; }
+.eq .no { font-family: var(--sans); font-size: 16pt; color: var(--muted); text-align: right; }
+
+/* boxed statements */
+.goal { background: var(--panel); border-left: 1.3mm solid var(--navy); padding: 2.6mm 5mm 2.8mm; margin: 2.6mm 0 0; }
+.goal .eq { margin: 1mm 0 1.5mm; }
+
+/* figures */
+figure { margin: 1mm 0 2mm; }
+figure svg { display: block; max-width: 100%; height: auto; }
+figcaption { font-family: var(--sans); font-size: 14.5pt; line-height: 1.3; color: var(--ink2); margin-top: 1.8mm; }
+figcaption b, .tcap b { color: var(--ink); font-weight: 700; }
+figcaption math { font-size: 1.0em; }
+.legend { display: flex; flex-wrap: wrap; gap: 1mm 8mm; font-family: var(--sans); font-size: 14.5pt; color: var(--ink2);
+          margin: 0 0 1.6mm 17.5mm; }
+.legend .k { display: inline-block; vertical-align: middle; margin-right: 2.2mm; }
+.legend .dot { width: 2.4mm; height: 2.4mm; border-radius: 50%; background: var(--orange); opacity: 0.55; }
+.legend .line-o { width: 9mm; height: 0.85mm; background: var(--orange); }
+.legend .line-d { width: 9mm; border-top: 0.6mm dashed var(--ink); }
+.legend .line-g { width: 9mm; border-top: 0.3mm solid var(--ink2); }
+
+/* section 3: text left, figure right */
+.split3 { display: grid; grid-template-columns: 158mm minmax(0, 1fr); column-gap: var(--gap); align-items: start; }
+.s3fig { margin: 0; }
+
+/* table (booktabs) */
+.tcap { font-family: var(--sans); font-size: 15.5pt; color: var(--ink2); margin: 2.5mm 0 1.4mm; }
+.cb { color: var(--blue); font-weight: 700; }
+table.bk { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 15.5pt; font-variant-numeric: tabular-nums; }
+table.bk th { text-align: right; font-weight: 600; padding: 1.4mm 2mm; border-top: 0.55mm solid var(--ink);
+              border-bottom: 0.25mm solid var(--ink); white-space: nowrap; }
+table.bk td { text-align: right; padding: 1.2mm 2mm; border-bottom: 0.2mm solid var(--hair); white-space: nowrap; }
+table.bk th:first-child, table.bk td:first-child { text-align: left; padding-left: 0; font-weight: 600; }
+table.bk tbody tr:last-child td { border-bottom: 0.55mm solid var(--ink); }
+table.bk .c { color: var(--blue); font-weight: 700; }
+
+/* footer */
+footer { border-top: 0.25mm solid var(--rule); padding-top: 2.6mm; margin-top: 5mm; }
+.fhead { display: flex; justify-content: space-between; align-items: baseline; gap: 10mm; margin: 0 0 1.4mm; }
+footer h3 { font-family: var(--sans); font-size: 14pt; font-weight: 700; color: var(--navy); margin: 0;
+            letter-spacing: 0.06em; text-transform: uppercase; }
+ol.refs { list-style: none; margin: 0; padding: 0; columns: 4; column-gap: 9mm; font-family: var(--sans); font-size: 11pt;
+          line-height: 1.28; color: var(--ink2); }
+ol.refs li { padding-left: 6.5mm; margin: 0 0 0.9mm; break-inside: avoid; }
+ol.refs li::before { display: none; }
+ol.refs li span { position: absolute; left: 0; color: var(--ink); font-weight: 600; }
+.data { font-family: var(--sans); font-size: 11.5pt; color: var(--muted); margin: 0; }
+
+ul.tight li { margin-bottom: 1mm; }
+p.after { margin-top: 2.6mm; }
+
+/* screen view: the whole portrait sheet on a grey desk (no effect on print) */
+@media screen {
+  html.fit, html.fit body { background: #E3E6EA; }
+  html.fit body { width: calc(594mm * var(--z, 0.25)); height: calc(841mm * var(--z, 0.25)); margin: 20px auto;
+                  overflow: visible; }
+  html.fit .sheet { transform: scale(var(--z, 0.25)); transform-origin: 0 0; background: #FFFFFF;
+                    box-shadow: 0 2px 6px rgba(20, 30, 50, 0.10), 0 18px 48px rgba(20, 30, 50, 0.16); }
+}
