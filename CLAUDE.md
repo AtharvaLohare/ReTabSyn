@@ -58,7 +58,7 @@ Do not restart the research, redo the repository audit, or change the method. Im
 ## Autonomy
 Do without asking:
 - write, test and debug code;
-- run CPU work;
+- run CPU work (as `cpu_task` jobs, not on the login node);
 - submit and monitor the SLURM jobs the current roadmap phase lists (1 GPU each, inside the approved run matrix);
 - resubmit a failed task once, after fixing an ordinary cause;
 - score, plot, commit, and update `status.md`.
@@ -85,7 +85,11 @@ When blocked (job queue, node down, missing approval), say what is blocked and c
   Then commit.
 
 ## Cluster
-- SLURM partition `cse-ai-gpu-all`. The usable GPU node is `dgx-v100-01` (V100, 32 GB). `dgx-p100-01` has been down since 2026-09-26.
-- Never train or sample on the login node. Light CPU work (data preparation, mining, tests, scoring) is fine there.
+- Rules since the 2026-12-03 maintenance (`HPC Manual.pdf`; `docs/ar/RUNBOOK.md` §0):
+  - GPU jobs: partition `dgxv100`, node `dgx-v100-01` (16 x V100 32 GB). CPU-only jobs: partition `p100-standalone` with `--gres=gpu:0`; CPU jobs are not allowed on the GPU nodes.
+  - Every job states `--ntasks`/`--cpus-per-task`, `--mem`, `--gres=gpu:N` and `--time`.
+  - At most two jobs per user (one running, one pending). The launchers queue steps in `runs/_chain/` and submit one at a time; each job submits the next on success and halts the chain on failure (`slurm/ar/chain.sh status|resume`).
+  - No computation on the login node: only the launchers and `chain.sh` run there. Tests, checks, scoring and tables go through `slurm/ar/cpu_task.sbatch`.
+  - A job sees only its own GPU. `/share/apps/anaconda3` is gone; `common.sh` falls back to putting the env's `bin/` on `PATH`.
 - Job scripts source `slurm/ar/common.sh`. It activates `retabsyn_ar`, sets `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1`, and holds the repo paths.
 - Home is a 200 GB NFS volume with no scratch space. Keep `runs/` small: DPO checkpoints off, no extra copies of models.

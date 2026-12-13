@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=ar_tune
-#SBATCH --partition=cse-ai-gpu-all
+#SBATCH --partition=dgxv100
+#SBATCH --ntasks=1
 #SBATCH --nodelist=dgx-v100-01
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=4
+#SBATCH --mem=32G
 #SBATCH --time=08:00:00
 #SBATCH --output=slurm/ar_tune-%j.out
 #SBATCH --error=slurm/ar_tune-%j.err

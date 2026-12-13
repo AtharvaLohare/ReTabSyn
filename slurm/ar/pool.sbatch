@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=ar_pool
-#SBATCH --partition=cse-ai-gpu-all
+#SBATCH --partition=dgxv100
+#SBATCH --ntasks=1
 #SBATCH --nodelist=dgx-v100-01
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=4
+#SBATCH --mem=16G
 #SBATCH --time=06:00:00
 #SBATCH --output=slurm/ar_pool-%j.out
 #SBATCH --error=slurm/ar_pool-%j.err

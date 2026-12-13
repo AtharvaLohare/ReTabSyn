@@ -49,7 +49,12 @@ def test_job_script_shape(job):
     assert text.startswith("#!/usr/bin/env bash")
     assert "set -euo pipefail" in text
     assert f"#SBATCH --job-name=ar_{job}" in text
-    assert "#SBATCH --partition=cse-ai-gpu-all" in text
+    assert re.search(r"^#SBATCH --partition=(dgxv100|p100-standalone)$", text, re.MULTILINE), "partitions since the 2026-12-03 maintenance"
+    # The cluster refuses a job without CPU, memory, GPU count and wall time (HPC Manual §3).
+    assert "#SBATCH --ntasks=1" in text
+    assert re.search(r"^#SBATCH --cpus-per-task=\d+$", text, re.MULTILINE)
+    assert re.search(r"^#SBATCH --mem=\d+G$", text, re.MULTILINE), "no --mem"
+    assert re.search(r"^#SBATCH --gres=gpu:[01]$", text, re.MULTILINE), "no explicit GPU count"
     assert re.search(r"^#SBATCH --time=\d\d:\d\d:\d\d$", text, re.MULTILINE), "no --time default"
     assert "#SBATCH --output=" in text and "#SBATCH --error=" in text
     assert "slurm/ar/common.sh" in text, "a job must take its paths from common.sh"
@@ -68,8 +73,11 @@ def test_gpu_jobs_ask_for_one_gpu_and_cpu_jobs_for_none(job):
     if wants_gpu:
         assert "#SBATCH --gres=gpu:1" in text, f"{job} is a GPU job"
         assert "#SBATCH --nodelist=dgx-v100-01" in text, "the usable GPU node (CLAUDE.md)"
+        assert "#SBATCH --partition=dgxv100" in text, "GPU jobs stay on the V100 node every result so far used"
     else:
-        assert "--gres" not in text, f"{job} is a CPU job and must not reserve a GPU"
+        assert "#SBATCH --gres=gpu:0" in text, f"{job} is a CPU job: zero GPUs, stated explicitly"
+        assert "#SBATCH --partition=p100-standalone" in text, "CPU jobs stay off the DGX GPU nodes (HPC Manual)"
+        assert "--nodelist" not in text
 
 
 def test_only_the_evaluators_and_tuning_accept_a_smoke_tolerance():

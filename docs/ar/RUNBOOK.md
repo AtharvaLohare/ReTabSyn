@@ -2,8 +2,8 @@
 
 Everything is built and smoke-tested (roadmap B5). This file is how **you** run
 the real experiments. Each phase is one command per dataset; the pipeline
-submits every SLURM job in the right order and refuses to start if a
-precondition does not hold.
+queues every SLURM job in the right order (one job at a time, §3) and refuses
+to start if a precondition does not hold.
 
 Nothing here interprets a result. Phase 1 ends by writing a Gate 2 verdict and
 Phase 2 ends by writing a go/no-go verdict; both then stop and wait for you.
@@ -18,16 +18,30 @@ Phase 2 ends by writing a go/no-go verdict; both then stop and wait for you.
 cd /u/student/2023/es23btech11010/ReTabSyn        # always the repository root
 git status --short                                # expect a clean tree
 git log --oneline -1                              # the commit every manifest records
-squeue                                            # who else is on the node
+squeue -u $USER                                   # at most 2 jobs of yours at a time
+slurm/ar/chain.sh status                          # is a chain already queued or halted?
 ```
 
-- Run every command on the **login node**. The pipelines only submit jobs; they
-  never train or sample themselves.
+- **Cluster rules since the 2026-12-03 maintenance** (`HPC Manual.pdf` at the
+  repository root):
+  - **No computation on the login node.** Only `run_phase1.sh`/`run_phase2.sh`
+    (they read the card, print the plan and queue jobs, in seconds) and
+    `slurm/ar/chain.sh` belong there. Anything else (pytest, `assoc.b5_checks`,
+    a results table) goes through `slurm/ar/cpu_task.sbatch` (§3).
+  - **At most two jobs per user**, one running and one pending. The launchers
+    therefore never submit the whole chain at once: they put every step in a
+    one-at-a-time queue (`runs/_chain/`), submit the first step, and each step
+    submits the next when it exits 0 (§3).
+  - Every job must state `--ntasks`/`--cpus-per-task`, `--mem`, `--gres=gpu:N`
+    (`gpu:0` for CPU-only) and `--time`; every script in `slurm/ar/` does.
+  - GPU jobs run on partition `dgxv100` (node `dgx-v100-01`, 16 x V100 32 GB);
+    CPU-only jobs run on `p100-standalone` (`cse-node010`-`012`), because CPU
+    jobs are not allowed on the GPU nodes. Walltime limits: `dgxv100` 120 h
+    GPU, `p100-standalone` 120 h CPU; no step here asks for more than 10 h.
 - The conda environment is handled by the job scripts (`slurm/ar/common.sh`
   activates `retabsyn_ar` by prefix and sets the offline flags). You do not need
-  to activate anything.
-- The partition is `cse-ai-gpu-all` and the usable GPU node is `dgx-v100-01`
-  (`dgx-p100-01` has been down since 2026-09-26).
+  to activate anything. `/share/apps/anaconda3` no longer exists on any node;
+  `common.sh` then puts the environment's `bin/` first on `PATH` itself.
 - **Two recorded deviations from vanilla are always on** (protocol §5.2, `status.md` §4.3):
   every B command passes `--allow_degenerate_perturbation`, without which the pair
   builder raises on Adult, and B runs per-device batch 16 with
@@ -35,11 +49,11 @@ squeue                                            # who else is on the node
   32 x 2), keeping S34's effective batch at 64 while cutting the peak memory. B
   also passes `--join_with_separator` (Q16, §2.12-§2.13). Both appear in every B command line and every B
   manifest, and neither changes a threshold or a setting.
-- **The node is shared and does not isolate GPUs.** A device SLURM hands out can
-  already be full of another user's process. Every GPU job therefore checks its
-  assigned device first and exits with code 75 and the message "the GPU SLURM
-  assigned ... has only N MiB free" instead of failing inside torch. If you see
-  that, nothing was trained: wait until `squeue` is quieter and submit again.
+- **GPU isolation.** Since the maintenance a job sees only its own GPU
+  (`CUDA_VISIBLE_DEVICES=0`, one device). Every GPU job still checks its device
+  first and exits with code 75 and the message "the GPU SLURM assigned ... has
+  only N MiB free" instead of failing inside torch. If you see that, nothing was
+  trained: the chain halts there, and `slurm/ar/chain.sh resume` retries it.
 
 ## 1. Phase 1, per dataset
 
@@ -129,20 +143,53 @@ Results: `runs/<name>/phase2/s<seed>/`, `results/ar/<name>/phase2/` (the lever
 check, the efficiency table, the tuning table and selection) and **the verdict**
 in `docs/ar/<name>/phase2.md` plus `results/ar/<name>/phase2/gonogo.json`.
 
-A lever-check escalation stops the chain on purpose: the remaining jobs are left
-`DependencyNeverSatisfied` and nothing is wasted. Read
+A lever-check escalation stops the chain on purpose: the job exits 3, the chain
+halts, the remaining steps stay in the queue unsubmitted, and nothing is wasted. Read
 `results/ar/<name>/phase2/lever_check.md` and bring it to me — adapting the
 method is a research decision, not a pipeline fix.
 
 ## 3. Watching a chain
 
+**How the chain works.** A launcher writes every step, in dependency order, to
+`runs/_chain/queue` (one line per job; a three-seed step becomes three one-seed
+jobs) and submits only the first. Each job's exit trap (`ar_walltime` in
+`slurm/ar/common.sh`) then does one of two things:
+
+- exit 0 (including `[skip] ... already has DONE`): submit the next step;
+- anything else: **halt** -- the failed step goes back to the head of the
+  queue, `runs/_chain/halted` says which job and why, and nothing more is
+  submitted until you resume.
+
+So you have at most one chain job in SLURM at a time, which leaves your second
+slot free for a `cpu_task` job. Launching a second dataset while a chain runs
+appends its steps to the same queue: datasets run one after another.
+
 ```bash
-squeue -u $USER                                   # PD = waiting on a dependency
+slurm/ar/chain.sh status                          # active job, HALTED reason, next steps, last events
+slurm/ar/chain.sh resume                          # after fixing a halt: retry the failed step, carry on
+slurm/ar/chain.sh clear --yes                     # forget the whole queue (does not cancel a running job)
+squeue -u $USER
 sacct -j <jobid> --format=JobID,JobName%18,Elapsed,State,ExitCode
 tail -f runs/<name>/logs/phase1/train_A-*.out     # one log per job
-cat runs/<name>/logs/phase1/submitted-*.txt       # every job id and sbatch line
+cat runs/<name>/logs/phase1/submitted-*.txt       # every queued step and its sbatch line
+cat runs/_chain/history.log                       # every submission, finish and halt
 grep -h '^\[time\]' runs/<name>/logs/phase1/*.out # each job's wall time
 ```
+
+The old behaviour (every job submitted at once, linked by
+`--dependency=afterok`) is still there as `AR_SUBMIT_MODE=direct`, but the
+two-job limit refuses it for any real chain.
+
+**Light CPU work as a job.** Since nothing may run on the login node:
+
+```bash
+sbatch slurm/ar/cpu_task.sbatch python -m pytest -q
+sbatch slurm/ar/cpu_task.sbatch python -m assoc.b5_checks --dataset <name> --phase 1 --seeds 0 1 2
+sbatch --time=03:00:00 slurm/ar/cpu_task.sbatch <any command>   # override a default
+```
+
+The log is `slurm/ar_cpu_task-<jobid>.out`. A `cpu_task` job never touches the
+chain.
 
 Every job prints `[time] <job>: wall time N s ... exit C` as its last line, and
 every run folder's `manifest.json` records `duration_s`. After the first real
@@ -153,31 +200,35 @@ dataset's serialized row length.
 **Did a chain really succeed?** Four things must hold for every run folder
 (`CLAUDE.md`): `DONE` exists, `manifest.json` exists, the outputs have the
 expected row counts, and the log has no error or traceback. This checks all of
-them at once, plus the frame hashes, the generation configs and `git status`:
+them at once, plus the frame hashes, the generation configs and `git status`
+(run it as a `cpu_task` job, above):
 
 ```bash
-python -m assoc.b5_checks --dataset <name> --phase 1 --seeds 0 1 2
-python -m assoc.b5_checks --dataset <name> --phase 2 --seeds 0 1 2
+sbatch slurm/ar/cpu_task.sbatch python -m assoc.b5_checks --dataset <name> --phase 1 --seeds 0 1 2
+sbatch slurm/ar/cpu_task.sbatch python -m assoc.b5_checks --dataset <name> --phase 2 --seeds 0 1 2
 ```
 
 ## 4. When something fails
 
 | Symptom | What it means | What to do |
 |---|---|---|
-| exit 75, "the GPU SLURM assigned ... has only N MiB free" | another user's process holds the device | nothing was trained; submit the same command again when `squeue` is quieter |
-| `CUDA out of memory` inside torch | the device filled up after the check | same: submit again |
-| `DependencyNeverSatisfied` on everything downstream | an earlier job failed | read that job's log, fix the cause, submit the same command again: finished folders are skipped |
+| exit 75, "the GPU SLURM assigned ... has only N MiB free" | the device was not free | nothing was trained; the chain halted: `slurm/ar/chain.sh resume` |
+| `CUDA out of memory` inside torch | the device filled up | same: `slurm/ar/chain.sh resume` |
+| `chain.sh status` says HALTED | a step failed (its job id and exit code are named) | read that job's log, fix the cause, `slurm/ar/chain.sh resume`: the failed step is retried and finished folders are skipped |
+| HALTED "submission of ... refused by sbatch" | SLURM refused the next step (e.g. `QOSMaxSubmitJobPerUserLimit`: you already have two jobs) | wait for a slot (`squeue -u $USER`), then `slurm/ar/chain.sh resume` |
+| `OUT_OF_MEMORY` in `sacct`, or "oom-kill" in the log | the job went over its `--mem` | raise `#SBATCH --mem` in that script, then `slurm/ar/chain.sh resume` |
 | "card ... has status DRAFT" | the card is not CONFIRMED (§13 G10) | that dataset is not runnable yet |
 | "Gate 1 fails with N rules" | S29 failed for a seed (§13 G9) | that dataset is reported and stopped; **no threshold is ever changed for a dataset** |
 | "S42 max_length ... exceeds GPT-2's 1024" | S46 | stop and ask me; no GPU job may run |
 | `STOP: precondition failed` in `gate2.md` | a table is missing, short of 10,000 rows, or above the 5% parse-failure limit (§9.1, S55) | read the named table's `sample_stats.json`; bring it to me |
-| the lever check escalated | mix-term rules carry most of B's gap (§10.1 step 3); the job exits 3 and everything downstream stays `DependencyNeverSatisfied` | stop; bring `results/ar/<name>/phase2/lever_check.md` to me. Do not re-run past it: adapting the method is a research decision |
-| a GPU job waits with "Nodes required for job are DOWN, DRAINED or reserved" | the node's CPUs are all taken by other jobs, not its GPUs | nothing to fix; it starts when CPUs free up (`sinfo -p cse-ai-gpu-all -o "%n %T %C"`) |
+| the lever check escalated | mix-term rules carry most of B's gap (§10.1 step 3); the job exits 3 and the chain halts with the later steps unsubmitted | stop; bring `results/ar/<name>/phase2/lever_check.md` to me. Do not re-run past it: adapting the method is a research decision |
+| a job waits with "Nodes required for job are DOWN, DRAINED or reserved" or `(Resources)` | the node's CPUs or memory are taken by other jobs | nothing to fix; it starts when they free up (`sinfo -p dgxv100,p100-standalone -o "%P %n %T %C %e"`) |
 | "no grid point passed the utility guard" | §10.7 step 3 | stop; bring `tuning.md` to me |
 
-**Retrying one job by hand.** Every job script takes the same three leading
-arguments — dataset, seeds (`auto` for an array task), and a smoke tolerance
-(`-` for a real run):
+**Retrying one job by hand** (outside the chain; mind the two-job limit).
+Every job script takes the same three leading arguments — dataset, seeds
+(`auto` for an array task), and a smoke tolerance (`-` for a real run). The
+partition, CPUs, memory and GPU come from the script's own `#SBATCH` lines:
 
 ```bash
 sbatch --time=02:30:00 slurm/ar/train_A.sbatch adult 0 -
@@ -191,10 +242,16 @@ delete that folder yourself (and only that folder).
 
 ## 5. Resuming
 
-Re-run the same `run_phase1.sh` / `run_phase2.sh` command. The chain is
-submitted again, and every job whose folder already has `DONE` prints
+After a halt: fix the cause, then `slurm/ar/chain.sh resume`. The failed step
+is submitted again and the chain carries on from there.
+
+To start a phase over instead (for example after `chain.sh clear --yes`, or a
+chain that was never queued), re-run the same `run_phase1.sh` /
+`run_phase2.sh` command. Every job whose folder already has `DONE` prints
 `[skip] ... already has DONE` and exits 0, so the chain walks forward to the
-first unfinished step. Nothing is recomputed and no result changes.
+first unfinished step. Nothing is recomputed and no result changes. Do not
+re-run a launcher while its old steps are still queued: they would be queued
+twice (harmless, as the second copy skips, but slow).
 
 ## 6. Smoke tests (not results)
 

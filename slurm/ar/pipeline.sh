@@ -6,9 +6,14 @@
 #   * argument parsing (--dataset, --seeds, --smoke, --dry-run);
 #   * the preflight and every size, path and time limit, from `assoc.plan`, so
 #     the protocol's numbers live in one place and never in a shell script;
-#   * ar_pipeline_submit: one sbatch call with its time limit, its log files
-#     inside the dataset's run folder, and its afterok dependencies;
+#   * ar_pipeline_submit: one job with its time limit and its log files inside
+#     the dataset's run folder. By default (AR_SUBMIT_MODE=chain) the job is
+#     appended to the one-at-a-time queue (chain_lib.sh), because the cluster
+#     allows one running and one pending job per user since 2026-12-03; the
+#     queue order is the dependency order. AR_SUBMIT_MODE=direct restores the
+#     old behaviour: submit at once, linked by --dependency=afterok;
 #   * a submission record, so a chain can be followed and resumed later.
+AR_SUBMIT_MODE="${AR_SUBMIT_MODE:-chain}"
 
 # --------------------------------------------------------------- arguments
 AR_DATASET_ARG=""
@@ -41,7 +46,8 @@ usage: ${1} --dataset <name> [--seeds 0 1 2] [--smoke] [--dry-run] [--explorator
                   scored; no lever check, no D1-D3, no go/no-go (the user, 2026-11-28)
   --after         Phase 2 only: a SLURM job id (e.g. Phase 1's train_B array) the
                   pools wait for with afterok, so Phase 2 can be queued before
-                  Phase 1 has finished (2026-12-03)
+                  Phase 1 has finished (2026-12-03). Direct mode only: in the default
+                  chain mode the queue order already makes Phase 2 wait
 USAGE
 }
 
@@ -165,6 +171,33 @@ ar_pipeline_submit() {
   local out="${AR_LOGS}/${label}-%j.out"
   if [ "${array}" != "-" ]; then out="${AR_LOGS}/${label}-%A_%a.out"; fi
 
+  if [ "${AR_SUBMIT_MODE}" = "chain" ]; then
+    # One queued job per seed: a multi-task array would count as several jobs
+    # against the two-job limit. A one-task array keeps SLURM_ARRAY_TASK_ID,
+    # which the job scripts read as the seed.
+    local -a tasks=("-")
+    if [ "${array}" != "-" ]; then IFS=, read -r -a tasks <<< "${array}"; fi
+    local task
+    for task in "${tasks[@]}"; do
+      local -a cj=(--job-name="ar_${label}" --time="${timelimit}"
+                   --output="${out}" --error="${out%.out}.err")
+      local qlabel="${label}"
+      if [ "${task}" != "-" ]; then cj+=(--array="${task}"); qlabel="${label}_s${task}"; fi
+      cj+=("${REPO}/slurm/ar/${script}" "$@")
+      if [ "${AR_DRY}" -eq 1 ]; then
+        printf 'queue  %-26s sbatch %s\n' "${qlabel}" "${cj[*]}" >&2
+        printf 'queue  %-26s sbatch %s\n' "${qlabel}" "${cj[*]}" >> "${AR_RECORD}"
+      else
+        ar_chain_enqueue "${AR_DATASET}:${qlabel}" "${cj[@]}"
+        printf 'queued %-26s time %s\n' "${qlabel}" "${timelimit}" >&2
+        printf 'queued %-26s time %-9s sbatch %s\n' "${qlabel}" "${timelimit}" "${cj[*]}" \
+          >> "${AR_RECORD}"
+      fi
+    done
+    echo "QUEUED"
+    return 0
+  fi
+
   local -a sb=(sbatch --parsable --job-name="ar_${label}" --time="${timelimit}"
                --output="${out}" --error="${out%.out}.err")
   if [ "${array}" != "-" ]; then sb+=(--array="${array}"); fi
@@ -193,6 +226,7 @@ ar_pipeline_join() {
   local id
   for id in "$@"; do
     if [ -z "${id}" ] || [ "${id}" = "DRYRUN" ]; then id="DRYRUN"; fi
+    if [ "${id}" = "QUEUED" ]; then echo "-"; return 0; fi
     if [ -z "${joined}" ]; then joined="${id}"; else joined="${joined}:${id}"; fi
   done
   echo "${joined}"
@@ -220,6 +254,15 @@ ar_pipeline_finish() {
   echo
   if [ "${AR_DRY}" -eq 1 ]; then
     echo "[dry run] nothing was submitted. The commands above are in ${AR_RECORD}"
+    return 0
+  fi
+  if [ "${AR_SUBMIT_MODE}" = "chain" ]; then
+    ar_chain_kick || true
+    echo "[queued] the Phase-${phase} steps are in the one-at-a-time queue, in order;"
+    echo "[queued] each job submits the next when it succeeds, and a failure halts the chain."
+    echo "[queued] follow:  slurm/ar/chain.sh status   (and squeue -u \$USER)"
+    echo "[queued] record:  ${AR_RECORD}"
+    echo "[queued] logs:    ${AR_LOGS}"
     return 0
   fi
   echo "[submitted] the whole Phase-${phase} chain is queued; every step waits for the"

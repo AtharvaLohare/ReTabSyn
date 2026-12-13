@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=ar_lever
-#SBATCH --partition=cse-ai-gpu-all
+#SBATCH --partition=p100-standalone
+#SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
+#SBATCH --mem=16G
+#SBATCH --gres=gpu:0
 #SBATCH --time=03:00:00
 #SBATCH --output=slurm/ar_lever-%j.out
 #SBATCH --error=slurm/ar_lever-%j.err

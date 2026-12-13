@@ -24,8 +24,24 @@ export ENV_DIR="${REPO}/env"
 # (home is reachable as both /home/... and /u/...).
 export AR_CONDA_ROOT="${AR_CONDA_ROOT:-/share/apps/anaconda3/2024.02-1}"
 export AR_ENV_NAME="${AR_ENV_NAME:-retabsyn_ar}"
-# shellcheck disable=SC1091
-source "${AR_CONDA_ROOT}/etc/profile.d/conda.sh"
+# Since the 2026-12-03 maintenance /share/apps is not mounted on the login or
+# compute nodes, although `module show anaconda3/2024.02-1` still points there.
+# The environment carries its own Python and no activate.d scripts, so when the
+# shared conda is missing it is activated by putting its bin/ first on PATH.
+AR_HAVE_CONDA=0
+if [ -f "${AR_CONDA_ROOT}/etc/profile.d/conda.sh" ]; then
+  # shellcheck disable=SC1091
+  source "${AR_CONDA_ROOT}/etc/profile.d/conda.sh"
+  AR_HAVE_CONDA=1
+fi
+ar_activate_prefix() {
+  if [ "${AR_HAVE_CONDA}" -eq 1 ]; then
+    conda activate "${1}"
+  else
+    export CONDA_PREFIX="${1}" CONDA_DEFAULT_ENV="${1}"
+    export PATH="${1}/bin:${PATH}"
+  fi
+}
 
 # An inherited AR_ENV_PREFIX is not trusted: sbatch propagates the submitting
 # shell's environment, and /home/student is a symlink to /u/student that the
@@ -48,10 +64,14 @@ if [ -z "${AR_ENV_PREFIX:-}" ]; then
 fi
 if [ -n "${AR_ENV_PREFIX:-}" ]; then
   export AR_ENV_PREFIX
-  conda activate "${AR_ENV_PREFIX}"
-else
+  ar_activate_prefix "${AR_ENV_PREFIX}"
+elif [ "${AR_HAVE_CONDA}" -eq 1 ]; then
   echo "cannot find the ${AR_ENV_NAME} environment; set AR_ENV_PREFIX" >&2
   conda activate "${AR_ENV_NAME}"        # last resort: resolve by name
+else
+  echo "cannot find the ${AR_ENV_NAME} environment and there is no shared conda;" \
+       "set AR_ENV_PREFIX" >&2
+  exit 1
 fi
 
 # --- offline mode (S81) ------------------------------------------------------
@@ -119,10 +139,13 @@ ar_workdir() {
 
 # Elapsed time of the job, so the --time limits can be tightened after the
 # first real run (roadmap B5). Call it last; it keeps the exit code intact.
+# It also advances the one-at-a-time chain (chain_lib.sh): on exit 0 the next
+# queued job is submitted, on failure the chain halts at this step.
 ar_walltime() {
   local code=$?
   printf '[time] %s: wall time %d s (%d min %d s), exit %d\n' \
     "${1:-job}" "${SECONDS}" "$((SECONDS / 60))" "$((SECONDS % 60))" "${code}"
+  ar_chain_on_exit "${code}" || echo "[chain] could not advance the chain" >&2
   return ${code}
 }
 
@@ -154,8 +177,9 @@ ar_run() {
 }
 
 # --- the GPU SLURM assigned, and whether it is usable (roadmap B5) ----------
-# The compute node does not isolate devices: nvidia-smi inside a job shows
-# every GPU, and a device SLURM hands out can already be full of another
+# Before the 2026-12-03 maintenance the node did not isolate devices: nvidia-smi
+# inside a job showed every GPU (since then a job sees only its own; checked
+# 2026-12-13), and a device SLURM handed out could already be full of another
 # process's memory (job 41279 got a GPU with 2.7 GB free and OOMed at the
 # protocol's batch size). This reports the assigned device and stops early,
 # with a clear message, when it has less free memory than the job needs, so a
@@ -202,3 +226,7 @@ ar_gpu_report() {
     exit ${AR_GPU_BUSY_EXIT}
   fi
 }
+
+# --- the one-at-a-time job chain (cluster limit since 2026-12-03) -------------
+# shellcheck disable=SC1091
+source "${AR_COMMON_DIR}/chain_lib.sh"
