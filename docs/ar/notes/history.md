@@ -38,6 +38,6 @@ This page condenses the long Claude Code thread "main_results_thread" (Oct 12 �
 - **Paper datasets, unfinished:** A and B fully scored for 9 settings; shoppers has seeds 0–1 only; bean_n6000 and shoppers_n6000 have nothing yet. C trained only for churn (3 seeds), scored on seed 0 only. See `results/results_paper_datasets.md`.
 - **shoppers seed 2:** B's sampling segfaults (exit 139), 4 times, at the same batch on two different GPUs. Diagnosis jobs were queued but never ran.
 - **The Dec 3 maintenance rebuilt SLURM.** The partition `cse-ai-gpu-all` no longer exists. New partitions: `dgxv100` (dgx-v100-01), `dgxp100` (dgx-p100-01), `p100-standalone` (cse-node010–012, P100) and `all-nodes`. Old jobs and job history are gone. The 15 job scripts in `slurm/ar/` (plus `slurm/pretrain.sbatch`, `CLAUDE.md` and `RUNBOOK.md`) still name `cse-ai-gpu-all` and must change before the next run.
-- **Watcher:** its cron line is gone; `~/.ar_watch/watch.sh` is still on disk.
+- **Watcher:** its cron line is gone; `~/.ar_watch/` was deleted on 2026-12-13; its table script is now `results/ar/paper_datasets_abc_table.py`.
 - **Disk (Dec 13):** the FD archive and 1.5 GB of repo leftovers deleted; 115 GB free. Kept: the B models C needs, churn's C models, and shoppers' seed-2 A model.
 - **Open:** delete the two Gemma GGUF files (24 GB) and `~/ollama-models` (17 GB)?
