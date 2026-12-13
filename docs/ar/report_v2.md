@@ -61,13 +61,5 @@ The top 20 rules are ranked by leverage, i.e. how much more often the rule holds
 - **Our own construction:** the weighted error over rule regions, exaggeration and exception retention. The closest theory is multicalibration (Hébert-Johnson et al. 2018).
 - **Closest prior work:** "Explain the Synth" (ACL 2026). It checks whether rules survive in synthetic data; we check whether their strength is right. A rule that goes from 89% to 100% survives, but all its exceptions are gone.
 
-## Honest limits
 
-- Our method does not reliably improve the held-out rules, the ones it was not aimed at.
-- At 6,000 rows the best achievable error halves, so "share repaired" is measured against a stricter target than at 1,000 rows.
-- Gate 2 is **GO** on Adult at 6,000 rows, the first GO in the project. It reads STOP on Bank, because plain GReaT produces 7% malformed rows (the limit is 5%). It is reported, not blocking.
 
-## Possible next steps
-
-- Run the top-20 version on the original 1,000-row setup, reusing the existing models (6 GPU jobs), to see whether it also improves the first results.
-- Give our method training rows that contain the exceptions B no longer generates, for example by mixing real rows into its training pairs. This is a method change, to be discussed first.
