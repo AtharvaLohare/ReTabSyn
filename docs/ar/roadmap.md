@@ -4,7 +4,7 @@ The work has two parts (decision log, 2026-10-11):
 1. **Build (B0–B5, Prompts 1–6).** Claude Code implements and tests everything, for every chosen dataset, Phase 1 and Phase 2, and proves it with tiny smoke runs through SLURM. No full experiment runs here.
 2. **Run (RUN, done by the user).** The experiments run as SLURM batches with `docs/ar/RUNBOOK.md`. Then Claude Code audits them and writes the report (R, Prompt 8). A dataset can be added later with BD (Prompt 7).
 
-Each phase maps to one prompt in `prompts.md`. Work only on the phase your current prompt names.
+Each phase maps to one prompt in `notes/prompts.md`. Work only on the phase your current prompt names.
 - Procedures and settings: `protocol.md`. Generic rules for all datasets: `protocol.md` §13.
 - Ticks and evidence: `status.md` §5.
 
